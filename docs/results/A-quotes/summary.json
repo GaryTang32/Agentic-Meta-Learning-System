@@ -1,0 +1,288 @@
+{
+  "summary": {
+    "bundle": {
+      "card_lines": 27,
+      "chars": 3875,
+      "memory": 20,
+      "tools": 0
+    },
+    "config": {
+      "backend": "claude-cli",
+      "kb": "on",
+      "min_gain": 2.0,
+      "noise_mult": 2.0,
+      "repeats_train": 2,
+      "repeats_val": 3,
+      "seed": 1,
+      "senior": true,
+      "steps_per_round": 4
+    },
+    "cost": {
+      "by_role": {
+        "extractor": {
+          "calls": 1110,
+          "cost": 1.3085,
+          "seconds": 12514.0
+        },
+        "senior": {
+          "calls": 3,
+          "cost": 0.2715,
+          "seconds": 55.2
+        },
+        "trainer": {
+          "calls": 6,
+          "cost": 0.2421,
+          "seconds": 74.5
+        }
+      },
+      "calls": 1119,
+      "total": 1.823
+    },
+    "experiments": {
+      "accepted": 4,
+      "total": 4
+    },
+    "kb": {
+      "by_kind": {
+        "behaviour": 1,
+        "data": 3,
+        "fixing": 1
+      },
+      "by_status": {
+        "candidate": 5
+      },
+      "ever_cited_by_trainer": 0,
+      "ever_opened": 0,
+      "items": 5,
+      "ops": {
+        "applied": 5
+      }
+    },
+    "kb_arms_fix_steps": {
+      "off": {
+        "accepted": 0,
+        "mean_gain_accepted": null,
+        "steps": 0,
+        "used_an_item": 0
+      },
+      "on": {
+        "accepted": 3,
+        "mean_gain_accepted": 29.0,
+        "steps": 3,
+        "used_an_item": 0
+      }
+    },
+    "ledger": {
+      "status": {
+        "conflicting": 23,
+        "ok": 1166,
+        "unsupported": 11
+      },
+      "support": {
+        "direct": 414,
+        "empty": 38,
+        "mapped": 150,
+        "normalised": 297,
+        "unexplained": 301
+      },
+      "version": 2
+    },
+    "models": {
+      "extractor": "haiku",
+      "senior": "opus",
+      "trainer": "sonnet"
+    },
+    "noise": {
+      "flips": {
+        "currency": 1,
+        "lead_time_days": 1,
+        "payment_terms": 0,
+        "quote_date": 9,
+        "quote_number": 0,
+        "rfq_reference": 0,
+        "supplier_code": 0,
+        "supplier_name": 0,
+        "total_amount": 19,
+        "valid_until": 7
+      },
+      "floor": {
+        "__all__": 4.3,
+        "currency": 0.71,
+        "lead_time_days": 0.71,
+        "payment_terms": 0.0,
+        "quote_date": 2.12,
+        "quote_number": 0.0,
+        "rfq_reference": 0.0,
+        "supplier_code": 0.0,
+        "supplier_name": 0.0,
+        "total_amount": 3.08,
+        "valid_until": 1.87
+      },
+      "net_spread": 1,
+      "repeats": 2
+    },
+    "pointers": {
+      "champion": "v004",
+      "working": "v004"
+    },
+    "prediction": {
+      "mean_predicted_minus_measured": -22.0,
+      "n": 4
+    },
+    "problem": "quotes",
+    "round0": {
+      "baseline": {
+        "train_flips": 37,
+        "train_raw": 0.5275,
+        "val_flips": 30,
+        "val_raw": 0.4967
+      },
+      "ceiling": {
+        "cells": 600,
+        "explained_share": 0.7583,
+        "support": {
+          "direct": 210,
+          "empty": 17,
+          "mapped": 84,
+          "normalised": 144,
+          "unexplained": 145
+        }
+      },
+      "flips_per_field": {
+        "currency": 1,
+        "lead_time_days": 1,
+        "payment_terms": 0,
+        "quote_date": 9,
+        "quote_number": 0,
+        "rfq_reference": 0,
+        "supplier_code": 0,
+        "supplier_name": 0,
+        "total_amount": 19,
+        "valid_until": 7
+      },
+      "model_gap": {
+        "stronger_extractor": "sonnet",
+        "val_raw_cheap": 0.4967,
+        "val_raw_stronger": 0.6667
+      },
+      "noise_floor_cells": {
+        "__all__": 4.3,
+        "currency": 0.71,
+        "lead_time_days": 0.71,
+        "payment_terms": 0.0,
+        "quote_date": 2.12,
+        "quote_number": 0.0,
+        "rfq_reference": 0.0,
+        "supplier_code": 0.0,
+        "supplier_name": 0.0,
+        "total_amount": 3.08,
+        "valid_until": 1.87
+      }
+    },
+    "seals": [
+      {
+        "cost_so_far": 0.1758,
+        "coverage": 0.9922,
+        "round": 0,
+        "train_clean": 0.5293,
+        "train_flips": 37,
+        "train_raw": 0.5275,
+        "val_clean": 0.5051,
+        "val_raw": 0.4967,
+        "version": "v000"
+      },
+      {
+        "cost_so_far": 1.2719,
+        "coverage": 0.9622,
+        "round": 1,
+        "train_clean": 1.0,
+        "train_flips": 0,
+        "train_raw": 0.9617,
+        "val_clean": 0.9446,
+        "val_raw": 0.9133,
+        "version": "v004"
+      },
+      {
+        "cost_so_far": 1.5433,
+        "coverage": 0.9622,
+        "round": 2,
+        "train_clean": 1.0,
+        "train_flips": 0,
+        "train_raw": 0.9617,
+        "val_clean": 0.9446,
+        "val_raw": 0.9133,
+        "version": "v004"
+      }
+    ],
+    "tests": [
+      {
+        "cells": 300,
+        "coverage": 1.0,
+        "fields": {
+          "currency": 1.0,
+          "lead_time_days": 0.9333,
+          "payment_terms": 0.9333,
+          "quote_date": 1.0,
+          "quote_number": 1.0,
+          "rfq_reference": 0.9333,
+          "supplier_code": 0.9,
+          "supplier_name": 0.9667,
+          "total_amount": 0.9667,
+          "valid_until": 1.0
+        },
+        "test_raw": 0.9633,
+        "test_raw_v000": 0.5244,
+        "test_totals": [
+          289,
+          289,
+          289
+        ],
+        "ts": "2026-11-29T17:38:53Z",
+        "use": 1,
+        "version": "v004"
+      }
+    ]
+  },
+  "truth_audit": {
+    "caught_by_kind": {
+      "corrupt": 28,
+      "unsupported": 2
+    },
+    "cells": 900,
+    "corrupt_answered_with_truth": 18,
+    "corrupt_cells": 19,
+    "corrupt_reproduced": 0,
+    "flag_precision": 0.882,
+    "flag_recall": 0.698,
+    "flagged": 34,
+    "flagged_planted": 30,
+    "planted": {
+      "corrupt": 31,
+      "unseen_key": 6,
+      "unsupported": 6
+    },
+    "shipped": "v004",
+    "test": {
+      "mapped_code_seen_keys": 1.0,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9966,
+      "reachable_share": 0.9667,
+      "vs_labels": 0.9633,
+      "vs_truth": 0.9767
+    },
+    "train": {
+      "on_reachable_cells": 0.9965,
+      "reachable_share": 0.965,
+      "vs_labels": 0.9617,
+      "vs_truth": 0.9917
+    },
+    "val": {
+      "mapped_code_seen_keys": 1.0,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9856,
+      "reachable_share": 0.9267,
+      "vs_labels": 0.9133,
+      "vs_truth": 0.9533
+    }
+  }
+}

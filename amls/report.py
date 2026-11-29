@@ -203,7 +203,7 @@ def chart_experiments(ctx, out: Path) -> None:
     if not exps:
         return
     n = len(exps)
-    lo, hi = -38.0, 74.0
+    lo, hi = -38.0, 88.0
     fig, ax = plt.subplots(figsize=(8.2, 0.36 * n + 1.5))
     seen = set()
     for i, e in enumerate(exps):
