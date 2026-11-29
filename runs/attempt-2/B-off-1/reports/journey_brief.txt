@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem shipments · round 4 · working bundle v004 · shipped bundle v004
+
+Accuracy by sealed bundle (training clean / validation raw): v000 55% / 52% → v003 94% / 88% → v004 99% / 91% → v004 99% / 91% → v004 99% / 91%
+Stable errors per field now (of clean training cells): booked_weight_kg 0/60 · booking_ref 0/59 · carrier_code 0/56 · carrier_name 0/60 · currency 0/59 · customs_ref 0/58 · eta_date 3/60 · freight_cost 0/59 · incoterm 0/60 · ship_date 0/58 · transit_days 0/59
+Noise: 9 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0004 currency: predicted 12 fixed, measured 17 fixed / 2 broken, gain +17.0 → accepted
+  E-0005 incoterm: predicted 10 fixed, measured 26 fixed / 1 broken, gain +32.0 → accepted
+  E-0006 eta_date: lint_failed (tool eta_compute_note: test failed on case c0004: output '' does not contain '16/06/2026')
+  E-0007 eta_date: lint_failed (tool eta_compute_note: test failed on case c0004: output '' does not contain '16/06/2026')
+Your prediction record: predicted minus measured fixes averages -28.2 cells over 5 experiments; 4 of 5 proposals passed the gate.
+Bundle: 49 card lines · 0 tools · 20 memory entries · 5942 characters
+Knowledge base: off for this run
+Budget: $1.27 of $6.00 spent

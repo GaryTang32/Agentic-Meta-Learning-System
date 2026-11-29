@@ -1,0 +1,360 @@
+{
+  "cards": {
+    "booked_weight_kg": {
+      "definition": "Weight originally booked, in kg: the \"Gross weight\" printed on the ORIGINAL booking confirmation. Amendments do not change it.",
+      "format": "Digits only: remove commas and \"kg\". Example: \"4,600 kg\" becomes 4600.",
+      "how_to_choose": "Original wins over amendments, even if the amendment is later or has a different weight. This is the opposite of the ship_date rule.",
+      "how_to_get": "1. List the confirmation documents that show a Gross weight.\n2. Drop every document whose title says \"Amendment\" or that contains \"This amendment replaces the confirmation\".\n3. Copy Gross weight from the one document left (the original confirmation).\n4. If every document is an amendment, use the one with the lowest amendment number.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Line \"Gross weight: N kg\" in each booking confirmation document. Ignore emails and CSV files."
+    },
+    "booking_ref": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "carrier_code": {
+      "definition": "Internal 4-letter carrier code (uppercase) for the carrier that issued the booking document.",
+      "format": "Four uppercase letters, for example ABCD.",
+      "how_to_choose": "",
+      "how_to_get": "1. If a memory entry for this carrier name is shown, copy its value exactly. 2. Otherwise, if a 4-letter carrier code is printed in the documents, copy it. 3. Otherwise leave it empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Return an empty string. Do not make up a code from the carrier name.",
+      "where_to_look": "The code is not printed in the documents. Find the carrier name in the letterhead at the top of the first document."
+    },
+    "carrier_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "currency": {
+      "definition": "ISO 4217 code of the currency of the booking amounts (EUR, USD or GBP).",
+      "format": "Three uppercase letters, e.g. EUR. If the documents print a currency code or symbol, use it. Otherwise use the memory entry for the carrier if one is shown. If neither exists, leave empty.",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "customs_ref": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "eta_date": {
+      "definition": "Estimated arrival date at destination, taken from the latest (amended) document.",
+      "format": "DD/MM/YYYY, e.g. 05/03/2026.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find an ETA/arrival date in the latest document and copy it.\n2. If it is a range, use the last date.\n3. If none is printed: take the latest departure/sailing date (amendment wins) and add the transit days (e.g. \"approx. 2 weeks\" = 14). Output that date.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Line \"ETA destination\" or similar. If the booking has an Amendment, use the amendment's values, not the original's."
+    },
+    "freight_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "incoterm": {
+      "definition": "The Incoterms trade term of the shipment: only the 3-letter code (e.g. EXW, FOB, CIF, DAP).",
+      "format": "Exactly 3 capital letters, e.g. CIF.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the \"Incoterm:\" line in the latest amendment (else the original). 2. Copy only the 3-letter code. Do not copy the city or port after it.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Return an empty string if no incoterm is printed.",
+      "where_to_look": "The line starting \"Incoterm:\" in the booking confirmation. If there are amendments, use the most recent amendment."
+    },
+    "ship_date": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "transit_days": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "2eb1a4133fec22f9",
+  "fields": [
+    "booking_ref",
+    "carrier_name",
+    "carrier_code",
+    "ship_date",
+    "freight_cost",
+    "currency",
+    "incoterm",
+    "eta_date",
+    "transit_days",
+    "customs_ref",
+    "booked_weight_kg"
+  ],
+  "memory": [
+    {
+      "field": "carrier_code",
+      "key": "Northstar Ocean Lines",
+      "key_field": "carrier_name",
+      "note": "Carrier code is fixed per carrier name; it is not printed in the documents.",
+      "value": "DEUN",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Pelican Freight Forwarding",
+      "key_field": "carrier_name",
+      "note": "Carrier code is fixed per carrier name; it is not printed in the documents.",
+      "value": "TLCA",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Atlas Intermodal Logistics",
+      "key_field": "carrier_name",
+      "note": "Carrier code is fixed per carrier name; it is not printed in the documents.",
+      "value": "LCVA",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Coral Bay Container Lines",
+      "key_field": "carrier_name",
+      "note": "Carrier code is fixed per carrier name; it is not printed in the documents.",
+      "value": "BZED",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Blue Meridian Shipping Co",
+      "key_field": "carrier_name",
+      "note": "Carrier code is fixed per carrier name; it is not printed in the documents.",
+      "value": "ANNT",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Vantage Air & Sea Cargo",
+      "key_field": "carrier_name",
+      "note": "Carrier code is fixed per carrier name; it is not printed in the documents.",
+      "value": "CHKH",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Silverline Global Freight",
+      "key_field": "carrier_name",
+      "note": "Carrier code is fixed per carrier name; it is not printed in the documents.",
+      "value": "KUXD",
+      "when": "always"
+    },
+    {
+      "field": "currency",
+      "key": "Northstar Ocean Lines",
+      "key_field": "carrier_name",
+      "note": "Use only when the documents print no currency symbol or code.",
+      "value": "USD",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Pelican Freight Forwarding",
+      "key_field": "carrier_name",
+      "note": "Use only when the documents print no currency symbol or code.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Atlas Intermodal Logistics",
+      "key_field": "carrier_name",
+      "note": "Use only when the documents print no currency symbol or code.",
+      "value": "USD",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Coral Bay Container Lines",
+      "key_field": "carrier_name",
+      "note": "Use only when the documents print no currency symbol or code.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Blue Meridian Shipping Co",
+      "key_field": "carrier_name",
+      "note": "Use only when the documents print no currency symbol or code.",
+      "value": "GBP",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Vantage Air & Sea Cargo",
+      "key_field": "carrier_name",
+      "note": "Use only when the documents print no currency symbol or code.",
+      "value": "GBP",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Silverline Global Freight",
+      "key_field": "carrier_name",
+      "note": "Use only when the documents print no currency symbol or code.",
+      "value": "EUR",
+      "when": "if_silent"
+    }
+  ],
+  "parent": "v004",
+  "problem": "shipments",
+  "provenance": {
+    "card:booked_weight_kg:definition": "E-0007",
+    "card:booked_weight_kg:format": "E-0007",
+    "card:booked_weight_kg:how_to_choose": "E-0007",
+    "card:booked_weight_kg:how_to_get": "E-0007",
+    "card:booked_weight_kg:where_to_look": "E-0007",
+    "card:carrier_code:definition": "E-0004",
+    "card:carrier_code:format": "E-0004",
+    "card:carrier_code:how_to_get": "E-0004",
+    "card:carrier_code:when_not_found": "E-0004",
+    "card:carrier_code:where_to_look": "E-0004",
+    "card:currency:definition": "E-0009",
+    "card:currency:format": "E-0009",
+    "card:eta_date:definition": "E-0003",
+    "card:eta_date:format": "E-0003",
+    "card:eta_date:how_to_get": "E-0003",
+    "card:eta_date:where_to_look": "E-0003",
+    "card:incoterm:definition": "E-0006",
+    "card:incoterm:format": "E-0006",
+    "card:incoterm:how_to_get": "E-0006",
+    "card:incoterm:when_not_found": "E-0006",
+    "card:incoterm:where_to_look": "E-0006",
+    "memory:carrier_name=Atlas Intermodal Logistics|carrier_code": "E-0004",
+    "memory:carrier_name=Atlas Intermodal Logistics|currency": "E-0009",
+    "memory:carrier_name=Blue Meridian Shipping Co|carrier_code": "E-0004",
+    "memory:carrier_name=Blue Meridian Shipping Co|currency": "E-0009",
+    "memory:carrier_name=Coral Bay Container Lines|carrier_code": "E-0004",
+    "memory:carrier_name=Coral Bay Container Lines|currency": "E-0009",
+    "memory:carrier_name=Northstar Ocean Lines|carrier_code": "E-0004",
+    "memory:carrier_name=Northstar Ocean Lines|currency": "E-0009",
+    "memory:carrier_name=Pelican Freight Forwarding|carrier_code": "E-0004",
+    "memory:carrier_name=Pelican Freight Forwarding|currency": "E-0009",
+    "memory:carrier_name=Silverline Global Freight|carrier_code": "E-0004",
+    "memory:carrier_name=Silverline Global Freight|currency": "E-0009",
+    "memory:carrier_name=Vantage Air & Sea Cargo|carrier_code": "E-0004",
+    "memory:carrier_name=Vantage Air & Sea Cargo|currency": "E-0009",
+    "tool:eta_date_to_ddmmyyyy": "E-0003",
+    "tool:incoterm_code_only": "E-0006"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one freight booking.",
+    "shared_rules": ""
+  },
+  "tools": {
+    "eta_date_to_ddmmyyyy": {
+      "code": "import re\n\ndef run(value):\n    months = {'jan':1,'feb':2,'mar':3,'apr':4,'may':5,'jun':6,'jul':7,'aug':8,'sep':9,'oct':10,'nov':11,'dec':12}\n    s = (value or '').strip()\n    if not s:\n        return value\n    part = re.split(r'\\s+to\\s+|\\s+-\\s+|\\s+\\u2013\\s+', s)[-1].strip()\n    d = mo = y = None\n    m = re.match(r'^(\\d{4})[-./](\\d{1,2})[-./](\\d{1,2})$', part)\n    if m:\n        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))\n    else:\n        m = re.match(r'^(\\d{1,2})[-/ .]+([A-Za-z]+)\\.?,?[-/ .]+(\\d{4})$', part)\n        if m and m.group(2)[:3].lower() in months:\n            d, mo, y = int(m.group(1)), months[m.group(2)[:3].lower()], int(m.group(3))\n        else:\n            m = re.match(r'^([A-Za-z]+)\\.?\\s+(\\d{1,2}),?\\s+(\\d{4})$', part)\n            if m and m.group(1)[:3].lower() in months:\n                mo, d, y = months[m.group(1)[:3].lower()], int(m.group(2)), int(m.group(3))\n            else:\n                m = re.match(r'^(\\d{1,2})/(\\d{1,2})/(\\d{4})$', part)\n                if m:\n                    d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))\n    if d is None or not (1 <= mo <= 12) or not (1 <= d <= 31):\n        return value\n    return \"%02d/%02d/%04d\" % (d, mo, y)\n",
+      "field": "eta_date",
+      "kind": "post",
+      "tests": [
+        [
+          "2026-03-22",
+          "22/03/2026"
+        ],
+        [
+          "8 June 2026",
+          "08/06/2026"
+        ],
+        [
+          "2026-06-13 to 2026-06-16",
+          "16/06/2026"
+        ],
+        [
+          "2026.02.24",
+          "24/02/2026"
+        ],
+        [
+          "20-Sep-2026",
+          "20/09/2026"
+        ],
+        [
+          "March 24, 2026",
+          "24/03/2026"
+        ],
+        [
+          "14/05/2026",
+          "14/05/2026"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    "incoterm_code_only": {
+      "code": "def run(value):\n    if not isinstance(value, str):\n        return value\n    codes = [\"EXW\",\"FCA\",\"FAS\",\"FOB\",\"CFR\",\"CIF\",\"CPT\",\"CIP\",\"DAP\",\"DPU\",\"DDP\"]\n    v = value.strip()\n    parts = v.replace(\",\", \" \").split()\n    if parts and parts[0].upper() in codes:\n        return parts[0].upper()\n    return value\n",
+      "field": "incoterm",
+      "kind": "post",
+      "tests": [
+        [
+          "CIF Shanghai",
+          "CIF"
+        ],
+        [
+          "DAP Busan",
+          "DAP"
+        ],
+        [
+          "EXW",
+          "EXW"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "FOB",
+          "FOB"
+        ],
+        [
+          "Unknown thing",
+          "Unknown thing"
+        ]
+      ]
+    }
+  },
+  "version": "v005"
+}

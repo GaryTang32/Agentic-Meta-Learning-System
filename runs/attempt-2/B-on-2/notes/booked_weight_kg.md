@@ -1,0 +1,1 @@
+- E-0012 (round 3, accepted): Weight follows the original confirmation, unlike ship_date, freight_cost and eta_date, which follow the latest amendment. Check next whether the remaining errors involve a case with no original document or a different layout.

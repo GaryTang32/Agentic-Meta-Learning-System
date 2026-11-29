@@ -1,0 +1,12 @@
+round 0: baseline train raw 54.4% · val raw 52.1% · 18 training cells flipped between identical runs · 85.9% of training labels have a known path from the documents
+round 1: 4 experiments · working v003 · train raw 88.7% clean 90.3% · val raw 84.1% · coverage 97.8%
+   E-0001 bootstrap booking_ref,carrier_name,carrier_c accepted    gain +182.0 (threshold 6.0) 
+   E-0002 fix       carrier_code                       rejected    gain +56.0 (threshold 2.0) · another field incoterm lost 5.5 cells (allowed 5.5, noise ±2.2)
+   E-0003 fix       incoterm                           accepted    gain +28.0 (threshold 4.2) 
+   E-0004 fix       currency                           accepted    gain +16.0 (threshold 2.8) 
+round 2: 1 experiments · working v004 · train raw 97.8% clean 99.8% · val raw 93.3% · coverage 97.4%
+   E-0005 fix       carrier_code                       accepted    gain +56.0 (threshold 2.0) 
+round 3: 0 experiments · working v004 · train raw 97.8% clean 99.8% · val raw 93.3% · coverage 97.4%
+   plateau: no field has two stable errors left on clean cells, or every such field is stalled; stopping
+locked test (use 1): shipped bundle v004 raw 92.5% · empty bundle 51.7%
+spent $1.26

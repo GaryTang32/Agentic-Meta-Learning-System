@@ -12,6 +12,7 @@ models learn. The simulated world is closed:
     random share of cells is corrupted on each repeat, so there is noise.
   * The trainer proposes the capability the field's errors most need.
     Sometimes its first try is a harmful edit, which the gate must reject.
+    Asked to repair collateral damage, it removes the wording that caused it.
   * The senior writes a templated lesson for each accepted fix.
 """
 from __future__ import annotations
@@ -116,6 +117,15 @@ def _answer(claim: str, evidence: str, fixed: int, edits: list[str], kb_used: li
 
 def _train(meta: dict) -> str:
     bundle = meta["bundle"]
+    if meta["step"] == "repair":
+        edits = []
+        for f, card in bundle["cards"].items():
+            for sec, text in card.items():
+                if any(f"{{harm:{x}}}" in text for x in meta["lost"]):
+                    kept = re.sub(r"\{harm:[a-z_]+\}", "", text).strip() or "Leave other fields alone."
+                    edits.append(f'<edit op="set_card" field="{f}"><{sec}>{kept}</{sec}></edit>')
+        return _answer("cap:repair the wording that disturbed another field is removed", "the damaged cells", 0, edits, [],
+                       "repair: one card's wording changed another field")
     if meta["step"] == "bootstrap":
         edits, total = [], 0
         for f in bundle["fields"]:
@@ -132,10 +142,16 @@ def _train(meta: dict) -> str:
     cap, n = unmet.most_common(1)[0]
     known = [i["id"] for i in meta.get("kb", []) if cap in i.get("statement", "") + i.get("general", "")]
     rng = random.Random(f"{meta['seed']}|{field}|{cap}")
-    if not known and meta.get("attempts", 0) == 0 and rng.random() < 0.45:
-        other = next(f for f in bundle["fields"] if f != field)
+    draw = rng.random()
+    other = next(f for f in bundle["fields"] if f != field)
+    if not known and meta.get("attempts", 0) == 0 and draw < 0.45:
         bad = f'<edit op="set_card" field="{field}"><limits>Guess when unsure. {{harm:{other}}} {{harm:{field}}}</limits></edit>'
         return _answer(f"cap:guess a speculative rewrite for {field}", "one case", n, [bad], [], "first idea, untested")
+    if cap not in MEMORY_CAPS and draw > 0.8:
+        # The right fix, worded so loosely that it disturbs another field: the gate measures the damage and a repair follows.
+        leaky = f'<edit op="set_card" field="{field}"><limits>Copy as printed. {{harm:{other}}}</limits></edit>'
+        return _answer(f"cap:{cap} is what the errors of this field need", f"{n} training cells", n,
+                       [_edit_for(bundle, field, cap), leaky], known[:1], f"{cap} proposed for {field}")
     return _answer(f"cap:{cap} is what the errors of this field need", f"{n} training cells", n, [_edit_for(bundle, field, cap)],
                    known[:1], f"{cap} proposed for {field}")
 
@@ -145,7 +161,7 @@ def _distil(meta: dict) -> str:
     have = " ".join(i.get("statement", "") for i in meta.get("kb", []))
     for e in meta.get("experiments", []):
         m = re.search(r"cap:([a-z:_]+)", e.get("claim", ""))
-        if not m or m.group(1) in ("bootstrap",) or m.group(1) in have:
+        if not m or m.group(1) in ("bootstrap", "repair") or m.group(1) in have:
             continue
         cap = m.group(1)
         good = e["verdict"] == "accepted"

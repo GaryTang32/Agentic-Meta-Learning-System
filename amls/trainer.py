@@ -4,9 +4,12 @@ It diagnoses the extractor's errors and proposes itemised edits to the
 bundle. It never extracts, never sees validation or test cases, and
 never decides whether its own proposal is kept.
 
-Two kinds of step:
+Three kinds of step:
   bootstrap   the first, whole-bundle step: a first card for every field
   fix         one field at a time, aimed at that field's stable errors
+  repair      one more turn on a proposal that helped its target and hurt
+              other fields: the trainer is shown the damage and may edit
+              the damaged fields too
 
 Every step runs in a fresh context. What the trainer knows about the
 past arrives as the journey brief and through its search tools.
@@ -69,8 +72,10 @@ def error_rows(ctx, field: str, values: list[dict], cases: list[str], limit: int
 class TrainerTools:
     """The trainer's search tools. Training split only, and never the held-back cases."""
 
-    def __init__(self, ctx, runs: list[dict], held_out: set[str], context_id: str, kb_on: bool | None = None):
+    def __init__(self, ctx, runs: list[dict], held_out: set[str], context_id: str, kb_on: bool | None = None,
+                 bundle=None):
         self.ctx, self.runs, self.held_out, self.context_id = ctx, runs, held_out, context_id
+        self.bundle = bundle   # the bundle the runs came from, when it is a candidate and not the working bundle
         self.kb_on = ctx.kb.enabled if kb_on is None else (kb_on and ctx.kb.enabled)
         self.values = ctx.runner.values(runs)
         self.opened_cases: set[str] = set()
@@ -153,7 +158,7 @@ class TrainerTools:
 
     def card(self, a, body):
         f = self._field(a)
-        b = self.ctx.working()
+        b = self.bundle or self.ctx.working()
         tools = {n: t for n, t in b.d["tools"].items() if t.get("field") == f or t["kind"] == "pre"}
         mem = [m for m in b.d["memory"] if m["field"] == f]
         out = [b.render_card(f)]
@@ -172,6 +177,7 @@ class TrainerTools:
             f"{e['id']} round {e['round']} [{e['verdict']}] {clip(e['claim'], 160)} · edits: {'; '.join(e['applied'])[:160]} · "
             + (f"predicted {e['prediction'].get('fixed', '?')} fixed, measured {e['result']['fixed']} fixed/{e['result']['broken']} broken, "
                f"gain {e['result']['target_gain']:+.1f}" if e.get("result") else "not run")
+            + (f" · first try damaged {', '.join(e['first_attempt']['lost_fields'])}; repair: {e['repair']['outcome']}" if e.get("repair") else "")
             + (f" · gate: {'; '.join(e['reasons'])[:200]}" if e["reasons"] else "") for e in rows[-8:])
 
     def kb_search(self, a, body):
@@ -287,7 +293,7 @@ def bootstrap(ctx, round_no: int, runs: list[dict]) -> dict:
                       sim_meta={"step": "bootstrap", "problem_root": str(ctx.ds.root), "bundle": ctx.working().d,
                                 "kb": [i for i in ctx.kb.items()] if tools.kb_on else [], "seed": f"{ctx.cfg['seed']}-{round_no}"})
     out = _finish(ctx, agent, tools, "bootstrap", list(ctx.ds.fields), shown, held_out)
-    kept = [e for e in out["edits"] if e.get("op") in ("set_card", "set_shared_rules")]
+    kept = [e for e in out["edits"] if in_scope(e, "bootstrap", set())]
     out["dropped_edits"] = [f"{e.get('op')} {e.get('field', '')}".strip() for e in out["edits"] if e not in kept]
     out["edits"], out["kb_arm"] = kept, "on" if tools.kb_on else "off"
     return out
@@ -339,9 +345,85 @@ def fix_field(ctx, round_no: int, field: str, runs: list[dict], step_no: int, kb
     out["hints"] = dict(hints)
     out["kb_arm"] = "on" if tools.kb_on else "off"
     # One change at a time: drop edits that reach outside the target field.
-    kept, dropped = [], []
-    for e in out["edits"]:
-        ok = (e.get("field") == field) or (e.get("op") == "add_tool" and e.get("kind") == "pre") or e.get("op") == "remove_tool"
-        (kept if ok else dropped).append(e)
-    out["edits"], out["dropped_edits"] = kept, [f"{e.get('op')} {e.get('field', '')}".strip() for e in dropped]
+    kept = [e for e in out["edits"] if in_scope(e, "fix", {field})]
+    out["dropped_edits"] = [f"{e.get('op')} {e.get('field', '')}".strip() for e in out["edits"] if e not in kept]
+    out["edits"] = kept
+    return out
+
+
+def in_scope(e: dict, kind: str, fields: set[str]) -> bool:
+    """May this edit be part of a step of this kind aimed at these fields?"""
+    if kind == "bootstrap":
+        return e.get("op") in ("set_card", "set_shared_rules")
+    return e.get("field") in fields or (e.get("op") == "add_tool" and e.get("kind") == "pre") or e.get("op") == "remove_tool"
+
+
+def damage_rows(ctx, field: str, old_values: list[dict], new_values: list[dict], cases: list[str], limit: int = 12) -> list[str]:
+    """Cells of a field that were right more often before the proposal than after it."""
+    rows = []
+    for c in cases:
+        lab = ctx.train.labels(c).get(field, "")
+        old = [rep[c].get(field, "") for rep in old_values]
+        new = [rep[c].get(field, "") for rep in new_values]
+        was = sum(is_correct(o, lab) for o in old) / len(old)
+        now = sum(is_correct(o, lab) for o in new) / len(new)
+        if now < was:
+            after = " | ".join(json.dumps(o) for o in dict.fromkeys(new))
+            rows.append(f"{c}: label {json.dumps(lab)} · before {json.dumps(old[0])} · after {after}")
+    return rows[:limit]
+
+
+def repair(ctx, round_no: int, exp_id: str, prop: dict, cand, base_runs: list[dict], cand_runs: list[dict],
+           lost: list[str], cmp: dict, reasons: list[str]) -> dict:
+    """One more turn on a proposal the gate would reject only for collateral damage.
+
+    The damage is real and measured, so the gate's rule stays as it is. What changes is what the trainer
+    may see and touch: the damaged cells before and after its edits, and the damaged fields' cards."""
+    held_out = set(prop["held_out"])
+    kind = prop["kind"]
+    scope = sorted(set(prop["targets"]) | set(lost))
+    tools = TrainerTools(ctx, cand_runs, held_out, f"repair-{exp_id}", kb_on=prop.get("kb_arm") == "on", bundle=cand)
+    old_values, new_values = ctx.runner.values(base_runs), tools.values
+    visible = [c for c in ctx.train.case_ids if c not in held_out]
+    damage, shown = [], []
+    for f in lost:
+        p = cmp["per_field"][f]
+        rows = damage_rows(ctx, f, old_values, new_values, visible)
+        shown += [r.split(":", 1)[0] for r in rows]
+        damage += [f"### {f}: {p['old']:.1f} right before, {p['new']:.1f} after, of {p['cells']} clean training cells ({p['gain']:+.1f})",
+                   "\n".join(rows) or "(the cells that got worse are all among the held-back cases)", "",
+                   "Its card as the extractor saw it:", cand.render_card(f), ""]
+    own = [cand.render_card(f) for f in prop["targets"] if f not in lost] if kind == "fix" else []
+    rules = cand.d["sop"].get("shared_rules", "").strip()
+    allowed = ("any card and the shared rules, with `set_card` and `set_shared_rules` only" if kind == "bootstrap"
+               else "the cards, post tools and memory of " + ", ".join(f"`{f}`" for f in scope) + ", and pre tools")
+    pack = [brief.build(ctx, kb_on=tools.kb_on), "",
+            f"# This step: repair your proposal {exp_id}",
+            f"Your proposal gained {cmp['target_gain']:+.1f} cells on its target ({', '.join(prop['targets'][:4])}"
+            + (" …" if len(prop["targets"]) > 4 else "") + "). The gate will still reject it:",
+            "\n".join(f"- {r}" for r in reasons), "",
+            "The loss is a side effect of your edits. The extractor reads the whole prompt in one pass, so a change made for "
+            "one field can change how it reads another. A field whose card says little is the easiest to disturb: with nothing "
+            "to pin it, the extractor may pick a different candidate or write the value in a different form than before.",
+            "", f"You get one repair. You may edit: {allowed}. Your earlier edits stay in place unless you overwrite them. "
+                "Look at what the damaged field returned before and after, work out what its label is, and write that down in "
+                "the damaged field's own card: which candidate wins and how the label is written. If one of your own sentences "
+                "caused the damage, reword it so that it names its field.",
+            "The repaired proposal is run once more against the same starting bundle. The damaged fields count as targets too.",
+            "", "## Your edits as applied", "\n".join(f"- {a}" for a in prop.get("applied", [])) or "(none)"]
+    if rules:
+        pack += ["", "## Shared rules as the extractor saw them", rules]
+    if own:
+        pack += ["", "## Your target card as the extractor saw it", "\n\n".join(own)]
+    pack += ["", "## Damage, field by field, on training cases you may see"] + damage
+    pack += ["The tools `case`, `errors`, `transcript` and `card` now show the run WITH your edits.",
+             f"{len(held_out)} training cases stay held back, the same ones as before."]
+    agent = run_agent(ctx.llm, "trainer", system_prompt(), "\n".join(pack), tools.table(), "edits",
+                      purpose=f"trainer repair {exp_id} r{round_no}", max_turns=ctx.cfg["trainer_turns"],
+                      sim_meta={"step": "repair", "problem_root": str(ctx.ds.root), "bundle": cand.d, "lost": lost,
+                                "kb": [], "seed": f"{ctx.cfg['seed']}-{round_no}-repair"})
+    out = _finish(ctx, agent, tools, "repair", scope, sorted(set(shown)), held_out)
+    kept = [e for e in out["edits"] if in_scope(e, kind, set(scope))]
+    out["dropped_edits"] = [f"{e.get('op')} {e.get('field', '')}".strip() for e in out["edits"] if e not in kept]
+    out["edits"], out["scope"] = kept, scope
     return out

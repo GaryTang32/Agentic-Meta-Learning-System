@@ -1,0 +1,30 @@
+round 0: baseline train raw 54.2% · val raw 51.5% · 16 training cells flipped between identical runs · 85.9% of training labels have a known path from the documents
+round 1: 4 experiments · working v000 · train raw 54.2% clean 54.9% · val raw 51.5% · coverage 98.6%
+   E-0001 bootstrap booking_ref,carrier_name,carrier_c rejected    gain +120.0 (threshold 5.7) · target field customs_ref lost 33.0 cells (allowed 1.8, noise ±0.7)
+   E-0002 fix       ship_date                          rejected    gain +54.0 (threshold 2.4) · another field freight_cost lost 20.0 cells (allowed 5.6, noise ±2.2)
+   E-0003 fix       eta_date                           lint_failed  · tool normalise_eta_date: test on '2026-03-22' raised ImportError: import of _strptime is n
+   E-0004 fix       carrier_code                       rejected    gain +56.0 (threshold 2.0) · another field freight_cost lost 8.5 cells (allowed 5.2, noise ±2.1)
+   senior: 4 knowledge operations applied, 1 rejected by code
+round 2: 4 experiments · working v002 · train raw 68.8% clean 69.8% · val raw 65.3% · coverage 98.3%
+   E-0005 fix       ship_date                          rejected    gain +56.5 (threshold 2.0) · another field freight_cost lost 6.0 cells (allowed 4.3, noise ±1.7)
+   E-0006 fix       eta_date                           lint_failed  · tool eta_candidate: test on 'c0040' raised ImportError: import of time is not allowed
+   E-0007 fix       carrier_code                       accepted    gain +56.0 (threshold 2.0) 
+   E-0008 fix       transit_days                       accepted    gain +27.5 (threshold 2.2) 
+   senior: 5 knowledge operations applied, 0 rejected by code
+round 3: 4 experiments · working v002 · train raw 68.8% clean 69.8% · val raw 65.3% · coverage 98.3%
+   E-0009 fix       incoterm                           rejected    gain +25.0 (threshold 3.2) · another field freight_cost lost 10.5 cells (allowed 3.8, noise ±1.5)
+   E-0010 fix       booked_weight_kg                   no_change    · the trainer proposed no edits
+   E-0011 fix       currency                           rejected    gain +17.5 (threshold 2.0) · another field transit_days lost 5.5 cells (allowed 4.5, noise ±1.8)
+   E-0012 fix       freight_cost                       rejected    gain +4.2 (threshold 3.2) · another field booked_weight_kg lost 2.5 cells (allowed 1.9, noise ±0.8)
+   senior: 5 knowledge operations applied, 0 rejected by code
+round 4: 4 experiments · working v004 · train raw 71.8% clean 72.9% · val raw 69.0% · coverage 98.2%
+   E-0013 fix       incoterm                           rejected    gain +19.5 (threshold 3.9) · another field freight_cost lost 12.5 cells (allowed 3.8, noise ±1.5)
+   E-0014 fix       booked_weight_kg                   lint_failed  · tool earliest_gross_weight: test on 'c0012' raised ImportError: import of _strptime is not
+   E-0015 fix       currency                           accepted    gain +17.5 (threshold 2.0) 
+   E-0016 fix       transit_days                       accepted    gain +4.5 (threshold 2.2) 
+   senior: 4 knowledge operations applied, 1 rejected by code
+round 5: 1 experiments · working v004 · train raw 71.8% clean 72.9% · val raw 69.0% · coverage 98.2%
+   E-0017 fix       freight_cost                       rejected    gain -13.0 (threshold 3.5) · target gain -13.0 cells is below the threshold 3.5 (noise ±1.7 cells)
+   senior: 4 knowledge operations applied, 0 rejected by code
+locked test (use 1): shipped bundle v004 raw 66.9% · empty bundle 51.4%
+spent $4.18

@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): payment_terms is mostly a supplier default that is not printed in the documents. Check whether the memory entries load and whether the minority labels (NET30 for Brightwater, NET60 for Halvorsen) correlate with anything visible, such as dates or amounts, before treating them as noise.

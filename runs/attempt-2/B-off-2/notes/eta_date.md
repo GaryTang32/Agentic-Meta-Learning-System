@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): Labels for eta_date are DD/MM/YYYY and often computed as latest departure plus transit days when no ETA is printed. Check next whether the empty-output cases are now filled, and whether the extractor adds days correctly. If it does not, build a pre tool that computes the date.

@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): The code is never in the documents and comes only from the supplier-name mapping. Next, check which errors remain: suppliers with fewer than two agreeing cases, and the conflicting or unexplained labels such as c0018.

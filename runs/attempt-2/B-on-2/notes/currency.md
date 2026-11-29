@@ -1,0 +1,1 @@
+- E-0015 (round 4, accepted): The currency labels look like a carrier-level default and the extractor has nothing to read. Check the next run for which carriers loaded an entry and which were skipped for having fewer than two agreeing cases. If the remaining errors cluster on skipped carriers, there is nothing more the bundle can do. c0040 is conflicting, so leave it.

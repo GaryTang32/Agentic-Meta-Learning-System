@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): carrier_code is a lookup from carrier name, not an extraction. Next step: check the crosstab for carrier names with conflicting codes, and check whether carrier_name errors (extractor sometimes returns "") stop the memory entry from loading.

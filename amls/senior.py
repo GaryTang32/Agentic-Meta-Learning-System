@@ -34,6 +34,10 @@ def _exp_line(e: dict) -> str:
         bits.append(f"predicted {e['prediction'].get('fixed', '?')} fixed/{e['prediction'].get('broken', '?')} broken → measured "
                     f"{r['fixed']} fixed/{r['broken']} broken, target gain {r['target_gain']:+.1f}, on unseen cases {r['unseen_gain']:+.1f}")
     out = head + " · " + " · ".join(bits) + f"\n   claim: {clip(e.get('claim', ''), 200)}\n   edits: {clip('; '.join(e.get('applied', [])), 240) or '-'}"
+    if e.get("repair"):
+        fa, rp = e["first_attempt"], e["repair"]
+        out += (f"\n   first try: target gain {fa['target_gain']:+.1f}, but {clip('; '.join(fa['reasons']), 220)}"
+                f"\n   repair turn ({rp['outcome']}): {clip('; '.join(rp['applied']), 200) or 'no edits'} · the trainer's note: {clip(rp['note'], 220)}")
     if e.get("reasons"):
         out += f"\n   gate: {clip('; '.join(e['reasons']), 260)}"
     return out

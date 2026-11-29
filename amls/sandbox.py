@@ -17,6 +17,9 @@ BANNED_NAMES = {"open", "exec", "eval", "compile", "__import__", "globals", "loc
                 "delattr", "input", "breakpoint", "exit", "quit", "help", "object", "type", "super", "memoryview",
                 "classmethod", "staticmethod", "property", "__builtins__"}
 MAX_CODE_CHARS = 4000
+# Modules the allowed ones load on first use (datetime.strptime imports _strptime). A tool's own source
+# still may not import them: the static check below reads the source, this list only serves the runtime guard.
+LAZY_INTERNALS = {"_strptime", "time", "locale", "_locale"}
 
 
 def check_code(code: str) -> list[str]:
@@ -86,7 +89,7 @@ for call in job["calls"]:
     except BaseException as e:
         out.append({"ok": False, "error": "%%s: %%s" %% (type(e).__name__, str(e)[:200])})
 sys.stdout.write(json.dumps(out, default=str))
-''' % (sorted(ALLOWED_IMPORTS),)
+''' % (sorted(ALLOWED_IMPORTS | LAZY_INTERNALS),)
 
 
 def run_tools(tools: dict[str, str], calls: list[dict], timeout: float = 15.0) -> list[dict]:

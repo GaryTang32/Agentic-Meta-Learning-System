@@ -1,0 +1,307 @@
+{
+  "cards": {
+    "booked_weight_kg": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "booking_ref": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "carrier_code": {
+      "definition": "The short carrier code (usually four capital letters) that identifies the carrier. It is usually not printed in the documents.",
+      "format": "Four capital letters, nothing else.",
+      "how_to_choose": "",
+      "how_to_get": "1. Read the carrier name from the documents (the carrier_name field).\n2. If a memory entry for this carrier_name gives a code, return that code.\n3. If no entry matches, return empty.\nDo not guess a code from the name when no entry matches.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "carrier_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "currency": {
+      "definition": "The three-letter currency code (for example EUR, USD or GBP) in which the freight charges are billed.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. If a three-letter currency code is printed next to an amount or a total, return that code.\n2. If no currency code is printed anywhere in the documents, return the currency given by the memory entry for the carrier name, if that entry is loaded for this case.\n3. If neither applies, return an empty string.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The amount columns, the Subtotal, Tax and Grand total lines, and any sentence that states the price or the amount due."
+    },
+    "customs_ref": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "eta_date": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "freight_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "incoterm": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "ship_date": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "transit_days": {
+      "definition": "Number of days from departure to destination, as a single integer.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Look for a printed transit time such as \"Estimated transit time\", \"Transit time\" or \"Transit\".\n2. If it is a range \"A-B\" (with or without \"days\"), the answer is B, the second number. Ignore A.\n3. If it is a single number, that number is the answer.\n4. If there is no printed number, leave the field empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "2f5184f47c77437c",
+  "fields": [
+    "booking_ref",
+    "carrier_name",
+    "carrier_code",
+    "ship_date",
+    "freight_cost",
+    "currency",
+    "incoterm",
+    "eta_date",
+    "transit_days",
+    "customs_ref",
+    "booked_weight_kg"
+  ],
+  "memory": [
+    {
+      "field": "carrier_code",
+      "key": "Northstar Ocean Lines",
+      "key_field": "carrier_name",
+      "note": "Mapping from carrier name to the carrier's code. The code is never printed, so the name is the only key.",
+      "value": "DEUN",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Pelican Freight Forwarding",
+      "key_field": "carrier_name",
+      "note": "Mapping from carrier name to the carrier's code. The code is never printed, so the name is the only key.",
+      "value": "TLCA",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Atlas Intermodal Logistics",
+      "key_field": "carrier_name",
+      "note": "Mapping from carrier name to the carrier's code. The code is never printed, so the name is the only key.",
+      "value": "LCVA",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Coral Bay Container Lines",
+      "key_field": "carrier_name",
+      "note": "Mapping from carrier name to the carrier's code. The code is never printed, so the name is the only key.",
+      "value": "BZED",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Blue Meridian Shipping Co",
+      "key_field": "carrier_name",
+      "note": "Mapping from carrier name to the carrier's code. The code is never printed, so the name is the only key.",
+      "value": "ANNT",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Vantage Air & Sea Cargo",
+      "key_field": "carrier_name",
+      "note": "Mapping from carrier name to the carrier's code. The code is never printed, so the name is the only key.",
+      "value": "CHKH",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Silverline Global Freight",
+      "key_field": "carrier_name",
+      "note": "Mapping from carrier name to the carrier's code. The code is never printed, so the name is the only key.",
+      "value": "KUXD",
+      "when": "always"
+    },
+    {
+      "field": "currency",
+      "key": "Northstar Ocean Lines",
+      "key_field": "carrier_name",
+      "note": "Default only when the documents print no currency code. A printed code always wins.",
+      "value": "USD",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Pelican Freight Forwarding",
+      "key_field": "carrier_name",
+      "note": "Default only when the documents print no currency code. A printed code always wins.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Atlas Intermodal Logistics",
+      "key_field": "carrier_name",
+      "note": "Default only when the documents print no currency code. A printed code always wins.",
+      "value": "USD",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Coral Bay Container Lines",
+      "key_field": "carrier_name",
+      "note": "Default only when the documents print no currency code. A printed code always wins.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Blue Meridian Shipping Co",
+      "key_field": "carrier_name",
+      "note": "Default only when the documents print no currency code. A printed code always wins.",
+      "value": "GBP",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Vantage Air & Sea Cargo",
+      "key_field": "carrier_name",
+      "note": "Default only when the documents print no currency code. A printed code always wins.",
+      "value": "GBP",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Silverline Global Freight",
+      "key_field": "carrier_name",
+      "note": "Default only when the documents print no currency code. A printed code always wins.",
+      "value": "EUR",
+      "when": "if_silent"
+    }
+  ],
+  "parent": "v002",
+  "problem": "shipments",
+  "provenance": {
+    "card:carrier_code:definition": "E-0007",
+    "card:carrier_code:format": "E-0007",
+    "card:carrier_code:how_to_get": "E-0007",
+    "card:currency:definition": "E-0015",
+    "card:currency:how_to_get": "E-0015",
+    "card:currency:where_to_look": "E-0015",
+    "card:transit_days:definition": "E-0008",
+    "card:transit_days:how_to_get": "E-0008",
+    "memory:carrier_name=Atlas Intermodal Logistics|carrier_code": "E-0007",
+    "memory:carrier_name=Atlas Intermodal Logistics|currency": "E-0015",
+    "memory:carrier_name=Blue Meridian Shipping Co|carrier_code": "E-0007",
+    "memory:carrier_name=Blue Meridian Shipping Co|currency": "E-0015",
+    "memory:carrier_name=Coral Bay Container Lines|carrier_code": "E-0007",
+    "memory:carrier_name=Coral Bay Container Lines|currency": "E-0015",
+    "memory:carrier_name=Northstar Ocean Lines|carrier_code": "E-0007",
+    "memory:carrier_name=Northstar Ocean Lines|currency": "E-0015",
+    "memory:carrier_name=Pelican Freight Forwarding|carrier_code": "E-0007",
+    "memory:carrier_name=Pelican Freight Forwarding|currency": "E-0015",
+    "memory:carrier_name=Silverline Global Freight|carrier_code": "E-0007",
+    "memory:carrier_name=Silverline Global Freight|currency": "E-0015",
+    "memory:carrier_name=Vantage Air & Sea Cargo|carrier_code": "E-0007",
+    "memory:carrier_name=Vantage Air & Sea Cargo|currency": "E-0015",
+    "tool:range_upper_bound": "E-0008"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one freight booking.",
+    "shared_rules": ""
+  },
+  "tools": {
+    "range_upper_bound": {
+      "code": "import re\n\ndef run(value):\n    m = re.fullmatch(r\"\\s*(\\d+)\\s*[-–]\\s*(\\d+)\\s*(?:days?)?\\s*\", value)\n    if m:\n        return m.group(2)\n    return value\n",
+      "field": "transit_days",
+      "kind": "post",
+      "tests": [
+        [
+          "12-15",
+          "15"
+        ],
+        [
+          "7-9 days",
+          "9"
+        ],
+        [
+          "20 - 24",
+          "24"
+        ],
+        [
+          "26",
+          "26"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "approx. 6 weeks",
+          "approx. 6 weeks"
+        ]
+      ]
+    }
+  },
+  "version": "v003"
+}

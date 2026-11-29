@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): The currency is usually silent in the documents and follows the carrier, so memory is the main lever. Next, check the crosstab for carrier_name against currency to see which carriers are inconsistent. Do not fit c0040.

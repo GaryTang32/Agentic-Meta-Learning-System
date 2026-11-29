@@ -27,6 +27,11 @@ The extractor is a small model. Do not imagine how it thinks: look at what it ac
 - Multi-step work is a **numbered procedure**: steps, not principles.
 - When several candidates appear in the documents, the card says **which one wins and why**, in an order the extractor can follow.
 - If the extractor ignored an instruction, change the instruction's form. Do not add a second one. If it followed the instruction and was still wrong, the instruction is wrong.
+- The extractor reads the whole bundle in one pass, so **a sentence written for one field can change another field**. Name the field in every instruction. A field whose card is empty is the easiest to disturb: nothing pins which candidate it takes or how it writes the value. In the first step give every field a card, including fields that already score well.
+
+## When a change helps its target and hurts another field
+
+Code measures every field after every change. If your proposal reaches its target but another field loses cells, you get one **repair turn**: you are shown the damaged cells before and after your edits, and you may then also edit the damaged fields. The repaired proposal is run again and faces the same test.
 
 ## What you can change
 

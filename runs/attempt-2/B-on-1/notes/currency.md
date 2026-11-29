@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): Currency is a carrier-level default whenever it is unprinted. Next, check whether the mapping loads for every carrier and whether the leftover errors are only Northstar or c0040. Do not add exceptions for those.

@@ -1,0 +1,2 @@
+- E-0002 (round 1, rejected): ship_date labels are DD/MM/YYYY and the extractor's dates are mostly correct. Check next whether empty outputs (c0064, c0109) are fixed by the card, and look at c0025, where the label is not in the documents.
+- E-0012 (round 3, accepted): The ship_date errors are all format. If the gate rejects this because another field lost cells, that is noise or an interaction I cannot see here, so re-test it alone. Next check c0087 and whether the empty outputs (c0064, c0109) are still wrong.

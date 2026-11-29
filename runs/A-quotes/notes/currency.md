@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): Currency is mostly not printed, so it is a supplier-keyed default. Check after the run whether the learn_mapping entries loaded and how many suppliers had fewer than two agreeing cases and were skipped. c0081 has a conflicting label, so leave it alone.

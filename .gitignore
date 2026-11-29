@@ -6,6 +6,5 @@ __pycache__/
 index.sqlite
 
 # Runs still in progress: their records are committed when they finish.
-/runs/A-quotes*
 /runs/B-*
 /runs/Bh-*

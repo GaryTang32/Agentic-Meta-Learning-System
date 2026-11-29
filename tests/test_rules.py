@@ -213,6 +213,14 @@ def test_a_finished_run_passes_every_verification_check(finished):
     assert all(ok for _, ok, _ in results), [n for n, ok, _ in results if not ok]
 
 
+def test_a_finished_run_contains_a_repair_and_its_record(finished):
+    repaired = [e for e in finished.ws.read("experiments") if e.get("repair")]
+    assert repaired, "the simulated trainer words one fix loosely enough to damage another field"
+    e = repaired[0]
+    assert e["first_attempt"]["lost_fields"] and e["repair"]["outcome"] == "accepted after repair" and e["verdict"] == "accepted"
+    assert any(a.startswith("repair: ") for a in e["applied"])
+
+
 def test_accuracy_rises_and_the_gate_rejects_harmful_changes(finished):
     seals = finished.ws.read("seals")
     assert seals[-1]["val_raw"] > seals[0]["val_raw"] + 0.3
@@ -265,21 +273,60 @@ def test_planted_errors_are_caught_and_never_applied(finished):
     assert finished.ws.state("pointers") == before
 
 
-def test_a_whole_bundle_proposal_is_salvaged_field_by_field(fresh):
-    """If the first step fails only because one field got worse, code drops that field's card and measures the rest."""
+def _prop(kind, targets, edits, held_out=()):
+    return {"kind": kind, "targets": targets, "visible": [], "held_out": list(held_out), "diagnosis": "", "form": {},
+            "prediction": {"fixed": 10, "broken": 0}, "edits": edits, "note": "", "kb_used": [], "kb_listed": [], "kb_opened": [],
+            "tool_calls": [], "turns": 1, "call_ids": [], "cost": 0.0, "has_edits_tag": True, "kb_arm": "off"}
+
+
+def test_a_whole_bundle_proposal_that_damages_one_field_is_repaired_not_thrown_away(fresh):
+    """The first step helps most fields and hurts one. The trainer is shown the damage and repairs it; the gate is unchanged."""
     ctx = fresh
     loop.round0(ctx)
     base = ctx.working()
     runs = ctx.runner.ensure(base, ctx.train.case_ids, 2)
     good = [{"op": "set_card", "field": f, "sections": {"how_to_get": "Apply {cap:format:date}."}} for f in ("quote_date", "valid_until")]
-    bad = [{"op": "set_card", "field": "supplier_name", "sections": {"limits": "Guess. {harm:supplier_name}"}}]
-    prop = {"kind": "bootstrap", "targets": list(ctx.ds.fields), "visible": [], "held_out": [], "diagnosis": "", "form": {},
-            "prediction": {"fixed": 10, "broken": 0}, "edits": good + bad, "note": "", "kb_used": [], "kb_listed": [], "kb_opened": [],
-            "tool_calls": [], "turns": 1, "call_ids": [], "cost": 0.0, "has_edits_tag": True, "kb_arm": "off"}
-    rec, working, _ = loop.test_proposal(ctx, 1, prop, base, runs)
-    assert rec["verdict"] == "accepted" and rec["dropped_fields"] == ["supplier_name"]
-    assert "lost" in rec["first_attempt"]["reasons"][0]
-    assert working.d["cards"]["supplier_name"]["limits"] == "" and "cap:format:date" in working.d["cards"]["quote_date"]["how_to_get"]
+    bad = [{"op": "set_card", "field": "quote_date", "sections": {"limits": "Copy as printed. {harm:supplier_name}"}}]
+    rec, working, _ = loop.test_proposal(ctx, 1, _prop("bootstrap", list(ctx.ds.fields), good + bad), base, runs)
+    assert "supplier_name lost" in rec["first_attempt"]["reasons"][0] and rec["first_attempt"]["lost_fields"] == ["supplier_name"]
+    assert rec["repair"]["outcome"] == "accepted after repair" and rec["verdict"] == "accepted"
+    assert "harm" not in working.d["cards"]["quote_date"]["limits"] and "cap:format:date" in working.d["cards"]["quote_date"]["how_to_get"]
+    assert rec["result"]["per_field"]["supplier_name"]["gain"] > -2
+
+
+def test_a_field_fix_that_damages_another_field_may_repair_that_field_too(fresh):
+    """A single-field step may not touch other fields, until the gate measures damage there: then the repair may."""
+    ctx = fresh
+    loop.round0(ctx)
+    base = ctx.working()
+    runs = ctx.runner.ensure(base, ctx.train.case_ids, 2)
+    edits = [{"op": "set_card", "field": "quote_date", "sections": {"how_to_get": "Apply {cap:format:date}."}},
+             {"op": "set_card", "field": "supplier_name", "sections": {"limits": "As printed. {harm:supplier_name}"}}]
+    # The damaging sentence sits in the damaged field's own card, where a plain fix of quote_date could never reach it.
+    rec, working, _ = loop.test_proposal(ctx, 1, _prop("fix", ["quote_date"], edits), base, runs)
+    assert rec["repair"]["scope"] == ["quote_date", "supplier_name"] and sorted(rec["targets_tested"]) == ["quote_date", "supplier_name"]
+    assert rec["verdict"] == "accepted" and any(a.startswith("repair: card supplier_name") for a in rec["applied"])
+    assert "harm" not in working.d["cards"]["supplier_name"]["limits"]
+
+
+def test_without_repair_the_same_proposal_is_rejected_and_the_gate_rule_is_the_same(fresh):
+    ctx = fresh
+    loop.round0(ctx)
+    base = ctx.working()
+    runs = ctx.runner.ensure(base, ctx.train.case_ids, 2)
+    edits = [{"op": "set_card", "field": "quote_date", "sections": {"how_to_get": "Apply {cap:format:date}.",
+                                                                    "limits": "Copy as printed. {harm:supplier_name}"}}]
+    rec, working, _ = loop.test_proposal(ctx, 1, _prop("fix", ["quote_date"], edits), base, runs, allow_repair=False)
+    assert rec["verdict"] == "rejected" and "another field supplier_name lost" in rec["reasons"][0]
+    assert working.version == base.version and "repair" not in rec
+
+
+def test_tools_may_parse_dates_with_strptime():
+    from amls.sandbox import check_code, run_tools
+    code = "from datetime import datetime\ndef run(value):\n    return datetime.strptime(value, '%d %B %Y').strftime('%d/%m/%Y')\n"
+    assert check_code(code) == []
+    assert run_tools({"t": code}, [{"tool": "t", "args": ["7 September 2026"]}]) == [{"ok": True, "value": "07/09/2026"}]
+    assert check_code("import time\ndef run(value):\n    return value\n")   # the tool's own source still may not import it
 
 
 def test_cited_knowledge_items_are_read_even_with_prose_around_them():

@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): carrier_code is a pure lookup from carrier_name, so it belongs in memory and not in prose. Next, check the crosstab for carrier_name to carrier_code. If any carriers have fewer than two training cases and so get no entry, the remaining errors are those carriers. Also confirm that the key text matches the printed name in all documents.

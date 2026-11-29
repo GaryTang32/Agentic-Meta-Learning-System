@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem shipments · round 5 · working bundle v004 · shipped bundle v004
+
+Accuracy by sealed bundle (training clean / validation raw): v000 55% / 52% → v000 55% / 52% → v002 70% / 65% → v002 70% / 65% → v004 73% / 69% → v004 73% / 69%
+Stable errors per field now (of clean training cells): booked_weight_kg 20/60 · booking_ref 0/59 · carrier_code 0/56 · carrier_name 0/60 · currency 0/59 · customs_ref 0/58 · eta_date 60/60 · freight_cost 2/59 · incoterm 28/60 · ship_date 60/60 · transit_days 0/59
+Noise: 12 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0014 booked_weight_kg: lint_failed (tool earliest_gross_weight: test on 'c0012' raised ImportError: import of _strptime is not allowed)
+  E-0015 currency: predicted 15 fixed, measured 17 fixed / 3 broken, gain +17.5 → accepted
+  E-0016 transit_days: predicted 4 fixed, measured 2 fixed / 1 broken, gain +4.5 → accepted
+  E-0017 freight_cost: predicted 1 fixed, measured 1 fixed / 12 broken, gain -13.0 → rejected (target gain -13.0 cells is below the threshold 3.5 (noise ±1.7 cells))
+Your prediction record: predicted minus measured fixes averages -4.8 cells over 13 experiments; 4 of 13 proposals passed the gate.
+Bundle: 17 card lines · 2 tools · 14 memory entries · 2575 characters
+Knowledge base: 11 items (0 proven, 0 transferred and unverified here)
+Budget: $4.00 of $6.00 spent

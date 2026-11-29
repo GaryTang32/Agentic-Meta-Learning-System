@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): Incoterm is printed in about 40% of cases and otherwise follows carrier_name. Check that the mapping did not override printed values. If Pelican or Coral Bay fail, they have weak consistency, so leave them out. Look at c0002 to see why a directly supported label was missed.

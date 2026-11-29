@@ -1,0 +1,7 @@
+{"field": "carrier_code", "key": "Northstar Ocean Lines", "key_field": "carrier_name", "note": "Carrier code is fixed per carrier name; it is not printed in the documents.", "value": "DEUN", "when": "always"}
+{"field": "carrier_code", "key": "Pelican Freight Forwarding", "key_field": "carrier_name", "note": "Carrier code is fixed per carrier name; it is not printed in the documents.", "value": "TLCA", "when": "always"}
+{"field": "carrier_code", "key": "Atlas Intermodal Logistics", "key_field": "carrier_name", "note": "Carrier code is fixed per carrier name; it is not printed in the documents.", "value": "LCVA", "when": "always"}
+{"field": "carrier_code", "key": "Coral Bay Container Lines", "key_field": "carrier_name", "note": "Carrier code is fixed per carrier name; it is not printed in the documents.", "value": "BZED", "when": "always"}
+{"field": "carrier_code", "key": "Blue Meridian Shipping Co", "key_field": "carrier_name", "note": "Carrier code is fixed per carrier name; it is not printed in the documents.", "value": "ANNT", "when": "always"}
+{"field": "carrier_code", "key": "Vantage Air & Sea Cargo", "key_field": "carrier_name", "note": "Carrier code is fixed per carrier name; it is not printed in the documents.", "value": "CHKH", "when": "always"}
+{"field": "carrier_code", "key": "Silverline Global Freight", "key_field": "carrier_name", "note": "Carrier code is fixed per carrier name; it is not printed in the documents.", "value": "KUXD", "when": "always"}

@@ -1,0 +1,2 @@
+- E-0006 (round 2, accepted): The place-name suffix was the main error. For the silent cases (about 6 of 14 shown), run crosstab key=carrier_name field=incoterm with only_unexplained="true" next. Add a learn_mapping with if_silent only if it is consistent.
+- E-0010 (round 3, accepted): The remaining incoterm errors are silent-label cases that depend on the carrier. Check whether Coral Bay (50% consistent) and Pelican (73% consistent) cause breakage. If they do, there is no visible key to separate them, so leave those exceptions alone and do not add more rules.

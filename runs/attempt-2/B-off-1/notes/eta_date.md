@@ -1,0 +1,2 @@
+- E-0006 (round 2, lint_failed): eta_date errors were mostly extractor arithmetic, now moved into a pre tool. c0021's label (20/09/2026) is not derivable and is left as a suspect label. Next check: whether c0004 and c0043 flip, and that cases with a printed ETA line are unaffected.
+- E-0007 (round 3, lint_failed): eta_date errors are derivable arithmetic (two cases) plus one non-derivable suspect label (c0021). The earlier lint failure came from the tool returning ''. Check that c0004 and c0043 now flip, and that cases with a printed ETA line are untouched. Do not fit c0021.

@@ -1,0 +1,15 @@
+round 0: baseline train raw 54.2% · val raw 52.0% · 22 training cells flipped between identical runs · 85.9% of training labels have a known path from the documents
+round 1: 4 experiments · working v003 · train raw 92.3% clean 94.0% · val raw 87.8% · coverage 97.5%
+   E-0001 bootstrap booking_ref,carrier_name,carrier_c accepted    gain +181.5 (threshold 6.6) 
+   E-0002 fix       carrier_code                       accepted    gain +56.0 (threshold 2.0) 
+   E-0003 fix       incoterm                           rejected    gain +21.5 (threshold 3.2) · another field eta_date lost 9.5 cells (allowed 5.2, noise ±2.1)
+   E-0004 fix       currency                           accepted    gain +17.0 (threshold 2.8) 
+round 2: 2 experiments · working v004 · train raw 97.0% clean 98.8% · val raw 91.2% · coverage 97.8%
+   E-0005 fix       incoterm                           accepted    gain +32.0 (threshold 3.7) 
+   E-0006 fix       eta_date                           lint_failed  · tool eta_compute_note: test failed on case c0004: output '' does not contain '16/06/2026'
+round 3: 1 experiments · working v004 · train raw 97.0% clean 98.8% · val raw 91.2% · coverage 97.8%
+   E-0007 fix       eta_date                           lint_failed  · tool eta_compute_note: test failed on case c0004: output '' does not contain '16/06/2026'
+round 4: 0 experiments · working v004 · train raw 97.0% clean 98.8% · val raw 91.2% · coverage 97.8%
+   plateau: no field has two stable errors left on clean cells, or every such field is stalled; stopping
+locked test (use 1): shipped bundle v004 raw 91.6% · empty bundle 51.3%
+spent $1.43

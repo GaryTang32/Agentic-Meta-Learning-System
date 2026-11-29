@@ -1,0 +1,29 @@
+round 0: baseline train raw 54.1% · val raw 51.7% · 20 training cells flipped between identical runs · 85.9% of training labels have a known path from the documents
+round 1: 4 experiments · working v000 · train raw 54.1% clean 54.8% · val raw 51.7% · coverage 98.6%
+   E-0001 bootstrap booking_ref,carrier_name,carrier_c rejected    gain +190.0 (threshold 6.3) · target field carrier_name lost 5.5 cells (allowed 4.1, noise ±1.7)
+   E-0002 fix       ship_date                          rejected    gain +40.5 (threshold 2.0) · another field freight_cost lost 18.5 cells (allowed 6.2, noise ±2.5)
+   E-0003 fix       eta_date                           lint_failed  · tool eta_derive_note: test failed on case c0018: output '' does not contain '30/05/2026'
+   E-0004 fix       carrier_code                       rejected    gain +56.0 (threshold 2.0) · another field freight_cost lost 12.5 cells (allowed 4.5, noise ±1.8)
+   senior: 5 knowledge operations applied, 0 rejected by code
+round 2: 4 experiments · working v001 · train raw 68.1% clean 69.2% · val raw 66.2% · coverage 98.2%
+   E-0005 fix       ship_date                          rejected    gain +57.5 (threshold 2.0) · another field freight_cost lost 5.0 cells (allowed 4.7, noise ±1.9)
+   E-0006 fix       eta_date                           accepted    gain +31.0 (threshold 2.0) 
+   E-0007 fix       carrier_code                       rejected    gain +56.0 (threshold 2.0) · another field ship_date lost 18.5 cells (allowed 6.5, noise ±2.6)
+   E-0008 fix       transit_days                       rejected    gain +8.5 (threshold 2.2) · another field ship_date lost 6.5 cells (allowed 4.8, noise ±1.9)
+   senior: 5 knowledge operations applied, 0 rejected by code
+round 3: 4 experiments · working v002 · train raw 71.1% clean 71.8% · val raw 68.1% · coverage 98.3%
+   E-0009 fix       transit_days                       rejected    gain +29.5 (threshold 2.0) · another field ship_date lost 13.0 cells (allowed 6.4, noise ±2.5)
+   E-0010 fix       incoterm                           rejected    gain +25.5 (threshold 3.3) · another field ship_date lost 11.5 cells (allowed 5.7, noise ±2.3)
+   E-0011 fix       eta_date                           lint_failed  · tool eta_derive_note: test on 'c0099' raised ImportError: import of time is not allowed
+   E-0012 fix       booked_weight_kg                   accepted    gain +20.0 (threshold 2.0) 
+   senior: 2 knowledge operations applied, 2 rejected by code
+round 4: 3 experiments · working v004 · train raw 78.6% clean 79.5% · val raw 75.1% · coverage 98.0%
+   E-0013 fix       eta_date                           lint_failed  · tool eta_derive_note: test on 'c0029' raised ImportError: import of time is not allowed
+   E-0014 fix       incoterm                           accepted    gain +17.5 (threshold 3.2) 
+   E-0015 fix       currency                           accepted    gain +18.5 (threshold 2.4) 
+   senior: 4 knowledge operations applied, 1 rejected by code
+round 5: 1 experiments · working v005 · train raw 80.2% clean 81.5% · val raw 76.1% · coverage 98.0%
+   E-0016 fix       incoterm                           accepted    gain +9.0 (threshold 3.2) 
+   senior: 3 knowledge operations applied, 0 rejected by code
+locked test (use 1): shipped bundle v005 raw 75.0% · empty bundle 51.0%
+spent $4.75

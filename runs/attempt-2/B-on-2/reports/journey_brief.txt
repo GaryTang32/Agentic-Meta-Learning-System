@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem shipments · round 5 · working bundle v005 · shipped bundle v005
+
+Accuracy by sealed bundle (training clean / validation raw): v000 54% / 52% → v000 55% / 52% → v001 69% / 66% → v002 72% / 68% → v004 80% / 75% → v005 81% / 76%
+Stable errors per field now (of clean training cells): booked_weight_kg 0/60 · booking_ref 0/59 · carrier_code 57/57 · carrier_name 0/60 · currency 0/59 · customs_ref 0/58 · eta_date 29/60 · freight_cost 0/59 · incoterm 0/60 · ship_date 2/58 · transit_days 31/60
+Noise: 3 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0013 eta_date: lint_failed (tool eta_derive_note: test on 'c0029' raised ImportError: import of time is not allowed)
+  E-0014 incoterm: predicted 8 fixed, measured 15 fixed / 3 broken, gain +17.5 → accepted
+  E-0015 currency: predicted 10 fixed, measured 17 fixed / 0 broken, gain +18.5 → accepted
+  E-0016 incoterm: predicted 7 fixed, measured 9 fixed / 2 broken, gain +9.0 → accepted
+Your prediction record: predicted minus measured fixes averages -14.2 cells over 13 experiments; 5 of 13 proposals passed the gate.
+Bundle: 13 card lines · 2 tools · 13 memory entries · 2561 characters
+Knowledge base: 9 items (0 proven, 2 transferred and unverified here)
+Budget: $4.58 of $6.00 spent

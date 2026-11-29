@@ -27,7 +27,7 @@ def build(ctx) -> Path:
     db.executescript("""
     create table seals(version, round, train_raw, train_clean, val_raw, val_clean, coverage, train_flips, cost_so_far);
     create table experiments(id primary key, round, kind, targets, verdict, top_hint, fix_types, predicted_fixed,
-        fixed, broken, target_gain, unseen_gain, threshold, new_version, base, kb_used, trainer_cost, claim);
+        fixed, broken, target_gain, unseen_gain, threshold, new_version, base, kb_used, trainer_cost, claim, repair);
     create table cells(bundle, bundle_hash, model, split, case_id, field, repeat, value, label, correct);
     create table ledger(cell primary key, case_id, field, support, status, reason);
     create table kb_items(id primary key, kind, scope, status, tried, worked, applies_when, statement, general);
@@ -52,10 +52,11 @@ def build(ctx) -> Path:
             db.execute("insert into links values(?,?,?)", (f"{b['version']}:memory:{m['field']}", "keyed_on", f"{m['key_field']}={m['key']}"))
     for e in ws.read("experiments"):
         r = e.get("result") or {}
-        db.execute("insert into experiments values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+        db.execute("insert into experiments values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
             e["id"], e["round"], e["kind"], ",".join(e["targets"]), e["verdict"], e.get("top_hint", ""), ",".join(e["fix_types"]),
             e["prediction"].get("fixed"), r.get("fixed"), r.get("broken"), r.get("target_gain"), r.get("unseen_gain"),
-            r.get("threshold"), e["new_version"], e["base"], ",".join(e["kb_used"]), e["trainer_cost"], e["claim"]))
+            r.get("threshold"), e["new_version"], e["base"], ",".join(e["kb_used"]), e["trainer_cost"], e["claim"],
+            (e.get("repair") or {}).get("outcome")))
         db.execute("insert into links values(?,?,?)", (e["id"], "tested_against", e["base"]))
         if e["new_version"]:
             db.execute("insert into links values(?,?,?)", (e["id"], "produced", e["new_version"]))

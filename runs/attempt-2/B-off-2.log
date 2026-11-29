@@ -1,0 +1,20 @@
+round 0: baseline train raw 54.3% · val raw 52.0% · 29 training cells flipped between identical runs · 85.9% of training labels have a known path from the documents
+round 1: 4 experiments · working v002 · train raw 81.8% clean 83.2% · val raw 77.4% · coverage 98.1%
+   E-0001 bootstrap booking_ref,carrier_name,carrier_c rejected    gain +187.5 (threshold 7.6) · target field carrier_name lost 7.0 cells (allowed 5.0, noise ±2.0)
+   E-0002 fix       ship_date                          rejected    gain +48.0 (threshold 3.2) · another field freight_cost lost 13.5 cells (allowed 6.0, noise ±2.4)
+   E-0003 fix       eta_date                           accepted    gain +59.0 (threshold 2.0) 
+   E-0004 fix       carrier_code                       accepted    gain +56.0 (threshold 2.0) 
+round 2: 4 experiments · working v004 · train raw 88.0% clean 89.5% · val raw 81.9% · coverage 97.8%
+   E-0005 fix       transit_days                       rejected    gain +23.0 (threshold 3.5) · another field ship_date lost 3.5 cells (allowed 3.3, noise ±1.3)
+   E-0006 fix       incoterm                           accepted    gain +14.5 (threshold 4.0) 
+   E-0007 fix       booked_weight_kg                   accepted    gain +20.0 (threshold 2.0) 
+   E-0008 fix       currency                           rejected    gain +18.5 (threshold 2.8) · another field ship_date lost 11.0 cells (allowed 6.9, noise ±2.7)
+round 3: 4 experiments · working v008 · train raw 97.4% clean 99.5% · val raw 92.8% · coverage 97.8%
+   E-0009 fix       currency                           accepted    gain +18.5 (threshold 2.8) 
+   E-0010 fix       incoterm                           accepted    gain +18.5 (threshold 4.0) 
+   E-0011 fix       transit_days                       accepted    gain +13.5 (threshold 3.0) 
+   E-0012 fix       ship_date                          accepted    gain +10.0 (threshold 3.7) 
+round 4: 0 experiments · working v008 · train raw 97.4% clean 99.5% · val raw 92.8% · coverage 97.8%
+   plateau: no field has two stable errors left on clean cells, or every such field is stalled; stopping
+locked test (use 1): shipped bundle v008 raw 92.3% · empty bundle 51.4%
+spent $2.83

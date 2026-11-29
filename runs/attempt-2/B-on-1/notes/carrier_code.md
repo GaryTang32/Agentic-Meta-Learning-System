@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): carrier_code is a pure lookup on carrier_name. Check after the run whether the extractor uses the memory entries, and whether the single-case carrier (Harbourgate) stays empty. Do not fit the conflicting labels c0008 and c0083.

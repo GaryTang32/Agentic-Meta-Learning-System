@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): Currency has a silent-label structure: the carrier is the only visible predictor, and it works. Next, check whether the gate reports gains on held-out silent cases, and whether Northstar's one EUR case and the conflicting c0040 label stay unexplained. Also reconcile the 6 vs 10 stable-error counts before trusting the prediction.

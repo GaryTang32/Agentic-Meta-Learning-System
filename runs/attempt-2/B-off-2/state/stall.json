@@ -1,0 +1,9 @@
+{
+  "booked_weight_kg": 0,
+  "carrier_code": 0,
+  "currency": 0,
+  "eta_date": 0,
+  "incoterm": 0,
+  "ship_date": 0,
+  "transit_days": 0
+}

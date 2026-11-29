@@ -1,0 +1,8 @@
+{"field": "supplier_code", "key": "Kestrel Hydraulics Inc", "key_field": "supplier_name", "note": "Supplier code is looked up from the supplier name printed in the documents.", "value": "SUP-4170", "when": "always"}
+{"field": "supplier_code", "key": "Brightwater Polymers LLC", "key_field": "supplier_name", "note": "Supplier code is looked up from the supplier name printed in the documents.", "value": "SUP-1082", "when": "always"}
+{"field": "supplier_code", "key": "Meridian Fasteners GmbH", "key_field": "supplier_name", "note": "Supplier code is looked up from the supplier name printed in the documents.", "value": "SUP-6684", "when": "always"}
+{"field": "supplier_code", "key": "Halvorsen Industrial Supply Ltd", "key_field": "supplier_name", "note": "Supplier code is looked up from the supplier name printed in the documents.", "value": "SUP-2210", "when": "always"}
+{"field": "supplier_code", "key": "Lumen Electrical Wholesale", "key_field": "supplier_name", "note": "Supplier code is looked up from the supplier name printed in the documents.", "value": "SUP-8378", "when": "always"}
+{"field": "supplier_code", "key": "Tanaka Precision Co., Ltd", "key_field": "supplier_name", "note": "Supplier code is looked up from the supplier name printed in the documents.", "value": "SUP-5207", "when": "always"}
+{"field": "supplier_code", "key": "Orchard Valley Packaging", "key_field": "supplier_name", "note": "Supplier code is looked up from the supplier name printed in the documents.", "value": "SUP-7371", "when": "always"}
+{"field": "supplier_code", "key": "Ironbridge Castings plc", "key_field": "supplier_name", "note": "Supplier code is looked up from the supplier name printed in the documents.", "value": "SUP-1578", "when": "always"}

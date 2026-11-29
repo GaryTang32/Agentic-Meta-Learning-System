@@ -38,7 +38,8 @@ def cmd_init(a) -> None:
         models[role] = model
     ctx = loop.init(a.problem, a.workspace, backend=a.backend, kb=a.kb, senior=not a.no_senior, kb_from=a.kb_from,
                     budget_usd=a.budget, steps_per_round=a.steps, seed=a.seed, concurrency=a.concurrency,
-                    models=models or None, model_gap=a.model_gap or None, trainer_turns=a.trainer_turns)
+                    models=models or None, model_gap=a.model_gap or None, trainer_turns=a.trainer_turns,
+                    repair=False if a.no_repair else None)
     led = ctx.ledger
     print(f"workspace {a.workspace} created for problem {ctx.ds.name!r}")
     print(f"  backend {ctx.cfg['backend']} · models {ctx.llm.models} · knowledge base {ctx.cfg['kb']} · senior {ctx.cfg['senior']}")
@@ -54,6 +55,10 @@ def _round_line(r: dict) -> None:
         gain = f"gain {res['target_gain']:+.1f} (threshold {res['threshold']:.1f})" if res else ""
         print(f"   {e['id']} {e['kind']:9} {','.join(e['targets'])[:34]:34} {e['verdict']:11} {gain} "
               + (f"· {e['reasons'][0][:90]}" if e["reasons"] else ""))
+        if e.get("repair"):
+            fa = e["first_attempt"]
+            print(f"          first try gained {fa['target_gain']:+.1f} but damaged {', '.join(fa['lost_fields'])}; "
+                  f"repair: {e['repair']['outcome']}")
     if r.get("senior"):
         ok = [o for o in r["senior"]["ops"] if o["ok"]]
         print(f"   senior: {len(ok)} knowledge operations applied, {len(r['senior']['ops']) - len(ok)} rejected by code")
@@ -116,7 +121,7 @@ def cmd_log(a) -> None:
             res = r.get("result") or {}
             print(f"{r['id']} r{r['round']} {r['kind']:9} {','.join(r['targets'])[:30]:30} {r['verdict']:11} "
                   f"pred {r['prediction'].get('fixed')} → fixed {res.get('fixed')} broken {res.get('broken')} gain {res.get('target_gain')} "
-                  f"kb {r['kb_used']} | {r['claim'][:80]}")
+                  f"kb {r['kb_used']}" + (f" repair: {r['repair']['outcome']}" if r.get("repair") else "") + f" | {r['claim'][:80]}")
         elif a.name == "seals":
             print(f"{r['version']} r{r['round']} train raw {r['train_raw']:.3f} clean {r['train_clean']:.3f} "
                   f"val raw {r['val_raw']:.3f} clean {r['val_clean']:.3f} cov {r['coverage']:.3f} flips {r['train_flips']} ${r['cost_so_far']:.2f}")
@@ -195,6 +200,8 @@ def main(argv=None) -> None:
     i.add_argument("--kb", default="on", choices=["on", "off", "random"],
                    help="knowledge base for the trainer: on, off, or decided per step by a coin flip")
     i.add_argument("--no-senior", action="store_true")
+    i.add_argument("--no-repair", action="store_true",
+                   help="do not give the trainer a repair turn when a proposal reaches its target and damages another field")
     i.add_argument("--kb-from", help="workspace to import domain and universal lessons from")
     i.add_argument("--budget", type=float, default=25.0, help="spending cap in US dollars")
     i.add_argument("--steps", type=int, default=3, help="trainer steps per round")

@@ -1,0 +1,3 @@
+{"field": "incoterm", "key": "Vantage Air & Sea Cargo", "key_field": "carrier_name", "note": "Use only when no incoterm is printed.", "value": "FOB", "when": "if_silent"}
+{"field": "incoterm", "key": "Silverline Global Freight", "key_field": "carrier_name", "note": "Use only when no incoterm is printed.", "value": "EXW", "when": "if_silent"}
+{"field": "incoterm", "key": "Atlas Intermodal Logistics", "key_field": "carrier_name", "note": "Use only when no incoterm is printed.", "value": "EXW", "when": "if_silent"}

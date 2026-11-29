@@ -144,7 +144,7 @@ def _next_version(ws) -> str:
     return f"v{n + 1:03d}"
 
 
-def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[dict]):
+def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[dict], allow_repair: bool = True):
     """Lint, replay and gate one proposal. Returns (experiment record, bundle now working, its training runs)."""
     ws, cfg, ds = ctx.ws, ctx.cfg, ctx.ds
     exp_id = ws.next_id("E")
@@ -178,32 +178,59 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
                 clean = audit.clean_cells(ctx.ledger, train, ds.fields)
                 floor = ws.state("noise")["floor"]
 
-                def measure(c: Bundle):
+                def measure(c: Bundle, targets: list[str]):
                     reps = cfg["repeats_train"]
                     while True:
                         old = gate.matrix(ctx.runner.values(ctx.runner.ensure(base, train, reps)), ds.labels, train, ds.fields)
                         new = gate.matrix(ctx.runner.values(ctx.runner.ensure(c, train, reps)), ds.labels, train, ds.fields)
-                        cmp_ = gate.compare(old, new, ds.fields, clean, prop["targets"], set(prop["held_out"]))
+                        cmp_ = gate.compare(old, new, ds.fields, clean, targets, set(prop["held_out"]))
                         dec_ = gate.decide(cmp_, floor, cfg["min_gain"], cfg["noise_mult"])
                         if dec_["borderline"] and reps < cfg["repeats_train"] + 2:
                             reps = cfg["repeats_train"] + 2  # two more repeats near the threshold
                             continue
                         return cmp_, dec_
 
-                cmp, dec = measure(cand)
-                # A whole-bundle proposal is itemised by field. If it fails only because some fields got
-                # worse, code drops those fields' cards and measures what is left, once.
-                if (not dec["accept"] and prop["kind"] == "bootstrap" and dec["lost_fields"]
-                        and all("lost" in r for r in dec["reasons"])):
-                    reduced = cand.copy()
-                    for f in dec["lost_fields"]:
-                        reduced.d["cards"][f] = base.copy().d["cards"][f]
-                    reduced.d["version"] = f"cand-{exp_id}-reduced"
-                    rec["first_attempt"] = {"target_gain": cmp["target_gain"], "reasons": dec["reasons"]}
-                    rec["dropped_fields"] = dec["lost_fields"]
-                    if reduced.content_hash() != base.content_hash() and not lint(reduced, ctx.train, ctx.ledger, ctx.approved_keys):
-                        cand = reduced
-                        cmp, dec = measure(cand)
+                cmp, dec = measure(cand, prop["targets"])
+                # The proposal did what it claimed and damaged other fields. The damage is measured, so the gate's
+                # rule stands. The trainer gets one repair turn: it is shown the damaged cells before and after,
+                # and may now edit the damaged fields too. The repaired proposal faces the same gate.
+                if allow_repair and cfg.get("repair", True) and not dec["accept"] and dec["collateral_only"]:
+                    lost = dec["lost_fields"]
+                    rec["first_attempt"] = {"target_gain": cmp["target_gain"], "total_gain": cmp["total_gain"],
+                                            "reasons": dec["reasons"], "lost_fields": lost, "applied": applied,
+                                            "per_field": {f: {k: cmp["per_field"][f][k] for k in ("old", "new", "gain", "noise")}
+                                                          for f in ds.fields}}
+                    rep = trainer.repair(ctx, round_no, exp_id, {**prop, "applied": applied}, cand, base_runs,
+                                         ctx.runner.ensure(cand, train, cfg["repeats_train"]), lost, cmp, dec["reasons"])
+                    info = {"lost_fields": lost, "scope": rep["scope"], "turns": rep["turns"], "cost": rep["cost"],
+                            "calls": rep["call_ids"], "tool_calls": rep["tool_calls"], "diagnosis": clip(rep["diagnosis"], 2000),
+                            "note": rep["note"], "dropped_edits": rep["dropped_edits"], "applied": [], "problems": [],
+                            "edited_fields": sorted({e["field"] for e in rep["edits"] if e.get("field")}),
+                            "outcome": "no edits"}
+                    rec["trainer_cost"] = round(rec["trainer_cost"] + rep["cost"], 6)
+                    rec["trainer_calls"] = rec["trainer_calls"] + rep["call_ids"]
+                    rec["turns"] += rep["turns"]
+                    rec["visible"] = sorted(set(rec["visible"]) | set(rep["visible"]))
+                    for k in ("kb_listed", "kb_opened"):
+                        rec[k] = sorted(set(rec[k]) | set(rep[k]))
+                    rec["kb_used"] = sorted(set(rec["kb_used"]) | {i for i in rep["kb_used"] if i in known})
+                    if rep["edits"]:
+                        fixed, applied2, problems2 = apply_edits(cand, rep["edits"], exp_id, ctx.train, ctx.ledger)
+                        info["applied"], info["problems"] = applied2, problems2
+                        violations = lint(fixed, ctx.train, ctx.ledger, ctx.approved_keys)
+                        if fixed.content_hash() in (cand.content_hash(), base.content_hash()):
+                            info["outcome"] = "the repair edits changed nothing"
+                        elif violations:
+                            info["outcome"] = "lint failed: " + "; ".join(violations[:3])
+                        else:
+                            fixed.d["version"] = f"cand-{exp_id}-repaired"
+                            cand = fixed
+                            rec["targets_tested"] = sorted(set(prop["targets"]) | set(lost), key=ds.fields.index)
+                            cmp, dec = measure(cand, rec["targets_tested"])
+                            rec["applied"] = applied + [f"repair: {a}" for a in applied2]
+                            rec["fix_types"] = sorted(set(rec["fix_types"]) | {FIX_TYPE.get(e.get("op", ""), "other") for e in rep["edits"]})
+                            info["outcome"] = "accepted after repair" if dec["accept"] else "still rejected after repair"
+                    rec["repair"] = info
                 rec["result"] = {**{k: cmp[k] for k in ("target_gain", "target_noise", "total_gain", "unseen_gain",
                                                          "unseen_error_cells", "fixed", "broken", "repeats", "per_field")},
                                  "threshold": dec["threshold"], "training_verified_only": dec["training_verified_only"]}
@@ -224,10 +251,15 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
     ws.append("experiments", rec)
     ws.event("experiment", id=exp_id, round=round_no, kind=rec["kind"], targets=rec["targets"], verdict=rec["verdict"],
              reasons=rec["reasons"][:3], new_version=rec["new_version"],
-             target_gain=(rec["result"] or {}).get("target_gain"), kb_used=rec["kb_used"])
-    for f in (prop["targets"] if prop["kind"] == "fix" else []):
+             target_gain=(rec["result"] or {}).get("target_gain"), kb_used=rec["kb_used"],
+             repair=(rec.get("repair") or {}).get("outcome"))
+    touched = rec.get("targets_tested", prop["targets"]) if prop["kind"] == "fix" else []
+    for f in touched:
         with (ws.root / "notes" / f"{f}.md").open("a", encoding="utf-8") as fh:
-            fh.write(f"- {exp_id} (round {round_no}, {rec['verdict']}): {clip(prop['note'], 400)}\n")
+            note = prop["note"] if f in prop["targets"] else f"changed while repairing {', '.join(prop['targets'])}"
+            if rec.get("repair") and f in prop["targets"]:
+                note += f" · repair ({rec['repair']['outcome']}): {rec['repair']['note']}"
+            fh.write(f"- {exp_id} (round {round_no}, {rec['verdict']}): {clip(note, 500)}\n")
     return rec, working, runs
 
 

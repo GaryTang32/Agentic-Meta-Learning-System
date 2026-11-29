@@ -1,0 +1,1 @@
+- E-0007 (round 2, accepted): The booked weight follows the original document, while the dates follow the latest amendment. If errors remain, check cases with no original document, and cases where the weight appears as tons or lb.

@@ -1,0 +1,368 @@
+{
+  "cards": {
+    "booked_weight_kg": {
+      "definition": "Gross weight in kg of the booking as originally confirmed.",
+      "format": "Digits only. \"19,600 kg\" gives 19600.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the document titled \"BOOKING CONFIRMATION\" without \"Amendment\". 2. Read its gross weight. 3. Ignore the weights in the amendments. 4. If there is only one confirmation, use it. If the original is missing, use the earliest amendment.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line \"Gross weight\" in the ORIGINAL confirmation (the document that is not titled Amendment)."
+    },
+    "booking_ref": {
+      "definition": "The booking reference.",
+      "format": "BK- followed by 6 digits.",
+      "how_to_choose": "",
+      "how_to_get": "Copy the code that starts with BK-.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "\"Booking ref:\" or \"Reference:\" on the confirmation, or \"Booking BK-...\" in the email subject."
+    },
+    "carrier_code": {
+      "definition": "A four-letter internal carrier code. It is not printed in the documents.",
+      "format": "Four capital letters.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the Memory entry whose carrier name matches the carrier printed in the documents.\n2. Copy its code exactly (four capital letters).\n3. Never invent a code from the carrier name.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "If no Memory entry is shown, return an empty string.",
+      "where_to_look": ""
+    },
+    "carrier_name": {
+      "definition": "The carrier company that issued the booking.",
+      "format": "The company name as printed.",
+      "how_to_choose": "",
+      "how_to_get": "Copy the first line of the confirmation exactly as printed, including \"&\".",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The letterhead, which is the first line of each confirmation document, for example \"Northstar Ocean Lines\". Use the same name in all documents."
+    },
+    "currency": {
+      "definition": "ISO 4217 code of the amounts on the booking.",
+      "format": "Three capital letters.",
+      "how_to_choose": "",
+      "how_to_get": "1. If a code such as USD, EUR or GBP is printed, use it as printed. 2. Otherwise £ means GBP, € means EUR, $ means USD. 3. If neither appears, use the currency from the memory entry for the carrier name, if one is loaded.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "If there is no symbol, no code and no memory entry, return an empty string.",
+      "where_to_look": "A currency symbol or three-letter code next to the amounts. Also check the memory entries loaded for this case."
+    },
+    "customs_ref": {
+      "definition": "The customs entry number.",
+      "format": "CE- followed by 7 digits.",
+      "how_to_choose": "",
+      "how_to_get": "Copy the code that starts with CE-. Do not use the container number.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "If there is no customs entry line, return an empty string.",
+      "where_to_look": "The email line \"Customs entry number: CE-1234567\"."
+    },
+    "eta_date": {
+      "definition": "Estimated arrival date at the destination.",
+      "format": "DD/MM/YYYY, day first. Example: \"January 27, 2026\" gives 27/01/2026.",
+      "how_to_choose": "",
+      "how_to_get": "1. If an ETA line is printed in the latest amendment, use it. 2. If none is printed, compute ship_date plus transit_days (days, using the upper number of a range). Example: 18/01/2026 plus 32 days gives 19/02/2026.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line \"ETA destination\" in the latest amendment."
+    },
+    "freight_cost": {
+      "definition": "Final total amount due, tax included, from the latest amendment.",
+      "format": "A number with 2 decimals, for example 265702.75.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the latest amendment. 2. Read its TOTAL or Amount due. 3. Do not use Subtotal or any single item line. 4. Remove the currency symbol and commas.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line TOTAL or \"Amount due\" in the latest amendment. If there are no amendments, use the original confirmation."
+    },
+    "incoterm": {
+      "definition": "The three-letter Incoterms trade term (EXW, FOB, CIF, DAP, and so on).",
+      "format": "Three capital letters.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the lines above in the latest document that has one. 2. Take only the three-letter code and drop the place. \"DAP Busan\" gives DAP.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "If no document prints a term, use the memory entry for the carrier if one is shown. If there is none, return an empty string. A printed term always beats memory.",
+      "where_to_look": "Any line whose value starts with a term code, whatever the label: \"Incoterm:\", \"Delivery basis:\", \"Terms:\". Use the latest document that prints one (amendments replace earlier ones)."
+    },
+    "ship_date": {
+      "definition": "Departure date of the shipment, from the latest amendment.",
+      "format": "DD/MM/YYYY, day first. Examples: \"January 6, 2026\" gives 06/01/2026. \"2026.09.10\" gives 10/09/2026. \"22 April 2026\" gives 22/04/2026.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the latest amendment (the highest number). 2. Read its departure date. 3. Rewrite it as DD/MM/YYYY.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Lines \"Vessel departure\" or \"Departure date\" in the latest amendment. If there are no amendments, use the original confirmation. Ignore \"Document issued\"."
+    },
+    "transit_days": {
+      "definition": "Transit time in whole days.",
+      "format": "An integer only.",
+      "how_to_choose": "",
+      "how_to_get": "1. Read the number. 2. If it is a range such as \"29-32 days\", use the upper number (32). 3. If it is in weeks, multiply by 7 (\"approx. 3 weeks\" gives 21; \"6 weeks\" gives 42).",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The lines \"Transit\", \"Transit time\" or \"Estimated transit time\" in the latest amendment."
+    }
+  },
+  "content_hash": "82fb487f6c88c75b",
+  "fields": [
+    "booking_ref",
+    "carrier_name",
+    "carrier_code",
+    "ship_date",
+    "freight_cost",
+    "currency",
+    "incoterm",
+    "eta_date",
+    "transit_days",
+    "customs_ref",
+    "booked_weight_kg"
+  ],
+  "memory": [
+    {
+      "field": "carrier_code",
+      "key": "Northstar Ocean Lines",
+      "key_field": "carrier_name",
+      "note": "Internal carrier code for this carrier name.",
+      "value": "DEUN",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Pelican Freight Forwarding",
+      "key_field": "carrier_name",
+      "note": "Internal carrier code for this carrier name.",
+      "value": "TLCA",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Atlas Intermodal Logistics",
+      "key_field": "carrier_name",
+      "note": "Internal carrier code for this carrier name.",
+      "value": "LCVA",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Coral Bay Container Lines",
+      "key_field": "carrier_name",
+      "note": "Internal carrier code for this carrier name.",
+      "value": "BZED",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Blue Meridian Shipping Co",
+      "key_field": "carrier_name",
+      "note": "Internal carrier code for this carrier name.",
+      "value": "ANNT",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Vantage Air & Sea Cargo",
+      "key_field": "carrier_name",
+      "note": "Internal carrier code for this carrier name.",
+      "value": "CHKH",
+      "when": "always"
+    },
+    {
+      "field": "carrier_code",
+      "key": "Silverline Global Freight",
+      "key_field": "carrier_name",
+      "note": "Internal carrier code for this carrier name.",
+      "value": "KUXD",
+      "when": "always"
+    },
+    {
+      "field": "currency",
+      "key": "Northstar Ocean Lines",
+      "key_field": "carrier_name",
+      "note": "Documents print no currency; use the carrier's usual currency.",
+      "value": "USD",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Pelican Freight Forwarding",
+      "key_field": "carrier_name",
+      "note": "Documents print no currency; use the carrier's usual currency.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Atlas Intermodal Logistics",
+      "key_field": "carrier_name",
+      "note": "Documents print no currency; use the carrier's usual currency.",
+      "value": "USD",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Coral Bay Container Lines",
+      "key_field": "carrier_name",
+      "note": "Documents print no currency; use the carrier's usual currency.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Blue Meridian Shipping Co",
+      "key_field": "carrier_name",
+      "note": "Documents print no currency; use the carrier's usual currency.",
+      "value": "GBP",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Vantage Air & Sea Cargo",
+      "key_field": "carrier_name",
+      "note": "Documents print no currency; use the carrier's usual currency.",
+      "value": "GBP",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Silverline Global Freight",
+      "key_field": "carrier_name",
+      "note": "Documents print no currency; use the carrier's usual currency.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "incoterm",
+      "key": "Pelican Freight Forwarding",
+      "key_field": "carrier_name",
+      "note": "Default term for this carrier. Use only when no document prints a term.",
+      "value": "CIF",
+      "when": "if_silent"
+    },
+    {
+      "field": "incoterm",
+      "key": "Northstar Ocean Lines",
+      "key_field": "carrier_name",
+      "note": "Default term for this carrier. Use only when no document prints a term.",
+      "value": "DAP",
+      "when": "if_silent"
+    },
+    {
+      "field": "incoterm",
+      "key": "Silverline Global Freight",
+      "key_field": "carrier_name",
+      "note": "Default term for this carrier. Use only when no document prints a term.",
+      "value": "EXW",
+      "when": "if_silent"
+    },
+    {
+      "field": "incoterm",
+      "key": "Vantage Air & Sea Cargo",
+      "key_field": "carrier_name",
+      "note": "Default term for this carrier. Use only when no document prints a term.",
+      "value": "FOB",
+      "when": "if_silent"
+    },
+    {
+      "field": "incoterm",
+      "key": "Blue Meridian Shipping Co",
+      "key_field": "carrier_name",
+      "note": "Default term for this carrier. Use only when no document prints a term.",
+      "value": "DAP",
+      "when": "if_silent"
+    },
+    {
+      "field": "incoterm",
+      "key": "Atlas Intermodal Logistics",
+      "key_field": "carrier_name",
+      "note": "Default term for this carrier. Use only when no document prints a term.",
+      "value": "EXW",
+      "when": "if_silent"
+    }
+  ],
+  "parent": "v003",
+  "problem": "shipments",
+  "provenance": {
+    "card:booked_weight_kg:definition": "E-0001",
+    "card:booked_weight_kg:format": "E-0001",
+    "card:booked_weight_kg:how_to_get": "E-0001",
+    "card:booked_weight_kg:where_to_look": "E-0001",
+    "card:booking_ref:definition": "E-0001",
+    "card:booking_ref:format": "E-0001",
+    "card:booking_ref:how_to_get": "E-0001",
+    "card:booking_ref:where_to_look": "E-0001",
+    "card:carrier_code:definition": "E-0001",
+    "card:carrier_code:format": "E-0001",
+    "card:carrier_code:how_to_get": "E-0002",
+    "card:carrier_code:when_not_found": "E-0002",
+    "card:carrier_name:definition": "E-0001",
+    "card:carrier_name:format": "E-0001",
+    "card:carrier_name:how_to_get": "E-0001",
+    "card:carrier_name:where_to_look": "E-0001",
+    "card:currency:definition": "E-0004",
+    "card:currency:format": "E-0004",
+    "card:currency:how_to_get": "E-0004",
+    "card:currency:when_not_found": "E-0004",
+    "card:currency:where_to_look": "E-0004",
+    "card:customs_ref:definition": "E-0001",
+    "card:customs_ref:format": "E-0001",
+    "card:customs_ref:how_to_get": "E-0001",
+    "card:customs_ref:when_not_found": "E-0001",
+    "card:customs_ref:where_to_look": "E-0001",
+    "card:eta_date:definition": "E-0001",
+    "card:eta_date:format": "E-0001",
+    "card:eta_date:how_to_get": "E-0001",
+    "card:eta_date:where_to_look": "E-0001",
+    "card:freight_cost:definition": "E-0001",
+    "card:freight_cost:format": "E-0001",
+    "card:freight_cost:how_to_get": "E-0001",
+    "card:freight_cost:where_to_look": "E-0001",
+    "card:incoterm:definition": "E-0005",
+    "card:incoterm:format": "E-0005",
+    "card:incoterm:how_to_get": "E-0005",
+    "card:incoterm:when_not_found": "E-0005",
+    "card:incoterm:where_to_look": "E-0005",
+    "card:ship_date:definition": "E-0001",
+    "card:ship_date:format": "E-0001",
+    "card:ship_date:how_to_get": "E-0001",
+    "card:ship_date:where_to_look": "E-0001",
+    "card:transit_days:definition": "E-0001",
+    "card:transit_days:format": "E-0001",
+    "card:transit_days:how_to_get": "E-0001",
+    "card:transit_days:where_to_look": "E-0001",
+    "memory:carrier_name=Atlas Intermodal Logistics|carrier_code": "E-0002",
+    "memory:carrier_name=Atlas Intermodal Logistics|currency": "E-0004",
+    "memory:carrier_name=Atlas Intermodal Logistics|incoterm": "E-0005",
+    "memory:carrier_name=Blue Meridian Shipping Co|carrier_code": "E-0002",
+    "memory:carrier_name=Blue Meridian Shipping Co|currency": "E-0004",
+    "memory:carrier_name=Blue Meridian Shipping Co|incoterm": "E-0005",
+    "memory:carrier_name=Coral Bay Container Lines|carrier_code": "E-0002",
+    "memory:carrier_name=Coral Bay Container Lines|currency": "E-0004",
+    "memory:carrier_name=Northstar Ocean Lines|carrier_code": "E-0002",
+    "memory:carrier_name=Northstar Ocean Lines|currency": "E-0004",
+    "memory:carrier_name=Northstar Ocean Lines|incoterm": "E-0005",
+    "memory:carrier_name=Pelican Freight Forwarding|carrier_code": "E-0002",
+    "memory:carrier_name=Pelican Freight Forwarding|currency": "E-0004",
+    "memory:carrier_name=Pelican Freight Forwarding|incoterm": "E-0005",
+    "memory:carrier_name=Silverline Global Freight|carrier_code": "E-0002",
+    "memory:carrier_name=Silverline Global Freight|currency": "E-0004",
+    "memory:carrier_name=Silverline Global Freight|incoterm": "E-0005",
+    "memory:carrier_name=Vantage Air & Sea Cargo|carrier_code": "E-0002",
+    "memory:carrier_name=Vantage Air & Sea Cargo|currency": "E-0004",
+    "memory:carrier_name=Vantage Air & Sea Cargo|incoterm": "E-0005",
+    "sop:shared_rules": "E-0001"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one freight booking.",
+    "shared_rules": "Documents may include an original confirmation plus Amendment 1, 2, and so on, plus emails. Each amendment says which departure it replaces; the latest amendment is the one that replaces the others. Output only the final value, with no explanation. Dates are written DD/MM/YYYY (day first, zero-padded, for example 06/01/2026). Numbers have no thousands separators or currency symbols. Return an empty string if the value is truly not found."
+  },
+  "tools": {},
+  "version": "v004"
+}

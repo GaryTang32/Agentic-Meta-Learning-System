@@ -113,13 +113,15 @@ def decide(cmp: dict, floor: dict, min_gain: float = 2.0, noise_mult: float = 2.
     other field is checked, and one of many will dip by chance."""
     reasons = []
     targets = cmp["targets"]
-    target_noise = max(cmp["target_noise"], max((floor.get(f, 0) for f in targets), default=0) if len(targets) == 1
-                       else floor.get("__all__", 0))
+    # Round 0's floor for a set of fields: their standard errors add in quadrature.
+    target_noise = round(max(cmp["target_noise"], math.sqrt(sum(floor.get(f, 0) ** 2 for f in targets))), 2)
     threshold = round(max(min_gain, noise_mult * target_noise), 2)
-    if cmp["target_gain"] < threshold:
+    target_ok = cmp["target_gain"] >= threshold
+    unseen_ok = not (cmp["unseen_error_cells"] > 0 and cmp["unseen_gain"] <= 0)
+    if not target_ok:
         reasons.append(f"target gain {cmp['target_gain']:+.1f} cells is below the threshold {threshold:.1f} "
                        f"(noise ±{target_noise:.1f} cells)")
-    if cmp["unseen_error_cells"] > 0 and cmp["unseen_gain"] <= 0:
+    if not unseen_ok:
         reasons.append(f"no gain on cases the trainer was not shown ({cmp['unseen_gain']:+.1f} over "
                        f"{cmp['unseen_error_cells']} error cells)")
     lost = []
@@ -132,5 +134,7 @@ def decide(cmp: dict, floor: dict, min_gain: float = 2.0, noise_mult: float = 2.
     if cmp["total_gain"] <= 0:
         reasons.append(f"total over all fields did not rise ({cmp['total_gain']:+.1f})")
     return {"accept": not reasons, "reasons": reasons, "threshold": threshold, "target_noise": target_noise, "lost_fields": lost,
+            # The claim held and only the collateral rule failed: the case a repair turn exists for.
+            "collateral_only": bool(lost) and target_ok and unseen_ok,
             "borderline": abs(cmp["target_gain"] - threshold) <= 1.0,
             "training_verified_only": cmp["unseen_error_cells"] == 0}

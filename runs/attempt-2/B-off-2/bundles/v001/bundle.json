@@ -1,0 +1,184 @@
+{
+  "cards": {
+    "booked_weight_kg": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "booking_ref": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "carrier_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "carrier_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "currency": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "customs_ref": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "eta_date": {
+      "definition": "Estimated arrival date at destination, taken from the latest (amended) document.",
+      "format": "DD/MM/YYYY, e.g. 05/03/2026.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find an ETA/arrival date in the latest document and copy it.\n2. If it is a range, use the last date.\n3. If none is printed: take the latest departure/sailing date (amendment wins) and add the transit days (e.g. \"approx. 2 weeks\" = 14). Output that date.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Line \"ETA destination\" or similar. If the booking has an Amendment, use the amendment's values, not the original's."
+    },
+    "freight_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "incoterm": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "ship_date": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "transit_days": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "7c194ad5f754797f",
+  "fields": [
+    "booking_ref",
+    "carrier_name",
+    "carrier_code",
+    "ship_date",
+    "freight_cost",
+    "currency",
+    "incoterm",
+    "eta_date",
+    "transit_days",
+    "customs_ref",
+    "booked_weight_kg"
+  ],
+  "memory": [],
+  "parent": "v000",
+  "problem": "shipments",
+  "provenance": {
+    "card:eta_date:definition": "E-0003",
+    "card:eta_date:format": "E-0003",
+    "card:eta_date:how_to_get": "E-0003",
+    "card:eta_date:where_to_look": "E-0003",
+    "tool:eta_date_to_ddmmyyyy": "E-0003"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one freight booking.",
+    "shared_rules": ""
+  },
+  "tools": {
+    "eta_date_to_ddmmyyyy": {
+      "code": "import re\n\ndef run(value):\n    months = {'jan':1,'feb':2,'mar':3,'apr':4,'may':5,'jun':6,'jul':7,'aug':8,'sep':9,'oct':10,'nov':11,'dec':12}\n    s = (value or '').strip()\n    if not s:\n        return value\n    part = re.split(r'\\s+to\\s+|\\s+-\\s+|\\s+\\u2013\\s+', s)[-1].strip()\n    d = mo = y = None\n    m = re.match(r'^(\\d{4})[-./](\\d{1,2})[-./](\\d{1,2})$', part)\n    if m:\n        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))\n    else:\n        m = re.match(r'^(\\d{1,2})[-/ .]+([A-Za-z]+)\\.?,?[-/ .]+(\\d{4})$', part)\n        if m and m.group(2)[:3].lower() in months:\n            d, mo, y = int(m.group(1)), months[m.group(2)[:3].lower()], int(m.group(3))\n        else:\n            m = re.match(r'^([A-Za-z]+)\\.?\\s+(\\d{1,2}),?\\s+(\\d{4})$', part)\n            if m and m.group(1)[:3].lower() in months:\n                mo, d, y = months[m.group(1)[:3].lower()], int(m.group(2)), int(m.group(3))\n            else:\n                m = re.match(r'^(\\d{1,2})/(\\d{1,2})/(\\d{4})$', part)\n                if m:\n                    d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))\n    if d is None or not (1 <= mo <= 12) or not (1 <= d <= 31):\n        return value\n    return \"%02d/%02d/%04d\" % (d, mo, y)\n",
+      "field": "eta_date",
+      "kind": "post",
+      "tests": [
+        [
+          "2026-03-22",
+          "22/03/2026"
+        ],
+        [
+          "8 June 2026",
+          "08/06/2026"
+        ],
+        [
+          "2026-06-13 to 2026-06-16",
+          "16/06/2026"
+        ],
+        [
+          "2026.02.24",
+          "24/02/2026"
+        ],
+        [
+          "20-Sep-2026",
+          "20/09/2026"
+        ],
+        [
+          "March 24, 2026",
+          "24/03/2026"
+        ],
+        [
+          "14/05/2026",
+          "14/05/2026"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    }
+  },
+  "version": "v001"
+}

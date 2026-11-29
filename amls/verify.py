@@ -116,6 +116,21 @@ def run(ctx) -> list[tuple[str, bool, str]]:
         f"{len(accepted)} accepted, {sum(1 for e in exps if e['verdict'] == 'rejected')} rejected by the gate, "
         f"{sum(1 for e in exps if e['verdict'] == 'lint_failed')} rejected by lint")
 
+    # 6b. A repair turn was given only when the claim held, and it stayed inside the damaged fields.
+    repaired = [e for e in exps if e.get("repair")]
+    wrong = []
+    for e in repaired:
+        fa, rp = e["first_attempt"], e["repair"]
+        if not fa["lost_fields"] or sorted(rp["scope"]) != sorted(set(e["targets"]) | set(fa["lost_fields"])):
+            wrong.append(f"{e['id']}: scope is not target plus damaged fields")
+        elif e["kind"] == "fix" and not set(rp["edited_fields"]) <= set(rp["scope"]):
+            wrong.append(f"{e['id']}: repair edited {sorted(set(rp['edited_fields']) - set(rp['scope']))}")
+        elif any("below the threshold" in r or "not shown" in r for r in fa["reasons"]):
+            wrong.append(f"{e['id']}: repair given although the claim itself failed")
+    add("A repair turn was given only for measured collateral damage and edited only the target and damaged fields", not wrong,
+        f"{len(repaired)} repair turns, {sum(1 for e in repaired if e['verdict'] == 'accepted')} accepted after repair"
+        + (": " + "; ".join(wrong[:3]) if wrong else ""))
+
     # 7. The senior changed nothing but the knowledge base.
     ops = {o["id"] for o in ws.read("kb_ops") if o["ok"]}
     imported = {i for e in ws.read("events") if e["type"] == "knowledge_imported" for i in e["data"]["items"]}

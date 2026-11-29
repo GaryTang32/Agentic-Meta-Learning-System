@@ -1,0 +1,238 @@
+{
+  "cards": {
+    "booked_weight_kg": {
+      "definition": "Booked gross weight in kg, as stated on the ORIGINAL booking confirmation. Amendments do not change it.",
+      "format": "Digits only, with no thousands separator and no unit. Example: \"18,700 kg\" becomes 18700.",
+      "how_to_choose": "1. List every document with a \"Gross weight\" line. 2. Drop any document whose title says \"Amendment\". 3. Use the Gross weight of the remaining original confirmation, even when amendments show different weights. 4. If no original is present, use the amendment with the lowest number.",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Return an empty string.",
+      "where_to_look": "The \"Gross weight:\" line in the document titled CONFIRMATION OF BOOKING / BOOKING CONFIRMATION that has no \"Amendment\" in its title."
+    },
+    "booking_ref": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "carrier_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "carrier_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "currency": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "customs_ref": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "eta_date": {
+      "definition": "Estimated arrival date at the destination, printed as \"ETA destination\" or similar.",
+      "format": "DD/MM/YYYY, for example 05/04/2026.",
+      "how_to_choose": "If an amendment document exists, use the ETA in the amendment, not the one in the superseded confirmation. Copy only a printed ETA. If none is printed, return empty.",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "freight_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "incoterm": {
+      "definition": "Incoterm code of the final, amended booking: exactly one of EXW, FOB, CIF, DAP.",
+      "format": "Three-letter code only, no port or city.",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "ship_date": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "transit_days": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "fa2495e3985d7b0a",
+  "fields": [
+    "booking_ref",
+    "carrier_name",
+    "carrier_code",
+    "ship_date",
+    "freight_cost",
+    "currency",
+    "incoterm",
+    "eta_date",
+    "transit_days",
+    "customs_ref",
+    "booked_weight_kg"
+  ],
+  "memory": [
+    {
+      "field": "incoterm",
+      "key": "Vantage Air & Sea Cargo",
+      "key_field": "carrier_name",
+      "note": "Use only when no incoterm is printed.",
+      "value": "FOB",
+      "when": "if_silent"
+    },
+    {
+      "field": "incoterm",
+      "key": "Silverline Global Freight",
+      "key_field": "carrier_name",
+      "note": "Use only when no incoterm is printed.",
+      "value": "EXW",
+      "when": "if_silent"
+    },
+    {
+      "field": "incoterm",
+      "key": "Atlas Intermodal Logistics",
+      "key_field": "carrier_name",
+      "note": "Use only when no incoterm is printed.",
+      "value": "EXW",
+      "when": "if_silent"
+    }
+  ],
+  "parent": "v002",
+  "problem": "shipments",
+  "provenance": {
+    "card:booked_weight_kg:definition": "E-0012",
+    "card:booked_weight_kg:format": "E-0012",
+    "card:booked_weight_kg:how_to_choose": "E-0012",
+    "card:booked_weight_kg:when_not_found": "E-0012",
+    "card:booked_weight_kg:where_to_look": "E-0012",
+    "card:eta_date:definition": "E-0006",
+    "card:eta_date:format": "E-0006",
+    "card:eta_date:how_to_choose": "E-0006",
+    "card:incoterm:definition": "E-0014",
+    "card:incoterm:format": "E-0014",
+    "memory:carrier_name=Atlas Intermodal Logistics|incoterm": "E-0014",
+    "memory:carrier_name=Silverline Global Freight|incoterm": "E-0014",
+    "memory:carrier_name=Vantage Air & Sea Cargo|incoterm": "E-0014",
+    "tool:eta_to_ddmmyyyy": "E-0006",
+    "tool:incoterm_code_only": "E-0014"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one freight booking.",
+    "shared_rules": ""
+  },
+  "tools": {
+    "eta_to_ddmmyyyy": {
+      "code": "import re\nimport datetime\n\nMONTHS = {\n    \"jan\": 1, \"feb\": 2, \"mar\": 3, \"apr\": 4, \"may\": 5, \"jun\": 6,\n    \"jul\": 7, \"aug\": 8, \"sep\": 9, \"oct\": 10, \"nov\": 11, \"dec\": 12,\n}\n\ndef _mk(y, m, d):\n    try:\n        datetime.date(int(y), int(m), int(d))\n    except Exception:\n        return None\n    return \"%02d/%02d/%04d\" % (int(d), int(m), int(y))\n\ndef _mon(name):\n    return MONTHS.get(name.lower()[:3])\n\ndef run(value):\n    if value is None:\n        return value\n    s = str(value).strip()\n    m = re.match(r\"^(\\d{4})[-./](\\d{1,2})[-./](\\d{1,2})$\", s)\n    if m:\n        r = _mk(m.group(1), m.group(2), m.group(3))\n        return r if r else value\n    m = re.match(r\"^(\\d{1,2})(?:st|nd|rd|th)?\\s+([A-Za-z]+)\\.?,?\\s+(\\d{4})$\", s)\n    if m and _mon(m.group(2)):\n        r = _mk(m.group(3), _mon(m.group(2)), m.group(1))\n        return r if r else value\n    m = re.match(r\"^([A-Za-z]+)\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})$\", s)\n    if m and _mon(m.group(1)):\n        r = _mk(m.group(3), _mon(m.group(1)), m.group(2))\n        return r if r else value\n    return value\n",
+      "field": "eta_date",
+      "kind": "post",
+      "tests": [
+        [
+          "2026-03-22",
+          "22/03/2026"
+        ],
+        [
+          "26 February 2026",
+          "26/02/2026"
+        ],
+        [
+          "April 28, 2026",
+          "28/04/2026"
+        ],
+        [
+          "2026.05.06",
+          "06/05/2026"
+        ],
+        [
+          "22/03/2026",
+          "22/03/2026"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    "incoterm_code_only": {
+      "code": "import re\n\ndef run(value):\n    if not value:\n        return value\n    m = re.search(r'\\b(EXW|FOB|CIF|DAP|CIP|CPT|FCA|FAS|CFR|DDP|DPU)\\b', value.upper())\n    if m:\n        return m.group(1)\n    return value\n",
+      "field": "incoterm",
+      "kind": "post",
+      "tests": [
+        [
+          "DAP Busan",
+          "DAP"
+        ],
+        [
+          "EXW Los Angeles",
+          "EXW"
+        ],
+        [
+          "CIF",
+          "CIF"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "unknown",
+          "unknown"
+        ]
+      ]
+    }
+  },
+  "version": "v003"
+}

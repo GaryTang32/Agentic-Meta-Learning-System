@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem shipments · round 2 · working bundle v004 · shipped bundle v004
+
+Accuracy by sealed bundle (training clean / validation raw): v000 55% / 52% → v004 100% / 92% → v004 100% / 92%
+Stable errors per field now (of clean training cells): booked_weight_kg 0/60 · booking_ref 0/59 · carrier_code 0/56 · carrier_name 0/60 · currency 0/59 · customs_ref 0/58 · eta_date 0/59 · freight_cost 0/59 · incoterm 0/60 · ship_date 0/58 · transit_days 0/59
+Noise: 5 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0001 booking_ref,carrier_name,carrier_code,sh: predicted 110 fixed, measured 200 fixed / 0 broken, gain +207.0 → accepted
+  E-0002 carrier_code: predicted 50 fixed, measured 56 fixed / 0 broken, gain +56.0 → accepted
+  E-0003 incoterm: predicted 18 fixed, measured 15 fixed / 0 broken, gain +15.0 → accepted
+  E-0004 currency: predicted 5 fixed, measured 10 fixed / 0 broken, gain +10.0 → accepted
+Your prediction record: predicted minus measured fixes averages -24.5 cells over 4 experiments; 4 of 4 proposals passed the gate.
+Bundle: 69 card lines · 0 tools · 20 memory entries · 7242 characters
+Knowledge base: off for this run
+Budget: $0.80 of $6.00 spent
