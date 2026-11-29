@@ -67,7 +67,7 @@ flowchart TB
 | `runner.py` | Runs the extractor over cases and repeats in parallel; caches every run |
 | `gate.py` | Cell-by-cell comparison, noise, and the accept or reject decision |
 | `protocol.py` | Parses calls, edits and knowledge operations; drives one agent step |
-| `trainer.py` | Evidence packs, the trainer's search tools, the bootstrap and fix steps |
+| `trainer.py` | Evidence packs, the trainer's search tools, and the three kinds of step: bootstrap, fix and repair |
 | `senior.py` | The round digest, the senior's tools, validation of knowledge operations |
 | `kb.py` | Knowledge items as Markdown, checks, counts, search, transfer, the handbook |
 | `loop.py` | Orchestrates everything above |
@@ -102,6 +102,13 @@ sequenceDiagram
     L->>R: ensure(candidate, training cases, 2 repeats)
     L->>G: compare old and new, decide
     G-->>L: accept or reject with reasons
+    opt target reached, another field damaged
+        L->>T: the damaged cells before and after, scope widened to those fields
+        T->>L: repair edits
+        L->>R: ensure(repaired candidate, training cases, 2 repeats)
+        L->>G: compare and decide again, damaged fields count as targets
+        G-->>L: accept or reject
+    end
     L->>R: ensure(working bundle, validation, 3 repeats)
     L->>L: update label statuses, write the seal record
     L->>S: round digest
@@ -137,7 +144,7 @@ The trainer's `<form>` is the scientific-method template: claim, evidence, predi
 | `add_memory`, `remove_memory`, `remove_tool` | Single entries |
 | `set_shared_rules` | Rules for every field (first step only) |
 
-The first step may only write cards. Tools and memory come later, one field per step, so each change can be tested on its own.
+The first step may only write cards. Tools and memory come later, one field per step, so each change can be tested on its own. Code drops any edit that reaches outside the step's field. The one exception is the repair turn (section 4): there the fields the gate measured as damaged are in scope too.
 
 ### 3.4 What the extractor receives
 
@@ -172,7 +179,7 @@ A change is accepted only if all four hold:
 
 | # | Condition | Default |
 | --- | --- | --- |
-| 1 | Target gain ≥ max(minimum gain, 2 × target noise), where target noise is the larger of this comparison's value and the Round 0 floor | 2 cells |
+| 1 | Target gain ≥ max(minimum gain, 2 × target noise), where target noise is the larger of this comparison's value and the Round 0 floor. For several target fields the floors add in quadrature. | 2 cells |
 | 2 | Gain on held-back cases > 0, when held-back error cells exist | |
 | 3 | No field loses more than max(1, 2.5 × its noise) | |
 | 4 | Total gain over all fields > 0 | |
@@ -181,7 +188,32 @@ The bar for "another field broke" is 2.5 standard errors and not 2, because ever
 
 If the target gain is within one cell of its threshold, both bundles get two more repeats and the decision is made again on four.
 
-**Field-wise salvage of the first step.** The first proposal writes a card for every field and is tested as a whole. If it fails only because some fields got worse, code drops those fields' cards and measures what is left, once. The experiment record keeps both measurements.
+### 4.1 The repair turn
+
+Condition 3 is the one that protects fields nobody was looking at. It is also the one that can deadlock the loop. The extractor reads the whole bundle in one pass, so a card written for one field can change another. In the second batch of runs a `ship_date` card raised its field from 0 to 40.5 of 60 cells and, in the same run, made `freight_cost` fall from 55 to 36.5: with no card of its own, the extractor had been taking the invoice total and now took the ocean-freight line. The gate rejected the change, which was right. The trainer then tried again with the same blind spot: it was never shown the damaged cells, and code dropped any edit to a field other than its target. Two of eight runs stalled this way, at 75% and 67% on the test split with whole fields left at zero. A third lost its first step the same way and needed three rounds to recover.
+
+The gate did not change. The loop did:
+
+```mermaid
+flowchart TD
+    P["Proposal for field X"] --> M["Run the candidate"] --> D{"Gate"}
+    D -- "all four conditions hold" --> OK(["Accepted"])
+    D -- "target missed, or no gain on held-back cases" --> NO(["Rejected"])
+    D -- "only condition 3 fails:<br/>X gained, field Y lost" --> R["Repair turn<br/>trainer sees Y's cells before and after<br/>may now edit Y as well as X"]
+    R --> M2["Run the repaired candidate"] --> D2{"Same gate<br/>X and Y are both targets"}
+    D2 -- pass --> OK
+    D2 -- fail --> NO
+```
+
+- A repair is offered once per proposal, and only when the claim itself held: the target reached its threshold and the gain showed on held-back cases.
+- The trainer is shown, for each damaged field, the training cells that got worse with the label, the value before and the value after. Held-back cases stay held back.
+- Its scope widens to the target plus the damaged fields. Nothing else.
+- The repaired candidate is compared with the same starting bundle. The damaged fields count as targets, so they must not lose.
+- The experiment record keeps both measurements (`first_attempt`, `repair`). `amls verify` checks that every repair stayed inside its scope.
+
+On the proposal described above, replayed with real models, the repair cost one trainer step of two turns ($0.06): it added a card and a formatting tool for each damaged field, and the result was `ship_date` +40, `freight_cost` 53.5 → 59 and `incoterm` 26.5 → 45 of 60. `amls init --no-repair` turns the repair off.
+
+The first design had a different answer for the first step only: drop the cards of the fields that lost and measure the rest. It did nothing when the damaged field had no card to drop, which was the usual case.
 
 At the end of a round the working bundle is validated three times. It replaces the shipped bundle only if it beats it on raw validation accuracy by more than two standard errors of the difference. If it is worse by more than that, the working bundle is rolled back.
 
@@ -253,13 +285,13 @@ Status moves to `proven` only when an item was cited in at least three accepted 
 
 **Retrieval.** At each step code pushes up to five index lines chosen by keyword match on the field's error hints. The trainer pulls with `kb_search` and `kb_open`. Every list, search and open is logged in `kb_access.jsonl`, so the report can say which items were never looked at.
 
-**Transfer.** `amls init --kb-from <workspace>` copies items scoped `domain` or `universal`. Each arrives with status `unverified`, counts at zero, its general form as the statement, and a note of where it came from.
+**Transfer.** `amls init --kb-from <workspace>` copies items scoped `domain` or `universal`, and items scoped `problem` whose general form passes the same test as any general form: no field name, key value or problem name in it. Only the general form travels. Each item arrives with status `unverified`, counts at zero, and a note of where it came from and how it did there.
 
 ## 7. Records
 
 ```
 runs/<name>/
-  config.json
+  config.json              settings, and the git commit of the code that made the run
   bundles/v000 … vNNN/     bundle.json · extractor_prompt.md · tools/*.py · memory.jsonl
   kb/items/K-*.md
   notes/<field>.md         the trainer's notes to itself
@@ -269,12 +301,13 @@ runs/<name>/
     llm_calls.jsonl        every model call: role, model, purpose, cost, tokens, seconds
     blobs.jsonl.gz         every prompt and reply, stored once by hash
     extractions.jsonl      every extractor run with its values, sources and tool trace
-    experiments.jsonl      every proposal: prediction, edits, measured result, verdict
+    experiments.jsonl      every proposal: prediction, edits, measured result, verdict, and any repair
     seals.jsonl            accuracy at every sealed bundle
     kb_ops.jsonl           every knowledge operation, applied or rejected, with the reason
     kb_access.jsonl        every hit list, search and open
     ledger_changes.jsonl   every label status change
     tests.jsonl            every use of the locked test split
+    probes.jsonl           every planted bad change and what caught it
   reports/                 journey brief · handbook
 ```
 
@@ -289,11 +322,13 @@ runs/<name>/
 | Only the extractor extracts | Values exist only in `extractions.jsonl`, written by `extractor.py` | `test_the_extractor_prompt_never_contains_labels…` | Every value has a recorded extractor call |
 | The trainer provides only tools, skills and instructions | Its only output path is `apply_edits` | `test_lint_*` | Every bundle version traces to an accepted experiment |
 | No answers in the bundle | `lint`: case identifiers, lists of single-case answers, memory key types, evidence bar | `test_lint_rejects_*` | Every bundle version passes lint |
-| The trainer never sees validation or test | `dataset.View`, `TrainerTools` | `test_trainer_tools_refuse_*` | Stored trainer and senior prompts are scanned for validation and test markers |
+| The trainer never sees validation or test | `dataset.View`, `TrainerTools` | `test_trainer_tools_refuse_*`, `test_the_verifier_catches_a_real_leak…` | Stored trainer and senior prompts are scanned for markers unique to validation and test cases: case identifiers, reference-like labels, and document lines found in no training case |
 | Measured results only | `gate.decide` reads runs, never the form | `test_gate_*` | Every sealed score recomputes from stored outputs; no accepted change is below its threshold |
+| A change that damages another field is not kept | `gate.decide` condition 3; the repair turn faces the same gate | `test_gate_rejects_a_fix_that_breaks_another_field`, `test_a_field_fix_that_damages_another_field_may_repair…`, `test_without_repair_the_same_proposal_is_rejected…` | Every repair followed measured damage and edited only the target and the damaged fields |
 | The senior does not help build the bundle | `senior.py` has no edit path; operations are validated | `test_senior_operations_are_validated_by_code` | Every item traces to a validated operation or an import |
 | The extractor sees no labels or history | `build_prompts` takes a bundle and documents only | same as row 1 | Extractor prompts are scanned for case, experiment and knowledge identifiers |
-| Tools are safe to run | `sandbox.check_code`, isolated interpreter, CPU and memory limits | `test_sandbox_*` | |
+| Tools are safe to run | `sandbox.check_code`, isolated interpreter, CPU and memory limits | `test_sandbox_*`, `test_tools_may_parse_dates_with_strptime` | |
+| A change known to be bad is caught | `amls probe` plants one and runs it through the same lint and gate | `test_planted_errors_are_caught_and_never_applied` | |
 | The locked test split is counted | `final_test` | | Use counter equals test records |
 | Everything is recorded | `store.py`, `llm.py` | `test_event_log_detects_*`, `test_a_run_resumes_from_its_records` | Hash chain intact |
 
@@ -317,7 +352,7 @@ The sealed truth file records, for every cell, the true value and whether its la
 
 ## 10. The simulator
 
-`sim.py` replaces the three models with deterministic functions so that the whole machine runs in seconds for tests. In its closed world the extractor answers a cell correctly only when the bundle carries every capability tag that cell needs, the trainer proposes the tag the errors most need and sometimes proposes a harmful edit first, and the senior writes a templated lesson.
+`sim.py` replaces the three models with deterministic functions so that the whole machine runs in seconds for tests. In its closed world the extractor answers a cell correctly only when the bundle carries every capability tag that cell needs, the trainer proposes the tag the errors most need, sometimes proposes a harmful edit first, and sometimes words a correct fix so loosely that it damages another field and has to repair it. The senior writes a templated lesson.
 
 It tests the machinery: scoring, repeats, noise, lint, the gate, sealing, statuses, the knowledge base, logging and resume. It says nothing about whether real models learn. No result in [results.md](results.md) comes from it.
 
@@ -331,7 +366,9 @@ amls status --workspace runs/A
 amls log experiments --workspace runs/A
 amls kb handbook --workspace runs/A
 amls verify --workspace runs/A
+amls probe --workspace runs/A --kind harm --field quote_date --text "Use the first date you find."
 amls report --workspace runs/A --out docs/results/A
+amls compare --workspace runs/B-off-1 --workspace runs/B-on-1 --out docs/results/B-compare
 amls index --workspace runs/A
 amls trace E-0004 --workspace runs/A
 amls query "select bundle, avg(correct) from cells group by 1" --workspace runs/A
@@ -343,6 +380,8 @@ amls query "select bundle, avg(correct) from cells group by 1" --workspace runs/
 | `--kb on\|off\|random` | Knowledge base for the trainer; `random` flips a coin per step |
 | `--kb-from <workspace>` | Import transferable lessons from another run |
 | `--no-senior` | Do not run the senior |
+| `--no-repair` | No repair turn: a proposal that damages another field is simply rejected |
+| `--seed` | Decides which training cases are held back and shown at each step |
 | `--steps`, `--trainer-turns` | Trainer steps per round, and turns per step |
 | `--budget` | Spending cap in US dollars; the run stops when it is reached |
 | `--model role=name` | Override a tier's model |
