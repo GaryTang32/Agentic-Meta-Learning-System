@@ -1,0 +1,24 @@
+Vantage Air & Sea Cargo
+71 Canal Street, Dubai
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-409395
+Document issued: February 4, 2026
+Departure date: February 21, 2026
+Shipper: Amberley Works plc
+Gross weight: 9,000 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                     1        203.13        203.13
+Ocean freight 40ft HC                1        809.56        809.56
+Security surcharge                   5         56.71        283.55
+Documentation fee                    2        733.24      1,466.48
+
+                                            Subtotal      2,762.72
+                                           Tax (20%)        552.54
+                                          Amount due      GBP 3,315.26
+
+Transit time: approx. 5 weeks
+ETA destination: March 28, 2026
+
+Contact: Samuel Achterberg

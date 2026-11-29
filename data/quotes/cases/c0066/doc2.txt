@@ -1,0 +1,25 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated 26 January 2026.
+Quotation #: QT-2026-1466
+Issued: 6 February 2026
+To: Redfern & Hale Engineering
+Attn: Dmitri Volkov
+
+Item                               Qty    Unit price        Amount
+Hydraulic seal kit HS-40            20        190.71      3,814.20
+Stainless bracket type C             1        267.63        267.63
+Hex bolt M12x80 zinc               100        331.49     33,149.00
+Polymer granulate PA6 25kg           5        686.01      3,430.05
+
+                                            Subtotal     40,660.88
+                                           Tax (19%)      7,725.57
+                                         Grand total         48,386.45
+
+Payment: Net 60
+Delivery: 4-5 weeks after receipt of order
+Valid until: 20 February 2026
+
+Contact: Helena Duarte

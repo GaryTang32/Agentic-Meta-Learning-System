@@ -1,0 +1,12 @@
+From: Tomasz Wieczorek <tomasz@northstar.example>
+To: Lucia Ferrante
+Sent: Sat, 28 Mar 2026
+Subject: Booking BK-402681 confirmed
+
+Dear Lucia,
+
+Your booking is confirmed.
+Container no. DLPC1316948
+
+Kind regards,
+Tomasz Wieczorek

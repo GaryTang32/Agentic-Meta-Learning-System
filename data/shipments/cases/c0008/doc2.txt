@@ -1,0 +1,23 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-401120
+Document issued: February 8, 2026
+Sailing date: February 18, 2026
+Shipper: Redfern & Hale Engineering
+Gross weight: 12,700 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                  20        665.44     13,308.80
+Bunker surcharge                     5        160.98        804.90
+Documentation fee                  100        141.25     14,125.00
+
+                                            Subtotal     28,238.70
+                                           Tax (19%)      5,365.35
+                                         Grand total     EUR 33,604.05
+
+Terms of delivery: Cost, Insurance and Freight, Santos
+Estimated transit time: 12-14 days
+
+Contact: Samuel Achterberg

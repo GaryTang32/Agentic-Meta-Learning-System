@@ -1,0 +1,22 @@
+Silverline Global Freight
+77 Industrial Park, Genoa
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-407411
+Document issued: 2026.03.30
+Sailing date: 2026.04.15
+Shipper: Amberley Works plc
+Gross weight: 10,600 kg
+
+Item                               Qty    Unit price        Amount
+Chassis usage                        2        224.34        448.68
+Inland haulage                      10        714.02      7,140.20
+Bunker surcharge                     2        427.44        854.88
+
+                                            Subtotal      8,443.76
+                                            Tax (0%)          0.00
+                                         Grand total          8,443.76
+
+Transit time: approx. 4 weeks
+
+Contact: Aoife Brennan

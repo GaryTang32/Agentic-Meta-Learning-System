@@ -1,0 +1,25 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING   -   Amendment 1
+This amendment replaces the confirmation with departure 10-Sep-2026.
+Reference: BK-414861
+Document issued: 09-Sep-2026
+Departure date: 19-Sep-2026
+Shipper: Amberley Works plc
+Gross weight: 1,400 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                     1        300.18        300.18
+Documentation fee                    5         51.76        258.80
+Ocean freight 40ft HC              250        529.92    132,480.00
+Security surcharge                   1        540.28        540.28
+
+                                            Subtotal    133,579.26
+                                           Tax (10%)     13,357.93
+                                          Amount due       £146,937.19
+
+Delivery basis: DAP Shanghai
+Transit: 30 days port to port
+
+Contact: Kenji Morita

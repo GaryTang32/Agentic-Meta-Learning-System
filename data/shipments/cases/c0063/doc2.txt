@@ -1,0 +1,12 @@
+From: Lucia Ferrante <lucia@northstar.example>
+To: Samuel Achterberg
+Sent: Fri, 28 Aug 2026
+Subject: Booking BK-408336 confirmed
+
+Dear Samuel,
+
+Your booking is confirmed.
+Customs entry number: CE-6942472
+
+Kind regards,
+Lucia Ferrante

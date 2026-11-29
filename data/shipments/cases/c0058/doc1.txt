@@ -1,0 +1,21 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-407668
+Document issued: 2026.05.30
+Vessel departure: 2026.06.17
+Shipper: Amberley Works plc
+Gross weight: 24,000 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                    5        884.67      4,423.35
+Ocean freight 40ft HC                1        225.60        225.60
+
+                                            Subtotal      4,648.95
+                                           Tax (19%)        883.30
+                                               TOTAL      USD 5,532.25
+
+Estimated transit time: 20-23 days
+
+Contact: Samuel Achterberg

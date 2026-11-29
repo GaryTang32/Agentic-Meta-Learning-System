@@ -1,0 +1,23 @@
+Halvorsen Industrial Supply Ltd
+95 Canal Street, Bergen
+------------------------------------------------------------
+QUOTATION
+Quote No.: QT-2026-1715
+Date: 11 July 2026
+To: Northwind Procurement Ltd
+Attn: Helena Duarte
+
+Item                               Qty    Unit price        Amount
+Polymer granulate PA6 25kg          10        493.41      4,934.10
+Hydraulic seal kit HS-40            20        332.30      6,646.00
+Control valve DN50                   5        729.26      3,646.30
+
+                                            Subtotal     15,226.40
+                                           Tax (20%)      3,045.28
+                                               TOTAL     USD 18,271.68
+
+Payment terms: 30 days net
+Lead time: 10-13 days
+This quotation is valid for 60 days from the date of issue.
+
+Contact: Dmitri Volkov

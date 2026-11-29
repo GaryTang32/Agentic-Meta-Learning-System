@@ -1,0 +1,23 @@
+Coral Bay Container Lines
+77 Industrial Park, Singapore
+------------------------------------------------------------
+Freight Booking Confirmation   -   Amendment 1
+This amendment replaces the confirmation with departure 7 January 2026.
+Booking no.: BK-412799
+Document issued: 2 January 2026
+Sailing date: 19 January 2026
+Shipper: Amberley Works plc
+Gross weight: 20,700 kg
+
+Item                               Qty    Unit price        Amount
+Chassis usage                       10        101.77      1,017.70
+Bunker surcharge                     1        470.67        470.67
+
+                                            Subtotal      1,488.37
+                                            Tax (7%)        104.19
+                                         Grand total      EUR 1,592.56
+
+Transit: 12 days port to port
+ETA destination: 31 January 2026
+
+Contact: Ingrid Solberg

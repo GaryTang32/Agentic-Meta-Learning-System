@@ -1,0 +1,12 @@
+From: Tomasz Wieczorek <tomasz@pelican.example>
+To: Priya Raman
+Sent: Tue, 12 May 2026
+Subject: Booking BK-411756 confirmed
+
+Dear Priya,
+
+Your booking is confirmed.
+Container no. LREG1458481
+
+Kind regards,
+Tomasz Wieczorek

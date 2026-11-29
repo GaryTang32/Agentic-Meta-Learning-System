@@ -1,0 +1,13 @@
+From: Samuel Achterberg <samuel@zephyr.example>
+To: Marcus Oyelaran
+Sent: Sat, 4 Jul 2026
+Subject: Booking BK-409769 confirmed
+
+Dear Marcus,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-3229287
+Container no. ARAL1735729
+
+Kind regards,
+Samuel Achterberg

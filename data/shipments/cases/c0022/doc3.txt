@@ -1,0 +1,11 @@
+From: Helena Duarte <helena@pelican.example>
+To: Dmitri Volkov
+Sent: Mon, 27 Apr 2026
+Subject: Booking BK-402908 confirmed
+
+Dear Dmitri,
+
+Your booking is confirmed, amended as requested.
+
+Kind regards,
+Helena Duarte

@@ -1,0 +1,23 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-407134
+Document issued: 11-Aug-2026
+Departure date: 22-Aug-2026
+Shipper: Gantry Point Industries
+Gross weight: 5,300 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                      10        773.70      7,737.00
+Bunker surcharge                   250         60.38     15,095.00
+
+                                            Subtotal     22,832.00
+                                           Tax (19%)      4,338.08
+                                          Amount due     GBP 27,170.08
+
+Delivery basis: DAP Ningbo
+Estimated transit time: 16-18 days
+ETA destination: 09-Sep-2026
+
+Contact: Tomasz Wieczorek

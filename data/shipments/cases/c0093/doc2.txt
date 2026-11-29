@@ -1,0 +1,13 @@
+From: Aoife Brennan <aoife@northstar.example>
+To: Lucia Ferrante
+Sent: Sat, 20 Jun 2026
+Subject: Booking BK-412272 confirmed
+
+Dear Lucia,
+
+Your booking is confirmed.
+Customs entry number: CE-6169842
+Container no. JJMD3732179
+
+Kind regards,
+Aoife Brennan

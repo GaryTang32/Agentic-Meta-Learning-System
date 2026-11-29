@@ -1,0 +1,22 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated 7 April 2026.
+Quotation #: QT-2026-1666
+Issued: 14 April 2026
+To: Northwind Procurement Ltd
+Attn: Marcus Oyelaran
+
+Item                               Qty    Unit price        Amount
+Bearing housing 62mm               250        607.04    151,760.00
+Control valve DN50                 250        515.23    128,807.50
+
+                                            Subtotal    280,567.50
+                                            Tax (0%)          0.00
+                                         Grand total    EUR 280,567.50
+
+Delivery: 5-7 weeks after receipt of order
+Valid until: 13 June 2026
+
+Contact: Aoife Brennan

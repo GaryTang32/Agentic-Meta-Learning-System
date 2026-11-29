@@ -1,0 +1,24 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated April 18, 2026.
+Quotation #: QT-2026-1411
+Issued: April 28, 2026
+To: Gantry Point Industries
+Attn: Ingrid Solberg
+
+Item                               Qty    Unit price        Amount
+Hex bolt M12x80 zinc                 5        796.49      3,982.45
+Stainless bracket type C            10        102.79      1,027.90
+Control valve DN50                   2        570.55      1,141.10
+
+                                            Subtotal      6,151.45
+                                           Tax (19%)      1,168.78
+                                         Grand total      EUR 7,320.23
+
+Payment: C.O.D.
+Delivery within 8 weeks of order
+Valid until: May 12, 2026
+
+Contact: Dmitri Volkov

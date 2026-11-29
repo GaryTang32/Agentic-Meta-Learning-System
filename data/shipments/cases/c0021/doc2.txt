@@ -1,0 +1,11 @@
+From: Helena Duarte <helena@pelican.example>
+To: Priya Raman
+Sent: Fri, 30 Jan 2026
+Subject: Booking BK-402756 confirmed
+
+Dear Priya,
+
+Your booking is confirmed, amended as requested.
+
+Kind regards,
+Helena Duarte

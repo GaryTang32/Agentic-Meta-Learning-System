@@ -1,0 +1,25 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING   -   Amendment 1
+This amendment replaces the confirmation with departure 01-Sep-2026.
+Reference: BK-404064
+Document issued: 19-Aug-2026
+Departure date: 06-Sep-2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 21,600 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                     1        135.02        135.02
+Security surcharge                   2        690.69      1,381.38
+Customs clearance                    1        642.66        642.66
+Ocean freight 40ft HC               20         17.52        350.40
+
+                                            Subtotal      2,509.46
+                                           Tax (20%)        501.89
+                                          Amount due      GBP 3,011.35
+
+Estimated transit time: 16-21 days
+ETA destination: 27-Sep-2026
+
+Contact: Dmitri Volkov

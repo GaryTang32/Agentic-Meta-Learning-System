@@ -1,0 +1,21 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1394
+Issued: September 6, 2026
+To: Castellan Manufacturing Group
+Attn: Dmitri Volkov
+
+Item                               Qty    Unit price        Amount
+Hex bolt M12x80 zinc                 1        568.56        568.56
+Hydraulic seal kit HS-40            10        460.72      4,607.20
+
+                                            Subtotal      5,175.76
+                                           Tax (19%)        983.39
+                                         Grand total          6,159.15
+
+Lead time: 7-10 days
+Valid until: October 6, 2026
+
+Contact: Tomasz Wieczorek

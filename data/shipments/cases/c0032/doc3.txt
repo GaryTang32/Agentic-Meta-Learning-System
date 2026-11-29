@@ -1,0 +1,13 @@
+From: Marcus Oyelaran <marcus@blue.example>
+To: Samuel Achterberg
+Sent: Sun, 30 Aug 2026
+Subject: Booking BK-404221 confirmed
+
+Dear Samuel,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-4835023
+Container no. RLEU5387052
+
+Kind regards,
+Marcus Oyelaran

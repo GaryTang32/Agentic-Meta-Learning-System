@@ -1,0 +1,23 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-411756
+Document issued: April 29, 2026
+Sailing date: May 9, 2026
+Shipper: Castellan Manufacturing Group
+Gross weight: 21,000 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                     2        675.19      1,350.38
+Security surcharge                 250        706.75    176,687.50
+
+                                            Subtotal    178,037.88
+                                           Tax (10%)     17,803.79
+                                         Grand total    EUR 195,841.67
+
+Terms of delivery: Cost, Insurance and Freight, Felixstowe
+Estimated transit time: 26-30 days
+ETA destination: June 8, 2026
+
+Contact: Tomasz Wieczorek

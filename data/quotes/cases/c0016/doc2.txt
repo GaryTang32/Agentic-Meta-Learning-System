@@ -1,0 +1,23 @@
+Lumen Electrical Wholesale
+80 Mill Lane, Rotterdam
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated 2026.09.08.
+Quotation #: QT-2026-1117
+Issued: 2026.09.18
+To: Castellan Manufacturing Group
+Attn: Samuel Achterberg
+
+Item                               Qty    Unit price        Amount
+Control valve DN50                  50        318.93     15,946.50
+Cable gland PG21                   250        448.10    112,025.00
+
+                                            Subtotal    127,971.50
+                                            Tax (7%)      8,958.00
+                                         Grand total       €136,929.50
+
+Payment: C.O.D.
+Lead time: 25 working days
+Valid until: 2026.11.17
+
+Contact: Marcus Oyelaran

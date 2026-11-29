@@ -1,0 +1,22 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 14 January 2026.
+Booking ref: BK-404794
+Document issued: 1 January 2026
+Vessel departure: 18 January 2026
+Shipper: Amberley Works plc
+Gross weight: 18,600 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                    2        817.26      1,634.52
+Chassis usage                      250        497.66    124,415.00
+
+                                            Subtotal    126,049.52
+                                           Tax (10%)     12,604.95
+                                               TOTAL        138,654.47
+
+Estimated transit time: 29-32 days
+
+Contact: Priya Raman

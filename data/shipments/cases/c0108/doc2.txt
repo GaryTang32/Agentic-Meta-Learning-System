@@ -1,0 +1,13 @@
+From: Aoife Brennan <aoife@vantage.example>
+To: Aoife Brennan
+Sent: Sun, 12 Jul 2026
+Subject: Booking BK-414230 confirmed
+
+Dear Aoife,
+
+Your booking is confirmed.
+Customs entry number: CE-7790261
+Container no. CTFU3582556
+
+Kind regards,
+Aoife Brennan

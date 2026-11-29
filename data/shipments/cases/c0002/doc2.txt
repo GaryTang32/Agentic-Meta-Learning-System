@@ -1,0 +1,12 @@
+From: Priya Raman <priya@vantage.example>
+To: Priya Raman
+Sent: Sat, 28 Feb 2026
+Subject: Booking BK-400329 confirmed
+
+Dear Priya,
+
+Your booking is confirmed.
+Customs entry number: CE-1487933
+
+Kind regards,
+Priya Raman

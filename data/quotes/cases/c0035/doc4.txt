@@ -1,0 +1,24 @@
+Lumen Electrical Wholesale
+80 Mill Lane, Rotterdam
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1247
+Issued: 2026.06.04
+To: Gantry Point Industries
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Gasket set G-7                      50        139.25      6,962.50
+Stainless bracket type C             1        514.17        514.17
+Hydraulic seal kit HS-40            10        348.93      3,489.30
+Control valve DN50                  20        285.68      5,713.60
+
+                                            Subtotal     16,679.57
+                                            Tax (7%)      1,167.57
+                                         Grand total     EUR 17,847.14
+
+Payment: C.O.D.
+Lead time: 10-13 days
+Valid until: 2026.09.02
+
+Contact: Marcus Oyelaran

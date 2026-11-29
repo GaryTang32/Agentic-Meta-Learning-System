@@ -1,0 +1,12 @@
+From: Kenji Morita <kenji@vantage.example>
+To: Marcus Oyelaran
+Sent: Wed, 3 Jun 2026
+Subject: Booking BK-401845 confirmed
+
+Dear Marcus,
+
+Your booking is confirmed.
+Customs entry number: CE-7334872
+
+Kind regards,
+Kenji Morita

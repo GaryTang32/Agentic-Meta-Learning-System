@@ -1,0 +1,25 @@
+Zephyr Cargo Partners
+65 Industrial Park, Valencia
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-403409
+Document issued: February 5, 2026
+Vessel departure: February 18, 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 7,000 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                      10        595.11      5,951.10
+Customs clearance                   10         28.63        286.30
+Security surcharge                  20        546.87     10,937.40
+Documentation fee                  250        865.79    216,447.50
+
+                                            Subtotal    233,622.30
+                                           Tax (20%)     46,724.46
+                                               TOTAL    USD 280,346.76
+
+Incoterm: FOB Santos
+Estimated transit time: 13-16 days
+ETA destination: March 6, 2026
+
+Contact: Ingrid Solberg

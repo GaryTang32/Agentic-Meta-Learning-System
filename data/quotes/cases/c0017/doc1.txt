@@ -1,0 +1,23 @@
+Lumen Electrical Wholesale
+80 Mill Lane, Rotterdam
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1122
+Issued: 2026.06.03
+To: Castellan Manufacturing Group
+Attn: Marcus Oyelaran
+
+Item                               Qty    Unit price        Amount
+Gasket set G-7                      50        818.73     40,936.50
+Control valve DN50                  50        456.87     22,843.50
+Hydraulic seal kit HS-40             5        361.81      1,809.05
+Hex bolt M12x80 zinc               250        782.18    195,545.00
+
+                                            Subtotal    261,134.05
+                                            Tax (0%)          0.00
+                                         Grand total        261,134.05
+
+Delivery within 7 weeks of order
+This quotation is valid for 60 days from the date of issue.
+
+Contact: Ingrid Solberg

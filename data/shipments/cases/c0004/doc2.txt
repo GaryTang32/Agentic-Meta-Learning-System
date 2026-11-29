@@ -1,0 +1,13 @@
+From: Dmitri Volkov <dmitri@northstar.example>
+To: Samuel Achterberg
+Sent: Wed, 27 May 2026
+Subject: Booking BK-400602 confirmed
+
+Dear Samuel,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-3876027
+Container no. PMJP7765567
+
+Kind regards,
+Dmitri Volkov

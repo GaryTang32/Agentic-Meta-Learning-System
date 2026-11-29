@@ -1,0 +1,23 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-406452
+Document issued: 4 March 2026
+Vessel departure: 23 March 2026
+Shipper: Castellan Manufacturing Group
+Gross weight: 23,100 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                   20        743.19     14,863.80
+Bunker surcharge                   250        880.30    220,075.00
+
+                                            Subtotal    234,938.80
+                                           Tax (10%)     23,493.88
+                                               TOTAL        258,432.68
+
+Incoterm: DAP Felixstowe
+Transit: 30 days port to port
+ETA destination: 22 April 2026
+
+Contact: Kenji Morita

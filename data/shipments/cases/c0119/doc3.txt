@@ -1,0 +1,24 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING   -   Amendment 1
+This amendment replaces the confirmation with departure 01-Jul-2026.
+Reference: BK-415670
+Document issued: 21-Jun-2026
+Departure date: 05-Jul-2026
+Shipper: Polar Ridge Distribution
+Gross weight: 5,300 kg
+
+Item                               Qty    Unit price        Amount
+Ocean freight 40ft HC               20        312.27      6,245.40
+Inland haulage                       5        474.63      2,373.15
+
+                                            Subtotal      8,618.55
+                                            Tax (7%)        603.30
+                                          Amount due         £9,221.85
+
+Delivery basis: DAP Busan
+Estimated transit time: 18-21 days
+ETA destination: 26-Jul-2026
+
+Contact: Marcus Oyelaran

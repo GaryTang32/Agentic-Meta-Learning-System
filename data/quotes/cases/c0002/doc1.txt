@@ -1,0 +1,23 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated 19 January 2026.
+Quotation #: QT-2026-1020
+Issued: 30 January 2026
+To: Amberley Works plc
+Attn: Ingrid Solberg
+
+Item                               Qty    Unit price        Amount
+Hex bolt M12x80 zinc                10        217.89      2,178.90
+Control valve DN50                 250        752.24    188,060.00
+
+                                            Subtotal    190,238.90
+                                           Tax (10%)     19,023.89
+                                         Grand total    EUR 209,262.79
+
+Payment: Net 30
+Delivery: 6-8 weeks after receipt of order
+This quotation is valid for 45 days from the date of issue.
+
+Contact: Ingrid Solberg

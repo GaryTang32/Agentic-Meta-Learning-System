@@ -1,0 +1,22 @@
+Lumen Electrical Wholesale
+80 Mill Lane, Rotterdam
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1748
+Issued: 2026.08.26
+To: Northwind Procurement Ltd
+Attn: Lucia Ferrante
+
+Item                               Qty    Unit price        Amount
+Gasket set G-7                       5        266.32      1,331.60
+Bearing housing 62mm                 1        693.51        693.51
+
+                                            Subtotal      2,025.11
+                                           Tax (10%)        202.51
+                                         Grand total         €2,227.62
+
+Payment: C.O.D.
+Delivery: 4-5 weeks after receipt of order
+Valid until: 2026.10.25
+
+Contact: Lucia Ferrante

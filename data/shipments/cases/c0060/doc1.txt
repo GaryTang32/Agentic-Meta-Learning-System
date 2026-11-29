@@ -1,0 +1,22 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-407895
+Document issued: April 14, 2026
+Sailing date: May 4, 2026
+Shipper: Gantry Point Industries
+Gross weight: 2,400 kg
+
+Item                               Qty    Unit price        Amount
+Terminal handling charge             2        582.33      1,164.66
+Customs clearance                  250        469.75    117,437.50
+Documentation fee                   10        583.56      5,835.60
+
+                                            Subtotal    124,437.76
+                                           Tax (10%)     12,443.78
+                                         Grand total       €136,881.54
+
+Estimated transit time: 26-28 days
+
+Contact: Priya Raman

@@ -1,0 +1,21 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1078
+Issued: 18 July 2026
+To: Northwind Procurement Ltd
+Attn: Marcus Oyelaran
+
+Item                               Qty    Unit price        Amount
+Hex bolt M12x80 zinc                 5        329.96      1,649.80
+Cable gland PG21                     1         86.00         86.00
+
+                                            Subtotal      1,735.80
+                                            Tax (0%)          0.00
+                                         Grand total         €1,735.80
+
+Lead time: 20 working days
+Valid until: 16 October 2026
+
+Contact: Helena Duarte

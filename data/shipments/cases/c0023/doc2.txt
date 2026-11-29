@@ -1,0 +1,12 @@
+From: Samuel Achterberg <samuel@pelican.example>
+To: Lucia Ferrante
+Sent: Thu, 9 Jul 2026
+Subject: Booking BK-403103 confirmed
+
+Dear Lucia,
+
+Your booking is confirmed, amended as requested.
+Container no. SSER9404354
+
+Kind regards,
+Samuel Achterberg

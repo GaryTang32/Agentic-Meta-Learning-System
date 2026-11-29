@@ -1,0 +1,13 @@
+From: Tomasz Wieczorek <tomasz@blue.example>
+To: Lucia Ferrante
+Sent: Sat, 12 Sep 2026
+Subject: Booking BK-402055 confirmed
+
+Dear Lucia,
+
+Your booking is confirmed.
+Customs entry number: CE-4754089
+Container no. HMPU5149494
+
+Kind regards,
+Tomasz Wieczorek

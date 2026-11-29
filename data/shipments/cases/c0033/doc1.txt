@@ -1,0 +1,13 @@
+From: Priya Raman <priya@vantage.example>
+To: Marcus Oyelaran
+Sent: Fri, 9 Jan 2026
+Subject: Booking BK-404353 confirmed
+
+Dear Marcus,
+
+Your booking is confirmed.
+Customs entry number: CE-4173978
+Container no. MPKR1766002
+
+Kind regards,
+Priya Raman

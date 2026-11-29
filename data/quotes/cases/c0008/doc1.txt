@@ -1,0 +1,23 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1059
+Issued: 10 April 2026
+To: Northwind Procurement Ltd
+Attn: Helena Duarte
+
+Item                               Qty    Unit price        Amount
+Stainless bracket type C             5        350.94      1,754.70
+Polymer granulate PA6 25kg         250        505.13    126,282.50
+Bearing housing 62mm                10         90.50        905.00
+
+                                            Subtotal    128,942.20
+                                           Tax (19%)     24,499.02
+                                         Grand total        153,441.22
+
+Payment: C.O.D.
+Lead time: 12 working days
+This quotation is valid for 45 days from the date of issue.
+
+Contact: Marcus Oyelaran

@@ -1,0 +1,25 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-415479
+Document issued: January 3, 2026
+Sailing date: January 20, 2026
+Shipper: Redfern & Hale Engineering
+Gross weight: 8,700 kg
+
+Item                               Qty    Unit price        Amount
+Terminal handling charge           250        299.81     74,952.50
+Security surcharge                   2        386.37        772.74
+Customs clearance                    2        855.73      1,711.46
+Documentation fee                  250        832.04    208,010.00
+
+                                            Subtotal    285,446.70
+                                            Tax (0%)          0.00
+                                         Grand total    EUR 285,446.70
+
+Terms of delivery: Free On Board, Rotterdam
+Transit: 19 days port to port
+ETA destination: February 8, 2026
+
+Contact: Dmitri Volkov

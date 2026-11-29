@@ -1,0 +1,12 @@
+From: Tomasz Wieczorek <tomasz@blue.example>
+To: Ingrid Solberg
+Sent: Fri, 4 Sep 2026
+Subject: Booking BK-407134 confirmed
+
+Dear Ingrid,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-2685733
+
+Kind regards,
+Tomasz Wieczorek

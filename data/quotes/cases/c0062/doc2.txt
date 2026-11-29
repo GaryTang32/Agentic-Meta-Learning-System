@@ -1,0 +1,25 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated 1 May 2026.
+Quotation #: QT-2026-1436
+Issued: 6 May 2026
+To: Castellan Manufacturing Group
+Attn: Lucia Ferrante
+
+Item                               Qty    Unit price        Amount
+Control valve DN50                 100        703.06     70,306.00
+Stainless bracket type C             5        413.04      2,065.20
+Polymer granulate PA6 25kg          20        262.28      5,245.60
+Bearing housing 62mm                 2        549.65      1,099.30
+
+                                            Subtotal     78,716.10
+                                            Tax (7%)      5,510.13
+                                         Grand total        €84,226.23
+
+Payment: Net 30
+Delivery: 2-4 weeks after receipt of order
+Valid until: 5 June 2026
+
+Contact: Ingrid Solberg

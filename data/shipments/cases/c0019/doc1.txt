@@ -1,0 +1,25 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-402545
+Document issued: 15 April 2026
+Vessel departure: 27 April 2026
+Shipper: Amberley Works plc
+Gross weight: 10,700 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                       2        250.66        501.32
+Security surcharge                  50         27.89      1,394.50
+Customs clearance                    2         78.10        156.20
+Documentation fee                    5        287.05      1,435.25
+
+                                            Subtotal      3,487.27
+                                            Tax (0%)          0.00
+                                               TOTAL          3,487.27
+
+Incoterm: EXW Los Angeles
+Transit time: approx. 6 weeks
+ETA destination: 8 June 2026
+
+Contact: Tomasz Wieczorek

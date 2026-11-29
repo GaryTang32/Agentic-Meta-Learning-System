@@ -1,0 +1,13 @@
+From: Ingrid Solberg <ingrid@atlas.example>
+To: Samuel Achterberg
+Sent: Fri, 4 Sep 2026
+Subject: Booking BK-400151 confirmed
+
+Dear Samuel,
+
+Your booking is confirmed.
+Customs entry number: CE-8788230
+Container no. GTMB1914390
+
+Kind regards,
+Ingrid Solberg

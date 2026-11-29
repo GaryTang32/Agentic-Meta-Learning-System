@@ -1,0 +1,22 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-404014
+Document issued: 1 May 2026
+Vessel departure: 15 May 2026
+Shipper: Gantry Point Industries
+Gross weight: 4,700 kg
+
+Item                               Qty    Unit price        Amount
+Ocean freight 40ft HC               50        675.91     33,795.50
+Chassis usage                        5        493.39      2,466.95
+Inland haulage                     100        656.59     65,659.00
+
+                                            Subtotal    101,921.45
+                                            Tax (7%)      7,134.50
+                                               TOTAL        109,055.95
+
+Transit time: approx. 4 weeks
+
+Contact: Helena Duarte

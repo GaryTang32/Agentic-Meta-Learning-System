@@ -1,0 +1,25 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-413165
+Document issued: 18 June 2026
+Vessel departure: 25 June 2026
+Shipper: Gantry Point Industries
+Gross weight: 7,700 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                   10        573.20      5,732.00
+Bunker surcharge                     5        810.78      4,053.90
+Chassis usage                        1        402.85        402.85
+Inland haulage                     100        396.76     39,676.00
+
+                                            Subtotal     49,864.75
+                                            Tax (0%)          0.00
+                                               TOTAL         49,864.75
+
+Incoterm: DAP Santos
+Transit time: approx. 4 weeks
+ETA destination: 23 July 2026
+
+Contact: Samuel Achterberg

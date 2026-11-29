@@ -1,0 +1,23 @@
+Harbourgate Transport
+65 Industrial Park, Liverpool
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-402151
+Document issued: 17-May-2026
+Vessel departure: 06-Jun-2026
+Shipper: Redfern & Hale Engineering
+Gross weight: 22,400 kg
+
+Item                               Qty    Unit price        Amount
+Ocean freight 40ft HC                2         35.81         71.62
+Security surcharge                  20        621.33     12,426.60
+Documentation fee                   50         32.89      1,644.50
+
+                                            Subtotal     14,142.72
+                                           Tax (20%)      2,828.54
+                                               TOTAL     USD 16,971.26
+
+Incoterm: DAP Los Angeles
+Estimated transit time: 23-28 days
+
+Contact: Samuel Achterberg

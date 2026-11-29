@@ -1,0 +1,25 @@
+Vantage Air & Sea Cargo
+71 Canal Street, Dubai
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-401634
+Document issued: March 30, 2026
+Departure date: April 15, 2026
+Shipper: Polar Ridge Distribution
+Gross weight: 18,700 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                  250         28.43      7,107.50
+Ocean freight 40ft HC              100        487.41     48,741.00
+Terminal handling charge            50        485.01     24,250.50
+Documentation fee                   20        106.47      2,129.40
+
+                                            Subtotal     82,228.40
+                                           Tax (20%)     16,445.68
+                                          Amount due     GBP 98,674.08
+
+Delivery basis: FOB Shanghai
+Estimated transit time: 23-26 days
+ETA destination: May 11, 2026
+
+Contact: Helena Duarte

@@ -1,0 +1,25 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-413979
+Document issued: 2026.01.20
+Vessel departure: 2026.01.30
+Shipper: Northwind Procurement Ltd
+Gross weight: 7,400 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                     1        401.21        401.21
+Inland haulage                     250        490.30    122,575.00
+Terminal handling charge           250        434.03    108,507.50
+Security surcharge                  10        426.39      4,263.90
+
+                                            Subtotal    235,747.61
+                                           Tax (10%)     23,574.76
+                                               TOTAL        259,322.37
+
+Incoterm: EXW Santos
+Estimated transit time: 20-25 days
+ETA destination: 2026.02.24
+
+Contact: Marcus Oyelaran

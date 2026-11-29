@@ -1,0 +1,22 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1680
+Issued: June 2, 2026
+To: Northwind Procurement Ltd
+Attn: Samuel Achterberg
+
+Item                               Qty    Unit price        Amount
+Stainless bracket type C             1         95.96         95.96
+Hydraulic seal kit HS-40           100        700.64     70,064.00
+Hex bolt M12x80 zinc                 1        767.50        767.50
+
+                                            Subtotal     70,927.46
+                                           Tax (20%)     14,185.49
+                                         Grand total        €85,112.95
+
+Delivery within 7 weeks of order
+This quotation is valid for 14 days from the date of issue.
+
+Contact: Tomasz Wieczorek

@@ -1,0 +1,11 @@
+From: Ingrid Solberg <ingrid@northstar.example>
+To: Marcus Oyelaran
+Sent: Sat, 14 Feb 2026
+Subject: Booking BK-413573 confirmed
+
+Dear Marcus,
+
+Your booking is confirmed.
+
+Kind regards,
+Ingrid Solberg

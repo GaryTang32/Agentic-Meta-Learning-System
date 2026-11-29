@@ -1,0 +1,12 @@
+From: Priya Raman <priya@northstar.example>
+To: Kenji Morita
+Sent: Mon, 9 Mar 2026
+Subject: Booking BK-414609 confirmed
+
+Dear Kenji,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-1000210
+
+Kind regards,
+Priya Raman

@@ -1,0 +1,24 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-413762
+Document issued: July 21, 2026
+Sailing date: August 2, 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 12,900 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                   50        744.07     37,203.50
+Chassis usage                      250        392.20     98,050.00
+Customs clearance                  100        626.38     62,638.00
+Inland haulage                     100        331.19     33,119.00
+
+                                            Subtotal    231,010.50
+                                            Tax (7%)     16,170.74
+                                         Grand total        247,181.24
+
+Estimated transit time: 16-19 days
+ETA destination: August 21, 2026
+
+Contact: Tomasz Wieczorek

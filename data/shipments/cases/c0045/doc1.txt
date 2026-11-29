@@ -1,0 +1,25 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation   -   Amendment 1
+This amendment replaces the confirmation with departure January 9, 2026.
+Booking no.: BK-405943
+Document issued: January 7, 2026
+Sailing date: January 17, 2026
+Shipper: Redfern & Hale Engineering
+Gross weight: 20,100 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                     250        478.27    119,567.50
+Bunker surcharge                     1        432.46        432.46
+Ocean freight 40ft HC                1        450.20        450.20
+Chassis usage                        2         76.94        153.88
+
+                                            Subtotal    120,604.04
+                                            Tax (7%)      8,442.28
+                                         Grand total    EUR 129,046.32
+
+Terms of delivery: Cost, Insurance and Freight, Ningbo
+Estimated transit time: 15-21 days
+
+Contact: Ingrid Solberg

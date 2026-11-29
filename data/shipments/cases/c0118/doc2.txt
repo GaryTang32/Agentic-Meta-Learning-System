@@ -1,0 +1,13 @@
+From: Dmitri Volkov <dmitri@pelican.example>
+To: Kenji Morita
+Sent: Fri, 23 Jan 2026
+Subject: Booking BK-415479 confirmed
+
+Dear Kenji,
+
+Your booking is confirmed.
+Customs entry number: CE-1297291
+Container no. DEFC1901705
+
+Kind regards,
+Dmitri Volkov

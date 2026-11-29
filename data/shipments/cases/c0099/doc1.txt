@@ -1,0 +1,24 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-413058
+Document issued: 13-May-2026
+Departure date: 01-Jun-2026
+Shipper: Gantry Point Industries
+Gross weight: 14,800 kg
+
+Item                               Qty    Unit price        Amount
+Chassis usage                        5        768.52      3,842.60
+Inland haulage                     250        598.65    149,662.50
+Bunker surcharge                     2        465.63        931.26
+Ocean freight 40ft HC                1        664.76        664.76
+
+                                            Subtotal    155,101.12
+                                           Tax (10%)     15,510.11
+                                          Amount due    GBP 170,611.23
+
+Delivery basis: CIF Rotterdam
+Transit time: approx. 2 weeks
+
+Contact: Dmitri Volkov

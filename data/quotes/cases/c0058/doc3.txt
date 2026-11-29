@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1411
+Issued: April 18, 2026
+To: Gantry Point Industries
+Attn: Ingrid Solberg
+
+Item                               Qty    Unit price        Amount
+Hydraulic seal kit HS-40            20        277.92      5,558.40
+Polymer granulate PA6 25kg           1        199.18        199.18
+Bearing housing 62mm                50        109.49      5,474.50
+
+                                            Subtotal     11,232.08
+                                            Tax (0%)          0.00
+                                         Grand total     EUR 11,232.08
+
+Payment: C.O.D.
+Delivery within 8 weeks of order
+Valid until: May 2, 2026
+
+Contact: Dmitri Volkov

@@ -1,0 +1,12 @@
+From: Priya Raman <priya@coral.example>
+To: Tomasz Wieczorek
+Sent: Wed, 9 Sep 2026
+Subject: Booking BK-403811 confirmed
+
+Dear Tomasz,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-2971208
+
+Kind regards,
+Priya Raman

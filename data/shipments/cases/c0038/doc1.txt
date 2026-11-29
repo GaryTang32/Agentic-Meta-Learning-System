@@ -1,0 +1,24 @@
+Coral Bay Container Lines
+77 Industrial Park, Singapore
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-405070
+Document issued: 1 June 2026
+Sailing date: 16 June 2026
+Shipper: Polar Ridge Distribution
+Gross weight: 24,300 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                    1        522.93        522.93
+Terminal handling charge             5        708.17      3,540.85
+Ocean freight 40ft HC               10        815.54      8,155.40
+
+                                            Subtotal     12,219.18
+                                           Tax (19%)      2,321.64
+                                         Grand total        €14,540.82
+
+Terms of delivery: Ex Works, Felixstowe
+Transit time: approx. 2 weeks
+ETA destination: 30 June 2026
+
+Contact: Kenji Morita

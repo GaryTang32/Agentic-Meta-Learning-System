@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation   -   Revision 3
+This revision supersedes our quotation dated February 12, 2026.
+Quotation #: QT-2026-1141
+Issued: February 22, 2026
+To: Polar Ridge Distribution
+Attn: Tomasz Wieczorek
+
+Item                               Qty    Unit price        Amount
+Bearing housing 62mm                20        592.43     11,848.60
+Hex bolt M12x80 zinc               250        596.84    149,210.00
+
+                                            Subtotal    161,058.60
+                                            Tax (0%)          0.00
+                                         Grand total       €161,058.60
+
+Payment: Net 45
+Delivery within 5 weeks of order
+Valid until: March 24, 2026
+
+Contact: Samuel Achterberg

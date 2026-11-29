@@ -1,0 +1,12 @@
+From: Ingrid Solberg <ingrid@zephyr.example>
+To: Samuel Achterberg
+Sent: Sat, 21 Feb 2026
+Subject: Booking BK-403409 confirmed
+
+Dear Samuel,
+
+Your booking is confirmed.
+Customs entry number: CE-6424356
+
+Kind regards,
+Ingrid Solberg

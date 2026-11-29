@@ -1,0 +1,11 @@
+From: Ingrid Solberg <ingrid@silverline.example>
+To: Kenji Morita
+Sent: Sun, 3 May 2026
+Subject: Booking BK-404464 confirmed
+
+Dear Kenji,
+
+Your booking is confirmed.
+
+Kind regards,
+Ingrid Solberg

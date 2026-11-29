@@ -1,0 +1,23 @@
+Lumen Electrical Wholesale
+80 Mill Lane, Rotterdam
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1117
+Issued: 2026.09.08
+To: Castellan Manufacturing Group
+Attn: Samuel Achterberg
+
+Item                               Qty    Unit price        Amount
+Hex bolt M12x80 zinc                10        287.57      2,875.70
+Hydraulic seal kit HS-40             5        340.91      1,704.55
+Bearing housing 62mm               250        579.29    144,822.50
+
+                                            Subtotal    149,402.75
+                                            Tax (7%)     10,458.19
+                                         Grand total       €159,860.94
+
+Payment: C.O.D.
+Lead time: 25 working days
+Valid until: 2026.11.07
+
+Contact: Marcus Oyelaran

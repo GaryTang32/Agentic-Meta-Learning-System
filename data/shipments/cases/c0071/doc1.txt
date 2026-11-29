@@ -1,0 +1,13 @@
+From: Samuel Achterberg <samuel@vantage.example>
+To: Priya Raman
+Sent: Sat, 21 Feb 2026
+Subject: Booking BK-409395 confirmed
+
+Dear Priya,
+
+Your booking is confirmed.
+Customs entry number: CE-6534142
+Container no. TAHU6260446
+
+Kind regards,
+Samuel Achterberg

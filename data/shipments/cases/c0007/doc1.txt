@@ -1,0 +1,13 @@
+From: Helena Duarte <helena@atlas.example>
+To: Priya Raman
+Sent: Wed, 28 Jan 2026
+Subject: Booking BK-400991 confirmed
+
+Dear Priya,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-6971035
+Container no. DCBS3648853
+
+Kind regards,
+Helena Duarte

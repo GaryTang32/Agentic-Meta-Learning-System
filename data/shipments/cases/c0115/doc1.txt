@@ -1,0 +1,13 @@
+From: Marcus Oyelaran <marcus@blue.example>
+To: Tomasz Wieczorek
+Sent: Sat, 25 Jul 2026
+Subject: Booking BK-415114 confirmed
+
+Dear Tomasz,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-3702549
+Container no. UKFU5656725
+
+Kind regards,
+Marcus Oyelaran

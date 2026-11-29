@@ -1,0 +1,22 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-402681
+Document issued: 14 March 2026
+Vessel departure: 27 March 2026
+Shipper: Polar Ridge Distribution
+Gross weight: 7,000 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                      20         85.36      1,707.20
+Documentation fee                    2        611.77      1,223.54
+
+                                            Subtotal      2,930.74
+                                            Tax (0%)          0.00
+                                               TOTAL      USD 2,930.74
+
+Estimated transit time: 29-31 days
+ETA destination: 27 April 2026
+
+Contact: Tomasz Wieczorek

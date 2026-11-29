@@ -1,0 +1,24 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1466
+Issued: 26 January 2026
+To: Redfern & Hale Engineering
+Attn: Dmitri Volkov
+
+Item                               Qty    Unit price        Amount
+Hydraulic seal kit HS-40           250        567.34    141,835.00
+Bearing housing 62mm               100        695.82     69,582.00
+Cable gland PG21                     5        353.55      1,767.75
+Gasket set G-7                       1        487.51        487.51
+
+                                            Subtotal    213,672.26
+                                            Tax (7%)     14,957.06
+                                         Grand total        228,629.32
+
+Payment: Net 60
+Delivery: 4-5 weeks after receipt of order
+Valid until: 9 February 2026
+
+Contact: Helena Duarte

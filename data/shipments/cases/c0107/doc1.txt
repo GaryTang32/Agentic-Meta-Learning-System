@@ -1,0 +1,25 @@
+Harbourgate Transport
+65 Industrial Park, Liverpool
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-414028
+Document issued: 21-Jan-2026
+Vessel departure: 29-Jan-2026
+Shipper: Castellan Manufacturing Group
+Gross weight: 22,200 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                      20        696.99     13,939.80
+Bunker surcharge                    20        740.52     14,810.40
+Security surcharge                   1        363.67        363.67
+Chassis usage                      100        323.33     32,333.00
+
+                                            Subtotal     61,446.87
+                                           Tax (10%)      6,144.69
+                                               TOTAL        $67,591.56
+
+Incoterm: CIF Felixstowe
+Estimated transit time: 20-22 days
+ETA destination: 20-Feb-2026
+
+Contact: Ingrid Solberg

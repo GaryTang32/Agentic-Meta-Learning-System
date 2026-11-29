@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1341
+Issued: February 28, 2026
+To: Polar Ridge Distribution
+Attn: Marcus Oyelaran
+
+Item                               Qty    Unit price        Amount
+Hydraulic seal kit HS-40             2        528.61      1,057.22
+Bearing housing 62mm                50        869.69     43,484.50
+Control valve DN50                   1        309.09        309.09
+Polymer granulate PA6 25kg           5         62.24        311.20
+
+                                            Subtotal     45,162.01
+                                           Tax (20%)      9,032.40
+                                         Grand total        €54,194.41
+
+Delivery: 3-6 weeks after receipt of order
+Valid until: March 14, 2026
+
+Contact: Tomasz Wieczorek

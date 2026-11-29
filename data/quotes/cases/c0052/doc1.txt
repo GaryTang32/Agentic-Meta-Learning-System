@@ -1,0 +1,24 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1367
+Issued: 15 May 2026
+To: Gantry Point Industries
+Attn: Kenji Morita
+
+Item                               Qty    Unit price        Amount
+Cable gland PG21                    50        794.28     39,714.00
+Bearing housing 62mm                 5        108.07        540.35
+Control valve DN50                  20        229.50      4,590.00
+Gasket set G-7                     250        573.49    143,372.50
+
+                                            Subtotal    188,216.85
+                                           Tax (19%)     35,761.20
+                                         Grand total    EUR 223,978.05
+
+Payment: Net 45
+Lead time: 7-12 days
+Valid until: 29 June 2026
+
+Contact: Ingrid Solberg

@@ -1,0 +1,24 @@
+Vantage Air & Sea Cargo
+71 Canal Street, Dubai
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-410782
+Document issued: February 1, 2026
+Departure date: February 8, 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 17,700 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                    5        805.14      4,025.70
+Terminal handling charge             1        579.98        579.98
+Security surcharge                   5        297.01      1,485.05
+Inland haulage                     100        612.98     61,298.00
+
+                                            Subtotal     67,388.73
+                                           Tax (20%)     13,477.75
+                                          Amount due        £80,866.48
+
+Delivery basis: CIF Los Angeles
+Estimated transit time: 26-29 days
+
+Contact: Lucia Ferrante

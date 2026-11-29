@@ -1,0 +1,24 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-402756
+Document issued: January 16, 2026
+Sailing date: January 25, 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 13,700 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                   20        150.37      3,007.40
+Documentation fee                  100        131.91     13,191.00
+Inland haulage                     250        721.64    180,410.00
+Security surcharge                 100        307.36     30,736.00
+
+                                            Subtotal    227,344.40
+                                           Tax (20%)     45,468.88
+                                         Grand total        272,813.28
+
+Terms of delivery: Cost, Insurance and Freight, Durban
+Transit time: approx. 2 weeks
+
+Contact: Helena Duarte

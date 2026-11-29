@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation   -   Revision 3
+This revision supersedes our quotation dated August 29, 2026.
+Quotation #: QT-2026-1632
+Issued: September 4, 2026
+To: Gantry Point Industries
+Attn: Tomasz Wieczorek
+
+Item                               Qty    Unit price        Amount
+Gasket set G-7                       5        297.28      1,486.40
+Cable gland PG21                    50        288.82     14,441.00
+
+                                            Subtotal     15,927.40
+                                            Tax (7%)      1,114.92
+                                         Grand total     EUR 17,042.32
+
+Payment: Net 45
+Delivery: 4-5 weeks after receipt of order
+Valid until: October 19, 2026
+
+Contact: Dmitri Volkov

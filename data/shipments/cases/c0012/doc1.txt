@@ -1,0 +1,12 @@
+From: Helena Duarte <helena@vantage.example>
+To: Dmitri Volkov
+Sent: Sun, 19 Apr 2026
+Subject: Booking BK-401634 confirmed
+
+Dear Dmitri,
+
+Your booking is confirmed, amended as requested.
+Container no. RDKF1144450
+
+Kind regards,
+Helena Duarte

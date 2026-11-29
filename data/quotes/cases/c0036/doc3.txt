@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1254
+Issued: March 7, 2026
+To: Amberley Works plc
+Attn: Dmitri Volkov
+
+Item                               Qty    Unit price        Amount
+Control valve DN50                   1        475.88        475.88
+Gasket set G-7                      20        442.53      8,850.60
+Polymer granulate PA6 25kg          50        220.98     11,049.00
+Hydraulic seal kit HS-40             1        241.86        241.86
+
+                                            Subtotal     20,617.34
+                                           Tax (10%)      2,061.73
+                                         Grand total        €22,679.07
+
+Delivery within 3 weeks of order
+Valid until: April 6, 2026
+
+Contact: Priya Raman

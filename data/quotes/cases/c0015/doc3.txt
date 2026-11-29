@@ -1,0 +1,25 @@
+Lumen Electrical Wholesale
+80 Mill Lane, Rotterdam
+------------------------------------------------------------
+Sales Quotation   -   Revision 3
+This revision supersedes our quotation dated 2026.08.17.
+Quotation #: QT-2026-1108
+Issued: 2026.08.23
+To: Northwind Procurement Ltd
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Bearing housing 62mm                20        894.28     17,885.60
+Control valve DN50                  50        286.36     14,318.00
+Gasket set G-7                       1        267.10        267.10
+Stainless bracket type C             2         72.81        145.62
+
+                                            Subtotal     32,616.32
+                                            Tax (7%)      2,283.14
+                                         Grand total     EUR 34,899.46
+
+Payment: C.O.D.
+Delivery within 7 weeks of order
+Valid until: 2026.09.22
+
+Contact: Lucia Ferrante

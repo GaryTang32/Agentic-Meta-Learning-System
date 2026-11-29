@@ -1,0 +1,13 @@
+From: Aoife Brennan <aoife@harbourgate.example>
+To: Tomasz Wieczorek
+Sent: Sun, 12 Jul 2026
+Subject: Booking BK-408968 confirmed
+
+Dear Tomasz,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-5496514
+Container no. JTND1086872
+
+Kind regards,
+Aoife Brennan

@@ -1,0 +1,23 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-411143
+Document issued: 2026.02.21
+Vessel departure: 2026.03.09
+Shipper: Gantry Point Industries
+Gross weight: 22,200 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                       1        816.36        816.36
+Ocean freight 40ft HC              250         37.20      9,300.00
+Bunker surcharge                     2        820.93      1,641.86
+Chassis usage                        2        540.00      1,080.00
+
+                                            Subtotal     12,838.22
+                                            Tax (7%)        898.68
+                                               TOTAL         13,736.90
+
+Estimated transit time: 18-21 days
+
+Contact: Helena Duarte

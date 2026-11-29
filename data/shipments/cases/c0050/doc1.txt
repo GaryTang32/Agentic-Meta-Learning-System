@@ -1,0 +1,24 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-406597
+Document issued: February 18, 2026
+Sailing date: March 8, 2026
+Shipper: Gantry Point Industries
+Gross weight: 12,600 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                    1        637.80        637.80
+Chassis usage                       50          9.93        496.50
+Inland haulage                       5        751.01      3,755.05
+Documentation fee                    1        195.07        195.07
+
+                                            Subtotal      5,084.42
+                                            Tax (0%)          0.00
+                                         Grand total          5,084.42
+
+Terms of delivery: Cost, Insurance and Freight, Shanghai
+Estimated transit time: 17-19 days
+
+Contact: Lucia Ferrante

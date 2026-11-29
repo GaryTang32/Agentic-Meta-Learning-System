@@ -1,0 +1,25 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated April 6, 2026.
+Quotation #: QT-2026-1590
+Issued: April 18, 2026
+To: Redfern & Hale Engineering
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Hex bolt M12x80 zinc                 1        778.96        778.96
+Control valve DN50                 100        619.33     61,933.00
+Cable gland PG21                     2        833.05      1,666.10
+Polymer granulate PA6 25kg           5        522.65      2,613.25
+
+                                            Subtotal     66,991.31
+                                           Tax (10%)      6,699.13
+                                         Grand total        €73,690.44
+
+Payment: Net 45
+Lead time: 25 working days
+Valid until: May 18, 2026
+
+Contact: Samuel Achterberg

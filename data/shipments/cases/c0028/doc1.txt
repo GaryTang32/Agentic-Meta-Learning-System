@@ -1,0 +1,23 @@
+Zephyr Cargo Partners
+65 Industrial Park, Valencia
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-403705
+Document issued: December 24, 2025
+Vessel departure: January 9, 2026
+Shipper: Polar Ridge Distribution
+Gross weight: 3,100 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                   50         76.38      3,819.00
+Security surcharge                  10        446.72      4,467.20
+Bunker surcharge                     2        781.34      1,562.68
+
+                                            Subtotal      9,848.88
+                                           Tax (19%)      1,871.29
+                                               TOTAL         11,720.17
+
+Estimated transit time: 12-18 days
+ETA destination: January 27, 2026
+
+Contact: Samuel Achterberg

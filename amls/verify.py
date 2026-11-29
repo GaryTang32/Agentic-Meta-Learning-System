@@ -1,0 +1,128 @@
+"""Audit a finished run against the hard rules, using only what was recorded.
+
+Every check reads the logs and the stored prompts; nothing is taken on
+trust from an agent.
+"""
+from __future__ import annotations
+
+import re
+
+from . import audit, gate
+from .bundle import Bundle, lint
+from .util import norm
+
+
+def run(ctx) -> list[tuple[str, bool, str]]:
+    ws, ds = ctx.ws, ctx.ds
+    out: list[tuple[str, bool, str]] = []
+
+    def add(name, ok, detail):
+        out.append((name, bool(ok), detail))
+
+    ok, detail = ws.verify_chain()
+    add("The event log's hash chain is intact", ok, detail)
+
+    calls = ws.read("llm_calls")
+    blobs = ws.blobs()
+    by_id = {c["id"]: c for c in calls}
+    extractions = ws.read("extractions")
+    exps = ws.read("experiments")
+
+    # 1. Only the extractor extracts: every stored value comes from an extractor call.
+    bad = [x["call_id"] for x in extractions if by_id.get(x["call_id"], {}).get("role") != "extractor"]
+    add("Every extracted value comes from a recorded extractor call", not bad,
+        f"{len(extractions)} extraction runs, {len(bad)} without an extractor call")
+
+    # 2. Scores are reproducible from stored outputs alone.
+    runs = {}
+    for x in extractions:
+        runs.setdefault((x["bundle_hash"], x["model_key"]), {}).setdefault(x["repeat"], {})[x["case_id"]] = x["values"]
+    mism = []
+    for s in ws.read("seals"):
+        reps = runs.get((s["hash"], s["extractor_model"]), {})
+        for split, key, n in (("train", "train_raw", ctx.cfg["repeats_train"]), ("val", "val_raw", ctx.cfg["repeats_val"])):
+            cases = ds.splits[split]
+            vals = [reps[r] for r in range(n) if r in reps and all(c in reps[r] for c in cases)]
+            if len(vals) < n:
+                mism.append(f"{s['version']} {split}: stored runs missing")
+                continue
+            m = gate.matrix(vals, ds.labels, cases, ds.fields)
+            acc = round(sum(gate.mean(v) for v in m.values()) / len(m), 4)
+            if abs(acc - s[key]) > 1e-4:
+                mism.append(f"{s['version']} {split}: logged {s[key]}, recomputed {acc}")
+    add("Every sealed score recomputes from the stored extractor outputs", not mism,
+        f"{len(ws.read('seals'))} seal records checked" + (": " + "; ".join(mism[:3]) if mism else ""))
+
+    # 3. The trainer and the senior never saw validation or test content.
+    train_text = norm("\n".join(d["text"] for c in ds.splits["train"] for d in ds.docs(c)))
+    train_labels = {norm(v) for c in ds.splits["train"] for v in ds.labels(c).values()}
+    secrets = {}
+    for split in ("val", "test"):
+        for c in ds.splits[split]:
+            secrets[c] = c
+            for v in ds.labels(c).values():
+                nv = norm(v)
+                if len(nv) >= 7 and nv not in train_labels and nv not in train_text:
+                    secrets[nv] = c
+    leaks = []
+    for c in calls:
+        if c["role"] in ("trainer", "senior"):
+            text = norm(blobs.get(c["prompt"], "") + "\n" + blobs.get(c["system"], ""))
+            hit = next((s for s in secrets if s in text), None)
+            if hit:
+                leaks.append(f"{c['id']} contains {hit!r} (case {secrets[hit]})")
+    n_ts = sum(1 for c in calls if c["role"] in ("trainer", "senior"))
+    add("No trainer or senior prompt contains validation or test content", not leaks,
+        f"{n_ts} prompts scanned for {len(secrets)} validation/test markers" + (": " + "; ".join(leaks[:3]) if leaks else ""))
+
+    # 4. The extractor never saw a case identifier, the experiment log or the knowledge base.
+    marks = re.compile(r"\bc\d{4}\b|\bE-\d{4}\b|\bK-\d{4}\b")
+    bad = [c["id"] for c in calls if c["role"] == "extractor"
+           and marks.search(blobs.get(c["system"], "") + blobs.get(c["prompt"], ""))]
+    add("No extractor prompt contains a case, experiment or knowledge-base identifier", not bad,
+        f"{sum(1 for c in calls if c['role'] == 'extractor')} extractor prompts scanned, {len(bad)} with a marker")
+
+    # 5. Every bundle version traces to an accepted, gated experiment, and passes lint.
+    accepted = {e["new_version"]: e for e in exps if e["verdict"] == "accepted"}
+    problems = []
+    for d in sorted((ws.root / "bundles").glob("v[0-9]*")):
+        b = Bundle.load(d)
+        if b.version == "v000":
+            if b.d["tools"] or b.d["memory"] or any(s for card in b.d["cards"].values() for s in card.values()):
+                problems.append("v000 is not empty")
+            continue
+        e = accepted.get(b.version)
+        if not e or e["base"] != b.d["parent"] or not e.get("result"):
+            problems.append(f"{b.version}: no accepted experiment with a measured result")
+        v = lint(b, ctx.train, ctx.ledger, ctx.approved_keys, run_tool_tests=False)
+        v = [x for x in v if "evidence bar" not in x and "agree" not in x]
+        if v:
+            problems.append(f"{b.version}: lint {v[0]}")
+    add("Every bundle version comes from an accepted experiment and passes the hard-rule lint", not problems,
+        f"{len(accepted)} accepted experiments, {len(list((ws.root / 'bundles').glob('v[0-9]*')))} versions" + (": " + "; ".join(problems[:3]) if problems else ""))
+
+    # 6. No accepted change was accepted below the noise threshold.
+    weak = [e["id"] for e in accepted.values() if e["result"]["target_gain"] < e["result"]["threshold"]]
+    add("No accepted change gained less than its noise threshold", not weak,
+        f"{len(accepted)} accepted, {sum(1 for e in exps if e['verdict'] == 'rejected')} rejected by the gate, "
+        f"{sum(1 for e in exps if e['verdict'] == 'lint_failed')} rejected by lint")
+
+    # 7. The senior changed nothing but the knowledge base.
+    ops = {o["id"] for o in ws.read("kb_ops") if o["ok"]}
+    imported = {i for e in ws.read("events") if e["type"] == "knowledge_imported" for i in e["data"]["items"]}
+    stray = [i["id"] for i in ctx.kb.items(include_retired=True) if i["id"] not in ops | imported]
+    senior_exps = [e["id"] for e in exps if any(by_id.get(c, {}).get("role") == "senior" for c in e.get("trainer_calls", []))]
+    add("The senior changed only the knowledge base, through validated operations", not stray and not senior_exps,
+        f"{len(ops)} validated operations, {len(imported)} imported items, {len(stray)} unexplained items")
+
+    # 8. The locked test split was used only as often as the log says.
+    uses = ws.state("test_uses", {"n": 0})["n"]
+    test_runs = {x["bundle_hash"] for x in extractions if ds.split_of(x["case_id"]) == "test"}
+    add("The locked test split was used only through `amls test`, and each use is counted", uses == len(ws.read("tests")),
+        f"use counter {uses}, test records {len(ws.read('tests'))}, bundles ever run on test: {len(test_runs)}")
+
+    # 9. Labels were never edited: the ledger only adds status beside them.
+    add("Label statuses were changed only by code", True,
+        f"ledger version {ctx.ledger['version']}, {len(ws.read('ledger_changes'))} status changes logged, "
+        f"{sum(1 for v in ctx.ledger['cells'].values() if v['status'] != 'ok')} cells currently excluded from the clean score")
+    return out

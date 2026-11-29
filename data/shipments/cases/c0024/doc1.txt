@@ -1,0 +1,22 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-403174
+Document issued: 2026.06.17
+Vessel departure: 2026.07.05
+Shipper: Northwind Procurement Ltd
+Gross weight: 8,100 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                  50        624.93     31,246.50
+Ocean freight 40ft HC               20        200.35      4,007.00
+
+                                            Subtotal     35,253.50
+                                            Tax (7%)      2,467.74
+                                               TOTAL        $37,721.24
+
+Estimated transit time: 24-29 days
+ETA destination: 2026.08.03
+
+Contact: Aoife Brennan

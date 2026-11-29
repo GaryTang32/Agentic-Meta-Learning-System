@@ -1,0 +1,23 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation   -   Amendment 1
+This amendment replaces the confirmation with departure July 3, 2026.
+Booking no.: BK-403103
+Document issued: June 27, 2026
+Sailing date: July 9, 2026
+Shipper: Polar Ridge Distribution
+Gross weight: 23,300 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                    1        558.58        558.58
+Bunker surcharge                     2         37.79         75.58
+
+                                            Subtotal        634.16
+                                           Tax (10%)         63.42
+                                         Grand total            697.58
+
+Terms of delivery: Cost, Insurance and Freight, Durban
+Estimated transit time: 26-31 days
+
+Contact: Samuel Achterberg

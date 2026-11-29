@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1632
+Issued: August 20, 2026
+To: Gantry Point Industries
+Attn: Tomasz Wieczorek
+
+Item                               Qty    Unit price        Amount
+Cable gland PG21                   250        404.12    101,030.00
+Hex bolt M12x80 zinc               100        879.48     87,948.00
+Hydraulic seal kit HS-40           100        305.42     30,542.00
+
+                                            Subtotal    219,520.00
+                                            Tax (7%)     15,366.40
+                                         Grand total    EUR 234,886.40
+
+Payment: Net 45
+Delivery: 4-5 weeks after receipt of order
+Valid until: October 4, 2026
+
+Contact: Dmitri Volkov

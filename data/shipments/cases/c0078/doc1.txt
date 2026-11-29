@@ -1,0 +1,24 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-410314
+Document issued: May 23, 2026
+Sailing date: June 3, 2026
+Shipper: Polar Ridge Distribution
+Gross weight: 24,100 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                      50         37.28      1,864.00
+Terminal handling charge             1         54.54         54.54
+Chassis usage                       50        462.04     23,102.00
+
+                                            Subtotal     25,020.54
+                                            Tax (0%)          0.00
+                                         Grand total        €25,020.54
+
+Terms of delivery: Ex Works, Los Angeles
+Transit time: approx. 3 weeks
+ETA destination: June 24, 2026
+
+Contact: Lucia Ferrante

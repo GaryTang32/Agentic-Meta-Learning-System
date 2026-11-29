@@ -1,0 +1,22 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1767
+Issued: 6 April 2026
+To: Amberley Works plc
+Attn: Dmitri Volkov
+
+Item                               Qty    Unit price        Amount
+Control valve DN50                  20        882.15     17,643.00
+Hydraulic seal kit HS-40             1        644.88        644.88
+
+                                            Subtotal     18,287.88
+                                            Tax (7%)      1,280.15
+                                         Grand total        €19,568.03
+
+Payment: Net 45
+Delivery within 2 weeks of order
+This quotation is valid for 60 days from the date of issue.
+
+Contact: Ingrid Solberg

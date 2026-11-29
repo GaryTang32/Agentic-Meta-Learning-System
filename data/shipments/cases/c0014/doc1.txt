@@ -1,0 +1,25 @@
+Vantage Air & Sea Cargo
+71 Canal Street, Dubai
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-401845
+Document issued: May 22, 2026
+Departure date: June 3, 2026
+Shipper: Redfern & Hale Engineering
+Gross weight: 22,100 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                    2        723.26      1,446.52
+Bunker surcharge                     5        695.04      3,475.20
+Chassis usage                       10        434.86      4,348.60
+Security surcharge                 100        798.76     79,876.00
+
+                                            Subtotal     89,146.32
+                                            Tax (7%)      6,240.24
+                                          Amount due     GBP 95,386.56
+
+Delivery basis: CIF Ningbo
+Estimated transit time: 23-27 days
+ETA destination: June 30, 2026
+
+Contact: Kenji Morita

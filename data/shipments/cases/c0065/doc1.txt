@@ -1,0 +1,23 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-408550
+Document issued: 2026.08.18
+Vessel departure: 2026.09.05
+Shipper: Castellan Manufacturing Group
+Gross weight: 16,800 kg
+
+Item                               Qty    Unit price        Amount
+Terminal handling charge           100        489.19     48,919.00
+Chassis usage                        2          8.45         16.90
+
+                                            Subtotal     48,935.90
+                                            Tax (7%)      3,425.51
+                                               TOTAL         52,361.41
+
+Incoterm: EXW Rotterdam
+Transit: 17 days port to port
+ETA destination: 2026.09.22
+
+Contact: Tomasz Wieczorek

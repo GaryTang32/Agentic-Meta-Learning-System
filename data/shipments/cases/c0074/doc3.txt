@@ -1,0 +1,24 @@
+Zephyr Cargo Partners
+65 Industrial Park, Valencia
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-409769
+Document issued: June 8, 2026
+Vessel departure: June 25, 2026
+Shipper: Amberley Works plc
+Gross weight: 12,600 kg
+
+Item                               Qty    Unit price        Amount
+Terminal handling charge             1        192.70        192.70
+Inland haulage                     100         85.45      8,545.00
+Chassis usage                      100        500.68     50,068.00
+
+                                            Subtotal     58,805.70
+                                           Tax (20%)     11,761.14
+                                               TOTAL     USD 70,566.84
+
+Incoterm: CIF Felixstowe
+Transit: 10 days port to port
+ETA destination: July 5, 2026
+
+Contact: Samuel Achterberg

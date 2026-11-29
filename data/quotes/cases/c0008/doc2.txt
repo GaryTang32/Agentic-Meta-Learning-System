@@ -1,0 +1,24 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated 10 April 2026.
+Quotation #: QT-2026-1059
+Issued: 19 April 2026
+To: Northwind Procurement Ltd
+Attn: Helena Duarte
+
+Item                               Qty    Unit price        Amount
+Bearing housing 62mm               100        806.50     80,650.00
+Gasket set G-7                     100        539.67     53,967.00
+Stainless bracket type C             1        251.59        251.59
+
+                                            Subtotal    134,868.59
+                                           Tax (10%)     13,486.86
+                                         Grand total        148,355.45
+
+Payment: C.O.D.
+Lead time: 12 working days
+This quotation is valid for 45 days from the date of issue.
+
+Contact: Marcus Oyelaran

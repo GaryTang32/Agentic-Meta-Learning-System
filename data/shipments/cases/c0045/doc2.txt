@@ -1,0 +1,12 @@
+From: Ingrid Solberg <ingrid@pelican.example>
+To: Ingrid Solberg
+Sent: Sat, 17 Jan 2026
+Subject: Booking BK-405943 confirmed
+
+Dear Ingrid,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-6223111
+
+Kind regards,
+Ingrid Solberg

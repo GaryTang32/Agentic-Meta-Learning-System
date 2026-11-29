@@ -1,0 +1,22 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-414762
+Document issued: 2026.08.27
+Vessel departure: 2026.09.02
+Shipper: Amberley Works plc
+Gross weight: 23,700 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                   20         93.67      1,873.40
+Inland haulage                       2        200.80        401.60
+
+                                            Subtotal      2,275.00
+                                           Tax (19%)        432.25
+                                               TOTAL         $2,707.25
+
+Incoterm: EXW Santos
+Estimated transit time: 26-28 days
+
+Contact: Helena Duarte

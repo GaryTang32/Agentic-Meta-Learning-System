@@ -1,0 +1,12 @@
+From: Aoife Brennan <aoife@northstar.example>
+To: Lucia Ferrante
+Sent: Fri, 10 Apr 2026
+Subject: Booking BK-407486 confirmed
+
+Dear Lucia,
+
+Your booking is confirmed.
+Container no. KTRC6912298
+
+Kind regards,
+Aoife Brennan

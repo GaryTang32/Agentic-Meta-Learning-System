@@ -1,0 +1,13 @@
+From: Ingrid Solberg <ingrid@northstar.example>
+To: Lucia Ferrante
+Sent: Tue, 16 Jun 2026
+Subject: Booking BK-405693 confirmed
+
+Dear Lucia,
+
+Your booking is confirmed.
+Customs entry number: CE-7794650
+Container no. RUSM2664700
+
+Kind regards,
+Ingrid Solberg

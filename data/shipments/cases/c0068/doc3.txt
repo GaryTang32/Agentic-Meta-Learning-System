@@ -1,0 +1,24 @@
+Harbourgate Transport
+65 Industrial Park, Liverpool
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 09-Jul-2026.
+Booking ref: BK-408968
+Document issued: 05-Jul-2026
+Vessel departure: 11-Jul-2026
+Shipper: Polar Ridge Distribution
+Gross weight: 20,300 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                      50        819.09     40,954.50
+Chassis usage                        2        386.64        773.28
+Ocean freight 40ft HC               50        817.33     40,866.50
+
+                                            Subtotal     82,594.28
+                                           Tax (10%)      8,259.43
+                                               TOTAL     USD 90,853.71
+
+Incoterm: DAP Los Angeles
+Transit: 20 days port to port
+
+Contact: Aoife Brennan

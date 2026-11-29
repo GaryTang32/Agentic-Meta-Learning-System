@@ -1,0 +1,11 @@
+From: Samuel Achterberg <samuel@pelican.example>
+To: Helena Duarte
+Sent: Sat, 18 Jul 2026
+Subject: Booking BK-405556 confirmed
+
+Dear Helena,
+
+Your booking is confirmed, amended as requested.
+
+Kind regards,
+Samuel Achterberg

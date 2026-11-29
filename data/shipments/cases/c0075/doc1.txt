@@ -1,0 +1,24 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 2026.04.10.
+Booking ref: BK-409866
+Document issued: 2026.04.07
+Vessel departure: 2026.04.21
+Shipper: Amberley Works plc
+Gross weight: 16,500 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                    5        320.18      1,600.90
+Ocean freight 40ft HC              100        289.05     28,905.00
+
+                                            Subtotal     30,505.90
+                                           Tax (19%)      5,796.12
+                                               TOTAL     USD 36,302.02
+
+Incoterm: EXW Felixstowe
+Transit time: approx. 6 weeks
+ETA destination: 2026.06.02
+
+Contact: Ingrid Solberg

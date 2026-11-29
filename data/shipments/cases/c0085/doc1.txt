@@ -1,0 +1,13 @@
+From: Helena Duarte <helena@atlas.example>
+To: Kenji Morita
+Sent: Wed, 11 Mar 2026
+Subject: Booking BK-411143 confirmed
+
+Dear Kenji,
+
+Your booking is confirmed.
+Customs entry number: CE-9153052
+Container no. HPTF9142107
+
+Kind regards,
+Helena Duarte

@@ -1,0 +1,23 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-411341
+Document issued: 8 January 2026
+Vessel departure: 14 January 2026
+Shipper: Castellan Manufacturing Group
+Gross weight: 24,500 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                  20        774.24     15,484.80
+Customs clearance                   50        270.81     13,540.50
+
+                                            Subtotal     29,025.30
+                                           Tax (10%)      2,902.53
+                                               TOTAL         31,927.83
+
+Incoterm: CIF Busan
+Estimated transit time: 19-25 days
+ETA destination: 8 February 2026
+
+Contact: Helena Duarte

@@ -1,0 +1,23 @@
+Halvorsen Industrial Supply Ltd
+95 Canal Street, Bergen
+------------------------------------------------------------
+QUOTATION   -   Revision 2
+This revision supersedes our quotation dated 24 February 2026.
+Quote No.: QT-2026-1230
+Date: 2 March 2026
+To: Northwind Procurement Ltd
+Attn: Marcus Oyelaran
+
+Item                               Qty    Unit price        Amount
+Stainless bracket type C           100         91.03      9,103.00
+Bearing housing 62mm               100        174.68     17,468.00
+
+                                            Subtotal     26,571.00
+                                            Tax (7%)      1,859.97
+                                               TOTAL     USD 28,430.97
+
+Payment terms: cash on delivery
+Lead time: 12 working days
+This quotation is valid for 45 days from the date of issue.
+
+Contact: Lucia Ferrante

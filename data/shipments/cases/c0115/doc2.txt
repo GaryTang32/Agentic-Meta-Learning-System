@@ -1,0 +1,26 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING   -   Amendment 2
+This amendment replaces the confirmation with departure 21-Jul-2026.
+Reference: BK-415114
+Document issued: 14-Jul-2026
+Departure date: 25-Jul-2026
+Shipper: Polar Ridge Distribution
+Gross weight: 19,000 kg
+
+Item                               Qty    Unit price        Amount
+Terminal handling charge             1        571.82        571.82
+Ocean freight 40ft HC              250         16.16      4,040.00
+Customs clearance                   20        726.36     14,527.20
+Security surcharge                  10        771.59      7,715.90
+
+                                            Subtotal     26,854.92
+                                            Tax (7%)      1,879.84
+                                          Amount due        £28,734.76
+
+Delivery basis: DAP Shanghai
+Transit time: approx. 2 weeks
+ETA destination: 08-Aug-2026
+
+Contact: Marcus Oyelaran

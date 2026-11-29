@@ -1,0 +1,25 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 2026.09.05.
+Booking ref: BK-408550
+Document issued: 2026.08.21
+Vessel departure: 2026.09.08
+Shipper: Castellan Manufacturing Group
+Gross weight: 20,600 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                      20        697.78     13,955.60
+Ocean freight 40ft HC              100        124.34     12,434.00
+Security surcharge                  10         24.17        241.70
+
+                                            Subtotal     26,631.30
+                                            Tax (0%)          0.00
+                                               TOTAL         26,631.30
+
+Incoterm: EXW Ningbo
+Transit: 17 days port to port
+ETA destination: 2026.09.25
+
+Contact: Tomasz Wieczorek

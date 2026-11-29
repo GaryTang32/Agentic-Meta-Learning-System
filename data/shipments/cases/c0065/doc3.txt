@@ -1,0 +1,13 @@
+From: Tomasz Wieczorek <tomasz@atlas.example>
+To: Dmitri Volkov
+Sent: Sat, 12 Sep 2026
+Subject: Booking BK-408550 confirmed
+
+Dear Dmitri,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-3451398
+Container no. GHDH2454301
+
+Kind regards,
+Tomasz Wieczorek

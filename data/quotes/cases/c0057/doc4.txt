@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated August 18, 2026.
+Quotation #: QT-2026-1403
+Issued: August 30, 2026
+To: Redfern & Hale Engineering
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Control valve DN50                  20         29.10        582.00
+Hex bolt M12x80 zinc                50        402.21     20,110.50
+
+                                            Subtotal     20,692.50
+                                            Tax (7%)      1,448.47
+                                         Grand total        €22,140.97
+
+Payment: Net 45
+Delivery: 5-7 weeks after receipt of order
+This quotation is valid for 14 days from the date of issue.
+
+Contact: Tomasz Wieczorek

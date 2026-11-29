@@ -1,0 +1,23 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 14 May 2026.
+Booking ref: BK-400602
+Document issued: 16 May 2026
+Vessel departure: 25 May 2026
+Shipper: Castellan Manufacturing Group
+Gross weight: 6,900 kg
+
+Item                               Qty    Unit price        Amount
+Terminal handling charge           100        574.89     57,489.00
+Inland haulage                     100        194.63     19,463.00
+Ocean freight 40ft HC              100        752.30     75,230.00
+
+                                            Subtotal    152,182.00
+                                           Tax (19%)     28,914.58
+                                               TOTAL       $181,096.58
+
+Estimated transit time: 19-22 days
+
+Contact: Dmitri Volkov

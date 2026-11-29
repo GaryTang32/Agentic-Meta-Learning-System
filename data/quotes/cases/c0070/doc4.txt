@@ -1,0 +1,21 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1495
+Issued: 11 January 2026
+To: Castellan Manufacturing Group
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Stainless bracket type C           250        448.60    112,150.00
+Cable gland PG21                    10        415.18      4,151.80
+
+                                            Subtotal    116,301.80
+                                           Tax (20%)     23,260.36
+                                         Grand total        139,562.16
+
+Delivery within 3 weeks of order
+This quotation is valid for 30 days from the date of issue.
+
+Contact: Kenji Morita

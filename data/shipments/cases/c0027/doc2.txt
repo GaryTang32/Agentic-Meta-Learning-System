@@ -1,0 +1,25 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 8 September 2026.
+Booking ref: BK-403561
+Document issued: 3 September 2026
+Vessel departure: 15 September 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 20,000 kg
+
+Item                               Qty    Unit price        Amount
+Ocean freight 40ft HC               50        341.74     17,087.00
+Terminal handling charge            20        360.23      7,204.60
+Documentation fee                   20        535.04     10,700.80
+
+                                            Subtotal     34,992.40
+                                           Tax (10%)      3,499.24
+                                               TOTAL         38,491.64
+
+Incoterm: DAP Busan
+Estimated transit time: 21-23 days
+ETA destination: 8 October 2026
+
+Contact: Lucia Ferrante

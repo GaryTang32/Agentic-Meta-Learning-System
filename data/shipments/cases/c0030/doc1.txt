@@ -1,0 +1,12 @@
+From: Helena Duarte <helena@northstar.example>
+To: Kenji Morita
+Sent: Sun, 17 May 2026
+Subject: Booking BK-404014 confirmed
+
+Dear Kenji,
+
+Your booking is confirmed.
+Customs entry number: CE-1439589
+
+Kind regards,
+Helena Duarte

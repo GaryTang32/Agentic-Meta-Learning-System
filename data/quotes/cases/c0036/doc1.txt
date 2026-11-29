@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated March 7, 2026.
+Quotation #: QT-2026-1254
+Issued: March 9, 2026
+To: Amberley Works plc
+Attn: Dmitri Volkov
+
+Item                               Qty    Unit price        Amount
+Hex bolt M12x80 zinc                 5        717.79      3,588.95
+Bearing housing 62mm                20        501.50     10,030.00
+Cable gland PG21                     5        371.68      1,858.40
+
+                                            Subtotal     15,477.35
+                                           Tax (19%)      2,940.70
+                                         Grand total        €18,418.05
+
+Delivery within 3 weeks of order
+Valid until: April 8, 2026
+
+Contact: Priya Raman

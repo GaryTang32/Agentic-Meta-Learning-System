@@ -1,0 +1,23 @@
+Coral Bay Container Lines
+77 Industrial Park, Singapore
+------------------------------------------------------------
+Freight Booking Confirmation   -   Amendment 1
+This amendment replaces the confirmation with departure 14 July 2026.
+Booking no.: BK-410967
+Document issued: 3 July 2026
+Sailing date: 21 July 2026
+Shipper: Redfern & Hale Engineering
+Gross weight: 10,000 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                  20        620.56     12,411.20
+Inland haulage                       2        125.66        251.32
+
+                                            Subtotal     12,662.52
+                                           Tax (20%)      2,532.50
+                                         Grand total     EUR 15,195.02
+
+Terms of delivery: Free On Board, Shanghai
+Transit time: approx. 5 weeks
+
+Contact: Helena Duarte

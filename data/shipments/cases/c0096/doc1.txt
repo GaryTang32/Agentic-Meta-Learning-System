@@ -1,0 +1,21 @@
+Coral Bay Container Lines
+77 Industrial Park, Singapore
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-412577
+Document issued: 5 April 2026
+Sailing date: 15 April 2026
+Shipper: Amberley Works plc
+Gross weight: 13,600 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                  50        452.78     22,639.00
+Ocean freight 40ft HC              250        350.03     87,507.50
+
+                                            Subtotal    110,146.50
+                                           Tax (19%)     20,927.83
+                                         Grand total       €131,074.33
+
+Estimated transit time: 15-20 days
+
+Contact: Kenji Morita

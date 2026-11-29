@@ -1,0 +1,12 @@
+From: Priya Raman <priya@pelican.example>
+To: Marcus Oyelaran
+Sent: Mon, 4 May 2026
+Subject: Booking BK-407895 confirmed
+
+Dear Marcus,
+
+Your booking is confirmed.
+Customs entry number: CE-8302308
+
+Kind regards,
+Priya Raman

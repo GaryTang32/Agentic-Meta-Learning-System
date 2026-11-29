@@ -1,0 +1,23 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-400991
+Document issued: 2026.01.09
+Vessel departure: 2026.01.20
+Shipper: Northwind Procurement Ltd
+Gross weight: 3,000 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                   10        708.34      7,083.40
+Chassis usage                       50        691.75     34,587.50
+
+                                            Subtotal     41,670.90
+                                           Tax (20%)      8,334.18
+                                               TOTAL     USD 50,005.08
+
+Incoterm: DAP Santos
+Estimated transit time: 18-24 days
+ETA destination: 2026.02.13
+
+Contact: Helena Duarte

@@ -1,0 +1,21 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-405693
+Document issued: 10 June 2026
+Vessel departure: 16 June 2026
+Shipper: Redfern & Hale Engineering
+Gross weight: 24,400 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                     2        244.55        489.10
+Customs clearance                   10        126.66      1,266.60
+
+                                            Subtotal      1,755.70
+                                           Tax (10%)        175.57
+                                               TOTAL      USD 1,931.27
+
+Transit time: approx. 3 weeks
+
+Contact: Ingrid Solberg

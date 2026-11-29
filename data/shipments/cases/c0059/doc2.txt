@@ -1,0 +1,13 @@
+From: Aoife Brennan <aoife@coral.example>
+To: Dmitri Volkov
+Sent: Sat, 14 Feb 2026
+Subject: Booking BK-407800 confirmed
+
+Dear Dmitri,
+
+Your booking is confirmed.
+Customs entry number: CE-9669005
+Container no. DTBM8656424
+
+Kind regards,
+Aoife Brennan

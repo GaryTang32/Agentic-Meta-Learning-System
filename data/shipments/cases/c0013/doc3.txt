@@ -1,0 +1,22 @@
+Zephyr Cargo Partners
+65 Industrial Park, Valencia
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-401783
+Document issued: January 13, 2026
+Vessel departure: January 27, 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 21,100 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                   1        878.02        878.02
+Bunker surcharge                    50        298.90     14,945.00
+
+                                            Subtotal     15,823.02
+                                           Tax (20%)      3,164.60
+                                               TOTAL        $18,987.62
+
+Transit: 18 days port to port
+ETA destination: February 14, 2026
+
+Contact: Helena Duarte

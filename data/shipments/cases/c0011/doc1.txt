@@ -1,0 +1,25 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING   -   Amendment 1
+This amendment replaces the confirmation with departure 24-Jul-2026.
+Reference: BK-401514
+Document issued: 20-Jul-2026
+Departure date: 26-Jul-2026
+Shipper: Amberley Works plc
+Gross weight: 7,900 kg
+
+Item                               Qty    Unit price        Amount
+Chassis usage                        1        527.35        527.35
+Documentation fee                    1         11.40         11.40
+Security surcharge                  50        214.29     10,714.50
+
+                                            Subtotal     11,253.25
+                                           Tax (20%)      2,250.65
+                                          Amount due     GBP 13,503.90
+
+Delivery basis: DAP Shanghai
+Transit time: approx. 2 weeks
+ETA destination: 09-Aug-2026
+
+Contact: Lucia Ferrante

@@ -1,0 +1,12 @@
+From: Kenji Morita <kenji@pelican.example>
+To: Priya Raman
+Sent: Sat, 25 Jul 2026
+Subject: Booking BK-414422 confirmed
+
+Dear Priya,
+
+Your booking is confirmed.
+Customs entry number: CE-8592640
+
+Kind regards,
+Kenji Morita

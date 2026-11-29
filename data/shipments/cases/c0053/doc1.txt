@@ -1,0 +1,24 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-407030
+Document issued: May 4, 2026
+Sailing date: May 21, 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 25,700 kg
+
+Item                               Qty    Unit price        Amount
+Ocean freight 40ft HC               20        750.30     15,006.00
+Security surcharge                  10        267.73      2,677.30
+Terminal handling charge             5        822.46      4,112.30
+Documentation fee                  250        453.22    113,305.00
+
+                                            Subtotal    135,100.60
+                                            Tax (7%)      9,457.04
+                                         Grand total       €144,557.64
+
+Terms of delivery: Ex Works, Shanghai
+Transit time: approx. 4 weeks
+
+Contact: Dmitri Volkov

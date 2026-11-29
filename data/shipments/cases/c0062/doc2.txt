@@ -1,0 +1,25 @@
+Silverline Global Freight
+77 Industrial Park, Genoa
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-408130
+Document issued: 2026.03.12
+Sailing date: 2026.03.21
+Shipper: Castellan Manufacturing Group
+Gross weight: 15,600 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                    20        162.95      3,259.00
+Security surcharge                   1        144.09        144.09
+Documentation fee                    2        376.49        752.98
+Terminal handling charge            10        577.70      5,777.00
+
+                                            Subtotal      9,933.07
+                                            Tax (7%)        695.31
+                                         Grand total     EUR 10,628.38
+
+Terms of delivery: Ex Works, Los Angeles
+Estimated transit time: 20-24 days
+ETA destination: 2026.04.14
+
+Contact: Ingrid Solberg

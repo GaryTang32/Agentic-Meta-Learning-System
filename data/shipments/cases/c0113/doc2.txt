@@ -1,0 +1,23 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-414861
+Document issued: 21-Aug-2026
+Departure date: 10-Sep-2026
+Shipper: Amberley Works plc
+Gross weight: 5,000 kg
+
+Item                               Qty    Unit price        Amount
+Chassis usage                       50        139.77      6,988.50
+Documentation fee                   50        750.62     37,531.00
+Bunker surcharge                     2        453.78        907.56
+
+                                            Subtotal     45,427.06
+                                           Tax (19%)      8,631.14
+                                          Amount due        £54,058.20
+
+Delivery basis: DAP Felixstowe
+Transit: 30 days port to port
+
+Contact: Kenji Morita

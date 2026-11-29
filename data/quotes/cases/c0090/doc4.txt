@@ -1,0 +1,25 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated August 20, 2026.
+Quotation #: QT-2026-1632
+Issued: August 29, 2026
+To: Gantry Point Industries
+Attn: Tomasz Wieczorek
+
+Item                               Qty    Unit price        Amount
+Control valve DN50                  50        363.66     18,183.00
+Stainless bracket type C           100        545.67     54,567.00
+Hydraulic seal kit HS-40             5        196.81        984.05
+Hex bolt M12x80 zinc                 2        132.55        265.10
+
+                                            Subtotal     73,999.15
+                                           Tax (10%)      7,399.91
+                                         Grand total     EUR 81,399.06
+
+Payment: Net 45
+Delivery: 4-5 weeks after receipt of order
+Valid until: October 13, 2026
+
+Contact: Dmitri Volkov

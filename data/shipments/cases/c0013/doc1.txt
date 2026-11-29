@@ -1,0 +1,12 @@
+From: Helena Duarte <helena@zephyr.example>
+To: Samuel Achterberg
+Sent: Fri, 30 Jan 2026
+Subject: Booking BK-401783 confirmed
+
+Dear Samuel,
+
+Your booking is confirmed.
+Customs entry number: CE-4752784
+
+Kind regards,
+Helena Duarte

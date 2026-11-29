@@ -1,0 +1,25 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-400812
+Document issued: June 9, 2026
+Sailing date: June 19, 2026
+Shipper: Amberley Works plc
+Gross weight: 18,300 kg
+
+Item                               Qty    Unit price        Amount
+Terminal handling charge             5        377.95      1,889.75
+Customs clearance                  100        660.13     66,013.00
+Bunker surcharge                   250        254.23     63,557.50
+Documentation fee                  250        761.41    190,352.50
+
+                                            Subtotal    321,812.75
+                                           Tax (10%)     32,181.28
+                                         Grand total        353,994.03
+
+Terms of delivery: Cost, Insurance and Freight, Los Angeles
+Estimated transit time: 23-29 days
+ETA destination: July 18, 2026
+
+Contact: Samuel Achterberg

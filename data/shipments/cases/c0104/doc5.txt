@@ -1,0 +1,13 @@
+From: Priya Raman <priya@northstar.example>
+To: Tomasz Wieczorek
+Sent: Tue, 3 Mar 2026
+Subject: Booking BK-413657 confirmed
+
+Dear Tomasz,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-4851217
+Container no. EBES4471545
+
+Kind regards,
+Priya Raman

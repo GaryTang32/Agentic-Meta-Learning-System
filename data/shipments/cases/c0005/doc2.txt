@@ -1,0 +1,25 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-400704
+Document issued: 2026.06.06
+Vessel departure: 2026.06.17
+Shipper: Amberley Works plc
+Gross weight: 20,200 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                  10        353.17      3,531.70
+Chassis usage                      250        206.91     51,727.50
+Terminal handling charge           250        438.50    109,625.00
+Ocean freight 40ft HC              100        467.85     46,785.00
+
+                                            Subtotal    211,669.20
+                                           Tax (19%)     40,217.15
+                                               TOTAL       $251,886.35
+
+Incoterm: EXW Durban
+Transit: 27 days port to port
+ETA destination: 2026.07.14
+
+Contact: Samuel Achterberg

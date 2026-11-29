@@ -1,0 +1,22 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-404221
+Document issued: 07-Aug-2026
+Departure date: 18-Aug-2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 9,700 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                 250        113.48     28,370.00
+Customs clearance                   50        475.75     23,787.50
+Terminal handling charge             2        319.98        639.96
+
+                                            Subtotal     52,797.46
+                                            Tax (7%)      3,695.82
+                                          Amount due        £56,493.28
+
+Transit: 22 days port to port
+
+Contact: Marcus Oyelaran

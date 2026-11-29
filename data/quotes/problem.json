@@ -1,0 +1,22 @@
+{
+  "description": "Each case is the paperwork for one supplier quotation.",
+  "fields": [
+    "quote_number",
+    "supplier_name",
+    "supplier_code",
+    "quote_date",
+    "total_amount",
+    "currency",
+    "payment_terms",
+    "valid_until",
+    "lead_time_days",
+    "rfq_reference"
+  ],
+  "name": "quotes",
+  "seed": 7,
+  "sizes": {
+    "test": 30,
+    "train": 60,
+    "val": 30
+  }
+}

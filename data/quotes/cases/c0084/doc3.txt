@@ -1,0 +1,24 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1590
+Issued: April 6, 2026
+To: Redfern & Hale Engineering
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Stainless bracket type C            50        803.75     40,187.50
+Hex bolt M12x80 zinc                50        170.47      8,523.50
+Control valve DN50                  10        349.44      3,494.40
+Hydraulic seal kit HS-40           250        777.11    194,277.50
+
+                                            Subtotal    246,482.90
+                                           Tax (10%)     24,648.29
+                                         Grand total       €271,131.19
+
+Payment: Net 45
+Lead time: 25 working days
+Valid until: May 6, 2026
+
+Contact: Samuel Achterberg

@@ -1,0 +1,23 @@
+Brightwater Polymers LLC
+74 Harbour Road, Houston
+------------------------------------------------------------
+QUOTATION   -   Revision 2
+This revision supersedes our quotation dated 2026.01.10.
+Quote No.: QT-2026-1600
+Date: 2026.01.16
+To: Northwind Procurement Ltd
+Attn: Dmitri Volkov
+
+Item                               Qty    Unit price        Amount
+Cable gland PG21                   250        309.12     77,280.00
+Hex bolt M12x80 zinc                 1        534.38        534.38
+
+                                            Subtotal     77,814.38
+                                            Tax (0%)          0.00
+                                               TOTAL     USD 77,814.38
+
+Payment terms: cash on delivery
+Delivery: 4-6 weeks after receipt of order
+Valid until: 2026.01.30
+
+Contact: Kenji Morita

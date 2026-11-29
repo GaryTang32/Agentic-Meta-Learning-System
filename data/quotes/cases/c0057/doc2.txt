@@ -1,0 +1,25 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation   -   Revision 3
+This revision supersedes our quotation dated August 30, 2026.
+Quotation #: QT-2026-1403
+Issued: September 10, 2026
+To: Redfern & Hale Engineering
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Stainless bracket type C             5        297.27      1,486.35
+Polymer granulate PA6 25kg          20        135.52      2,710.40
+Hex bolt M12x80 zinc                50         71.99      3,599.50
+Control valve DN50                   1        209.84        209.84
+
+                                            Subtotal      8,006.09
+                                           Tax (19%)      1,521.16
+                                         Grand total         €9,527.25
+
+Payment: Net 45
+Delivery: 5-7 weeks after receipt of order
+This quotation is valid for 14 days from the date of issue.
+
+Contact: Tomasz Wieczorek

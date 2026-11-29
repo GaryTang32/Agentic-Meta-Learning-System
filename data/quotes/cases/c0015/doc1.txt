@@ -1,0 +1,24 @@
+Lumen Electrical Wholesale
+80 Mill Lane, Rotterdam
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated 2026.08.06.
+Quotation #: QT-2026-1108
+Issued: 2026.08.17
+To: Northwind Procurement Ltd
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Hydraulic seal kit HS-40            20        762.15     15,243.00
+Stainless bracket type C            50        370.03     18,501.50
+Polymer granulate PA6 25kg           1        227.07        227.07
+
+                                            Subtotal     33,971.57
+                                           Tax (10%)      3,397.16
+                                         Grand total     EUR 37,368.73
+
+Payment: C.O.D.
+Delivery within 7 weeks of order
+Valid until: 2026.09.16
+
+Contact: Lucia Ferrante

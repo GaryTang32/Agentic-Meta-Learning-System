@@ -1,0 +1,13 @@
+From: Ingrid Solberg <ingrid@silverline.example>
+To: Dmitri Volkov
+Sent: Sat, 28 Mar 2026
+Subject: Booking BK-408130 confirmed
+
+Dear Dmitri,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-5085628
+Container no. KETK5301938
+
+Kind regards,
+Ingrid Solberg

@@ -1,0 +1,23 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 2026.08.03.
+Booking ref: BK-403324
+Document issued: 2026.07.23
+Vessel departure: 2026.08.11
+Shipper: Northwind Procurement Ltd
+Gross weight: 12,400 kg
+
+Item                               Qty    Unit price        Amount
+Ocean freight 40ft HC              250        101.51     25,377.50
+Bunker surcharge                     5        408.91      2,044.55
+
+                                            Subtotal     27,422.05
+                                            Tax (7%)      1,919.54
+                                               TOTAL     USD 29,341.59
+
+Incoterm: EXW Santos
+Transit time: approx. 5 weeks
+
+Contact: Lucia Ferrante

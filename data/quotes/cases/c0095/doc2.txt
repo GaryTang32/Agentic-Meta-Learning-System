@@ -1,0 +1,21 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1666
+Issued: 7 April 2026
+To: Northwind Procurement Ltd
+Attn: Marcus Oyelaran
+
+Item                               Qty    Unit price        Amount
+Control valve DN50                  50        308.93     15,446.50
+Cable gland PG21                   100        159.88     15,988.00
+
+                                            Subtotal     31,434.50
+                                           Tax (20%)      6,286.90
+                                         Grand total     EUR 37,721.40
+
+Delivery: 5-7 weeks after receipt of order
+Valid until: 6 June 2026
+
+Contact: Aoife Brennan

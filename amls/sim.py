@@ -1,0 +1,158 @@
+"""A deterministic stand-in for the three models. For tests and offline demos only.
+
+It lets the whole machine run in seconds with no model calls: scoring,
+repeats, the noise floor, lint, the gate, sealing, label statuses, the
+knowledge base, logging and resume. It says NOTHING about whether real
+models learn. The simulated world is closed:
+
+  * The extractor answers a cell correctly only if the bundle provides
+    every capability that cell needs (the generator recorded the needs).
+    Capabilities are tags such as {cap:format:date} in a card, or a
+    matching memory entry. Otherwise it gives a naive reading. A small
+    random share of cells is corrupted on each repeat, so there is noise.
+  * The trainer proposes the capability the field's errors most need.
+    Sometimes its first try is a harmful edit, which the gate must reject.
+  * The senior writes a templated lesson for each accepted fix.
+"""
+from __future__ import annotations
+
+import json
+import random
+import re
+from collections import Counter
+from functools import lru_cache
+from pathlib import Path
+
+from .util import read_json, read_jsonl
+
+NOISE = 0.02
+MEMORY_CAPS = {"memory:code": "always", "default:terms": "if_silent", "default:currency": "if_silent"}
+
+
+@lru_cache(maxsize=8)
+def _truth(problem_root: str) -> dict:
+    return {r["case_id"]: r for r in read_jsonl(Path(problem_root) / "sealed" / "truth.jsonl")}
+
+
+@lru_cache(maxsize=8)
+def _splits(problem_root: str) -> dict:
+    return read_json(Path(problem_root) / "splits.json")
+
+
+def _caps(bundle: dict, field: str) -> set[str]:
+    text = "\n".join(bundle["cards"][field].values()) + "\n" + bundle["sop"].get("shared_rules", "")
+    return set(re.findall(r"\{cap:([a-z:_]+)\}", text))
+
+
+def _harmed(bundle: dict) -> set[str]:
+    text = "\n".join(s for card in bundle["cards"].values() for s in card.values())
+    return set(re.findall(r"\{harm:([a-z_]+)\}", text))
+
+
+def _satisfied(need: str, caps: set[str], memory: list[dict], field: str) -> bool:
+    if need in MEMORY_CAPS:
+        return any(m["field"] == field and m["when"] == MEMORY_CAPS[need] for m in memory)
+    return need in caps
+
+
+def respond(role: str, purpose: str, meta: dict) -> str:
+    if role == "extractor":
+        return _extract(meta)
+    if role == "trainer":
+        return _train(meta)
+    if role == "senior":
+        return _distil(meta)
+    raise ValueError(role)
+
+
+def _extract(meta: dict) -> str:
+    bundle, cid = meta["bundle"], meta["case_id"]
+    cells = _truth(meta["problem_root"])[cid]["cells"]
+    harmed = _harmed(bundle)
+    out = {}
+    for f in meta["fields"]:
+        cell = cells[f]
+        caps = _caps(bundle, f)
+        ok = all(_satisfied(n, caps, meta["memory"], f) for n in cell["needs"])
+        value = cell["truth"] if ok else cell["naive"]
+        rng = random.Random(f"{cid}|{f}|{meta['repeat']}|{len(json.dumps(bundle['cards'][f]))}")
+        if f in harmed and random.Random(f"{cid}|{f}|harm").random() < 0.5:
+            value = "harmed"
+        elif rng.random() < NOISE:
+            value = "" if value else "noise"
+        out[f] = {"value": value, "source": "doc1.txt", "snippet": value[:40], "how": "found" if value else "not_found"}
+    return json.dumps(out)
+
+
+def _unmet(meta: dict, field: str) -> Counter:
+    """Which capabilities the training cells of a field still lack."""
+    truth, bundle = _truth(meta["problem_root"]), meta["bundle"]
+    caps = _caps(bundle, field)
+    mem = [m for m in bundle["memory"] if m["field"] == field]
+    need = Counter()
+    for cid in _splits(meta["problem_root"])["train"]:
+        for n in truth[cid]["cells"][field]["needs"]:
+            if n != "impossible" and not _satisfied(n, caps, mem, field):
+                need[n] += 1
+    return need
+
+
+def _key_field(bundle: dict) -> str:
+    return next(f for f in bundle["fields"] if f.endswith("_name"))
+
+
+def _edit_for(bundle: dict, field: str, cap: str) -> str:
+    if cap in MEMORY_CAPS:
+        return f'<edit op="learn_mapping" key_field="{_key_field(bundle)}" field="{field}" when="{MEMORY_CAPS[cap]}"></edit>'
+    old = bundle["cards"][field].get("how_to_get", "")
+    return f'<edit op="set_card" field="{field}"><how_to_get>{old} Apply {{cap:{cap}}}.</how_to_get></edit>'
+
+
+def _answer(claim: str, evidence: str, fixed: int, edits: list[str], kb_used: list[str], note: str) -> str:
+    return (f"<diagnosis>{claim}</diagnosis>\n<form>\nclaim: {claim}\nevidence: {evidence}\nprediction_fixed: {fixed}\n"
+            f"prediction_broken: 0\nwould_disprove: the target cells do not flip\nalternative: label noise; ruled out by counts\n"
+            f"kb_used: {', '.join(kb_used) or 'none'}\n</form>\n<edits>\n" + "\n".join(edits) + f"\n</edits>\n<note>{note}</note>")
+
+
+def _train(meta: dict) -> str:
+    bundle = meta["bundle"]
+    if meta["step"] == "bootstrap":
+        edits, total = [], 0
+        for f in bundle["fields"]:
+            for cap, n in _unmet(meta, f).items():
+                if cap.split(":")[0] in ("format", "norm", "map") or cap == "memory:code":
+                    edits.append(_edit_for(bundle, f, cap))
+                    total += n
+                    bundle["cards"][f]["how_to_get"] = bundle["cards"][f].get("how_to_get", "") + f" Apply {{cap:{cap}}}."
+        return _answer("cap:bootstrap first cards with formats and mapped codes", "all training cells", total, edits, [], "bootstrap done")
+    field = meta["field"]
+    unmet = _unmet(meta, field)
+    if not unmet:
+        return _answer("nothing in the bundle can fix the remaining errors", "no unmet capability", 0, [], [], "stop")
+    cap, n = unmet.most_common(1)[0]
+    known = [i["id"] for i in meta.get("kb", []) if cap in i.get("statement", "") + i.get("general", "")]
+    rng = random.Random(f"{meta['seed']}|{field}|{cap}")
+    if not known and meta.get("attempts", 0) == 0 and rng.random() < 0.45:
+        other = next(f for f in bundle["fields"] if f != field)
+        bad = f'<edit op="set_card" field="{field}"><limits>Guess when unsure. {{harm:{other}}} {{harm:{field}}}</limits></edit>'
+        return _answer(f"cap:guess a speculative rewrite for {field}", "one case", n, [bad], [], "first idea, untested")
+    return _answer(f"cap:{cap} is what the errors of this field need", f"{n} training cells", n, [_edit_for(bundle, field, cap)],
+                   known[:1], f"{cap} proposed for {field}")
+
+
+def _distil(meta: dict) -> str:
+    ops = []
+    have = " ".join(i.get("statement", "") for i in meta.get("kb", []))
+    for e in meta.get("experiments", []):
+        m = re.search(r"cap:([a-z:_]+)", e.get("claim", ""))
+        if not m or m.group(1) in ("bootstrap",) or m.group(1) in have:
+            continue
+        cap = m.group(1)
+        good = e["verdict"] == "accepted"
+        kind = "fixing"
+        stmt = (f"A fix that adds {cap} passed the gate." if good else f"A speculative rewrite ({cap}) was rejected by the gate.")
+        ops.append(f'<op type="add" kind="{kind}" scope="universal"><applies_when>errors that need {cap}</applies_when>'
+                   f"<statement>{stmt}</statement><general>{stmt}</general><evidence>{e['id']}</evidence>"
+                   f'<check type="experiments" min_n="1" min_accept_rate="0.0"/></op>')
+        have += " " + cap
+    return "<kb_ops>\n" + "\n".join(ops[:6]) + "\n</kb_ops>"

@@ -1,0 +1,23 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-402055
+Document issued: 04-Sep-2026
+Departure date: 12-Sep-2026
+Shipper: Gantry Point Industries
+Gross weight: 6,700 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                       2        536.30      1,072.60
+Ocean freight 40ft HC              100        347.20     34,720.00
+Chassis usage                       10        172.90      1,729.00
+Terminal handling charge            10        726.05      7,260.50
+
+                                            Subtotal     44,782.10
+                                            Tax (7%)      3,134.75
+                                          Amount due         47,916.85
+
+Transit: 23 days port to port
+
+Contact: Tomasz Wieczorek

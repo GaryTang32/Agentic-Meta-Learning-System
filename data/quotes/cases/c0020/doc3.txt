@@ -1,0 +1,25 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated January 31, 2026.
+Quotation #: QT-2026-1141
+Issued: February 12, 2026
+To: Polar Ridge Distribution
+Attn: Tomasz Wieczorek
+
+Item                               Qty    Unit price        Amount
+Stainless bracket type C           250        741.96    185,490.00
+Control valve DN50                 250        649.49    162,372.50
+Gasket set G-7                     100        295.85     29,585.00
+Hydraulic seal kit HS-40             5        535.35      2,676.75
+
+                                            Subtotal    380,124.25
+                                           Tax (20%)     76,024.85
+                                         Grand total       €456,149.10
+
+Payment: Net 45
+Delivery within 5 weeks of order
+Valid until: March 14, 2026
+
+Contact: Samuel Achterberg

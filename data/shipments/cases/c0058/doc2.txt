@@ -1,0 +1,12 @@
+From: Samuel Achterberg <samuel@atlas.example>
+To: Helena Duarte
+Sent: Sat, 20 Jun 2026
+Subject: Booking BK-407668 confirmed
+
+Dear Helena,
+
+Your booking is confirmed.
+Container no. BAPL8278665
+
+Kind regards,
+Samuel Achterberg

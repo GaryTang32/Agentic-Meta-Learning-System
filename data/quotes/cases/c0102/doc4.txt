@@ -1,0 +1,25 @@
+Halvorsen Industrial Supply Ltd
+95 Canal Street, Bergen
+------------------------------------------------------------
+QUOTATION   -   Revision 2
+This revision supersedes our quotation dated 11 July 2026.
+Quote No.: QT-2026-1715
+Date: 22 July 2026
+To: Northwind Procurement Ltd
+Attn: Helena Duarte
+
+Item                               Qty    Unit price        Amount
+Bearing housing 62mm                20        380.33      7,606.60
+Hex bolt M12x80 zinc               250        708.40    177,100.00
+Control valve DN50                 250        227.80     56,950.00
+Polymer granulate PA6 25kg           2        504.32      1,008.64
+
+                                            Subtotal    242,665.24
+                                            Tax (7%)     16,986.57
+                                               TOTAL    USD 259,651.81
+
+Payment terms: 30 days net
+Lead time: 10-13 days
+This quotation is valid for 60 days from the date of issue.
+
+Contact: Dmitri Volkov

@@ -1,0 +1,22 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated 16 April 2026.
+Quotation #: QT-2026-1275
+Issued: 25 April 2026
+To: Castellan Manufacturing Group
+Attn: Dmitri Volkov
+
+Item                               Qty    Unit price        Amount
+Cable gland PG21                     2        760.00      1,520.00
+Control valve DN50                  10        539.53      5,395.30
+
+                                            Subtotal      6,915.30
+                                           Tax (19%)      1,313.91
+                                         Grand total          8,229.21
+
+Lead time: 7-10 days
+This quotation is valid for 45 days from the date of issue.
+
+Contact: Kenji Morita

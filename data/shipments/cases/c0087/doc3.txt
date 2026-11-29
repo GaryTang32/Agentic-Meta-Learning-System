@@ -1,0 +1,12 @@
+From: Lucia Ferrante <lucia@coral.example>
+To: Marcus Oyelaran
+Sent: Mon, 16 Feb 2026
+Subject: Booking BK-411456 confirmed
+
+Dear Marcus,
+
+Your booking is confirmed.
+Container no. LUTA8190472
+
+Kind regards,
+Lucia Ferrante

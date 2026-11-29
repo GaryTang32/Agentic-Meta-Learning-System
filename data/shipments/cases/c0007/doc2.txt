@@ -1,0 +1,24 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 2026.01.20.
+Booking ref: BK-400991
+Document issued: 2026.01.19
+Vessel departure: 2026.01.27
+Shipper: Northwind Procurement Ltd
+Gross weight: 2,000 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                   10        362.64      3,626.40
+Security surcharge                   5        132.49        662.45
+
+                                            Subtotal      4,288.85
+                                           Tax (19%)        814.88
+                                               TOTAL      USD 5,103.73
+
+Incoterm: DAP Shanghai
+Estimated transit time: 18-24 days
+ETA destination: 2026.02.20
+
+Contact: Helena Duarte

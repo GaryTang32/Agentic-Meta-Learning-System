@@ -1,0 +1,23 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-412071
+Document issued: 30-Jan-2026
+Departure date: 13-Feb-2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 10,200 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                  100        666.29     66,629.00
+Terminal handling charge             2        177.12        354.24
+Customs clearance                   10        809.42      8,094.20
+
+                                            Subtotal     75,077.44
+                                           Tax (10%)      7,507.74
+                                          Amount due        £82,585.18
+
+Estimated transit time: 27-31 days
+ETA destination: 16-Mar-2026
+
+Contact: Kenji Morita

@@ -1,0 +1,22 @@
+Tidewater Express Lines
+71 Canal Street, Halifax
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-413302
+Document issued: 31 March 2026
+Departure date: 16 April 2026
+Shipper: Gantry Point Industries
+Gross weight: 9,800 kg
+
+Item                               Qty    Unit price        Amount
+Chassis usage                      250        409.62    102,405.00
+Documentation fee                  250        838.36    209,590.00
+
+                                            Subtotal    311,995.00
+                                            Tax (7%)     21,839.65
+                                          Amount due        333,834.65
+
+Delivery basis: EXW Felixstowe
+Estimated transit time: 16-22 days
+
+Contact: Samuel Achterberg

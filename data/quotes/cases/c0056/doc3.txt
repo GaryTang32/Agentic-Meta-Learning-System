@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation   -   Revision 3
+This revision supersedes our quotation dated September 10, 2026.
+Quotation #: QT-2026-1394
+Issued: September 16, 2026
+To: Castellan Manufacturing Group
+Attn: Dmitri Volkov
+
+Item                               Qty    Unit price        Amount
+Hydraulic seal kit HS-40            10        222.47      2,224.70
+Control valve DN50                   1        173.12        173.12
+Gasket set G-7                       2        584.80      1,169.60
+
+                                            Subtotal      3,567.42
+                                           Tax (20%)        713.48
+                                         Grand total          4,280.90
+
+Lead time: 7-10 days
+Valid until: October 16, 2026
+
+Contact: Tomasz Wieczorek

@@ -1,0 +1,12 @@
+From: Samuel Achterberg <samuel@harbourgate.example>
+To: Aoife Brennan
+Sent: Thu, 18 Jun 2026
+Subject: Booking BK-402151 confirmed
+
+Dear Aoife,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-9470817
+
+Kind regards,
+Samuel Achterberg

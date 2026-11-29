@@ -1,0 +1,13 @@
+From: Ingrid Solberg <ingrid@harbourgate.example>
+To: Aoife Brennan
+Sent: Sun, 1 Feb 2026
+Subject: Booking BK-414028 confirmed
+
+Dear Aoife,
+
+Your booking is confirmed.
+Customs entry number: CE-5245547
+Container no. BLGK9520389
+
+Kind regards,
+Ingrid Solberg

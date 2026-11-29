@@ -1,0 +1,24 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-412855
+Document issued: March 10, 2026
+Sailing date: March 30, 2026
+Shipper: Polar Ridge Distribution
+Gross weight: 13,500 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                   250        533.15    133,287.50
+Ocean freight 40ft HC               10        297.72      2,977.20
+Customs clearance                    2        536.29      1,072.58
+Documentation fee                    1         40.78         40.78
+
+                                            Subtotal    137,378.06
+                                           Tax (19%)     26,101.83
+                                         Grand total    EUR 163,479.89
+
+Terms of delivery: Cost, Insurance and Freight, Ningbo
+Estimated transit time: 21-25 days
+
+Contact: Marcus Oyelaran

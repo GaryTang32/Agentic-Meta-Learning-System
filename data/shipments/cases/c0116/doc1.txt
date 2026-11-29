@@ -1,0 +1,12 @@
+From: Aoife Brennan <aoife@vantage.example>
+To: Kenji Morita
+Sent: Mon, 6 Jul 2026
+Subject: Booking BK-415292 confirmed
+
+Dear Kenji,
+
+Your booking is confirmed.
+Customs entry number: CE-1515778
+
+Kind regards,
+Aoife Brennan

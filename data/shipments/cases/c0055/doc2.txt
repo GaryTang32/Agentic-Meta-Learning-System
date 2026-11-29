@@ -1,0 +1,13 @@
+From: Marcus Oyelaran <marcus@northstar.example>
+To: Samuel Achterberg
+Sent: Thu, 25 Jun 2026
+Subject: Booking BK-407243 confirmed
+
+Dear Samuel,
+
+Your booking is confirmed.
+Customs entry number: CE-7427271
+Container no. JAKD3621684
+
+Kind regards,
+Marcus Oyelaran

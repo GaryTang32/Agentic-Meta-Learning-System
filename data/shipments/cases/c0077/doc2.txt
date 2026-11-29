@@ -1,0 +1,23 @@
+Harbourgate Transport
+65 Industrial Park, Liverpool
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 29-Aug-2026.
+Booking ref: BK-410125
+Document issued: 27-Aug-2026
+Vessel departure: 08-Sep-2026
+Shipper: Castellan Manufacturing Group
+Gross weight: 12,300 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                       2        212.60        425.20
+Terminal handling charge             2        509.79      1,019.58
+
+                                            Subtotal      1,444.78
+                                           Tax (20%)        288.96
+                                               TOTAL          1,733.74
+
+Incoterm: DAP Rotterdam
+Transit: 13 days port to port
+
+Contact: Aoife Brennan

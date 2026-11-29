@@ -1,0 +1,24 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-405861
+Document issued: 2026.07.25
+Vessel departure: 2026.08.01
+Shipper: Redfern & Hale Engineering
+Gross weight: 8,000 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                   100        665.95     66,595.00
+Chassis usage                       10        573.88      5,738.80
+Customs clearance                    2        255.70        511.40
+Security surcharge                   2         52.21        104.42
+
+                                            Subtotal     72,949.62
+                                           Tax (20%)     14,589.92
+                                               TOTAL     USD 87,539.54
+
+Incoterm: EXW Santos
+Estimated transit time: 26-32 days
+
+Contact: Priya Raman

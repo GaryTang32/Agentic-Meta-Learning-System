@@ -1,0 +1,12 @@
+From: Samuel Achterberg <samuel@atlas.example>
+To: Kenji Morita
+Sent: Sun, 2 Aug 2026
+Subject: Booking BK-402274 confirmed
+
+Dear Kenji,
+
+Your booking is confirmed.
+Customs entry number: CE-3759441
+
+Kind regards,
+Samuel Achterberg

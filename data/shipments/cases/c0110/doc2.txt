@@ -1,0 +1,23 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-414422
+Document issued: July 9, 2026
+Sailing date: July 24, 2026
+Shipper: Amberley Works plc
+Gross weight: 13,100 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                      20        398.57      7,971.40
+Ocean freight 40ft HC              250        802.75    200,687.50
+
+                                            Subtotal    208,658.90
+                                           Tax (19%)     39,645.19
+                                         Grand total       €248,304.09
+
+Terms of delivery: Cost, Insurance and Freight, Felixstowe
+Estimated transit time: 28-31 days
+ETA destination: August 24, 2026
+
+Contact: Kenji Morita

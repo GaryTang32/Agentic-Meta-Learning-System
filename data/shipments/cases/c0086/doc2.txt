@@ -1,0 +1,12 @@
+From: Helena Duarte <helena@northstar.example>
+To: Dmitri Volkov
+Sent: Thu, 15 Jan 2026
+Subject: Booking BK-411341 confirmed
+
+Dear Dmitri,
+
+Your booking is confirmed.
+Customs entry number: CE-2170674
+
+Kind regards,
+Helena Duarte

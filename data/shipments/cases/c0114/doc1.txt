@@ -1,0 +1,12 @@
+From: Marcus Oyelaran <marcus@coral.example>
+To: Lucia Ferrante
+Sent: Mon, 2 Mar 2026
+Subject: Booking BK-415031 confirmed
+
+Dear Lucia,
+
+Your booking is confirmed.
+Customs entry number: CE-7822448
+
+Kind regards,
+Marcus Oyelaran

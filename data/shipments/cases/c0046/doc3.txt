@@ -1,0 +1,25 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-406083
+Document issued: January 2, 2026
+Sailing date: January 19, 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 2,300 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                   10        166.15      1,661.50
+Security surcharge                   5        818.15      4,090.75
+Ocean freight 40ft HC                1        373.56        373.56
+Chassis usage                       50        512.81     25,640.50
+
+                                            Subtotal     31,766.31
+                                            Tax (7%)      2,223.64
+                                         Grand total        €33,989.95
+
+Terms of delivery: Ex Works, Ningbo
+Transit time: approx. 5 weeks
+ETA destination: February 23, 2026
+
+Contact: Helena Duarte

@@ -1,0 +1,22 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1626
+Issued: May 27, 2026
+To: Redfern & Hale Engineering
+Attn: Marcus Oyelaran
+
+Item                               Qty    Unit price        Amount
+Hydraulic seal kit HS-40           250        179.56     44,890.00
+Hex bolt M12x80 zinc                20        189.40      3,788.00
+
+                                            Subtotal     48,678.00
+                                            Tax (0%)          0.00
+                                         Grand total         48,678.00
+
+Payment: Net 60
+Lead time: 5 working days
+Valid until: June 26, 2026
+
+Contact: Priya Raman

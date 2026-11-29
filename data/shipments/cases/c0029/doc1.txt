@@ -1,0 +1,25 @@
+Coral Bay Container Lines
+77 Industrial Park, Singapore
+------------------------------------------------------------
+Freight Booking Confirmation   -   Amendment 1
+This amendment replaces the confirmation with departure 28 August 2026.
+Booking no.: BK-403811
+Document issued: 19 August 2026
+Sailing date: 7 September 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 4,700 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                   20        330.81      6,616.20
+Bunker surcharge                   100        823.56     82,356.00
+Security surcharge                  20        416.81      8,336.20
+Ocean freight 40ft HC               10        367.66      3,676.60
+
+                                            Subtotal    100,985.00
+                                            Tax (7%)      7,068.95
+                                         Grand total    EUR 108,053.95
+
+Terms of delivery: Free On Board, Rotterdam
+Transit: 24 days port to port
+
+Contact: Priya Raman

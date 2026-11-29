@@ -1,0 +1,23 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1436
+Issued: 1 May 2026
+To: Castellan Manufacturing Group
+Attn: Lucia Ferrante
+
+Item                               Qty    Unit price        Amount
+Polymer granulate PA6 25kg         100        139.21     13,921.00
+Control valve DN50                   1        583.29        583.29
+Bearing housing 62mm                20        415.02      8,300.40
+
+                                            Subtotal     22,804.69
+                                           Tax (19%)      4,332.89
+                                         Grand total        €27,137.58
+
+Payment: Net 30
+Delivery: 2-4 weeks after receipt of order
+Valid until: 31 May 2026
+
+Contact: Ingrid Solberg

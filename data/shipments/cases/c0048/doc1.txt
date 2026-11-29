@@ -1,0 +1,22 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-406336
+Document issued: April 3, 2026
+Sailing date: April 22, 2026
+Shipper: Amberley Works plc
+Gross weight: 17,500 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                     5        705.15      3,525.75
+Terminal handling charge            20        866.29     17,325.80
+
+                                            Subtotal     20,851.55
+                                           Tax (10%)      2,085.16
+                                         Grand total     EUR 22,936.71
+
+Terms of delivery: Cost, Insurance and Freight, Rotterdam
+Estimated transit time: 26-29 days
+
+Contact: Lucia Ferrante

@@ -1,0 +1,26 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING   -   Amendment 1
+This amendment replaces the confirmation with departure 06-Jun-2026.
+Reference: BK-406172
+Document issued: 02-Jun-2026
+Departure date: 13-Jun-2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 2,400 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                   1         44.10         44.10
+Terminal handling charge             1        499.91        499.91
+Inland haulage                      50        577.71     28,885.50
+Customs clearance                   10        841.17      8,411.70
+
+                                            Subtotal     37,841.21
+                                           Tax (19%)      7,189.83
+                                          Amount due        £45,031.04
+
+Delivery basis: EXW Durban
+Transit: 18 days port to port
+ETA destination: 01-Jul-2026
+
+Contact: Samuel Achterberg

@@ -1,0 +1,23 @@
+Halvorsen Industrial Supply Ltd
+95 Canal Street, Bergen
+------------------------------------------------------------
+QUOTATION
+Quote No.: QT-2026-1230
+Date: 24 February 2026
+To: Northwind Procurement Ltd
+Attn: Marcus Oyelaran
+
+Item                               Qty    Unit price        Amount
+Stainless bracket type C             2        600.09      1,200.18
+Hex bolt M12x80 zinc                50        371.78     18,589.00
+Control valve DN50                  50        704.33     35,216.50
+
+                                            Subtotal     55,005.68
+                                            Tax (0%)          0.00
+                                               TOTAL     USD 55,005.68
+
+Payment terms: cash on delivery
+Lead time: 12 working days
+This quotation is valid for 45 days from the date of issue.
+
+Contact: Lucia Ferrante

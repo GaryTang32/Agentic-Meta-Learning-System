@@ -1,0 +1,22 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1020
+Issued: 19 January 2026
+To: Amberley Works plc
+Attn: Ingrid Solberg
+
+Item                               Qty    Unit price        Amount
+Bearing housing 62mm               100        136.51     13,651.00
+Gasket set G-7                      10        786.75      7,867.50
+
+                                            Subtotal     21,518.50
+                                           Tax (20%)      4,303.70
+                                         Grand total     EUR 25,822.20
+
+Payment: Net 30
+Delivery: 6-8 weeks after receipt of order
+This quotation is valid for 45 days from the date of issue.
+
+Contact: Ingrid Solberg

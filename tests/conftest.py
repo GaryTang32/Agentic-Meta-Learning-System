@@ -1,0 +1,27 @@
+import pytest
+
+from amls import datagen, loop
+
+
+@pytest.fixture(scope="session")
+def problem(tmp_path_factory):
+    root = tmp_path_factory.mktemp("data") / "quotes"
+    datagen.generate("quotes", root, seed=7, n_train=40, n_val=20, n_test=20)
+    return root
+
+
+@pytest.fixture(scope="session")
+def finished(problem, tmp_path_factory):
+    """A complete simulated run: Round 0, three rounds, the locked test."""
+    ws = tmp_path_factory.mktemp("runs") / "sim"
+    ctx = loop.init(str(problem), str(ws), backend="sim", steps_per_round=4)
+    loop.round0(ctx)
+    for _ in range(3):
+        loop.run_round(ctx)
+    loop.final_test(ctx)
+    return ctx
+
+
+@pytest.fixture()
+def fresh(problem, tmp_path):
+    return loop.init(str(problem), str(tmp_path / "ws"), backend="sim")

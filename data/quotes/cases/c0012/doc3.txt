@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1090
+Issued: January 7, 2026
+To: Castellan Manufacturing Group
+Attn: Ingrid Solberg
+
+Item                               Qty    Unit price        Amount
+Gasket set G-7                     250        818.40    204,600.00
+Cable gland PG21                    50        571.36     28,568.00
+Control valve DN50                  10        202.50      2,025.00
+
+                                            Subtotal    235,193.00
+                                           Tax (19%)     44,686.67
+                                         Grand total    EUR 279,879.67
+
+Payment: C.O.D.
+Lead time: 10 working days
+This quotation is valid for 45 days from the date of issue.
+
+Contact: Helena Duarte

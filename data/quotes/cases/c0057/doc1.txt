@@ -1,0 +1,22 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1403
+Issued: August 18, 2026
+To: Redfern & Hale Engineering
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Gasket set G-7                      50        321.83     16,091.50
+Control valve DN50                 100        570.95     57,095.00
+
+                                            Subtotal     73,186.50
+                                            Tax (7%)      5,123.06
+                                         Grand total        €78,309.56
+
+Payment: Net 45
+Delivery: 5-7 weeks after receipt of order
+This quotation is valid for 14 days from the date of issue.
+
+Contact: Tomasz Wieczorek

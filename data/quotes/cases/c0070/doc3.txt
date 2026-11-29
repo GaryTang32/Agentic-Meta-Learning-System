@@ -1,0 +1,23 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated 11 January 2026.
+Quotation #: QT-2026-1495
+Issued: 23 January 2026
+To: Castellan Manufacturing Group
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Bearing housing 62mm               250        387.83     96,957.50
+Hex bolt M12x80 zinc                10        735.88      7,358.80
+Polymer granulate PA6 25kg           2        538.05      1,076.10
+
+                                            Subtotal    105,392.40
+                                           Tax (20%)     21,078.48
+                                         Grand total        126,470.88
+
+Delivery within 3 weeks of order
+This quotation is valid for 30 days from the date of issue.
+
+Contact: Kenji Morita

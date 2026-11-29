@@ -1,0 +1,13 @@
+From: Helena Duarte <helena@pelican.example>
+To: Ingrid Solberg
+Sent: Tue, 20 Jan 2026
+Subject: Booking BK-406083 confirmed
+
+Dear Ingrid,
+
+Your booking is confirmed.
+Customs entry number: CE-2799774
+Container no. NJGR9975804
+
+Kind regards,
+Helena Duarte

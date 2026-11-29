@@ -1,0 +1,22 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-409524
+Document issued: 08-Mar-2026
+Departure date: 16-Mar-2026
+Shipper: Polar Ridge Distribution
+Gross weight: 21,900 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                   1        494.10        494.10
+Documentation fee                   20        774.47     15,489.40
+
+                                            Subtotal     15,983.50
+                                           Tax (19%)      3,036.86
+                                          Amount due         19,020.36
+
+Delivery basis: DAP Rotterdam
+Estimated transit time: 26-29 days
+
+Contact: Aoife Brennan

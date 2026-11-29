@@ -1,0 +1,25 @@
+Coral Bay Container Lines
+77 Industrial Park, Singapore
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-410612
+Document issued: 3 July 2026
+Sailing date: 12 July 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 23,100 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                       5        608.64      3,043.20
+Security surcharge                 100        684.86     68,486.00
+Customs clearance                  100        830.46     83,046.00
+Terminal handling charge           250        575.76    143,940.00
+
+                                            Subtotal    298,515.20
+                                           Tax (20%)     59,703.04
+                                         Grand total        358,218.24
+
+Terms of delivery: Delivered At Place, Felixstowe
+Estimated transit time: 29-33 days
+ETA destination: 14 August 2026
+
+Contact: Tomasz Wieczorek

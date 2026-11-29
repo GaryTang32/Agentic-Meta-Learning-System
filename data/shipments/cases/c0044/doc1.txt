@@ -1,0 +1,24 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 2026.08.01.
+Booking ref: BK-405861
+Document issued: 2026.07.25
+Vessel departure: 2026.08.06
+Shipper: Redfern & Hale Engineering
+Gross weight: 8,600 kg
+
+Item                               Qty    Unit price        Amount
+Chassis usage                        2        666.69      1,333.38
+Customs clearance                  100        297.93     29,793.00
+Security surcharge                   2        822.69      1,645.38
+
+                                            Subtotal     32,771.76
+                                            Tax (7%)      2,294.02
+                                               TOTAL     USD 35,065.78
+
+Incoterm: EXW Los Angeles
+Estimated transit time: 26-32 days
+
+Contact: Priya Raman

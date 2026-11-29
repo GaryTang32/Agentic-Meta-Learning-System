@@ -1,0 +1,12 @@
+From: Aoife Brennan <aoife@blue.example>
+To: Dmitri Volkov
+Sent: Tue, 19 May 2026
+Subject: Booking BK-402394 confirmed
+
+Dear Dmitri,
+
+Your booking is confirmed.
+Customs entry number: CE-8940251
+
+Kind regards,
+Aoife Brennan

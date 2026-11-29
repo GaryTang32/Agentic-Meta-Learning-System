@@ -1,0 +1,12 @@
+From: Helena Duarte <helena@atlas.example>
+To: Ingrid Solberg
+Sent: Fri, 4 Sep 2026
+Subject: Booking BK-414762 confirmed
+
+Dear Ingrid,
+
+Your booking is confirmed.
+Customs entry number: CE-6478803
+
+Kind regards,
+Helena Duarte

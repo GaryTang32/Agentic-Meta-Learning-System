@@ -1,0 +1,24 @@
+Lumen Electrical Wholesale
+80 Mill Lane, Rotterdam
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated 2026.06.04.
+Quotation #: QT-2026-1247
+Issued: 2026.06.06
+To: Gantry Point Industries
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Bearing housing 62mm               250        447.58    111,895.00
+Stainless bracket type C             1        322.76        322.76
+Gasket set G-7                     250        732.74    183,185.00
+
+                                            Subtotal    295,402.76
+                                           Tax (20%)     59,080.55
+                                         Grand total    EUR 354,483.31
+
+Payment: C.O.D.
+Lead time: 10-13 days
+Valid until: 2026.09.04
+
+Contact: Marcus Oyelaran

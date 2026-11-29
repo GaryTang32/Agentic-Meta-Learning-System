@@ -1,0 +1,23 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING   -   Amendment 1
+This amendment replaces the confirmation with departure 13-Feb-2026.
+Reference: BK-412071
+Document issued: 05-Feb-2026
+Departure date: 23-Feb-2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 10,200 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                   100        582.00     58,200.00
+Chassis usage                       20        201.89      4,037.80
+
+                                            Subtotal     62,237.80
+                                            Tax (0%)          0.00
+                                          Amount due        £62,237.80
+
+Estimated transit time: 27-31 days
+ETA destination: 26-Mar-2026
+
+Contact: Kenji Morita

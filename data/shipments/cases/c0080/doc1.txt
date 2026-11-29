@@ -1,0 +1,24 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 2026.02.03.
+Booking ref: BK-410523
+Document issued: 2026.01.31
+Vessel departure: 2026.02.06
+Shipper: Redfern & Hale Engineering
+Gross weight: 21,900 kg
+
+Item                               Qty    Unit price        Amount
+Chassis usage                        1        432.21        432.21
+Security surcharge                   5        586.69      2,933.45
+Inland haulage                     250        167.05     41,762.50
+
+                                            Subtotal     45,128.16
+                                            Tax (7%)      3,158.97
+                                               TOTAL        $48,287.13
+
+Incoterm: EXW Busan
+Estimated transit time: 14-18 days
+
+Contact: Marcus Oyelaran

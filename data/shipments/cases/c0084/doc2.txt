@@ -1,0 +1,12 @@
+From: Priya Raman <priya@coral.example>
+To: Samuel Achterberg
+Sent: Fri, 27 Feb 2026
+Subject: Booking BK-411084 confirmed
+
+Dear Samuel,
+
+Your booking is confirmed.
+Customs entry number: CE-5743364
+
+Kind regards,
+Priya Raman

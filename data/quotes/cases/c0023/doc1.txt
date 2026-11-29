@@ -1,0 +1,22 @@
+Lumen Electrical Wholesale
+80 Mill Lane, Rotterdam
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1167
+Issued: 2026.04.29
+To: Amberley Works plc
+Attn: Helena Duarte
+
+Item                               Qty    Unit price        Amount
+Hex bolt M12x80 zinc               250        756.60    189,150.00
+Polymer granulate PA6 25kg           2        147.52        295.04
+Gasket set G-7                       2        661.13      1,322.26
+
+                                            Subtotal    190,767.30
+                                            Tax (7%)     13,353.71
+                                         Grand total        204,121.01
+
+Lead time: 15 working days
+Valid until: 2026.07.28
+
+Contact: Tomasz Wieczorek

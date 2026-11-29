@@ -1,0 +1,24 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-415670
+Document issued: 25-Jun-2026
+Departure date: 01-Jul-2026
+Shipper: Polar Ridge Distribution
+Gross weight: 5,300 kg
+
+Item                               Qty    Unit price        Amount
+Chassis usage                       10        297.51      2,975.10
+Customs clearance                  250        556.85    139,212.50
+Terminal handling charge             5        548.16      2,740.80
+
+                                            Subtotal    144,928.40
+                                            Tax (7%)     10,144.99
+                                          Amount due       £155,073.39
+
+Delivery basis: DAP Felixstowe
+Estimated transit time: 18-21 days
+ETA destination: 22-Jul-2026
+
+Contact: Marcus Oyelaran

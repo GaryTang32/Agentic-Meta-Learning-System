@@ -1,0 +1,23 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-409972
+Document issued: April 12, 2026
+Sailing date: April 26, 2026
+Shipper: Castellan Manufacturing Group
+Gross weight: 2,700 kg
+
+Item                               Qty    Unit price        Amount
+Chassis usage                      250        713.61    178,402.50
+Inland haulage                      10        201.02      2,010.20
+Ocean freight 40ft HC                1        179.18        179.18
+
+                                            Subtotal    180,591.88
+                                           Tax (20%)     36,118.38
+                                         Grand total        216,710.26
+
+Terms of delivery: Cost, Insurance and Freight, Shanghai
+Estimated transit time: 15-17 days
+
+Contact: Aoife Brennan

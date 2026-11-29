@@ -1,0 +1,22 @@
+Orchard Valley Packaging
+74 Harbour Road, Leeds
+------------------------------------------------------------
+QUOTE
+Our ref: QT-2026-1812
+Date of issue: June 2, 2026
+To: Northwind Procurement Ltd
+Attn: Aoife Brennan
+
+Item                               Qty    Unit price        Amount
+Hydraulic seal kit HS-40            10         65.48        654.80
+Control valve DN50                  50        441.52     22,076.00
+Polymer granulate PA6 25kg           2         59.63        119.26
+
+                                            Subtotal     22,850.06
+                                            Tax (7%)      1,599.50
+                                          Amount due     GBP 24,449.56
+
+Lead time: 10-17 days
+Valid until: August 31, 2026
+
+Contact: Tomasz Wieczorek

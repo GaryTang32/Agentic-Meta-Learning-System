@@ -1,0 +1,24 @@
+Coral Bay Container Lines
+77 Industrial Park, Singapore
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-406746
+Document issued: 9 August 2026
+Sailing date: 28 August 2026
+Shipper: Gantry Point Industries
+Gross weight: 18,400 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                   5        796.25      3,981.25
+Bunker surcharge                   250        501.29    125,322.50
+Customs clearance                   50        438.79     21,939.50
+Documentation fee                   10        578.15      5,781.50
+
+                                            Subtotal    157,024.75
+                                           Tax (10%)     15,702.48
+                                         Grand total    EUR 172,727.23
+
+Estimated transit time: 16-20 days
+ETA destination: 17 September 2026
+
+Contact: Ingrid Solberg

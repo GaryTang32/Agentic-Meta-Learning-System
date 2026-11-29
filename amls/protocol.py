@@ -1,0 +1,126 @@
+"""How agents talk to the code: plain tagged text, parsed here.
+
+An agent step is a short loop. The agent may ask for tools with
+<call tool="..." .../> tags; code runs them and hands back the results;
+the agent ends with its final tagged answer. The same protocol works on
+every backend, because it needs nothing but text in and text out.
+"""
+from __future__ import annotations
+
+import json
+import re
+
+from .bundle import CARD_SECTIONS
+from .util import clip
+
+_CALL = re.compile(r"<call\b([^>]*?)(?:/>|>(.*?)</call>)", re.S)
+_EDIT = re.compile(r"<edit\b([^>]*?)(?:/>|>(.*?)</edit>)", re.S)
+_OP = re.compile(r"<op\b([^>]*?)(?:/>|>(.*?)</op>)", re.S)
+_ATTR = re.compile(r'([\w-]+)\s*=\s*"([^"]*)"')
+
+
+def attrs(s: str) -> dict:
+    return {k: v for k, v in _ATTR.findall(s or "")}
+
+
+def tag(text: str, name: str) -> str | None:
+    m = re.search(rf"<{name}\b[^>]*>(.*?)</{name}>", text or "", re.S)
+    return m.group(1).strip("\n") if m else None
+
+
+def parse_calls(text: str) -> list[dict]:
+    out = []
+    for a, body in _CALL.findall(text or ""):
+        at = attrs(a)
+        if "tool" in at:
+            out.append({"tool": at.pop("tool"), "attrs": at, "body": (body or "").strip()})
+    return out
+
+
+def parse_form(text: str) -> dict:
+    """The scientific-method form: `key: value` lines inside <form>."""
+    body = tag(text, "form") or ""
+    form = {}
+    for line in body.splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            form[k.strip().lower().replace(" ", "_")] = v.strip()
+    return form
+
+
+def _strip_fence(code: str) -> str:
+    code = code.strip("\n")
+    m = re.match(r"^```[a-zA-Z]*\n(.*?)\n```\s*$", code, re.S)
+    return m.group(1) if m else code
+
+
+def parse_edits(text: str) -> list[dict]:
+    block = tag(text, "edits")
+    out = []
+    for a, body in _EDIT.findall(block if block is not None else (text or "")):
+        e = attrs(a)
+        body = body or ""
+        op = e.get("op", "")
+        if op == "set_card":
+            e["sections"] = {s: tag(body, s).strip() for s in CARD_SECTIONS if tag(body, s) is not None}
+        elif op == "add_tool":
+            e["code"] = _strip_fence(tag(body, "code") or "")
+            try:
+                e["tests"] = json.loads(tag(body, "tests") or "[]")
+            except json.JSONDecodeError:
+                e["tests"] = []
+        elif op in ("set_shared_rules", "set_goal"):
+            e["body"] = body.strip()
+        else:
+            e["note"] = body.strip()
+        out.append(e)
+    return out
+
+
+def parse_ops(text: str) -> list[dict]:
+    block = tag(text, "kb_ops")
+    out = []
+    for a, body in _OP.findall(block if block is not None else (text or "")):
+        o = attrs(a)
+        body = body or ""
+        for t in ("applies_when", "statement", "general", "evidence", "reason"):
+            v = tag(body, t)
+            if v is not None:
+                o[t] = v.strip()
+        m = re.search(r"<check\b([^>]*?)/?>", body)
+        if m:
+            o["check"] = attrs(m.group(1))
+        out.append(o)
+    return out
+
+
+def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final_tag: str, purpose: str,
+              max_turns: int = 5, sim_meta: dict | None = None) -> dict:
+    """Drive one agent step. tools: name -> fn(attrs, body) -> str."""
+    transcript = first_prompt
+    tool_log, call_ids, cost = [], [], 0.0
+    text = ""
+    for turn in range(1, max_turns + 1):
+        last = turn == max_turns
+        prompt = transcript + ("\n\n[This is your last turn. Give your final answer now and do not call tools.]" if last else "")
+        res = llm.complete(role, system, prompt, purpose=f"{purpose} · turn {turn}", sim_meta=sim_meta)
+        call_ids.append(res.call_id)
+        cost += res.cost
+        text = res.text
+        calls = [] if (last or f"<{final_tag}" in text) else parse_calls(text)
+        if not calls:
+            break
+        results = []
+        for call in calls[:10]:
+            fn = tools.get(call["tool"])
+            try:
+                out = fn(call["attrs"], call["body"]) if fn else f"error: unknown tool {call['tool']!r}. Available: {', '.join(sorted(tools))}"
+            except Exception as e:  # a tool refusing is information for the agent, not a crash
+                out = f"error: {type(e).__name__}: {e}"
+            tool_log.append({"turn": turn, "tool": call["tool"], "attrs": call["attrs"], "chars": len(str(out)),
+                             "error": str(out).startswith("error:")})
+            at = " ".join(f'{k}="{v}"' for k, v in call["attrs"].items())
+            results.append(f'<result tool="{call["tool"]}" {at}>\n{clip(str(out), 7000)}\n</result>')
+        transcript += (f"\n\n--- Your reply, turn {turn} ---\n{text}\n\n--- Tool results ---\n" + "\n".join(results)
+                       + "\n\nContinue: call more tools if you need them, or give your final answer.")
+    return {"text": text, "turns": turn, "tool_log": tool_log, "call_ids": call_ids, "cost": round(cost, 4)}

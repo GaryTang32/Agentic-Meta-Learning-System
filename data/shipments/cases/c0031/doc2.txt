@@ -1,0 +1,12 @@
+From: Dmitri Volkov <dmitri@blue.example>
+To: Tomasz Wieczorek
+Sent: Mon, 7 Sep 2026
+Subject: Booking BK-404064 confirmed
+
+Dear Tomasz,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-3503551
+
+Kind regards,
+Dmitri Volkov

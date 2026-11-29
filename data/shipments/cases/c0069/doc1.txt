@@ -1,0 +1,11 @@
+From: Lucia Ferrante <lucia@northstar.example>
+To: Helena Duarte
+Sent: Fri, 1 May 2026
+Subject: Booking BK-409070 confirmed
+
+Dear Helena,
+
+Your booking is confirmed, amended as requested.
+
+Kind regards,
+Lucia Ferrante

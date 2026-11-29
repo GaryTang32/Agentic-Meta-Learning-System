@@ -1,0 +1,24 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION   -   Amendment 1
+This amendment replaces the confirmation with departure 23 March 2026.
+Booking ref: BK-406452
+Document issued: 17 March 2026
+Vessel departure: 4 April 2026
+Shipper: Castellan Manufacturing Group
+Gross weight: 22,800 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                    1        817.58        817.58
+Chassis usage                        1        263.20        263.20
+
+                                            Subtotal      1,080.78
+                                           Tax (10%)        108.08
+                                               TOTAL          1,188.86
+
+Incoterm: DAP Los Angeles
+Transit: 30 days port to port
+ETA destination: 4 May 2026
+
+Contact: Kenji Morita

@@ -1,0 +1,24 @@
+Vantage Air & Sea Cargo
+71 Canal Street, Dubai
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-415787
+Document issued: July 16, 2026
+Departure date: July 31, 2026
+Shipper: Polar Ridge Distribution
+Gross weight: 9,100 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                  10        857.93      8,579.30
+Documentation fee                   20         23.61        472.20
+Chassis usage                      250        368.81     92,202.50
+Customs clearance                   50        218.91     10,945.50
+
+                                            Subtotal    112,199.50
+                                            Tax (0%)          0.00
+                                          Amount due        112,199.50
+
+Transit: 31 days port to port
+ETA destination: August 31, 2026
+
+Contact: Tomasz Wieczorek

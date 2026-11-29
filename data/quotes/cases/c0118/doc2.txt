@@ -1,0 +1,24 @@
+Saffron Hill Chemicals
+68 Mill Lane, Antwerp
+------------------------------------------------------------
+QUOTATION
+Quote No.: QT-2026-1831
+Date: January 14, 2026
+To: Northwind Procurement Ltd
+Attn: Dmitri Volkov
+
+Item                               Qty    Unit price        Amount
+Gasket set G-7                      20        740.70     14,814.00
+Cable gland PG21                   100        587.25     58,725.00
+Bearing housing 62mm                 2        725.60      1,451.20
+Control valve DN50                 100        410.02     41,002.00
+
+                                            Subtotal    115,992.20
+                                           Tax (10%)     11,599.22
+                                               TOTAL        127,591.42
+
+Payment terms: cash on delivery
+Delivery: 4-7 weeks after receipt of order
+Valid until: March 15, 2026
+
+Contact: Aoife Brennan

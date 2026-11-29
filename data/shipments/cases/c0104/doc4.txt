@@ -1,0 +1,24 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-413657
+Document issued: 14 February 2026
+Vessel departure: 20 February 2026
+Shipper: Redfern & Hale Engineering
+Gross weight: 9,100 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                       5        104.57        522.85
+Customs clearance                  100        640.28     64,028.00
+Ocean freight 40ft HC                1        763.63        763.63
+Bunker surcharge                     2        212.06        424.12
+
+                                            Subtotal     65,738.60
+                                            Tax (0%)          0.00
+                                               TOTAL        $65,738.60
+
+Incoterm: DAP Ningbo
+Transit time: approx. 4 weeks
+
+Contact: Priya Raman

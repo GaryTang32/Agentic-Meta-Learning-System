@@ -1,0 +1,23 @@
+Harbourgate Transport
+65 Industrial Park, Liverpool
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-410125
+Document issued: 19-Aug-2026
+Vessel departure: 29-Aug-2026
+Shipper: Castellan Manufacturing Group
+Gross weight: 12,300 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                   20        108.06      2,161.20
+Bunker surcharge                    10        655.97      6,559.70
+Inland haulage                     250        523.28    130,820.00
+
+                                            Subtotal    139,540.90
+                                           Tax (10%)     13,954.09
+                                               TOTAL        153,494.99
+
+Incoterm: DAP Shanghai
+Transit: 13 days port to port
+
+Contact: Aoife Brennan

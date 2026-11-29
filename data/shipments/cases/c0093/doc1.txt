@@ -1,0 +1,22 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-412272
+Document issued: 9 June 2026
+Vessel departure: 18 June 2026
+Shipper: Polar Ridge Distribution
+Gross weight: 3,900 kg
+
+Item                               Qty    Unit price        Amount
+Customs clearance                   20        147.70      2,954.00
+Ocean freight 40ft HC                5         42.16        210.80
+
+                                            Subtotal      3,164.80
+                                           Tax (20%)        632.96
+                                               TOTAL         $3,797.76
+
+Incoterm: FOB Durban
+Transit: 32 days port to port
+
+Contact: Aoife Brennan

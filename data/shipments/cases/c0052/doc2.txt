@@ -1,0 +1,12 @@
+From: Marcus Oyelaran <marcus@blue.example>
+To: Samuel Achterberg
+Sent: Fri, 17 Apr 2026
+Subject: Booking BK-406879 confirmed
+
+Dear Samuel,
+
+Your booking is confirmed.
+Container no. MTUS3565375
+
+Kind regards,
+Marcus Oyelaran

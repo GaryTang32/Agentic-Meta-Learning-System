@@ -1,0 +1,23 @@
+Coral Bay Container Lines
+77 Industrial Park, Singapore
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-412541
+Document issued: 10 August 2026
+Sailing date: 30 August 2026
+Shipper: Polar Ridge Distribution
+Gross weight: 9,600 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                  50        371.06     18,553.00
+Customs clearance                  250         48.54     12,135.00
+Inland haulage                       5        786.99      3,934.95
+
+                                            Subtotal     34,622.95
+                                           Tax (10%)      3,462.30
+                                         Grand total        €38,085.25
+
+Transit: 17 days port to port
+ETA destination: 16 September 2026
+
+Contact: Kenji Morita

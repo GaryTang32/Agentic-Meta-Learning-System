@@ -1,0 +1,12 @@
+From: Dmitri Volkov <dmitri@pelican.example>
+To: Priya Raman
+Sent: Sat, 25 Jul 2026
+Subject: Booking BK-401355 confirmed
+
+Dear Priya,
+
+Your booking is confirmed.
+Customs entry number: CE-5354181
+
+Kind regards,
+Dmitri Volkov

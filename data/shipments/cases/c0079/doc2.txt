@@ -1,0 +1,24 @@
+Coral Bay Container Lines
+77 Industrial Park, Singapore
+------------------------------------------------------------
+Freight Booking Confirmation   -   Amendment 1
+This amendment replaces the confirmation with departure 29 April 2026.
+Booking no.: BK-410350
+Document issued: 27 April 2026
+Sailing date: 11 May 2026
+Shipper: Castellan Manufacturing Group
+Gross weight: 10,500 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                    2        741.28      1,482.56
+Bunker surcharge                    50        457.81     22,890.50
+Inland haulage                       1        823.87        823.87
+
+                                            Subtotal     25,196.93
+                                            Tax (0%)          0.00
+                                         Grand total         25,196.93
+
+Terms of delivery: Free On Board, Busan
+Estimated transit time: 24-27 days
+
+Contact: Marcus Oyelaran

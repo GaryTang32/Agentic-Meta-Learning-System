@@ -1,0 +1,24 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation   -   Amendment 1
+This amendment replaces the confirmation with departure January 25, 2026.
+Booking no.: BK-402756
+Document issued: January 20, 2026
+Sailing date: January 27, 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 13,700 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                     1         81.30         81.30
+Inland haulage                       1        688.49        688.49
+Chassis usage                        2        552.35      1,104.70
+
+                                            Subtotal      1,874.49
+                                           Tax (20%)        374.90
+                                         Grand total          2,249.39
+
+Terms of delivery: Cost, Insurance and Freight, Los Angeles
+Transit time: approx. 2 weeks
+
+Contact: Helena Duarte

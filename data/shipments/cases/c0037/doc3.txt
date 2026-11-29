@@ -1,0 +1,23 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation   -   Amendment 1
+This amendment replaces the confirmation with departure March 19, 2026.
+Booking no.: BK-404847
+Document issued: March 22, 2026
+Sailing date: March 31, 2026
+Shipper: Polar Ridge Distribution
+Gross weight: 15,400 kg
+
+Item                               Qty    Unit price        Amount
+Bunker surcharge                    20        346.73      6,934.60
+Security surcharge                   1        457.34        457.34
+
+                                            Subtotal      7,391.94
+                                           Tax (20%)      1,478.39
+                                         Grand total         €8,870.33
+
+Transit time: approx. 4 weeks
+ETA destination: April 28, 2026
+
+Contact: Helena Duarte

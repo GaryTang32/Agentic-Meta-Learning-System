@@ -1,0 +1,324 @@
+"""The learning loop, as code. Agents are called from here and nowhere else.
+
+  init      create a workspace: label audit, approved keys, the empty bundle
+  round0    measure before learning: noise floor, baseline, ceiling
+  round     trainer steps, each tested through the gate; then seal,
+            validate, update label statuses, and let the senior distil
+  test      run the shipped bundle once on the locked test split
+"""
+from __future__ import annotations
+
+import random
+from collections import Counter
+from pathlib import Path
+
+from . import audit, brief, gate, senior, trainer
+from .bundle import Bundle, apply_edits, lint
+from .context import DEFAULTS, Context
+from .dataset import Dataset
+from .store import Workspace
+from .util import clip, write_json
+
+FIX_TYPE = {"set_card": "rule", "set_shared_rules": "rule", "set_goal": "rule", "add_tool": "tool",
+            "add_memory": "memory", "learn_mapping": "mapping", "remove_tool": "tool", "remove_memory": "memory"}
+
+
+def init(problem_root: str, workspace: str, **overrides) -> Context:
+    ds = Dataset(problem_root)
+    ws = Workspace(workspace, create=True)
+    if (ws.root / "config.json").exists():
+        raise FileExistsError(f"{workspace} already holds a workspace")
+    cfg = {**DEFAULTS, **{k: v for k, v in overrides.items() if v is not None},
+           "problem_root": str(problem_root), "problem_name": ds.name}
+    ws.save_config(cfg)
+    ws.event("workspace_created", problem=ds.name, fields=ds.fields, sizes={k: len(v) for k, v in ds.splits.items()},
+             backend=cfg["backend"], kb=cfg["kb"], senior=cfg["senior"])
+    # Label audit: every label classified by code, on every split.
+    ledger = audit.initial_ledger(ds)
+    keys = audit.discover_keys(ds.view("train"), ledger)
+    ledger = audit.apply_mappings(ds, ledger, keys)
+    ws.save_state("ledger", ledger)
+    ws.event("label_audit", ledger_version=ledger["version"], train=audit.ceiling(ledger, ds.splits["train"], ds.fields),
+             mapped_fields={f: m["key"] for f, m in ledger["mapped_fields"].items()})
+    ws.event("memory_keys_approved", keys=keys, by="operator (automatic in this proof of concept)")
+    b = Bundle.empty(ds.name, ds.description, ds.fields)
+    b.save(ws.root / "bundles" / "v000")
+    ws.save_state("pointers", {"working": "v000", "champion": "v000"})
+    ws.save_state("round", {"n": 0, "done": [], "open": False})
+    ws.event("bundle_created", version="v000", hash=b.content_hash(), note="field names only: zero task knowledge")
+    ctx = Context.open(workspace)
+    if cfg.get("kb_from") and cfg["kb"] != "off":
+        ids = ctx.kb.import_from(Path(cfg["kb_from"]))
+        ws.event("knowledge_imported", source=str(cfg["kb_from"]), items=ids,
+                 note="transferred lessons arrive as hypotheses with their counts reset")
+    return ctx
+
+
+# ---- measuring a bundle --------------------------------------------------------
+
+def _measure(ctx, bundle: Bundle, round_no: int) -> dict:
+    """Run on training and validation, update label statuses, and write the seal record."""
+    ds, cfg = ctx.ds, ctx.cfg
+    train, val = ds.splits["train"], ds.splits["val"]
+    tr = ctx.runner.ensure(bundle, train, cfg["repeats_train"])
+    va = ctx.runner.ensure(bundle, val, cfg["repeats_val"])
+    trv, vav = ctx.runner.values(tr), ctx.runner.values(va)
+    ledger = ctx.ledger
+    if round_no > 0:
+        ledger, changes = audit.update_statuses(ds, ledger, {"train": trv, "val": vav})
+        ctx.ws.save_state("ledger", ledger)
+        for c in changes:
+            ctx.ws.append("ledger_changes", {**c, "round": round_no, "bundle": bundle.version, "ledger_version": ledger["version"]})
+    mt = gate.matrix(trv, ds.labels, train, ds.fields)
+    mv = gate.matrix(vav, ds.labels, val, ds.fields)
+    ct, cv = audit.clean_cells(ledger, train, ds.fields), audit.clean_cells(ledger, val, ds.fields)
+
+    def acc(m, cells):
+        cells = list(cells)
+        return sum(gate.mean(m[k]) for k in cells) / len(cells) if cells else 0.0
+
+    fields = {}
+    for f in ds.fields:
+        cells_t = [(c, f) for c in train]
+        clean_f = [k for k in ct if k[1] == f]
+        _, hints = trainer.error_rows(ctx, f, trv, train, limit=10 ** 6)
+        fields[f] = {"stable_errors": len(gate.stable_errors(mt, clean_f)), "clean_cells": len(clean_f),
+                     "train_acc": round(acc(mt, cells_t), 4), "val_acc": round(acc(mv, [(c, f) for c in val]), 4),
+                     "hints": dict(hints), "noise": gate.spread(mt, cells_t),
+                     "support": dict(Counter(ledger["cells"][f"{c}|{f}"]["support"] for c in train))}
+    rec = {"version": bundle.version, "round": round_no, "hash": bundle.content_hash(), "ledger_version": ledger["version"],
+           "extractor_model": ctx.llm.models["extractor"],
+           "train_raw": round(acc(mt, mt), 4), "train_clean": round(acc(mt, ct), 4),
+           "val_raw": round(acc(mv, mv), 4), "val_clean": round(acc(mv, cv), 4),
+           "coverage": round((len(ct) + len(cv)) / (len(mt) + len(mv)), 4),
+           "train_flips": gate.flips(mt, mt), "val_flips": gate.flips(mv, mv),
+           "val_totals": gate.totals(mv, mv), "val_cells": len(mv), "train_cells": len(mt),
+           "fields": fields, "bundle": bundle.counts(), "cost_so_far": round(ctx.llm.spent, 4)}
+    return ctx.ws.append("seals", rec)
+
+
+def round0(ctx) -> dict:
+    """Measure before learning: how noisy is the measurement, and where is the ceiling?"""
+    ws = ctx.ws
+    if ws.state("round0"):
+        return ws.state("round0")
+    b = ctx.working()
+    rec = _measure(ctx, b, 0)
+    train = ctx.ds.splits["train"]
+    trv = ctx.runner.values(ctx.runner.ensure(b, train, ctx.cfg["repeats_train"]))
+    mt = gate.matrix(trv, ctx.ds.labels, train, ctx.ds.fields)
+    floor = {f: gate.spread(mt, [(c, f) for c in train]) for f in ctx.ds.fields}
+    floor["__all__"] = gate.spread(mt, mt)
+    ws.save_state("noise", {"floor": floor, "flips": {f: gate.flips(mt, [(c, f) for c in train]) for f in ctx.ds.fields},
+                            "repeats": ctx.cfg["repeats_train"]})
+    out = {"baseline": {k: rec[k] for k in ("train_raw", "val_raw", "train_flips", "val_flips")},
+           "noise_floor_cells": floor, "ceiling": audit.ceiling(ctx.ledger, train, ctx.ds.fields)}
+    if ctx.cfg.get("model_gap"):
+        val = ctx.ds.splits["val"]
+        strong = ctx.runner.values(ctx.runner.ensure(b, val, 1, model=ctx.llm.models["trainer"]))
+        mg = gate.matrix(strong, ctx.ds.labels, val, ctx.ds.fields)
+        out["model_gap"] = {"stronger_extractor": ctx.llm.models["trainer"],
+                            "val_raw_stronger": round(sum(v[0] for v in mg.values()) / len(mg), 4), "val_raw_cheap": rec["val_raw"]}
+    ws.save_state("round0", out)
+    ws.event("round0_measured", **out)
+    return out
+
+
+# ---- testing one proposal through the gate --------------------------------------
+
+def _next_version(ws) -> str:
+    n = max(int(p.name[1:]) for p in (ws.root / "bundles").glob("v[0-9][0-9][0-9]"))
+    return f"v{n + 1:03d}"
+
+
+def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[dict]):
+    """Lint, replay and gate one proposal. Returns (experiment record, bundle now working, its training runs)."""
+    ws, cfg, ds = ctx.ws, ctx.cfg, ctx.ds
+    exp_id = ws.next_id("E")
+    known = {i["id"] for i in ctx.kb.items(include_retired=True)} if prop.get("kb_arm") == "on" else set()
+    rec = {"id": exp_id, "round": round_no, "kind": prop["kind"], "targets": prop["targets"], "base": base.version,
+           "claim": prop["form"].get("claim", ""), "diagnosis": clip(prop["diagnosis"], 3000), "form": prop["form"],
+           "prediction": prop["prediction"], "note": prop["note"], "kb_used": [i for i in prop["kb_used"] if i in known],
+           "kb_listed": prop["kb_listed"], "kb_opened": prop["kb_opened"], "tool_calls": prop["tool_calls"],
+           "turns": prop["turns"], "trainer_cost": prop["cost"], "trainer_calls": prop["call_ids"],
+           "visible": prop["visible"], "held_out": prop["held_out"], "hints": prop.get("hints", {}),
+           "top_hint": prop.get("top_hint", ""), "dropped_edits": prop.get("dropped_edits", []),
+           "kb_arm": prop.get("kb_arm", "off"),
+           "fix_types": sorted({FIX_TYPE.get(e.get("op", ""), "other") for e in prop["edits"]}),
+           "applied": [], "problems": [], "reasons": [], "result": None, "verdict": "", "new_version": None}
+    working, runs = base, base_runs
+    if not prop["edits"]:
+        rec["verdict"] = "no_change"
+        rec["reasons"] = ["the trainer proposed no edits" if prop["has_edits_tag"] else "the answer had no <edits> block"]
+    else:
+        cand, applied, problems = apply_edits(base, prop["edits"], exp_id, ctx.train, ctx.ledger)
+        rec["applied"], rec["problems"] = applied, problems
+        if cand.content_hash() == base.content_hash():
+            rec["verdict"], rec["reasons"] = "no_change", ["the edits changed nothing"] + problems
+        else:
+            violations = lint(cand, ctx.train, ctx.ledger, ctx.approved_keys)
+            if violations:
+                rec["verdict"], rec["reasons"] = "lint_failed", violations[:8]
+            else:
+                cand.d["version"] = f"cand-{exp_id}"
+                train = ds.splits["train"]
+                clean = audit.clean_cells(ctx.ledger, train, ds.fields)
+                floor = ws.state("noise")["floor"]
+                reps = cfg["repeats_train"]
+                while True:
+                    old = gate.matrix(ctx.runner.values(ctx.runner.ensure(base, train, reps)), ds.labels, train, ds.fields)
+                    new_runs = ctx.runner.ensure(cand, train, reps)
+                    new = gate.matrix(ctx.runner.values(new_runs), ds.labels, train, ds.fields)
+                    cmp = gate.compare(old, new, ds.fields, clean, prop["targets"], set(prop["held_out"]))
+                    dec = gate.decide(cmp, floor, cfg["min_gain"], cfg["noise_mult"])
+                    if dec["borderline"] and reps < cfg["repeats_train"] + 2:
+                        reps = cfg["repeats_train"] + 2  # two more repeats near the threshold
+                        continue
+                    break
+                rec["result"] = {**{k: cmp[k] for k in ("target_gain", "target_noise", "total_gain", "unseen_gain",
+                                                         "unseen_error_cells", "fixed", "broken", "repeats", "per_field")},
+                                 "threshold": dec["threshold"], "training_verified_only": dec["training_verified_only"]}
+                rec["reasons"] = dec["reasons"]
+                if dec["accept"]:
+                    rec["verdict"] = "accepted"
+                    cand.d["version"] = _next_version(ws)
+                    cand.d["parent"] = base.version
+                    cand.save(ws.root / "bundles" / cand.version)
+                    rec["new_version"] = cand.version
+                    ptr = ws.state("pointers")
+                    ptr["working"] = cand.version
+                    ws.save_state("pointers", ptr)
+                    working = cand
+                    runs = ctx.runner.ensure(cand, train, cfg["repeats_train"])
+                else:
+                    rec["verdict"] = "rejected"
+    ws.append("experiments", rec)
+    ws.event("experiment", id=exp_id, round=round_no, kind=rec["kind"], targets=rec["targets"], verdict=rec["verdict"],
+             reasons=rec["reasons"][:3], new_version=rec["new_version"],
+             target_gain=(rec["result"] or {}).get("target_gain"), kb_used=rec["kb_used"])
+    for f in (prop["targets"] if prop["kind"] == "fix" else []):
+        with (ws.root / "notes" / f"{f}.md").open("a", encoding="utf-8") as fh:
+            fh.write(f"- {exp_id} (round {round_no}, {rec['verdict']}): {clip(prop['note'], 400)}\n")
+    return rec, working, runs
+
+
+def _pick_field(ctx, runs: list[dict], tried: set[str]) -> str | None:
+    """The field with the most stable errors on clean cells that is still worth a step."""
+    stall = ctx.ws.state("stall", {})
+    train = ctx.ds.splits["train"]
+    m = gate.matrix(ctx.runner.values(runs), ctx.ds.labels, train, ctx.ds.fields)
+    clean = set(audit.clean_cells(ctx.ledger, train, ctx.ds.fields))
+    best, best_n = None, 1
+    for f in ctx.ds.fields:
+        if f in tried or stall.get(f, 0) >= 2:
+            continue
+        n = len([k for k in gate.stable_errors(m, [(c, f) for c in train]) if k in clean])
+        if n > best_n:
+            best, best_n = f, n
+    return best
+
+
+def run_round(ctx) -> dict:
+    ws, cfg = ctx.ws, ctx.cfg
+    if not ws.state("round0"):
+        round0(ctx)
+    st = ws.state("round")
+    if not st["open"]:
+        st = {"n": st["n"] + 1, "done": [], "open": True}
+        ws.save_state("round", st)
+        ws.event("round_started", round=st["n"], working=ws.state("pointers")["working"])
+    n = st["n"]
+    base = ctx.working()
+    runs = ctx.runner.ensure(base, ctx.ds.splits["train"], cfg["repeats_train"])
+    flags = ws.state("flags", {})
+    results = []
+    if not flags.get("bootstrapped"):
+        prop = trainer.bootstrap(ctx, n, runs)
+        rec, base, runs = test_proposal(ctx, n, prop, base, runs)
+        results.append(rec)
+        flags["bootstrapped"] = True
+        ws.save_state("flags", flags)
+        st["done"].append("bootstrap")
+        ws.save_state("round", st)
+    while len(st["done"]) < cfg["steps_per_round"]:
+        tried = {d.split(":", 1)[1] for d in st["done"] if d.startswith("fix:")}
+        field = _pick_field(ctx, runs, tried)
+        if not field:
+            break
+        # In "random" mode code flips a coin per step: the knowledge base is on or off for that step.
+        kb_on = None if cfg["kb"] != "random" else random.Random(f"{cfg['seed']}|kb|{n}|{field}").random() < 0.5
+        prop = trainer.fix_field(ctx, n, field, runs, len(st["done"]), kb_on)
+        rec, base, runs = test_proposal(ctx, n, prop, base, runs)
+        results.append(rec)
+        stall = ws.state("stall", {})
+        stall[field] = 0 if rec["verdict"] == "accepted" else stall.get(field, 0) + 1
+        ws.save_state("stall", stall)
+        st["done"].append(f"fix:{field}")
+        ws.save_state("round", st)
+    sealed = seal(ctx, n)
+    distilled = None
+    if cfg["senior"] and ctx.kb.enabled:
+        distilled = senior.distil(ctx, n, ctx.runner.ensure(ctx.working(), ctx.ds.splits["train"], cfg["repeats_train"]))
+    elif ctx.kb.enabled:
+        ctx.kb.refresh_counts()
+    st["open"] = False
+    ws.save_state("round", st)
+    write_views(ctx)
+    ws.event("round_finished", round=n, steps=st["done"], accepted=[r["id"] for r in results if r["verdict"] == "accepted"],
+             working=ws.state("pointers")["working"], champion=ws.state("pointers")["champion"],
+             val_raw=sealed["val_raw"], cost_so_far=round(ctx.llm.spent, 4))
+    return {"round": n, "experiments": results, "seal": sealed, "senior": distilled}
+
+
+def seal(ctx, round_no: int) -> dict:
+    """Validate the working bundle and decide what is shipped."""
+    ws = ctx.ws
+    ptr = ws.state("pointers")
+    b = ctx.working()
+    rec = _measure(ctx, b, round_no)
+    seals = ws.read("seals")
+    champ = next(s for s in reversed(seals[:-1]) if s["version"] == ptr["champion"])
+    diff = gate.mean(rec["val_totals"]) - gate.mean(champ["val_totals"])
+    noise = max(max(rec["val_totals"]) - min(rec["val_totals"]), max(champ["val_totals"]) - min(champ["val_totals"]), 1)
+    decision = "unchanged"
+    if b.version != ptr["champion"]:
+        if diff > noise:
+            ptr["champion"], decision = b.version, "promoted"
+        elif diff < -noise:
+            ptr["working"], decision = ptr["champion"], "rolled_back"
+    ws.save_state("pointers", ptr)
+    ws.event("sealed", round=round_no, version=b.version, val_raw=rec["val_raw"], val_clean=rec["val_clean"],
+             train_raw=rec["train_raw"], coverage=rec["coverage"], champion_decision=decision,
+             val_cells_vs_champion=round(diff, 2), val_noise_cells=noise, champion=ptr["champion"])
+    return rec
+
+
+def final_test(ctx) -> dict:
+    """Run the shipped bundle on the locked test split. Each use is counted."""
+    ws, ds = ctx.ws, ctx.ds
+    uses = ws.state("test_uses", {"n": 0})
+    uses["n"] += 1
+    ws.save_state("test_uses", uses)
+    b = ctx.champion()
+    test = ds.splits["test"]
+    vals = ctx.runner.values(ctx.runner.ensure(b, test, ctx.cfg["repeats_val"]))
+    m = gate.matrix(vals, ds.labels, test, ds.fields)
+    clean = audit.clean_cells(ctx.ledger, test, ds.fields)
+    rec = {"version": b.version, "use": uses["n"], "test_raw": round(sum(gate.mean(v) for v in m.values()) / len(m), 4),
+           "test_totals": gate.totals(m, m), "cells": len(m), "coverage": round(len(clean) / len(m), 4),
+           "fields": {f: round(sum(gate.mean(m[(c, f)]) for c in test) / len(test), 4) for f in ds.fields}}
+    v0 = Bundle.load(ws.root / "bundles" / "v000")
+    base = gate.matrix(ctx.runner.values(ctx.runner.ensure(v0, test, ctx.cfg["repeats_val"])), ds.labels, test, ds.fields)
+    rec["test_raw_v000"] = round(sum(gate.mean(v) for v in base.values()) / len(base), 4)
+    ws.append("tests", rec)
+    ws.event("locked_test_used", **{k: rec[k] for k in ("version", "use", "test_raw", "test_raw_v000")})
+    return rec
+
+
+def write_views(ctx) -> None:
+    """Rebuild the human-readable views from the record."""
+    (ctx.ws.root / "reports").mkdir(exist_ok=True)
+    (ctx.ws.root / "reports" / "journey_brief.txt").write_text(brief.build(ctx) + "\n", encoding="utf-8")
+    if ctx.kb.enabled:
+        (ctx.ws.root / "reports" / "HANDBOOK.md").write_text(ctx.kb.handbook(ctx.ds.name) + "\n", encoding="utf-8")
+    write_json(ctx.ws.root / "reports" / "pointers.json", ctx.ws.state("pointers"))

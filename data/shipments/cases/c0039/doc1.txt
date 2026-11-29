@@ -1,0 +1,21 @@
+Northstar Ocean Lines
+65 Industrial Park, Oslo
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-405142
+Document issued: 20 January 2026
+Vessel departure: 31 January 2026
+Shipper: Northwind Procurement Ltd
+Gross weight: 8,500 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                   50        588.60     29,430.00
+Bunker surcharge                    10        690.03      6,900.30
+
+                                            Subtotal     36,330.30
+                                           Tax (10%)      3,633.03
+                                               TOTAL        $39,963.33
+
+Estimated transit time: 21-26 days
+
+Contact: Aoife Brennan

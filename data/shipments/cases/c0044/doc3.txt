@@ -1,0 +1,13 @@
+From: Priya Raman <priya@atlas.example>
+To: Marcus Oyelaran
+Sent: Fri, 7 Aug 2026
+Subject: Booking BK-405861 confirmed
+
+Dear Marcus,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-8717653
+Container no. PSCL4175446
+
+Kind regards,
+Priya Raman

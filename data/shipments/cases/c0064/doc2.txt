@@ -1,0 +1,13 @@
+From: Marcus Oyelaran <marcus@vantage.example>
+To: Ingrid Solberg
+Sent: Mon, 4 May 2026
+Subject: Booking BK-408481 confirmed
+
+Dear Ingrid,
+
+Your booking is confirmed, amended as requested.
+Customs entry number: CE-1735191
+Container no. SGUD3119317
+
+Kind regards,
+Marcus Oyelaran

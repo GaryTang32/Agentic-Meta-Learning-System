@@ -1,0 +1,11 @@
+From: Tomasz Wieczorek <tomasz@northstar.example>
+To: Aoife Brennan
+Sent: Thu, 23 Apr 2026
+Subject: Booking BK-411588 confirmed
+
+Dear Aoife,
+
+Your booking is confirmed.
+
+Kind regards,
+Tomasz Wieczorek

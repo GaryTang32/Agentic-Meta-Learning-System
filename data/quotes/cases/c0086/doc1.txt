@@ -1,0 +1,22 @@
+Lumen Electrical Wholesale
+80 Mill Lane, Rotterdam
+------------------------------------------------------------
+Sales Quotation
+Quotation #: QT-2026-1603
+Issued: 2026.05.19
+To: Redfern & Hale Engineering
+Attn: Kenji Morita
+
+Item                               Qty    Unit price        Amount
+Control valve DN50                 100        175.40     17,540.00
+Hydraulic seal kit HS-40             1        762.33        762.33
+Polymer granulate PA6 25kg           2        564.62      1,129.24
+
+                                            Subtotal     19,431.57
+                                            Tax (0%)          0.00
+                                         Grand total     EUR 19,431.57
+
+Delivery: 3-5 weeks after receipt of order
+This quotation is valid for 45 days from the date of issue.
+
+Contact: Tomasz Wieczorek

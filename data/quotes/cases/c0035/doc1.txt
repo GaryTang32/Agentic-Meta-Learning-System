@@ -1,0 +1,23 @@
+Lumen Electrical Wholesale
+80 Mill Lane, Rotterdam
+------------------------------------------------------------
+Sales Quotation   -   Revision 3
+This revision supersedes our quotation dated 2026.06.06.
+Quotation #: QT-2026-1247
+Issued: 2026.06.16
+To: Gantry Point Industries
+Attn: Priya Raman
+
+Item                               Qty    Unit price        Amount
+Hydraulic seal kit HS-40            20        284.21      5,684.20
+Gasket set G-7                      20        586.00     11,720.00
+
+                                            Subtotal     17,404.20
+                                            Tax (0%)          0.00
+                                         Grand total     EUR 17,404.20
+
+Payment: C.O.D.
+Lead time: 10-13 days
+Valid until: 2026.09.14
+
+Contact: Marcus Oyelaran

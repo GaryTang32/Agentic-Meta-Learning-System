@@ -1,0 +1,12 @@
+From: Aoife Brennan <aoife@harbourgate.example>
+To: Tomasz Wieczorek
+Sent: Fri, 11 Sep 2026
+Subject: Booking BK-410125 confirmed
+
+Dear Tomasz,
+
+Your booking is confirmed, amended as requested.
+Container no. TPPT8868859
+
+Kind regards,
+Aoife Brennan

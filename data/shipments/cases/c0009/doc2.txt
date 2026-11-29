@@ -1,0 +1,13 @@
+From: Tomasz Wieczorek <tomasz@northstar.example>
+To: Marcus Oyelaran
+Sent: Tue, 16 Jun 2026
+Subject: Booking BK-401259 confirmed
+
+Dear Marcus,
+
+Your booking is confirmed.
+Customs entry number: CE-1989160
+Container no. CELH9280905
+
+Kind regards,
+Tomasz Wieczorek

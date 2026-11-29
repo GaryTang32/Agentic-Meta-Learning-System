@@ -1,0 +1,22 @@
+Meridian Fasteners GmbH
+71 Canal Street, Stuttgart
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated September 6, 2026.
+Quotation #: QT-2026-1394
+Issued: September 10, 2026
+To: Castellan Manufacturing Group
+Attn: Dmitri Volkov
+
+Item                               Qty    Unit price        Amount
+Hex bolt M12x80 zinc               100        269.92     26,992.00
+Control valve DN50                 250        462.29    115,572.50
+
+                                            Subtotal    142,564.50
+                                           Tax (20%)     28,512.90
+                                         Grand total        171,077.40
+
+Lead time: 7-10 days
+Valid until: October 10, 2026
+
+Contact: Tomasz Wieczorek

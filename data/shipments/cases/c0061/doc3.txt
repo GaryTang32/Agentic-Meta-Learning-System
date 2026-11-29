@@ -1,0 +1,24 @@
+Silverline Global Freight
+77 Industrial Park, Genoa
+------------------------------------------------------------
+Freight Booking Confirmation
+Booking no.: BK-408054
+Document issued: 2026.05.01
+Sailing date: 2026.05.11
+Shipper: Polar Ridge Distribution
+Gross weight: 21,200 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                  10        729.42      7,294.20
+Documentation fee                  250        827.68    206,920.00
+Terminal handling charge             5        607.30      3,036.50
+
+                                            Subtotal    217,250.70
+                                           Tax (19%)     41,277.63
+                                         Grand total       €258,528.33
+
+Terms of delivery: Ex Works, Busan
+Estimated transit time: 13-15 days
+ETA destination: 2026.05.26
+
+Contact: Samuel Achterberg

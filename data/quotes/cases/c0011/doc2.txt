@@ -1,0 +1,24 @@
+Tanaka Precision Co., Ltd
+77 Industrial Park, Osaka
+------------------------------------------------------------
+Sales Quotation   -   Revision 2
+This revision supersedes our quotation dated 18 July 2026.
+Quotation #: QT-2026-1078
+Issued: 24 July 2026
+To: Northwind Procurement Ltd
+Attn: Marcus Oyelaran
+
+Item                               Qty    Unit price        Amount
+Polymer granulate PA6 25kg          10        565.61      5,656.10
+Stainless bracket type C            20         84.94      1,698.80
+Control valve DN50                  10        262.51      2,625.10
+Hex bolt M12x80 zinc               250        430.27    107,567.50
+
+                                            Subtotal    117,547.50
+                                           Tax (20%)     23,509.50
+                                         Grand total       €141,057.00
+
+Lead time: 20 working days
+Valid until: 22 October 2026
+
+Contact: Helena Duarte

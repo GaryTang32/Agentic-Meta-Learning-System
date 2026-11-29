@@ -1,0 +1,23 @@
+Coral Bay Container Lines
+77 Industrial Park, Singapore
+------------------------------------------------------------
+Freight Booking Confirmation   -   Amendment 1
+This amendment replaces the confirmation with departure 14 April 2026.
+Booking no.: BK-405446
+Document issued: 10 April 2026
+Sailing date: 23 April 2026
+Shipper: Redfern & Hale Engineering
+Gross weight: 25,400 kg
+
+Item                               Qty    Unit price        Amount
+Documentation fee                  250        452.33    113,082.50
+Terminal handling charge           100        623.80     62,380.00
+
+                                            Subtotal    175,462.50
+                                           Tax (19%)     33,337.88
+                                         Grand total    EUR 208,800.38
+
+Terms of delivery: Free On Board, Felixstowe
+Transit: 35 days port to port
+
+Contact: Kenji Morita

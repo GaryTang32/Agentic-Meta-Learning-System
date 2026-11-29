@@ -1,0 +1,13 @@
+From: Tomasz Wieczorek <tomasz@atlas.example>
+To: Priya Raman
+Sent: Wed, 21 Jan 2026
+Subject: Booking BK-409194 confirmed
+
+Dear Priya,
+
+Your booking is confirmed.
+Customs entry number: CE-3194200
+Container no. NECP5179871
+
+Kind regards,
+Tomasz Wieczorek

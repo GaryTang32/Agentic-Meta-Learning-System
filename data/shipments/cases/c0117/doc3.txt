@@ -1,0 +1,23 @@
+Blue Meridian Shipping Co
+77 Industrial Park, Piraeus
+------------------------------------------------------------
+CONFIRMATION OF BOOKING
+Reference: BK-415340
+Document issued: 11-Feb-2026
+Departure date: 24-Feb-2026
+Shipper: Redfern & Hale Engineering
+Gross weight: 14,100 kg
+
+Item                               Qty    Unit price        Amount
+Inland haulage                       1        282.73        282.73
+Chassis usage                      250         13.21      3,302.50
+Terminal handling charge           250        284.82     71,205.00
+
+                                            Subtotal     74,790.23
+                                            Tax (0%)          0.00
+                                          Amount due        £74,790.23
+
+Delivery basis: DAP Los Angeles
+Estimated transit time: 29-32 days
+
+Contact: Helena Duarte

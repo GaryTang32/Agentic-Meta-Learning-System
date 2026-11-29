@@ -1,0 +1,25 @@
+Atlas Intermodal Logistics
+80 Mill Lane, Hamburg
+------------------------------------------------------------
+BOOKING CONFIRMATION
+Booking ref: BK-409194
+Document issued: 2026.01.12
+Vessel departure: 2026.01.20
+Shipper: Gantry Point Industries
+Gross weight: 16,100 kg
+
+Item                               Qty    Unit price        Amount
+Security surcharge                 100        863.66     86,366.00
+Documentation fee                   20        862.87     17,257.40
+Chassis usage                       20        568.28     11,365.60
+Bunker surcharge                    50        700.54     35,027.00
+
+                                            Subtotal    150,016.00
+                                           Tax (19%)     28,503.04
+                                               TOTAL        178,519.04
+
+Incoterm: EXW Santos
+Estimated transit time: 28-30 days
+ETA destination: 2026.02.19
+
+Contact: Tomasz Wieczorek

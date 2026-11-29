@@ -1,0 +1,24 @@
+Pelican Freight Forwarding
+80 Mill Lane, Miami
+------------------------------------------------------------
+Freight Booking Confirmation   -   Amendment 1
+This amendment replaces the confirmation with departure July 3, 2026.
+Booking no.: BK-405556
+Document issued: June 26, 2026
+Sailing date: July 15, 2026
+Shipper: Amberley Works plc
+Gross weight: 6,300 kg
+
+Item                               Qty    Unit price        Amount
+Chassis usage                        5        736.59      3,682.95
+Customs clearance                   10        436.14      4,361.40
+
+                                            Subtotal      8,044.35
+                                           Tax (20%)      1,608.87
+                                         Grand total          9,653.22
+
+Terms of delivery: Cost, Insurance and Freight, Los Angeles
+Estimated transit time: 25-27 days
+ETA destination: August 11, 2026
+
+Contact: Samuel Achterberg
