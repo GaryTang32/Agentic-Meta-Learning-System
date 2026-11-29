@@ -33,6 +33,15 @@ class LLMError(RuntimeError):
     pass
 
 
+class UsageLimit(LLMError):
+    """The account behind the backend has no usage left for now. Retrying does not help; the run stops and can be resumed."""
+
+
+def _is_usage_limit(message: str) -> bool:
+    m = message.lower()
+    return ("limit" in m and ("resets" in m or "usage" in m or "rate" in m)) or "quota" in m
+
+
 @dataclass
 class LLMResult:
     text: str
@@ -104,6 +113,8 @@ class LLM:
                 return data["result"], float(data.get("total_cost_usd", 0.0)), tin, u.get("output_tokens", 0), served
             except (subprocess.TimeoutExpired, json.JSONDecodeError, LLMError) as e:
                 last = f"{type(e).__name__}: {str(e)[:200]}"
+                if isinstance(e, LLMError) and _is_usage_limit(str(e)):
+                    raise UsageLimit(str(e)[:200]) from None
                 time.sleep(4 * (attempt + 1))
         raise LLMError(f"claude -p failed after 4 attempts ({last})")
 

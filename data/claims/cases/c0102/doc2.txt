@@ -1,0 +1,11 @@
+From: dmitri@harcourt-brokers.example
+To: claims intake
+Sent: 16 Mar 2026
+Subject: New claim for Oliver Whitcombe
+
+Please register the attached claim for our client.
+Broker reference: BRK-19543
+Bank reference for any payment: TRX-4059233
+
+Regards,
+Harcourt Insurance Brokers

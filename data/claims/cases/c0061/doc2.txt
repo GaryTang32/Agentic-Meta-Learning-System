@@ -1,0 +1,11 @@
+From: marcus@harcourt-brokers.example
+To: claims intake
+Sent: 20 Feb 2026
+Subject: New claim for Mateus Carvalho
+
+Please register the attached claim for our client.
+Broker reference: BRK-49056
+Bank reference for any payment: TRX-4823942
+
+Regards,
+Harcourt Insurance Brokers

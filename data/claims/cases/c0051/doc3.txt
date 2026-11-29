@@ -1,0 +1,9 @@
+From: tomasz@harcourt-brokers.example
+To: claims intake
+Sent: 28 Jun 2026
+Subject: New claim for Marta Lindqvist
+
+Please register the attached claim for our client.
+
+Regards,
+Harcourt Insurance Brokers

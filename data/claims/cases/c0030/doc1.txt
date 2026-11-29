@@ -1,0 +1,11 @@
+From: ingrid@harcourt-brokers.example
+To: claims intake
+Sent: 23 Mar 2026
+Subject: New claim for Zofia Kowalczyk
+
+Please register the attached claim for our client.
+Broker reference: BRK-42472
+Bank reference for any payment: TRX-1485545
+
+Regards,
+Harcourt Insurance Brokers

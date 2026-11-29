@@ -1,0 +1,10 @@
+From: dmitri@harcourt-brokers.example
+To: claims intake
+Sent: 6 Jun 2026
+Subject: New claim for Camille Laurent
+
+Please register the attached claim for our client.
+Broker reference: BRK-20172
+
+Regards,
+Harcourt Insurance Brokers

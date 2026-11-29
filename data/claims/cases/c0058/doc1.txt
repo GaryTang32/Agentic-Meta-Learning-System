@@ -1,0 +1,10 @@
+From: kenji@harcourt-brokers.example
+To: claims intake
+Sent: 21 Jun 2026
+Subject: New claim for Niamh Gallagher
+
+Please register the attached claim for our client.
+Broker reference: BRK-40211
+
+Regards,
+Harcourt Insurance Brokers

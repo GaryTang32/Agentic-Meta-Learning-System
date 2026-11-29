@@ -1,0 +1,11 @@
+From: marcus@harcourt-brokers.example
+To: claims intake
+Sent: 8 Aug 2026
+Subject: New claim for Elena Petrova
+
+Please register the attached claim for our client.
+Broker reference: BRK-20219
+Bank reference for any payment: TRX-3502001
+
+Regards,
+Harcourt Insurance Brokers

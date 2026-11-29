@@ -1,0 +1,47 @@
+round 0: baseline train raw 54.2% · val raw 51.3% · 16 training cells flipped between identical runs · 85.9% of training labels have a known path from the documents
+Traceback (most recent call last):
+  File "/usr/local/bin/amls", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/Agentic-Meta-Learning-System/amls/cli.py", line 256, in main
+    a.fn(a)
+    ~~~~^^^
+  File "/home/user/Agentic-Meta-Learning-System/amls/cli.py", line 84, in cmd_run
+    r = loop.run_round(ctx)
+  File "/home/user/Agentic-Meta-Learning-System/amls/loop.py", line 298, in run_round
+    rec, base, runs = test_proposal(ctx, n, prop, base, runs)
+                      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Agentic-Meta-Learning-System/amls/loop.py", line 193, in test_proposal
+    cmp, dec = measure(cand, prop["targets"])
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Agentic-Meta-Learning-System/amls/loop.py", line 185, in measure
+    new = gate.matrix(ctx.runner.values(ctx.runner.ensure(c, train, reps)), ds.labels, train, ds.fields)
+                                        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/Agentic-Meta-Learning-System/amls/runner.py", line 39, in ensure
+    for rec in pool.map(one, todo):
+               ~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/user/Agentic-Meta-Learning-System/amls/runner.py", line 32, in one
+    rec = extract_case(self.llm, bundle, c, self.ds.docs(c), r, role=role, model=model,
+                       problem_root=str(self.ds.root))
+  File "/home/user/Agentic-Meta-Learning-System/amls/extractor.py", line 80, in extract_case
+    res = llm.complete(role, system, user, purpose=f"extract {case_id} r{repeat} {bundle.version}",
+                       sim_meta=sim_meta, model=model)
+  File "/home/user/Agentic-Meta-Learning-System/amls/llm.py", line 72, in complete
+    text, cost, tin, tout, served = self._claude_cli(model, system, prompt, self.effort.get(role))
+                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Agentic-Meta-Learning-System/amls/llm.py", line 108, in _claude_cli
+    raise LLMError(f"claude -p failed after 4 attempts ({last})")
+amls.llm.LLMError: claude -p failed after 4 attempts (LLMError: You've hit your 5-hour limit · resets 8:10pm (UTC))

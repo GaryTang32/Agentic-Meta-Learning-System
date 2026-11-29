@@ -1,0 +1,9 @@
+From: samuel@harcourt-brokers.example
+To: claims intake
+Sent: 26 Jan 2026
+Subject: New claim for Zofia Kowalczyk
+
+Please register the attached claim for our client.
+
+Regards,
+Harcourt Insurance Brokers

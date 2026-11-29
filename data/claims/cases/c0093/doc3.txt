@@ -1,0 +1,11 @@
+From: ingrid@harcourt-brokers.example
+To: claims intake
+Sent: 18 Aug 2026
+Subject: New claim for Pablo Echeverria
+
+Please register the attached claim for our client.
+Broker reference: BRK-58756
+Bank reference for any payment: TRX-5758744
+
+Regards,
+Harcourt Insurance Brokers

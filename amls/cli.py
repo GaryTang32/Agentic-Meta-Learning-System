@@ -21,6 +21,7 @@ import sys
 
 from . import datagen, index, loop, verify
 from .context import Context
+from .llm import BudgetExceeded, UsageLimit
 
 
 def _p(obj) -> None:
@@ -76,6 +77,11 @@ def cmd_round(a) -> None:
 
 def cmd_run(a) -> None:
     ctx = Context.open(a.workspace)
+    if ctx.ws.read("llm_calls"):
+        now = loop._code_version()
+        ctx.ws.event("run_resumed", code_version=now, started_with=ctx.cfg.get("code_version"),
+                     round=ctx.ws.state("round", {"n": 0}), calls_so_far=len(ctx.ws.read("llm_calls")))
+        print(f"resuming from the records ({len(ctx.ws.read('llm_calls'))} model calls so far; code {now})")
     r0 = loop.round0(ctx)
     print(f"round 0: baseline train raw {r0['baseline']['train_raw']:.1%} · val raw {r0['baseline']['val_raw']:.1%} · "
           f"{r0['baseline']['train_flips']} training cells flipped between identical runs · "
@@ -185,7 +191,7 @@ def main(argv=None) -> None:
     d = sub.add_parser("data", help="synthetic problems")
     ds = d.add_subparsers(dest="sub", required=True)
     g = ds.add_parser("generate")
-    g.add_argument("--problem", required=True, choices=sorted(datagen.PROBLEMS))
+    g.add_argument("--problem", required=True, choices=sorted(datagen.PROBLEMS) + ["claims"])
     g.add_argument("--out", required=True)
     g.add_argument("--seed", type=int, default=7)
     g.add_argument("--train", type=int, default=60)
@@ -253,7 +259,15 @@ def main(argv=None) -> None:
     cp.set_defaults(fn=cmd_compare)
 
     a = ap.parse_args(argv)
-    a.fn(a)
+    try:
+        a.fn(a)
+    except (BudgetExceeded, UsageLimit) as e:
+        # Not a crash: the run stops where it is, the records are complete up to here, and the same command resumes it.
+        why = "the spending cap of this workspace was reached" if isinstance(e, BudgetExceeded) else "the model account has no usage left for now"
+        if getattr(a, "workspace", None) and not isinstance(a.workspace, list):
+            Context.open(a.workspace).ws.event("run_stopped", reason=type(e).__name__, detail=str(e)[:200])
+        print(f"STOPPED: {why} ({e}). Nothing is lost: run the same command again to resume.")
+        sys.exit(3)
 
 
 if __name__ == "__main__":

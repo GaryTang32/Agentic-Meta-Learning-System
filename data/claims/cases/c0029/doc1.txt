@@ -1,0 +1,11 @@
+From: dmitri@harcourt-brokers.example
+To: claims intake
+Sent: 16 Jan 2026
+Subject: New claim for Bronwen Pritchard
+
+Please register the attached claim for our client.
+Broker reference: BRK-60741
+Bank reference for any payment: TRX-5034206
+
+Regards,
+Harcourt Insurance Brokers

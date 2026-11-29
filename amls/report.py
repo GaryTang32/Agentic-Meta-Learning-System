@@ -120,6 +120,8 @@ def summary(ctx) -> dict:
         "models": ctx.llm.models, "round0": ws.state("round0"), "noise": ws.state("noise"),
         "seals": [{k: s[k] for k in ("version", "round", "train_raw", "train_clean", "val_raw", "val_clean", "coverage", "train_flips", "cost_so_far")} for s in seals],
         "experiments": {"total": len(exps), **Counter(e["verdict"] for e in exps)},
+        "repairs": {"offered": sum(1 for e in exps if e.get("repair")),
+                    "accepted": sum(1 for e in exps if e.get("repair") and e["verdict"] == "accepted")},
         "prediction": {"n": len(preds), "mean_predicted_minus_measured": round(sum(e["prediction"]["fixed"] - e["result"]["fixed"] for e in preds) / len(preds), 2) if preds else None},
         "kb_arms_fix_steps": arms,
         "kb": {"items": len(items), "by_kind": dict(Counter(i["kind"] for i in items)), "by_status": dict(Counter(i["status"] for i in items)),
@@ -224,7 +226,10 @@ def chart_experiments(ctx, out: Path) -> None:
                 label="Noise threshold for this change" if "t" not in seen else None)
         seen.add("t")
         off = shown != g
-        ax.annotate(f"{g:+.0f}" + (" (bar cut short)" if off else ""), (max(shown, res["threshold"]) if shown >= 0 else shown, y),
+        rep = e.get("repair")
+        note = (" (bar cut short)" if off else "") + (f" · after repair of {', '.join(e['first_attempt']['lost_fields'])[:34]}"
+                                                     if rep and rep.get("applied") else "")
+        ax.annotate(f"{g:+.0f}" + note, (max(shown, res["threshold"]) if shown >= 0 else shown, y),
                     xytext=(5 if shown >= 0 else -5, 0),
                     textcoords="offset points", ha="left" if shown >= 0 else "right", va="center", fontsize=8.5, color=INK)
     ax.axvline(0, color=INK2, linewidth=1)
@@ -343,6 +348,18 @@ def _table(head: list[str], rows: list[list]) -> str:
                      + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows])
 
 
+def _why(e: dict) -> str:
+    """The gate's first reason, and what a repair turn did about collateral damage."""
+    bits = []
+    if e.get("repair"):
+        fa = e["first_attempt"]
+        lost = ", ".join(f"{f} {fa['per_field'][f]['gain']:+.1f}" for f in fa["lost_fields"])
+        bits.append(f"first try gained {fa['target_gain']:+.1f} and damaged {lost}; repair: {e['repair']['outcome']}")
+    if e["reasons"]:
+        bits.append(e["reasons"][0][:110])
+    return " · ".join(bits)
+
+
 def markdown(ctx, s: dict, t: dict | None) -> str:
     ws = ctx.ws
     exps = ws.read("experiments")
@@ -375,9 +392,11 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
                      ", ".join(e["fix_types"]) or "-", e["prediction"].get("fixed"),
                      f"{e['result']['fixed']} / {e['result']['broken']}" if e.get("result") else "-",
                      f"{e['result']['target_gain']:+.1f}" if e.get("result") else "-",
-                     f"{e['result']['threshold']:.1f}" if e.get("result") else "-", e["verdict"],
-                     (e["reasons"][0][:110] if e["reasons"] else "")] for e in exps]), "",
-            f"Totals: {json.dumps(s['experiments'])}. Mean of predicted minus measured fixes: {s['prediction']['mean_predicted_minus_measured']} "
+                     f"{e['result']['threshold']:.1f}" if e.get("result") else "-",
+                     e["verdict"] + (" after repair" if e.get("repair") and e["verdict"] == "accepted" else ""),
+                     _why(e)] for e in exps]), "",
+            f"Totals: {json.dumps(s['experiments'])}. Repair turns: {s['repairs']['offered']} offered, {s['repairs']['accepted']} accepted "
+            f"afterwards. Mean of predicted minus measured fixes: {s['prediction']['mean_predicted_minus_measured']} "
             f"cells over {s['prediction']['n']} scored predictions.", ""]
     out += ["## Knowledge base", "",
             f"{s['kb']['items']} items · by kind {s['kb']['by_kind']} · by status {s['kb']['by_status']} · senior operations {s['kb']['ops']}.",
@@ -453,19 +472,24 @@ def compare(workspaces: list[str], out_dir: str) -> str:
              "proposals": len(exps), "accepted": len(acc), "rejected_by_gate": sum(1 for e in exps if e["verdict"] == "rejected"),
              "rejected_by_lint": sum(1 for e in exps if e["verdict"] == "lint_failed"),
              "no_change": sum(1 for e in exps if e["verdict"] == "no_change"),
+             "repairs_offered": sum(1 for e in exps if e.get("repair")),
+             "repairs_accepted": sum(1 for e in exps if e.get("repair") and e["verdict"] == "accepted"),
+             "rounds_to_plateau": next((s["round"] for s in seals if s["val_raw"] >= max(x["val_raw"] for x in seals) - 0.01), None),
+             "code_version": ctx.cfg.get("code_version"),
              "fields_fixed_on_first_try": first_try, "fields_tried": len(fields_tried),
              "mean_abs_prediction_error": err, "test_raw": tests[-1]["test_raw"] if tests else None,
              "kb_items_cited": len({i for e in exps for i in e["kb_used"]}), "cost": round(cost, 2),
              "trainer_cost": round(sum(c["cost"] for c in ctx.ws.read("llm_calls") if c["role"] == "trainer"), 2)}
         data.append(d)
-        rows.append([d["run"], d["trainer"], d["kb"], " → ".join(f"{v:.1%}" for v in d["val_by_round"]),
+        rows.append([d["run"], d["trainer"], d["kb"], d["seed"], " → ".join(f"{v:.1%}" for v in d["val_by_round"]),
                      d["first_step_gain"], f"{d['accepted']} of {d['proposals']}",
-                     d["rejected_by_gate"], d["rejected_by_lint"] + d["no_change"], f"{first_try} of {len(fields_tried)}", d["kb_items_cited"],
+                     d["rejected_by_gate"], d["rejected_by_lint"] + d["no_change"],
+                     f"{d['repairs_accepted']} of {d['repairs_offered']}", f"{first_try} of {len(fields_tried)}", d["kb_items_cited"],
                      f"{d['test_raw']:.1%}" if d["test_raw"] is not None else "-", f"${d['cost']:.2f}"])
     chart_compare(ctxs, out)
     md = ["# Runs side by side", "", f"Problem `{ctxs[0].ds.name}`. Built by `amls compare` from the workspace records.", "",
-          _table(["Run", "Trainer", "Knowledge base", "Validation raw by round", "Gain of the first step (cells)", "Proposals accepted",
-                  "Rejected by gate", "Rejected by lint or empty", "Fields fixed on first try", "Lessons cited",
+          _table(["Run", "Trainer", "Knowledge base", "Seed", "Validation raw by round", "Gain of the first step (cells)", "Proposals accepted",
+                  "Rejected by gate", "Rejected by lint or empty", "Repairs accepted", "Fields fixed on first try", "Lessons cited",
                   "Locked test", "Cost"], rows), ""]
     (out / "COMPARE.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     write_json(out / "compare.json", data)

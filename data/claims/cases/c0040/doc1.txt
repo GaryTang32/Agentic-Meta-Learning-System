@@ -1,0 +1,11 @@
+From: ingrid@harcourt-brokers.example
+To: claims intake
+Sent: 6 Mar 2026
+Subject: New claim for Kwame Mensah
+
+Please register the attached claim for our client.
+Broker reference: BRK-75112
+Bank reference for any payment: TRX-7232978
+
+Regards,
+Harcourt Insurance Brokers

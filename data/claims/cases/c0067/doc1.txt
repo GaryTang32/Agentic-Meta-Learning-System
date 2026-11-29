@@ -1,0 +1,10 @@
+From: priya@harcourt-brokers.example
+To: claims intake
+Sent: 24 Jul 2026
+Subject: New claim for Tobias Brandt
+
+Please register the attached claim for our client.
+Broker reference: BRK-85451
+
+Regards,
+Harcourt Insurance Brokers

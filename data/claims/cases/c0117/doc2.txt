@@ -1,0 +1,10 @@
+From: lucia@harcourt-brokers.example
+To: claims intake
+Sent: 10 Aug 2026
+Subject: New claim for Camille Laurent
+
+Please register the attached claim for our client.
+Bank reference for any payment: TRX-8929067
+
+Regards,
+Harcourt Insurance Brokers

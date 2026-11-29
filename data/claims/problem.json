@@ -1,0 +1,23 @@
+{
+  "description": "Each case is the file for one insurance claim.",
+  "fields": [
+    "claim_number",
+    "policy_holder",
+    "adjuster_name",
+    "adjuster_code",
+    "incident_date",
+    "loss_type",
+    "claimed_amount",
+    "status",
+    "settled_amount",
+    "days_to_settle",
+    "broker_ref"
+  ],
+  "name": "claims",
+  "seed": 7,
+  "sizes": {
+    "test": 30,
+    "train": 60,
+    "val": 30
+  }
+}

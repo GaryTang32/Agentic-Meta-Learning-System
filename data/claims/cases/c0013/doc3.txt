@@ -1,0 +1,11 @@
+From: aoife@harcourt-brokers.example
+To: claims intake
+Sent: 25 Feb 2026
+Subject: New claim for Yasmin Haddad
+
+Please register the attached claim for our client.
+Broker reference: BRK-43867
+Bank reference for any payment: TRX-6056947
+
+Regards,
+Harcourt Insurance Brokers

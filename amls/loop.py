@@ -17,6 +17,7 @@ from . import audit, brief, gate, senior, trainer
 from .bundle import Bundle, apply_edits, lint
 from .context import DEFAULTS, Context
 from .dataset import Dataset
+from .llm import BudgetExceeded, UsageLimit
 from .store import Workspace
 from .util import clip, write_json
 
@@ -159,6 +160,21 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
            "kb_arm": prop.get("kb_arm", "off"),
            "fix_types": sorted({FIX_TYPE.get(e.get("op", ""), "other") for e in prop["edits"]}),
            "applied": [], "problems": [], "reasons": [], "result": None, "verdict": "", "new_version": None}
+    working, runs = base, base_runs
+    try:
+        return _test_proposal(ctx, round_no, prop, base, base_runs, allow_repair, rec, exp_id, known)
+    except (BudgetExceeded, UsageLimit) as e:
+        # The run is stopping. The proposal is lost, but the record says that it existed and why it was not judged.
+        rec["verdict"], rec["reasons"], rec["result"] = "interrupted", [f"{type(e).__name__}: {e}"], None
+        ws.append("experiments", rec)
+        ws.event("experiment", id=exp_id, round=round_no, kind=rec["kind"], targets=rec["targets"], verdict="interrupted",
+                 reasons=rec["reasons"], new_version=None, target_gain=None, kb_used=rec["kb_used"], repair=None)
+        raise
+
+
+def _test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[dict], allow_repair: bool, rec: dict,
+                   exp_id: str, known: set):
+    ws, cfg, ds = ctx.ws, ctx.cfg, ctx.ds
     working, runs = base, base_runs
     if not prop["edits"]:
         rec["verdict"] = "no_change"

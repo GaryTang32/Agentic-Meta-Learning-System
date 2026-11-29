@@ -8,3 +8,5 @@ index.sqlite
 # Runs still in progress: their records are committed when they finish.
 /runs/B-*
 /runs/Bh-*
+
+/runs/C-*

@@ -340,6 +340,9 @@ def generate(problem: str, out_dir: str | Path, seed: int = 7, n_train: int = 60
              n_test: int = 30, corrupt_rate: float = 0.03, unsupported_rate: float = 0.15,
              rare_per_split: int = 3) -> dict:
     """Write a synthetic problem to disk and return a summary."""
+    if problem == "claims":   # the third problem has its own generator and shares no code path with the first two
+        from . import datagen_claims
+        return datagen_claims.generate(out_dir, seed, n_train, n_val, n_test, corrupt_rate, unsupported_rate, rare_per_split)
     if problem not in PROBLEMS:
         raise ValueError(f"unknown problem {problem!r}; choose from {sorted(PROBLEMS)}")
     spec = PROBLEMS[problem]; rng = random.Random(f"{problem}-{seed}")

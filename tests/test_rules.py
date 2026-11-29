@@ -383,3 +383,54 @@ def test_the_verifier_catches_a_real_leak_of_validation_content(problem, tmp_pat
                                 "reply": ctx.ws.put_blob("ok"), "cost": 0.0, "input_tokens": 0, "output_tokens": 0, "seconds": 0})
     failed = [n for n, ok, _ in verify.run(Context.open(tmp_path / "leak")) if not ok]
     assert failed == ["No trainer or senior prompt contains validation or test content"]
+
+
+def test_a_usage_limit_is_recognised_and_not_retried():
+    from amls.llm import _is_usage_limit
+    assert _is_usage_limit("You've hit your 5-hour limit · resets 8:10pm (UTC)")
+    assert _is_usage_limit("usage limit reached") and _is_usage_limit("quota exceeded")
+    assert not _is_usage_limit("JSONDecodeError: Expecting value") and not _is_usage_limit("the card is over its length limit")
+
+
+def test_an_interrupted_experiment_leaves_a_record_and_the_run_resumes(fresh):
+    from amls.llm import BudgetExceeded
+    ctx = fresh
+    loop.round0(ctx)
+    base = ctx.working()
+    runs = ctx.runner.ensure(base, ctx.train.case_ids, 2)
+    edits = [{"op": "set_card", "field": "quote_date", "sections": {"how_to_get": "Apply {cap:format:date}."}}]
+    cap, ctx.llm.budget = ctx.llm.budget, ctx.llm.spent      # the next model call hits the cap
+    with pytest.raises(BudgetExceeded):
+        loop.test_proposal(ctx, 1, _prop("fix", ["quote_date"], edits), base, runs)
+    last = ctx.ws.read("experiments")[-1]
+    assert last["verdict"] == "interrupted" and last["result"] is None and "BudgetExceeded" in last["reasons"][0]
+    assert ctx.ws.state("pointers")["working"] == base.version
+    ctx.llm.budget = cap
+    rec, working, _ = loop.test_proposal(ctx, 1, _prop("fix", ["quote_date"], edits), base, runs)
+    assert rec["verdict"] == "accepted" and rec["id"] != last["id"]
+
+
+def test_the_command_line_stops_cleanly_when_usage_runs_out(problem, tmp_path, capsys):
+    from amls import cli
+    ws = str(tmp_path / "w")
+    loop.init(str(problem), ws, backend="sim", budget_usd=0.0)
+    with pytest.raises(SystemExit) as stop:
+        cli.main(["run", "--workspace", ws, "--rounds", "1"])
+    assert stop.value.code == 3 and "STOPPED" in capsys.readouterr().out
+    from amls.context import Context
+    assert Context.open(ws).ws.read("events")[-1]["type"] == "run_stopped"
+
+
+def test_the_third_problem_generates_and_runs_end_to_end(tmp_path):
+    """The claims problem has its own generator. The machinery must run on it unchanged."""
+    from amls import datagen, verify
+    s = datagen.generate("claims", tmp_path / "claims", n_train=40, n_val=20, n_test=20)
+    assert s["fields"] == 11 and s["planted"]["corrupt"] > 0 and s["planted"]["unseen_key"] > 0
+    ctx = loop.init(str(tmp_path / "claims"), str(tmp_path / "w"), backend="sim", steps_per_round=4)
+    assert ctx.approved_keys == ["adjuster_name"] and "adjuster_code" in ctx.ledger["mapped_fields"]
+    loop.round0(ctx)
+    for _ in range(2):
+        loop.run_round(ctx)
+    seals = ctx.ws.read("seals")
+    assert seals[-1]["val_raw"] > seals[0]["val_raw"] + 0.1
+    assert all(ok for _, ok, _ in verify.run(ctx))

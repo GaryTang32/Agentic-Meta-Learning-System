@@ -1,0 +1,10 @@
+From: priya@harcourt-brokers.example
+To: claims intake
+Sent: 6 Aug 2026
+Subject: New claim for Elena Petrova
+
+Please register the attached claim for our client.
+Bank reference for any payment: TRX-7807887
+
+Regards,
+Harcourt Insurance Brokers

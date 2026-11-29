@@ -1,0 +1,11 @@
+From: lucia@harcourt-brokers.example
+To: claims intake
+Sent: 4 Jun 2026
+Subject: New claim for Hiroshi Tanabe
+
+Please register the attached claim for our client.
+Broker reference: BRK-52362
+Bank reference for any payment: TRX-7883708
+
+Regards,
+Harcourt Insurance Brokers
