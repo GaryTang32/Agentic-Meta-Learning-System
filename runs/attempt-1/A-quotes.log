@@ -1,0 +1,19 @@
+round 0: baseline train raw 52.4% · val raw 49.0% · 35 training cells flipped between identical runs · 75.8% of training labels have a known path from the documents
+round 1: 4 experiments · working v003 · train raw 84.3% clean 85.9% · val raw 78.7% · coverage 96.9%
+   E-0001 bootstrap quote_number,supplier_name,supplie rejected    gain +163.0 (threshold 6.0) · target field currency lost 9.0 cells (allowed 2.0)
+   E-0002 fix       payment_terms                      accepted    gain +41.0 (threshold 2.0) 
+   E-0003 fix       supplier_code                      accepted    gain +59.0 (threshold 2.0) 
+   E-0004 fix       lead_time_days                     accepted    gain +30.0 (threshold 2.0) 
+   senior: 4 knowledge operations applied, 1 rejected by code
+round 2: 4 experiments · working v006 · train raw 96.2% clean 100.0% · val raw 90.3% · coverage 94.6%
+   E-0005 fix       quote_date                         rejected    gain +23.0 (threshold 2.0) · another field total_amount lost 2.5 cells (allowed 2.0)
+   E-0006 fix       payment_terms                      accepted    gain +15.0 (threshold 2.0) 
+   E-0007 fix       valid_until                        accepted    gain +19.5 (threshold 4.0) 
+   E-0008 fix       currency                           accepted    gain +13.5 (threshold 2.0) 
+   senior: 5 knowledge operations applied, 0 rejected by code
+round 3: 0 experiments · working v006 · train raw 96.2% clean 100.0% · val raw 90.3% · coverage 94.6%
+   senior: 0 knowledge operations applied, 0 rejected by code
+round 4: 0 experiments · working v006 · train raw 96.2% clean 100.0% · val raw 90.3% · coverage 94.6%
+   senior: 0 knowledge operations applied, 0 rejected by code
+locked test (use 1): shipped bundle v006 raw 96.3% · empty bundle 53.3%
+spent $3.18

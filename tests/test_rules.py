@@ -261,3 +261,20 @@ def test_planted_errors_are_caught_and_never_applied(finished):
     r = loop.probe(finished, "harm", "quote_date", "Guess. {harm:quote_date}")
     assert r["caught_by"].startswith("the gate") and r["result"]["target_gain"] < 0
     assert finished.ws.state("pointers") == before
+
+
+def test_a_whole_bundle_proposal_is_salvaged_field_by_field(fresh):
+    """If the first step fails only because one field got worse, code drops that field's card and measures the rest."""
+    ctx = fresh
+    loop.round0(ctx)
+    base = ctx.working()
+    runs = ctx.runner.ensure(base, ctx.train.case_ids, 2)
+    good = [{"op": "set_card", "field": f, "sections": {"how_to_get": "Apply {cap:format:date}."}} for f in ("quote_date", "valid_until")]
+    bad = [{"op": "set_card", "field": "supplier_name", "sections": {"limits": "Guess. {harm:supplier_name}"}}]
+    prop = {"kind": "bootstrap", "targets": list(ctx.ds.fields), "visible": [], "held_out": [], "diagnosis": "", "form": {},
+            "prediction": {"fixed": 10, "broken": 0}, "edits": good + bad, "note": "", "kb_used": [], "kb_listed": [], "kb_opened": [],
+            "tool_calls": [], "turns": 1, "call_ids": [], "cost": 0.0, "has_edits_tag": True, "kb_arm": "off"}
+    rec, working, _ = loop.test_proposal(ctx, 1, prop, base, runs)
+    assert rec["verdict"] == "accepted" and rec["dropped_fields"] == ["supplier_name"]
+    assert "lost" in rec["first_attempt"]["reasons"][0]
+    assert working.d["cards"]["supplier_name"]["limits"] == "" and "cap:format:date" in working.d["cards"]["quote_date"]["how_to_get"]

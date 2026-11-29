@@ -76,7 +76,11 @@ def cmd_run(a) -> None:
           f"{r0['baseline']['train_flips']} training cells flipped between identical runs · "
           f"{r0['ceiling']['explained_share']:.1%} of training labels have a known path from the documents")
     for _ in range(a.rounds):
-        _round_line(loop.run_round(ctx))
+        r = loop.run_round(ctx)
+        _round_line(r)
+        if not r["experiments"]:
+            print("   plateau: no field has two stable errors left on clean cells, or every such field is stalled; stopping")
+            break
     if a.test:
         t = loop.final_test(ctx)
         print(f"locked test (use {t['use']}): shipped bundle {t['version']} raw {t['test_raw']:.1%} · empty bundle {t['test_raw_v000']:.1%}")

@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem quotes · round 4 · working bundle v006 · shipped bundle v006
+
+Accuracy by sealed bundle (training clean / validation raw): v000 53% / 49% → v003 86% / 79% → v006 100% / 90% → v006 100% / 90% → v006 100% / 90%
+Stable errors per field now (of clean training cells): currency 0/58 · lead_time_days 0/56 · payment_terms 0/56 · quote_date 0/55 · quote_number 0/59 · rfq_reference 0/57 · supplier_code 0/59 · supplier_name 0/60 · total_amount 0/59 · valid_until 0/58
+Noise: 0 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0005 quote_date: predicted 8 fixed, measured 14 fixed / 7 broken, gain +23.0 → rejected (another field total_amount lost 2.5 cells (allowed 2.0))
+  E-0006 payment_terms: predicted 14 fixed, measured 15 fixed / 2 broken, gain +15.0 → accepted
+  E-0007 valid_until: predicted 13 fixed, measured 13 fixed / 0 broken, gain +19.5 → accepted
+  E-0008 currency: predicted 8 fixed, measured 13 fixed / 0 broken, gain +13.5 → accepted
+Your prediction record: predicted minus measured fixes averages -14.1 cells over 8 experiments; 6 of 8 proposals passed the gate.
+Bundle: 22 card lines · 3 tools · 20 memory entries · 3425 characters
+Knowledge base: 7 items (0 proven, 0 transferred and unverified here)
+Budget: $3.01 of $12.00 spent

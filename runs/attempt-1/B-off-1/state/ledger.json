@@ -1,0 +1,6634 @@
+{
+  "cells": {
+    "c0001|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0001|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0001|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0001|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0001|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0001|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0001|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0001|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0001|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0002|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0002|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0002|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0003|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0003|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0003|customs_ref": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0003|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0003|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0003|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0003|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0003|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0004|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0004|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0004|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0004|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0004|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0005|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0005|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0006|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0006|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0006|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0007|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0007|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0007|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0007|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0007|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0008|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|carrier_code": {
+      "reason": "disagrees with the consistent mapping carrier_name -> carrier_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0008|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0008|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0008|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0008|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0008|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0008|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0009|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0009|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0009|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0009|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0009|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0010|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0010|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0010|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0010|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0010|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0010|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0010|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0011|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0011|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0011|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0011|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0011|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0012|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0012|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0012|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0012|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0012|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0012|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0012|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0013|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0013|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0013|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0013|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0013|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0013|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0013|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0014|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0014|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|currency": {
+      "reason": "disagrees with the consistent mapping carrier_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0014|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0015|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0015|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0015|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0015|freight_cost": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "normalised"
+    },
+    "c0015|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0015|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0015|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0016|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0016|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0016|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0016|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0016|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0017|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0017|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0018|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0018|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0018|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0018|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0018|freight_cost": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "normalised"
+    },
+    "c0018|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0018|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0019|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|booking_ref": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0019|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0019|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0019|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0020|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0020|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0020|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0020|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0021|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0021|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0021|customs_ref": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0021|eta_date": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0021|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0021|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0021|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0021|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0022|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0022|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0022|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0022|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0022|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0022|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0022|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0022|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0022|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0023|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0023|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0023|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0023|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0023|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0023|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0023|transit_days": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "direct"
+    },
+    "c0024|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0024|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0024|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0024|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0024|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0024|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0024|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0025|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0025|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0025|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0025|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|ship_date": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0025|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0026|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0026|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0026|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0026|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0026|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0026|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0027|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0027|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0027|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0027|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0027|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0027|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0028|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0028|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0028|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0028|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0028|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0028|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0028|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0028|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0029|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0029|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0029|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0029|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0029|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0029|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0030|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0030|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0030|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0030|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0030|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0030|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0030|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0031|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0031|booking_ref": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0031|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0031|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0031|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0031|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0031|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0031|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0032|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0032|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0032|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0032|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0032|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0032|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0032|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0033|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0033|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0033|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0033|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0033|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0033|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0033|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0034|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0034|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0034|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0034|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0034|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0034|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0034|freight_cost": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0034|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0034|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0035|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0035|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0035|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0035|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0035|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0035|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0036|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0036|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0036|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0036|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0036|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0036|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0036|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0036|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0037|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0037|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0037|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0037|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0037|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0037|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0037|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0038|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0038|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0038|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0038|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0038|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0038|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0038|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0038|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0039|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0039|carrier_code": {
+      "reason": "disagrees with the consistent mapping carrier_name -> carrier_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0039|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|currency": {
+      "reason": "disagrees with the consistent mapping carrier_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0039|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0039|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0039|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0040|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0040|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|currency": {
+      "reason": "disagrees with the consistent mapping carrier_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0040|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0040|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0040|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0040|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0040|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0040|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0041|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0041|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0041|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0041|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0041|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0041|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0041|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0041|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0042|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|carrier_code": {
+      "reason": "disagrees with the consistent mapping carrier_name -> carrier_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0042|carrier_name": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0042|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0042|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0042|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0042|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0042|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0042|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0042|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0043|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0043|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0043|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0043|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0043|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0043|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0044|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0044|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0044|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0044|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0044|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0044|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0045|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0045|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0045|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0045|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0045|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0045|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0046|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0046|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0046|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0046|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0046|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0046|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0046|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0047|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0047|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0047|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0047|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0047|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0047|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0047|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0047|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0048|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0048|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0048|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0048|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0048|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0048|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0049|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0049|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0050|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0050|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0050|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0050|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0050|freight_cost": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0050|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0050|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0050|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0051|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0051|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0051|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0051|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0051|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0051|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0052|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0052|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0052|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0052|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0052|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0053|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0053|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0053|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0053|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0053|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0053|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0053|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0053|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0054|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0054|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0055|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0055|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0055|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0055|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0055|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0055|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0055|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0056|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0056|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0056|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0056|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0056|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0056|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0056|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0056|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0057|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0057|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0057|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0057|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0058|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0058|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0058|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0058|freight_cost": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "normalised"
+    },
+    "c0058|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0058|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0058|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0059|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0059|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0059|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0059|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0059|transit_days": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "direct"
+    },
+    "c0060|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0060|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0060|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0060|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0060|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0060|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0060|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0060|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0060|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0060|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0060|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0061|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0061|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0061|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0062|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0062|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0063|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0063|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0064|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0064|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0064|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0064|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0064|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0064|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0064|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0064|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0065|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0065|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0065|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0066|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0066|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|customs_ref": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0066|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0066|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0066|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0066|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0066|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0067|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0067|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0067|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0068|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0068|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0068|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0068|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0068|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0069|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0069|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0069|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0069|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0069|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0070|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0070|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0070|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0070|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0070|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0070|transit_days": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0071|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0071|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0071|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0071|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0071|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0071|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0071|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0072|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0072|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0072|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0072|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0072|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0072|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0072|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0072|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0073|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|carrier_code": {
+      "reason": "disagrees with the consistent mapping carrier_name -> carrier_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0073|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0073|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0073|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0073|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0073|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0074|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0074|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0074|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0074|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0074|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0075|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0075|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0075|freight_cost": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "normalised"
+    },
+    "c0075|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0075|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0076|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0076|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0076|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0076|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0076|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0077|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0077|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0077|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0077|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0077|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0077|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0077|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0078|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0078|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0078|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0078|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0078|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0078|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0078|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0078|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0079|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0079|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0079|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0079|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0079|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0079|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0079|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0079|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0079|transit_days": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "direct"
+    },
+    "c0080|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0080|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0080|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0080|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0080|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0080|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0080|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0080|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0080|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0080|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0080|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0081|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0081|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0081|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0081|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0081|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0081|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0081|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0082|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0082|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0082|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0082|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0083|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|carrier_code": {
+      "reason": "disagrees with the consistent mapping carrier_name -> carrier_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0083|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0083|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0083|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0083|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0083|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0084|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0084|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0084|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0084|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0084|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0084|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0084|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0084|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0085|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0085|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0085|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0085|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0085|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0085|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0085|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0086|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0086|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0087|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0087|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0087|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0087|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0087|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0087|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0087|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0087|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0087|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0087|ship_date": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0087|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0088|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0088|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0088|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0088|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0089|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0089|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0089|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0090|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0090|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0090|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0090|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0091|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0091|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0091|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0092|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0092|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0092|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0092|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0092|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0092|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0093|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0093|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0093|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0093|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0093|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0093|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0094|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0094|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0095|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0095|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0095|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0095|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0095|freight_cost": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0095|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0095|ship_date": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0095|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0096|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|carrier_code": {
+      "reason": "disagrees with the consistent mapping carrier_name -> carrier_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0096|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0096|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0096|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0096|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0096|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0096|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0097|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0097|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|currency": {
+      "reason": "disagrees with the consistent mapping carrier_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0097|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0097|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0097|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0097|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0097|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0097|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0098|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0098|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0098|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0098|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0098|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0098|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0098|transit_days": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "direct"
+    },
+    "c0099|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0099|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0099|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0099|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0099|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0099|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0099|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0100|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0100|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0100|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0101|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0101|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0101|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0101|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0101|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0101|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0101|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0102|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0102|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0102|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0102|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0103|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0103|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0103|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0103|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0103|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0103|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0104|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0104|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0104|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0104|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0104|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0104|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0105|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0105|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0105|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0105|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0105|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0105|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0105|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0105|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0105|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0106|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0106|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0106|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0107|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0107|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0108|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0108|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0108|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0108|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0108|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0108|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0109|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0109|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0109|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0109|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0109|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0109|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0109|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0109|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0110|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0110|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0110|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0110|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0110|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0110|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0111|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0111|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0111|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0111|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0111|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0111|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0111|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0112|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0112|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0112|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0112|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0112|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0112|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0113|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0113|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0113|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0113|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0113|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0113|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0114|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0114|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0115|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0115|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0115|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0115|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0115|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0115|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0116|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0116|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0116|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0116|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0116|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0117|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0117|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0117|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0117|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0117|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0117|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0118|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0118|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0118|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0118|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0119|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0119|customs_ref": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0119|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|freight_cost": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|booked_weight_kg": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0120|booking_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|carrier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0120|carrier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0120|customs_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|eta_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0120|freight_cost": {
+      "reason": "the extractor gives the same document-backed answer in every repeat and the label disagrees",
+      "status": "conflicting",
+      "support": "normalised"
+    },
+    "c0120|incoterm": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0120|ship_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0120|transit_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    }
+  },
+  "keys": [
+    "carrier_name"
+  ],
+  "mapped_fields": {
+    "carrier_code": {
+      "key": "carrier_name",
+      "keys": {
+        "Atlas Intermodal Logistics": "LCVA",
+        "Blue Meridian Shipping Co": "ANNT",
+        "Coral Bay Container Lines": "BZED",
+        "Northstar Ocean Lines": "DEUN",
+        "Pelican Freight Forwarding": "TLCA",
+        "Silverline Global Freight": "KUXD",
+        "Vantage Air & Sea Cargo": "CHKH"
+      }
+    },
+    "currency": {
+      "key": "carrier_name",
+      "keys": {
+        "Atlas Intermodal Logistics": "USD",
+        "Blue Meridian Shipping Co": "GBP",
+        "Coral Bay Container Lines": "EUR",
+        "Northstar Ocean Lines": "USD",
+        "Pelican Freight Forwarding": "EUR",
+        "Silverline Global Freight": "EUR",
+        "Vantage Air & Sea Cargo": "GBP"
+      }
+    }
+  },
+  "version": 2
+}

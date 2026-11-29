@@ -1,0 +1,1 @@
+- E-0002 (round 1, rejected): ship_date is almost entirely a format problem, so the post tool should settle it. Next, check c0064 (empty output) and whether other fields such as eta_date need the same kind of tool. Leave c0025 and c0087 alone unless something in the documents explains them.

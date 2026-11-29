@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): Currency is silent in the documents and follows the carrier. Check after this run whether the memory entries load and whether Atlas and Harbourgate, which have too few cases, still come back empty. The Northstar EUR label is a suspect exception.

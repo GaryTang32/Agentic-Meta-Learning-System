@@ -1,0 +1,1 @@
+- E-0008 (round 2, accepted): Currency is mostly absent from the documents, so the lever is memory keyed on supplier_name. Next, check which suppliers were skipped for having fewer than two agreeing cases, and whether the held-back errors share suppliers with the visible ones. A crosstab of supplier_name against currency would confirm the mapping before more edits.

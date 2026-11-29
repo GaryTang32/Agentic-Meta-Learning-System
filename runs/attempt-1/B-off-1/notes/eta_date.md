@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): Most eta_date errors are formatting, so the post tool should do the bulk of the work. Next, check the remaining empty outputs: does computing sailing date plus upper-bound transit days match the labels? Also look into c0021, whose label I could not explain.

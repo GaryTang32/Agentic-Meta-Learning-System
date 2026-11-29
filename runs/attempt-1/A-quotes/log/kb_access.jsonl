@@ -1,0 +1,1 @@
+{"action": "hitlist", "context": "fix-r2-payment_terms", "ids": ["K-0002", "K-0001", "K-0004", "K-0003"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported payment terms", "role": "trainer", "ts": "2026-11-29T16:38:41Z"}

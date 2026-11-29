@@ -1,0 +1,6 @@
+round 0: baseline train raw 54.2% · val raw 51.4% · 14 training cells flipped between identical runs · 85.9% of training labels have a known path from the documents
+round 1: 4 experiments · working v001 · train raw 75.6% clean 77.8% · val raw 71.3% · coverage 96.9%
+   E-0001 bootstrap booking_ref,carrier_name,carrier_c rejected    gain +173.0 (threshold 16.0) · target field incoterm lost 12.0 cells (allowed 8.0)
+   E-0002 fix       ship_date                          rejected    gain +58.0 (threshold 2.0) · another field freight_cost lost 12.5 cells (allowed 10.0)
+   E-0003 fix       eta_date                           accepted    gain +59.0 (threshold 2.0) 
+   E-0004 fix       carrier_code                       rejected    gain +56.0 (threshold 2.0) · another field freight_cost lost 7.0 cells (allowed 4.0)

@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): The carrier code depends on the carrier name through memory. After this runs, check which carrier names still have no entry (keys with fewer than two agreeing cases are skipped) and whether the conflicting labels c0008 and c0073 are real noise.

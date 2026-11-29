@@ -210,3 +210,64 @@ def test_blobs_are_stored_once(tmp_path):
     ws = Workspace(tmp_path / "w", create=True)
     a, b = ws.put_blob("same text"), ws.put_blob("same text")
     assert a == b and len(ws.blobs()) == 1 and ws.blobs()[a] == "same text"
+
+
+def test_noise_counts_unstable_cells_even_when_their_flips_cancel():
+    # 8 cells flip between two runs, 4 each way: the net difference is zero, the noise is not.
+    old = _m({"a": [[0, 1]] * 4 + [[1, 0]] * 4 + [[1, 1]] * 12})
+    assert gate.spread(old, old) == 0 and gate.flips(old, old) == 8
+    se = gate.std_error(old, old, old)
+    assert 1.9 < se < 2.1                      # sqrt(8 flips / 2), both sides equally unstable
+    assert gate.floor_from_flips(8) == 2.0
+
+
+def test_gate_does_not_reject_a_real_gain_over_a_noisy_neighbour():
+    # The first real run rejected a +23 gain because a neighbour with 19 flipping cells dipped by 2.5.
+    noisy_old = [[0, 1]] * 10 + [[1, 0]] * 9 + [[1, 1]] * 21
+    noisy_new = [[1, 0]] * 8 + [[0, 1]] * 6 + [[0, 0]] * 5 + [[1, 1]] * 21   # about 2.5 cells lower, all of it churn
+    old = {"a": [[0, 0]] * 23 + [[1, 1]] * 17, "b": noisy_old}
+    new = {"a": [[1, 1]] * 40, "b": noisy_new}
+    cmp = _cmp(old, new, ["a"])
+    assert cmp["per_field"]["b"]["gain"] == -2.5 and cmp["per_field"]["b"]["noise"] > 2
+    assert gate.decide(cmp, {"a": 0, "b": 0})["accept"]
+
+
+def test_gate_still_rejects_a_stable_neighbour_that_breaks():
+    old = {"a": [[0, 0]] * 23 + [[1, 1]] * 17, "b": [[1, 1]] * 40}
+    new = {"a": [[1, 1]] * 40, "b": [[0, 0]] * 3 + [[1, 1]] * 37}
+    d = gate.decide(_cmp(old, new, ["a"]), {"a": 0, "b": 0})
+    assert not d["accept"] and d["lost_fields"] == ["b"]
+
+
+def test_status_rules_never_exclude_a_label_that_is_printed_in_the_documents(problem):
+    """A wrong-candidate error is an extraction error, however sure the extractor is."""
+    ds = Dataset(problem)
+    ledger = audit.apply_mappings(ds, audit.initial_ledger(ds), ["supplier_name"])
+    train = ds.splits["train"]
+    truth = {r["case_id"]: r["cells"] for r in read_jsonl(problem / "sealed" / "truth.jsonl")}
+    multi = [c for c in train if "precedence:latest" in truth[c]["quote_date"]["needs"] and truth[c]["quote_date"]["planted"] == "none"][:3]
+    assert multi
+    run = {c: dict(ds.labels(c)) for c in train}                       # an extractor that is right everywhere...
+    for c in multi:                                                    # ...except it picks the superseded date
+        run[c]["quote_date"] = truth[c]["quote_date"]["naive"]
+    ledger, changes = audit.update_statuses(ds, ledger, {"train": [run, run]})
+    assert all(ledger["cells"][f"{c}|quote_date"]["status"] == "ok" for c in multi)
+
+
+def test_status_rules_exclude_nothing_when_exceptions_are_many(problem):
+    ds = Dataset(problem)
+    ledger = audit.apply_mappings(ds, audit.initial_ledger(ds), ["supplier_name"])
+    train = ds.splits["train"]
+    run = {c: dict(ds.labels(c)) for c in train}
+    unexplained = [c for c in train if ledger["cells"][f"{c}|lead_time_days"]["support"] == "unexplained"]
+    few, many = unexplained[:2], unexplained[:8]
+    for wrong, expect in ((few, "unsupported"), (many, "ok")):
+        led = audit.apply_mappings(ds, audit.initial_ledger(ds), ["supplier_name"])
+        r = {c: dict(v) for c, v in run.items()}
+        for c in wrong:
+            r[c]["lead_time_days"] = ""
+        if len(wrong) / len(train) > 0.1:
+            # keep the field above 90% so that only the cap can stop the exclusion
+            assert len(train) - len(wrong) >= 0.8 * len(train)
+        led, _ = audit.update_statuses(ds, led, {"train": [r, r]}, min_field_acc=0.75)
+        assert {led["cells"][f"{c}|lead_time_days"]["status"] for c in wrong} == {expect}

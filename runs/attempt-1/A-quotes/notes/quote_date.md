@@ -1,0 +1,1 @@
+- E-0005 (round 2, rejected): quote_date errors are mostly format, so a deterministic tool should clear them. Check whether c0034 and c0053 (label not in docs) show a pattern, such as a date computed from other fields. If the remaining errors after this tool are only those, stop.

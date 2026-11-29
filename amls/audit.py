@@ -11,11 +11,20 @@ A label is treated as evidence with a support class, not as truth:
 A cell also has a status that decides whether the clean score counts it:
 
   ok           counted
-  conflicting  a stable, document-backed answer disagrees with the label,
-               or the label disagrees with a consistent mapping
+  conflicting  the label disagrees with a consistent mapping; or the label
+               itself has no support in the documents while the extractor
+               gives the same document-backed answer in every repeat
   unsupported  no path from the documents to the label has been found and
-               the extractor cannot reproduce it, in a field that is
-               otherwise mostly right
+               the extractor cannot reproduce it
+
+The last two apply only in a field that is otherwise at least 90% right,
+and only to a few cells: if more than about one cell in eight of a field
+would be excluded, none are. Many exceptions are a pattern still to be
+learned, not noise. (The first real run used looser rules and excluded
+wrong-candidate errors that were perfectly fixable, which stopped the
+learning early. A label that IS printed in the documents is never
+excluded now: the extractor picked the wrong candidate, and that is an
+extraction error.)
 
 Only this module changes a status. The trainer cannot grade its own exam.
 Statuses are recomputed at every sealed bundle and are never final.
@@ -268,7 +277,7 @@ def apply_mappings(ds, ledger: dict, keys: list[str], min_cases: int = 3, min_co
     return ledger
 
 
-def update_statuses(ds, ledger: dict, runs_by_split: dict, min_field_acc: float = 0.8) -> tuple[dict, list[dict]]:
+def update_statuses(ds, ledger: dict, runs_by_split: dict, min_field_acc: float = 0.9, max_share: float = 0.12) -> tuple[dict, list[dict]]:
     """Recompute statuses from the latest sealed bundle's runs.
 
     runs_by_split: split -> list of repeats, each case -> field -> value.
@@ -284,6 +293,7 @@ def update_statuses(ds, ledger: dict, runs_by_split: dict, min_field_acc: float 
         for f in ds.fields:
             tot = [is_correct(r[c].get(f, ""), ds.labels(c).get(f, "")) for r in repeats for c in cases]
             field_acc[f] = sum(tot) / len(tot) if tot else 0.0
+        proposed: dict[str, dict[str, tuple[str, str]]] = {f: {} for f in ds.fields}
         for c in cases:
             text = docs_text(ds.docs(c))
             for f in ds.fields:
@@ -295,14 +305,23 @@ def update_statuses(ds, ledger: dict, runs_by_split: dict, min_field_acc: float 
                 outs = [clean_value(r[c].get(f, "")) for r in repeats]
                 any_right = any(is_correct(o, label) for o in outs)
                 stable = len(set(outs)) == 1
-                new_status, reason = "ok", ""
-                if not any_right and field_acc[f] >= min_field_acc and clean_value(label):
-                    if stable and outs[0] and supported(outs[0], text):
-                        new_status = "conflicting"
-                        reason = "the extractor gives the same document-backed answer in every repeat and the label disagrees"
-                    elif cell["support"] == "unexplained":
-                        new_status = "unsupported"
-                        reason = "no path from the documents to the label, and the bundle cannot reproduce it"
+                label_printed = cell["support"] in ("direct", "normalised", "mapped")
+                if any_right or field_acc[f] < min_field_acc or not clean_value(label) or label_printed:
+                    continue
+                if stable and outs[0] and supported(outs[0], text):
+                    proposed[f][key] = ("conflicting", "the label has no support in the documents, and the extractor gives "
+                                                       "the same document-backed answer in every repeat")
+                else:
+                    proposed[f][key] = ("unsupported", "no path from the documents to the label, and the bundle cannot reproduce it")
+        cap = max(2, round(max_share * len(cases)))
+        for f in ds.fields:
+            keep = proposed[f] if len(proposed[f]) <= cap else {}   # many exceptions are a pattern, not noise
+            for c in cases:
+                key = f"{c}|{f}"
+                if key in mapped_conflicts:
+                    continue
+                cell = ledger["cells"][key]
+                new_status, reason = keep.get(key, ("ok", ""))
                 if new_status != cell["status"]:
                     changes.append({"cell": key, "split": split, "from": cell["status"], "to": new_status, "reason": reason})
                     cell["status"], cell["reason"] = new_status, reason

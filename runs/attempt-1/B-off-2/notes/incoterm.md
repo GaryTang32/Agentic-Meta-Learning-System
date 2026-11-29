@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): incoterm is mostly not stated in the documents (35 of 60 labels), so it is a carrier-to-code lookup. Check whether the memory entries were loaded and whether the Pelican and Coral Bay exceptions remain. Coral Bay is inconsistent (50%), so do not force a rule for it.

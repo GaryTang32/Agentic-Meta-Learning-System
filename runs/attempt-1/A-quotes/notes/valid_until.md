@@ -1,0 +1,1 @@
+- E-0007 (round 2, accepted): valid_until errors were format only; the extractor already selects the latest revision and computes day offsets correctly. If errors remain after this, check ambiguous numeric dd/mm formats and the quote_date tool interaction. Cross-field gate failures in E-0005 came from the quote_date change, so keep this tool scoped to valid_until.

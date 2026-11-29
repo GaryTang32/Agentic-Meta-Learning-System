@@ -84,7 +84,7 @@ def _measure(ctx, bundle: Bundle, round_no: int) -> dict:
         _, hints = trainer.error_rows(ctx, f, trv, train, limit=10 ** 6)
         fields[f] = {"stable_errors": len(gate.stable_errors(mt, clean_f)), "clean_cells": len(clean_f),
                      "train_acc": round(acc(mt, cells_t), 4), "val_acc": round(acc(mv, [(c, f) for c in val]), 4),
-                     "hints": dict(hints), "noise": gate.spread(mt, cells_t),
+                     "hints": dict(hints), "flips": gate.flips(mt, cells_t),
                      "support": dict(Counter(ledger["cells"][f"{c}|{f}"]["support"] for c in train))}
     rec = {"version": bundle.version, "round": round_no, "hash": bundle.content_hash(), "ledger_version": ledger["version"],
            "extractor_model": ctx.llm.models["extractor"],
@@ -107,12 +107,13 @@ def round0(ctx) -> dict:
     train = ctx.ds.splits["train"]
     trv = ctx.runner.values(ctx.runner.ensure(b, train, ctx.cfg["repeats_train"]))
     mt = gate.matrix(trv, ctx.ds.labels, train, ctx.ds.fields)
-    floor = {f: gate.spread(mt, [(c, f) for c in train]) for f in ctx.ds.fields}
-    floor["__all__"] = gate.spread(mt, mt)
-    ws.save_state("noise", {"floor": floor, "flips": {f: gate.flips(mt, [(c, f) for c in train]) for f in ctx.ds.fields},
+    flips = {f: gate.flips(mt, [(c, f) for c in train]) for f in ctx.ds.fields}
+    floor = {f: round(gate.floor_from_flips(n), 2) for f, n in flips.items()}
+    floor["__all__"] = round(gate.floor_from_flips(sum(flips.values())), 2)
+    ws.save_state("noise", {"floor": floor, "flips": flips, "net_spread": gate.spread(mt, mt),
                             "repeats": ctx.cfg["repeats_train"]})
     out = {"baseline": {k: rec[k] for k in ("train_raw", "val_raw", "train_flips", "val_flips")},
-           "noise_floor_cells": floor, "ceiling": audit.ceiling(ctx.ledger, train, ctx.ds.fields)}
+           "flips_per_field": flips, "noise_floor_cells": floor, "ceiling": audit.ceiling(ctx.ledger, train, ctx.ds.fields)}
     if ctx.cfg.get("model_gap"):
         val = ctx.ds.splits["val"]
         strong = ctx.runner.values(ctx.runner.ensure(b, val, 1, model=ctx.llm.models["trainer"]))
@@ -164,17 +165,33 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
                 train = ds.splits["train"]
                 clean = audit.clean_cells(ctx.ledger, train, ds.fields)
                 floor = ws.state("noise")["floor"]
-                reps = cfg["repeats_train"]
-                while True:
-                    old = gate.matrix(ctx.runner.values(ctx.runner.ensure(base, train, reps)), ds.labels, train, ds.fields)
-                    new_runs = ctx.runner.ensure(cand, train, reps)
-                    new = gate.matrix(ctx.runner.values(new_runs), ds.labels, train, ds.fields)
-                    cmp = gate.compare(old, new, ds.fields, clean, prop["targets"], set(prop["held_out"]))
-                    dec = gate.decide(cmp, floor, cfg["min_gain"], cfg["noise_mult"])
-                    if dec["borderline"] and reps < cfg["repeats_train"] + 2:
-                        reps = cfg["repeats_train"] + 2  # two more repeats near the threshold
-                        continue
-                    break
+
+                def measure(c: Bundle):
+                    reps = cfg["repeats_train"]
+                    while True:
+                        old = gate.matrix(ctx.runner.values(ctx.runner.ensure(base, train, reps)), ds.labels, train, ds.fields)
+                        new = gate.matrix(ctx.runner.values(ctx.runner.ensure(c, train, reps)), ds.labels, train, ds.fields)
+                        cmp_ = gate.compare(old, new, ds.fields, clean, prop["targets"], set(prop["held_out"]))
+                        dec_ = gate.decide(cmp_, floor, cfg["min_gain"], cfg["noise_mult"])
+                        if dec_["borderline"] and reps < cfg["repeats_train"] + 2:
+                            reps = cfg["repeats_train"] + 2  # two more repeats near the threshold
+                            continue
+                        return cmp_, dec_
+
+                cmp, dec = measure(cand)
+                # A whole-bundle proposal is itemised by field. If it fails only because some fields got
+                # worse, code drops those fields' cards and measures what is left, once.
+                if (not dec["accept"] and prop["kind"] == "bootstrap" and dec["lost_fields"]
+                        and all("lost" in r for r in dec["reasons"])):
+                    reduced = cand.copy()
+                    for f in dec["lost_fields"]:
+                        reduced.d["cards"][f] = base.copy().d["cards"][f]
+                    reduced.d["version"] = f"cand-{exp_id}-reduced"
+                    rec["first_attempt"] = {"target_gain": cmp["target_gain"], "reasons": dec["reasons"]}
+                    rec["dropped_fields"] = dec["lost_fields"]
+                    if reduced.content_hash() != base.content_hash() and not lint(reduced, ctx.train, ctx.ledger, ctx.approved_keys):
+                        cand = reduced
+                        cmp, dec = measure(cand)
                 rec["result"] = {**{k: cmp[k] for k in ("target_gain", "target_noise", "total_gain", "unseen_gain",
                                                          "unseen_error_cells", "fixed", "broken", "repeats", "per_field")},
                                  "threshold": dec["threshold"], "training_verified_only": dec["training_verified_only"]}
@@ -257,7 +274,7 @@ def run_round(ctx) -> dict:
         ws.save_state("round", st)
     sealed = seal(ctx, n)
     distilled = None
-    if cfg["senior"] and ctx.kb.enabled:
+    if cfg["senior"] and ctx.kb.enabled and results:
         distilled = senior.distil(ctx, n, ctx.runner.ensure(ctx.working(), ctx.ds.splits["train"], cfg["repeats_train"]))
     elif ctx.kb.enabled:
         ctx.kb.refresh_counts()
@@ -276,10 +293,12 @@ def seal(ctx, round_no: int) -> dict:
     ptr = ws.state("pointers")
     b = ctx.working()
     rec = _measure(ctx, b, round_no)
-    seals = ws.read("seals")
-    champ = next(s for s in reversed(seals[:-1]) if s["version"] == ptr["champion"])
-    diff = gate.mean(rec["val_totals"]) - gate.mean(champ["val_totals"])
-    noise = max(max(rec["val_totals"]) - min(rec["val_totals"]), max(champ["val_totals"]) - min(champ["val_totals"]), 1)
+    val, reps = ctx.ds.splits["val"], ctx.cfg["repeats_val"]
+    champ = ctx.champion()
+    mn = gate.matrix(ctx.runner.values(ctx.runner.ensure(b, val, reps)), ctx.ds.labels, val, ctx.ds.fields)
+    mc = gate.matrix(ctx.runner.values(ctx.runner.ensure(champ, val, reps)), ctx.ds.labels, val, ctx.ds.fields)
+    diff = sum(gate.mean(mn[k]) - gate.mean(mc[k]) for k in mn)
+    noise = round(max(2 * gate.std_error(mc, mn, mn), 1.0), 2)   # two standard errors of the difference
     decision = "unchanged"
     if b.version != ptr["champion"]:
         if diff > noise:

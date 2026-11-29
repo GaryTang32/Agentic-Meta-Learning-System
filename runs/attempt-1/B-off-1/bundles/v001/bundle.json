@@ -1,0 +1,184 @@
+{
+  "cards": {
+    "booked_weight_kg": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "booking_ref": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "carrier_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "carrier_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "currency": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "customs_ref": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "eta_date": {
+      "definition": "Estimated arrival date at destination for the current (latest) version of the booking.",
+      "format": "DD/MM/YYYY, for example 09/08/2026.",
+      "how_to_choose": "",
+      "how_to_get": "1. Pick the latest amendment document, or the only confirmation if there is no amendment.\n2. Copy the date after \"ETA destination:\" from that document.\n3. If that document has no ETA line: take its \"Sailing date\" and add the UPPER number of \"transit time\" (26-31 days gives 31; \"approx. 2 weeks\" gives 14). Write the resulting date.\n4. Never return a range of dates.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Line \"ETA destination:\" in the confirmation. If there are amendments, use the highest-numbered \"Amendment N\" document, not the original or the email."
+    },
+    "freight_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "incoterm": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "ship_date": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "transit_days": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "fb28ee11dc5c30c6",
+  "fields": [
+    "booking_ref",
+    "carrier_name",
+    "carrier_code",
+    "ship_date",
+    "freight_cost",
+    "currency",
+    "incoterm",
+    "eta_date",
+    "transit_days",
+    "customs_ref",
+    "booked_weight_kg"
+  ],
+  "memory": [],
+  "parent": "v000",
+  "problem": "shipments",
+  "provenance": {
+    "card:eta_date:definition": "E-0003",
+    "card:eta_date:format": "E-0003",
+    "card:eta_date:how_to_get": "E-0003",
+    "card:eta_date:where_to_look": "E-0003",
+    "tool:normalize_eta_date": "E-0003"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one freight booking.",
+    "shared_rules": ""
+  },
+  "tools": {
+    "normalize_eta_date": {
+      "code": "import re\nimport datetime\n\nMONTHS = {}\nfor _i, _n in enumerate([\"january\",\"february\",\"march\",\"april\",\"may\",\"june\",\"july\",\"august\",\"september\",\"october\",\"november\",\"december\"], 1):\n    MONTHS[_n] = _i\n    MONTHS[_n[:3]] = _i\nMONTHS[\"sept\"] = 9\n\ndef _mk(d, m, y):\n    try:\n        datetime.date(int(y), int(m), int(d))\n        return \"%02d/%02d/%04d\" % (int(d), int(m), int(y))\n    except Exception:\n        return None\n\ndef run(value):\n    if value is None:\n        return value\n    s = str(value).strip()\n    if not s:\n        return value\n    if re.fullmatch(r\"\\d{2}/\\d{2}/\\d{4}\", s):\n        return s\n    found = []\n    for m in re.finditer(r\"(\\d{4})[-./](\\d{1,2})[-./](\\d{1,2})\", s):\n        r = _mk(m.group(3), m.group(2), m.group(1))\n        if r:\n            found.append((m.start(), r))\n    for m in re.finditer(r\"(\\d{1,2})[\\s\\-]+([A-Za-z]{3,9})\\.?,?[\\s\\-]+(\\d{4})\", s):\n        mo = MONTHS.get(m.group(2).lower())\n        if mo:\n            r = _mk(m.group(1), mo, m.group(3))\n            if r:\n                found.append((m.start(), r))\n    for m in re.finditer(r\"([A-Za-z]{3,9})\\.?\\s+(\\d{1,2}),?\\s+(\\d{4})\", s):\n        mo = MONTHS.get(m.group(1).lower())\n        if mo:\n            r = _mk(m.group(2), mo, m.group(3))\n            if r:\n                found.append((m.start(), r))\n    if not found:\n        return value\n    found.sort()\n    return found[-1][1]\n",
+      "field": "eta_date",
+      "kind": "post",
+      "tests": [
+        [
+          "2026-03-22",
+          "22/03/2026"
+        ],
+        [
+          "January 27, 2026",
+          "27/01/2026"
+        ],
+        [
+          "30 June 2026",
+          "30/06/2026"
+        ],
+        [
+          "20-Sep-2026",
+          "20/09/2026"
+        ],
+        [
+          "2026.06.04",
+          "04/06/2026"
+        ],
+        [
+          "2026-08-04 to 2026-08-09",
+          "09/08/2026"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "22/02/2026",
+          "22/02/2026"
+        ]
+      ]
+    }
+  },
+  "version": "v001"
+}
