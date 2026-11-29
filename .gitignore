@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 /runs/_scratch*/
 index.sqlite
+
+# Runs still in progress: their records are committed when they finish.
+/runs/A-quotes*
+/runs/B-*
