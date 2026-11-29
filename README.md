@@ -194,8 +194,10 @@ flowchart TD
     G1 -- yes --> G2{"Holds on cases the trainer<br/>was not shown?"}
     G2 -- no --> RJ
     G2 -- yes --> G3{"Another field broken<br/>beyond noise?"}
-    G3 -- yes --> RJ
     G3 -- no --> AC["Accepted into the working bundle"]
+    G3 -- "yes, first time" --> RP["Repair turn, once<br/>trainer sees the damaged cells<br/>and may edit the damaged field too"]
+    RP --> RUN
+    G3 -- "yes, after a repair" --> RJ
     AC --> SEAL["Seal · validate three times"]
     SEAL --> CH{"Beats the shipped bundle<br/>on raw validation accuracy?"}
     CH -- yes --> SHIP["Becomes the shipped bundle"]
@@ -203,6 +205,8 @@ flowchart TD
 ```
 
 A rejected change is not thrown away. It is logged with its prediction and its measured result, so the same idea is not tried again.
+
+**The repair turn** was added after the proof of concept showed why it is needed. The extractor reads the whole bundle in one pass, so a card written for one field can change how it reads another. When a change reaches its target but damages another field, the gate's rule stays as it is, and the trainer gets one more turn: it is shown the damaged cells before and after, and may then edit the damaged field as well. The repaired change faces the same gate. Without this, the loop could stall with a field stuck at zero. The measurements are in [`docs/results.md`](docs/results.md).
 
 ### Four kinds of fix
 
@@ -621,6 +625,9 @@ The blueprint in [`docs/blueprint.md`](docs/blueprint.md) is the record as of 30
 | Document reading | Not designed | Comes before Round 0, because the audit depends on it |
 | Health signs | Senior calls falling, prediction hit rate rising | Randomised knowledge base on/off, which difficulty and gaming cannot distort |
 | "Proven" | Several clusters in two fields | Same rule, plus distrust of small counts and randomised exploration |
+| Noise | "Bundle run twice, flip count" | The standard error of a gain, summed from each cell's own repeats. The net change between two runs understates noise, because flips in opposite directions cancel. |
+| A fix that breaks another field | Rejected | Rejected, after one repair turn in which the trainer sees the damage and may edit the damaged field |
+| Label statuses | Stable, document-backed disagreement marks a label conflicting | The same, with three limits: a printed label is never excluded, the field must already be 90% right, and if many cells would be excluded, none are |
 
 ---
 
