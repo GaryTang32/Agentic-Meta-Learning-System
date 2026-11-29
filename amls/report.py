@@ -418,3 +418,43 @@ def build(workspace: str, out_dir: str, compare: list[str] | None = None, truth:
     if ctx.kb.enabled:
         (out / "HANDBOOK.md").write_text(ctx.kb.handbook(ctx.ds.name) + "\n", encoding="utf-8")
     return f"report written to {out}"
+
+
+def compare(workspaces: list[str], out_dir: str) -> str:
+    """Several runs side by side: one row per run, and one chart of validation accuracy by round."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    ctxs = [Context.open(w) for w in workspaces]
+    rows, data = [], []
+    for ctx in ctxs:
+        seals, exps = ctx.ws.read("seals"), ctx.ws.read("experiments")
+        fix = [e for e in exps if e["kind"] == "fix"]
+        acc = [e for e in exps if e["verdict"] == "accepted"]
+        fields_tried = {}
+        for e in fix:
+            fields_tried.setdefault(e["targets"][0], []).append(e["verdict"] == "accepted")
+        first_try = sum(1 for v in fields_tried.values() if v[0])
+        preds = [e for e in exps if e.get("result") and isinstance(e["prediction"].get("fixed"), (int, float))]
+        err = round(sum(abs(e["prediction"]["fixed"] - e["result"]["fixed"]) for e in preds) / len(preds), 1) if preds else None
+        tests = ctx.ws.read("tests")
+        cost = sum(c["cost"] for c in ctx.ws.read("llm_calls"))
+        d = {"run": Path(ctx.ws.root).name, "kb": ctx.cfg["kb"], "seed": ctx.cfg["seed"],
+             "val_by_round": [s["val_raw"] for s in seals], "train_by_round": [s["train_raw"] for s in seals],
+             "proposals": len(exps), "accepted": len(acc), "rejected_by_gate": sum(1 for e in exps if e["verdict"] == "rejected"),
+             "rejected_by_lint": sum(1 for e in exps if e["verdict"] == "lint_failed"),
+             "no_change": sum(1 for e in exps if e["verdict"] == "no_change"),
+             "fields_fixed_on_first_try": first_try, "fields_tried": len(fields_tried),
+             "mean_abs_prediction_error": err, "test_raw": tests[-1]["test_raw"] if tests else None,
+             "kb_items_cited": len({i for e in exps for i in e["kb_used"]}), "cost": round(cost, 2),
+             "trainer_cost": round(sum(c["cost"] for c in ctx.ws.read("llm_calls") if c["role"] == "trainer"), 2)}
+        data.append(d)
+        rows.append([d["run"], d["kb"], " → ".join(f"{v:.0%}" for v in d["val_by_round"]), f"{d['accepted']} of {d['proposals']}",
+                     d["rejected_by_gate"], d["rejected_by_lint"], f"{first_try} of {len(fields_tried)}", err,
+                     f"{d['test_raw']:.1%}" if d["test_raw"] is not None else "-", f"${d['cost']:.2f}"])
+    chart_compare(ctxs, out)
+    md = ["# Runs side by side", "", f"Problem `{ctxs[0].ds.name}`. Built by `amls compare` from the workspace records.", "",
+          _table(["Run", "Knowledge base", "Validation raw by round", "Proposals accepted", "Rejected by gate", "Rejected by lint",
+                  "Fields fixed on first try", "Mean prediction error (cells)", "Locked test", "Cost"], rows), ""]
+    (out / "COMPARE.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    write_json(out / "compare.json", data)
+    return "\n".join(md)

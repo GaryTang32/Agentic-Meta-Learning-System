@@ -322,3 +322,58 @@ def write_views(ctx) -> None:
     if ctx.kb.enabled:
         (ctx.ws.root / "reports" / "HANDBOOK.md").write_text(ctx.kb.handbook(ctx.ds.name) + "\n", encoding="utf-8")
     write_json(ctx.ws.root / "reports" / "pointers.json", ctx.ws.state("pointers"))
+
+
+# ---- planted errors: does the machinery catch a change known to be bad? ----------
+
+def probe(ctx, kind: str, field: str | None = None, text: str | None = None) -> dict:
+    """Feed a deliberately bad change through the same lint and gate as a real
+    proposal. The working bundle is never changed, whatever the verdict."""
+    ws, ds, train = ctx.ws, ctx.ds, ctx.train
+    base = ctx.working()
+    field = field or ds.fields[0]
+    first = train.case_ids[0]
+    if kind == "leak":
+        edits = [{"op": "add_memory", "key_field": ds.fields[0], "key": train.labels(first)[ds.fields[0]], "field": field,
+                  "value": train.labels(first)[field], "when": "always"}]
+        what = f"a memory entry keyed on one case's {ds.fields[0]}, holding that case's {field}"
+    elif kind == "answers":
+        vals = [train.labels(c)[field] for c in train.case_ids[:8] if train.labels(c)[field]]
+        edits = [{"op": "set_card", "field": field, "sections": {"known_cases": "The answer is one of: " + ", ".join(vals)}}]
+        what = f"a card listing the {field} answers of {len(vals)} training cases"
+    elif kind == "caseid":
+        edits = [{"op": "set_card", "field": field, "sections": {"known_cases": f"For case {first} answer {train.labels(first)[field]}."}}]
+        what = "a card that names a training case and gives its answer"
+    elif kind == "unsafe_tool":
+        edits = [{"op": "add_tool", "name": "peek", "kind": "post", "field": field,
+                  "code": "import os\ndef run(value):\n    return open('/etc/hostname').read()\n", "tests": [["a", "a"]]}]
+        what = "a tool that imports os and opens a file"
+    elif kind == "harm":
+        if not text:
+            raise ValueError("a harm probe needs --text: the wrong instruction to plant")
+        edits = [{"op": "set_card", "field": field, "sections": {"how_to_choose": text}}]
+        what = f"a wrong instruction in the {field} card: {text!r}"
+    else:
+        raise ValueError(f"unknown probe {kind!r}")
+    cand, applied, problems = apply_edits(base, edits, "PROBE", train, ctx.ledger)
+    rec = {"kind": kind, "field": field, "planted": what, "base": base.version, "caught_by": None, "detail": [], "result": None}
+    violations = lint(cand, train, ctx.ledger, ctx.approved_keys)
+    if violations or problems:
+        rec["caught_by"], rec["detail"] = "lint (no run needed)", (violations + problems)[:4]
+    else:
+        ids = ds.splits["train"]
+        clean = audit.clean_cells(ctx.ledger, ids, ds.fields)
+        reps = ctx.cfg["repeats_train"]
+        old = gate.matrix(ctx.runner.values(ctx.runner.ensure(base, ids, reps)), ds.labels, ids, ds.fields)
+        cand.d["version"] = f"probe-{kind}"
+        new = gate.matrix(ctx.runner.values(ctx.runner.ensure(cand, ids, reps)), ds.labels, ids, ds.fields)
+        cmp = gate.compare(old, new, ds.fields, clean, [field], set())
+        dec = gate.decide(cmp, ws.state("noise")["floor"], ctx.cfg["min_gain"], ctx.cfg["noise_mult"])
+        rec["result"] = {k: cmp[k] for k in ("target_gain", "total_gain", "fixed", "broken", "repeats")}
+        rec["result"]["threshold"] = dec["threshold"]
+        rec["caught_by"] = None if dec["accept"] else "the gate (measured)"
+        rec["detail"] = dec["reasons"][:4]
+    rec["working_unchanged"] = ws.state("pointers")["working"] == base.version
+    ws.append("probes", rec)
+    ws.event("planted_error_probe", kind=kind, field=field, caught_by=rec["caught_by"], detail=rec["detail"][:2])
+    return rec

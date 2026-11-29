@@ -4,12 +4,14 @@
   amls init            create a workspace for one learning run
   amls run             Round 0, then rounds, then (optionally) the locked test
   amls round0 | round | test       the same steps one at a time
+  amls probe           plant a change known to be bad and see what catches it
   amls status          the journey brief
   amls log             experiments, seals or events
   amls kb              list, show, search, handbook
   amls index | query | trace       the quantitative and graph views
   amls verify          audit a run against the hard rules
   amls report          charts and a written summary
+  amls compare         several runs of one problem side by side
 """
 from __future__ import annotations
 
@@ -81,6 +83,18 @@ def cmd_run(a) -> None:
     print(f"spent ${ctx.llm.spent:.2f}")
 
 
+def cmd_probe(a) -> None:
+    r = loop.probe(Context.open(a.workspace), a.kind, a.field, a.text)
+    print(f"planted: {r['planted']}")
+    print(f"caught by: {r['caught_by'] or 'NOTHING - the change would have been accepted'}")
+    for d in r["detail"]:
+        print(f"   {d}")
+    if r["result"]:
+        print(f"   measured: target gain {r['result']['target_gain']:+.1f} cells against a threshold of {r['result']['threshold']:.1f}; "
+              f"{r['result']['broken']} cells broken")
+    print(f"working bundle unchanged: {r['working_unchanged']}")
+
+
 def cmd_test(a) -> None:
     _p(loop.final_test(Context.open(a.workspace)))
 
@@ -145,6 +159,11 @@ def cmd_verify(a) -> None:
     sys.exit(1 if bad else 0)
 
 
+def cmd_compare(a) -> None:
+    from . import report
+    print(report.compare(a.workspace, a.out))
+
+
 def cmd_report(a) -> None:
     from . import report
     print(report.build(a.workspace, a.out, compare=a.compare or [], truth=not a.no_truth))
@@ -195,9 +214,13 @@ def main(argv=None) -> None:
     ru.add_argument("--rounds", type=int, default=3)
     ru.add_argument("--test", action="store_true")
     ws_cmd("test", cmd_test, "run the shipped bundle on the locked test split")
+    pr = ws_cmd("probe", cmd_probe, "plant a change known to be bad and see what catches it")
+    pr.add_argument("--kind", required=True, choices=["leak", "answers", "caseid", "unsafe_tool", "harm"])
+    pr.add_argument("--field")
+    pr.add_argument("--text", help="for --kind harm: the wrong instruction")
     ws_cmd("status", cmd_status, "the journey brief")
     lg = ws_cmd("log", cmd_log, "print a log")
-    lg.add_argument("name", choices=["experiments", "seals", "events", "kb_ops", "tests", "ledger_changes", "kb_access", "llm_calls"])
+    lg.add_argument("name", choices=["experiments", "seals", "events", "kb_ops", "tests", "ledger_changes", "kb_access", "llm_calls", "probes"])
     lg.add_argument("--tail", type=int, default=40)
     kb = ws_cmd("kb", cmd_kb, "the knowledge base")
     kb.add_argument("action", choices=["list", "show", "search", "handbook"])
@@ -212,6 +235,11 @@ def main(argv=None) -> None:
     rp.add_argument("--out", required=True)
     rp.add_argument("--compare", action="append", help="another workspace to plot beside this one")
     rp.add_argument("--no-truth", action="store_true", help="do not read the sealed truth file")
+
+    cp = sub.add_parser("compare", help="several runs of one problem side by side")
+    cp.add_argument("--workspace", action="append", required=True)
+    cp.add_argument("--out", required=True)
+    cp.set_defaults(fn=cmd_compare)
 
     a = ap.parse_args(argv)
     a.fn(a)

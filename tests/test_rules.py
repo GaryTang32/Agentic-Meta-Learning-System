@@ -251,3 +251,13 @@ def test_budget_cap_stops_spending(problem, tmp_path):
     ctx = loop.init(str(problem), str(tmp_path / "c"), backend="sim", budget_usd=0.0)
     with pytest.raises(BudgetExceeded):
         loop.round0(ctx)
+
+
+def test_planted_errors_are_caught_and_never_applied(finished):
+    before = finished.ws.state("pointers")
+    for kind in ("leak", "answers", "caseid", "unsafe_tool"):
+        r = loop.probe(finished, kind, "total_amount")
+        assert r["caught_by"].startswith("lint") and r["result"] is None
+    r = loop.probe(finished, "harm", "quote_date", "Guess. {harm:quote_date}")
+    assert r["caught_by"].startswith("the gate") and r["result"]["target_gain"] < 0
+    assert finished.ws.state("pointers") == before
