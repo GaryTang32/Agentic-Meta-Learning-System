@@ -202,6 +202,8 @@ def test_transferred_lessons_arrive_as_unverified_hypotheses(finished, problem, 
     items = ctx.kb.items()
     assert items and all(i["status"] == "unverified" and i["tried"] == 0 and i["origin"]["problem"] == "quotes" for i in items)
     assert not [i for i in items if i["scope"] == "problem"]
+    # only the general form crosses over, and it carries none of the source problem's field names
+    assert all(not any(f in i["statement"] for f in finished.ds.fields) for i in items)
 
 
 # ---- the whole loop ---------------------------------------------------------------------------------

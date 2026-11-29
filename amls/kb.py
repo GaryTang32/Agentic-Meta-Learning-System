@@ -138,20 +138,32 @@ class KB:
 
     # ---- import for transfer ------------------------------------------------------
     def import_from(self, src_root: Path, scopes=("domain", "universal")) -> list[str]:
-        """Bring lessons from another problem in as hypotheses. Counts restart here."""
-        src = Path(src_root) / "kb" / "items"
-        origin_problem = json.loads((Path(src_root) / "config.json").read_text())["problem_name"]
+        """Bring lessons from another problem in as hypotheses. Counts restart here.
+
+        An item transfers if the senior scoped it beyond its own problem, or if it is a
+        problem-scoped fact whose general form is free of that problem's own words.
+        Only the general form crosses over."""
+        from .dataset import Dataset
+        src_root = Path(src_root)
+        cfg = json.loads((src_root / "config.json").read_text())
+        src_train = Dataset(cfg["problem_root"]).view("train")
+        src_keys = json.loads((src_root / "state" / "ledger.json").read_text()).get("keys", [])
         ids = []
-        for p in sorted(src.glob("K-*.md")):
+        for p in sorted((src_root / "kb" / "items").glob("K-*.md")):
             it = md_to_item(p.read_text(encoding="utf-8"))
-            if it["status"] in ("retired", "note") or it["scope"] not in scopes or not it.get("general", "").strip():
+            general = it.get("general", "").strip()
+            if it["status"] in ("retired", "note") or not general:
                 continue
-            new = {"id": self.ws.next_id("K"), "kind": it["kind"], "scope": it["scope"], "status": "unverified",
-                   "tried": 0, "worked": 0, "worked_fields": [], "created_round": 0,
-                   "origin": {"problem": origin_problem, "id": it["id"], "tried": it.get("tried", 0), "worked": it.get("worked", 0)},
-                   "evidence": [], "supersedes": [], "applies_when": it["applies_when"],
-                   "statement": "(Transferred from another problem as a hypothesis; not yet verified here.) " + it["general"],
-                   "general": it["general"]}
+            if it["scope"] not in scopes and general_form_problems(general, src_train, src_keys):
+                continue
+            new = {"id": self.ws.next_id("K"), "kind": it["kind"], "scope": it["scope"] if it["scope"] in scopes else "domain",
+                   "status": "unverified", "tried": 0, "worked": 0, "worked_fields": [], "created_round": 0,
+                   "origin": {"problem": cfg["problem_name"], "id": it["id"], "tried": it.get("tried", 0), "worked": it.get("worked", 0),
+                              "scope_there": it["scope"]},
+                   "evidence": [], "supersedes": [],
+                   "applies_when": it["applies_when"] if it["scope"] in scopes else "a situation like the one this lesson came from (read the lesson)",
+                   "statement": "(Transferred from another problem as a hypothesis; not yet verified here.) " + general,
+                   "general": general}
             self.save(new)
             ids.append(new["id"])
         return ids
