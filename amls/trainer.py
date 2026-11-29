@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 from collections import Counter
 from importlib import resources
 
@@ -242,7 +243,7 @@ def _finish(ctx, agent: dict, tools: TrainerTools, kind: str, targets: list[str]
         except (ValueError, IndexError):
             return None
 
-    used = [i.strip() for i in form.get("kb_used", "").replace(";", ",").split(",") if i.strip().startswith("K-")]
+    used = sorted(set(re.findall(r"K-\d{4}", form.get("kb_used", ""))))
     return {"kind": kind, "targets": targets, "visible": sorted(set(visible) | tools.opened_cases),
             "held_out": sorted(held_out), "diagnosis": tag(text, "diagnosis") or "", "form": form,
             "prediction": {"fixed": num("prediction_fixed"), "broken": num("prediction_broken")},

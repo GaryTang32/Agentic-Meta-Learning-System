@@ -164,20 +164,26 @@ For a candidate bundle against the working bundle, on all training cases with tw
 
 - A cell's score is the share of repeats in which it is correct.
 - **Gain** of a field is the sum of (new score − old score) over its clean cells.
-- **Noise** of a field is the difference in correct cells between the two repeats of the same bundle. The larger of the Round 0 value and the value seen in this comparison is used.
+- **Noise** of a field is the standard error of that gain. A cell that gives different results in repeats of the same bundle is unstable, and each unstable cell adds its own variance. With two repeats, a field with *F* flipping cells on each side has a standard error of about √(*F*/2) cells.
+
+The net difference in totals between two runs is not used as the noise. Flips in opposite directions cancel in it. The first real run had a field with 19 flipping cells and a net difference of 1, and the gate rejected a +23 gain because that field dipped by 2.5 cells of churn.
 
 A change is accepted only if all four hold:
 
 | # | Condition | Default |
 | --- | --- | --- |
-| 1 | Target gain ≥ max(minimum gain, noise multiplier × target noise) | 2 cells, 2 × |
+| 1 | Target gain ≥ max(minimum gain, 2 × target noise), where target noise is the larger of this comparison's value and the Round 0 floor | 2 cells |
 | 2 | Gain on held-back cases > 0, when held-back error cells exist | |
-| 3 | No field loses more than max(1, 2 × its noise) | |
+| 3 | No field loses more than max(1, 2.5 × its noise) | |
 | 4 | Total gain over all fields > 0 | |
+
+The bar for "another field broke" is 2.5 standard errors and not 2, because every other field is checked and one of many will dip by chance.
 
 If the target gain is within one cell of its threshold, both bundles get two more repeats and the decision is made again on four.
 
-At the end of a round the working bundle is validated three times. It replaces the shipped bundle only if it beats it on raw validation accuracy by more than the spread between repeats. If it is worse by more than that spread, the working bundle is rolled back.
+**Field-wise salvage of the first step.** The first proposal writes a card for every field and is tested as a whole. If it fails only because some fields got worse, code drops those fields' cards and measures what is left, once. The experiment record keeps both measurements.
+
+At the end of a round the working bundle is validated three times. It replaces the shipped bundle only if it beats it on raw validation accuracy by more than two standard errors of the difference. If it is worse by more than that, the working bundle is rolled back.
 
 ## 5. Labels as evidence
 
@@ -193,9 +199,17 @@ flowchart LR
 
 | Status | Rule, applied by code |
 | --- | --- |
-| `conflicting` | The label disagrees with a consistent key → label mapping; or the extractor gives the same document-backed answer in every repeat, the label is non-empty and disagrees, and the field is at least 80% right |
-| `unsupported` | The label has no document support, the bundle cannot reproduce it, and the field is at least 80% right |
+| `conflicting` | The label disagrees with a consistent key → label mapping; **or** the label has no support in the documents while the extractor gives the same document-backed answer in every repeat |
+| `unsupported` | The label has no document support and the bundle cannot reproduce it |
 | `ok` | Everything else |
+
+Three limits keep these rules from hiding real errors:
+
+- **A label that is printed in the documents is never excluded.** If the extractor picked a different printed value, that is a wrong-candidate error to fix, however sure the extractor is.
+- **The field must be at least 90% right** before any of its cells is excluded on the evidence of the runs.
+- **Few, or none.** If more than about one cell in eight of a field would be excluded, none are. Many exceptions are a pattern still to be learned.
+
+The first real run used looser rules (80%, no cap, printed labels included). They marked fixable wrong-candidate errors as conflicting, the clean score reached 100% while the raw score stood at 96%, and no field had a stable clean error left to work on. Learning stopped two rounds early.
 
 Statuses are recomputed at every seal, so a cell can return to `ok`. The trainer has no way to change one. Validation labels go through the same code and no agent sees them.
 

@@ -278,3 +278,14 @@ def test_a_whole_bundle_proposal_is_salvaged_field_by_field(fresh):
     assert rec["verdict"] == "accepted" and rec["dropped_fields"] == ["supplier_name"]
     assert "lost" in rec["first_attempt"]["reasons"][0]
     assert working.d["cards"]["supplier_name"]["limits"] == "" and "cap:format:date" in working.d["cards"]["quote_date"]["how_to_get"]
+
+
+def test_cited_knowledge_items_are_read_even_with_prose_around_them():
+    from amls.trainer import _finish
+
+    class T:
+        opened_cases, kb_listed, kb_opened = set(), [], []
+
+    text = "<form>\nclaim: x\nprediction_fixed: 3\nkb_used: K-0001 (by analogy), and K-0012\n</form><edits></edits>"
+    out = _finish(None, {"text": text, "tool_log": [], "turns": 1, "call_ids": [], "cost": 0}, T(), "fix", ["a"], [], set())
+    assert out["kb_used"] == ["K-0001", "K-0012"] and out["prediction"]["fixed"] == 3
