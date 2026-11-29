@@ -13,6 +13,11 @@ models learn. The simulated world is closed:
   * The trainer proposes the capability the field's errors most need.
     Sometimes its first try is a harmful edit, which the gate must reject.
     Asked to repair collateral damage, it removes the wording that caused it.
+    Asked to choose a move, it takes the open field with the most errors, and
+    surveys once. When a field has failed before and the flow lets it ask the
+    senior, it asks, answers the senior's questions, and then proposes.
+  * In a consultation the senior asks one round of questions and then closes.
+    It also tries once to write an edit, which code must remove.
   * The senior writes a templated lesson for each accepted fix.
 """
 from __future__ import annotations
@@ -60,9 +65,14 @@ def respond(role: str, purpose: str, meta: dict) -> str:
     if role == "extractor":
         return _extract(meta)
     if role == "trainer":
-        return _train(meta)
+        if meta.get("step") == "plan":
+            return _plan(meta)
+        if meta.get("step") == "survey":
+            return "<plan>\n" + "\n".join(f"- {f}: {v['errors']} errors, hints {v['hints']}" for f, v in meta["facts"].items()
+                                           if v["errors"]) + "\n</plan>"
+        return _talk(meta) or _train(meta)
     if role == "senior":
-        return _distil(meta)
+        return _consult(meta) if meta.get("step") == "consult" else _distil(meta)
     raise ValueError(role)
 
 
@@ -172,3 +182,43 @@ def _distil(meta: dict) -> str:
                    f'<check type="experiments" min_n="1" min_accept_rate="0.0"/></op>')
         have += " " + cap
     return "<kb_ops>\n" + "\n".join(ops[:6]) + "\n</kb_ops>"
+
+
+def _plan(meta: dict) -> str:
+    """The simulated trainer's choice of move."""
+    facts, open_moves = meta["facts"], meta["open_moves"]
+    if "bootstrap" in open_moves and all(v["card"] == "empty" for v in facts.values()):
+        return '<move name="bootstrap">the bundle is empty</move>'
+    rng = random.Random(f"{meta['seed']}|plan")
+    if "survey" in open_moves and rng.random() < 0.3:
+        return '<move name="survey">look across the fields before choosing</move>'
+    cand = {f: v["errors"] for f, v in facts.items() if v["errors"] >= 2 and not v["closed"]}
+    if "fix" in open_moves and cand:
+        f = max(cand, key=cand.get)
+        return f'<move name="fix" fields="{f}">it has the most stable errors ({cand[f]})</move>'
+    return '<move name="stop">no open field has errors a proposal could be judged on</move>'
+
+
+def _talk(meta: dict) -> str | None:
+    """The simulated trainer's side of a consultation: it asks when a field has failed before."""
+    if meta.get("step") != "fix" or not meta.get("can_consult") or meta.get("attempts", 0) < 1:
+        return None
+    prompt = meta.get("_prompt", "")
+    if "The senior closed consultation" in prompt or "is closed: the rounds are used up" in prompt:
+        return None                      # the conversation is over: propose
+    if "The senior · consultation" in prompt:
+        return ('<call tool="ask_senior">Q1: The failing cells share one missing capability. '
+                "Q2: I don't know yet; I will test the fix on its own.</call>")
+    return (f'<call tool="ask_senior" topic="why {meta["field"]} keeps failing">My last proposal for {meta["field"]} was rejected. '
+            "I think the errors need one capability the card does not have. My plan is to add it and nothing else.</call>")
+
+
+def _consult(meta: dict) -> str:
+    """The simulated senior in a consultation: one round of questions, then it closes."""
+    if meta["consult_round"] == 1 and meta["max_rounds"] > 1:
+        return ("<ask>\n❓ **Q1** - **Cause**: What do the failing cells have in common?\n\n➡️ One missing capability.\n\n---\n\n"
+                "❓ **Q2** - **Test**: Will the fix be tested on its own?\n\n➡️ Yes.\n"
+                '<edits><edit op="set_card" field="x"><format>the senior must not write this</format></edit></edits>\n</ask>')
+    return ("<close>\n<settled>\n- Add the one missing capability and test it on its own.\n</settled>\n<state>\n"
+            f"Topic: {meta['topic']}\nreading the gate's reasons   [████░░░░░░]  2/5\nchoosing the kind of fix     [██████░░░░]  3/5\n"
+            "Misconceptions: repeated an idea that had already failed.\nCovered: why the last proposal was rejected.\n</state>\n</close>")

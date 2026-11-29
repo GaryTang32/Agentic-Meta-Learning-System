@@ -76,7 +76,7 @@ class LLM:
         t0 = time.time()
         if self.backend == "sim":
             from . import sim
-            text, cost, tin, tout, served = sim.respond(role, purpose, sim_meta or {}), 0.0, 0, 0, model
+            text, cost, tin, tout, served = sim.respond(role, purpose, {**(sim_meta or {}), "_prompt": prompt}), 0.0, 0, 0, model
         elif self.backend == "claude-cli":
             text, cost, tin, tout, served = self._claude_cli(model, system, prompt, self.effort.get(role))
         elif self.backend == "bedrock":

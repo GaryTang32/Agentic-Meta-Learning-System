@@ -120,6 +120,16 @@ def summary(ctx) -> dict:
         "models": ctx.llm.models, "round0": ws.state("round0"), "noise": ws.state("noise"),
         "seals": [{k: s[k] for k in ("version", "round", "train_raw", "train_clean", "val_raw", "val_clean", "coverage", "train_flips", "cost_so_far")} for s in seals],
         "experiments": {"total": len(exps), **Counter(e["verdict"] for e in exps)},
+        "flow": {"name": ctx.flow["name"], "planner": ctx.flow["round"]["planner"], "consult": ctx.flow["consult"]["enabled"],
+                 "versions_run": len(ws.state("flow", {"versions": []})["versions"])},
+        "moves": {f"{m['move']} by {m['chosen_by']}": n for m, n in
+                  ((dict(zip(("move", "chosen_by"), k)), v) for k, v in Counter((m["move"], m["chosen_by"]) for m in ws.read("moves")).items())},
+        "moves_overruled": sum(1 for m in ws.read("moves") if m.get("overruled")),
+        "consults": {"n": len(ws.read("consults")), "rounds": sum(c["rounds"] for c in ws.read("consults")),
+                     "cost": round(sum(c["cost"] for c in ws.read("consults")), 3),
+                     "edits_removed": sum(c["edits_removed"] for c in ws.read("consults")),
+                     "experiments_after_a_consult": sum(1 for e in exps if e.get("consults")),
+                     "accepted_after_a_consult": sum(1 for e in exps if e.get("consults") and e["verdict"] == "accepted")},
         "repairs": {"offered": sum(1 for e in exps if e.get("repair")),
                     "accepted": sum(1 for e in exps if e.get("repair") and e["verdict"] == "accepted")},
         "prediction": {"n": len(preds), "mean_predicted_minus_measured": round(sum(e["prediction"]["fixed"] - e["result"]["fixed"] for e in preds) / len(preds), 2) if preds else None},
@@ -365,7 +375,9 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
     exps = ws.read("experiments")
     out = [f"# Run report: `{Path(ws.root).name}`", "",
            f"Problem `{s['problem']}` · backend `{s['config']['backend']}` · extractor `{s['models']['extractor']}`, "
-           f"trainer `{s['models']['trainer']}`, senior `{s['models']['senior']}` · knowledge base `{s['config']['kb']}`.",
+           f"trainer `{s['models']['trainer']}`, senior `{s['models']['senior']}` · knowledge base `{s['config']['kb']}` · "
+           f"flow `{s['flow']['name']}` (moves chosen by {'the trainer' if s['flow']['planner'] == 'trainer' else 'code'}, "
+           f"asking the senior {'on' if s['flow']['consult'] else 'off'}).",
            "", "Built by `amls report` from the workspace records.", "",
            "## Accuracy by sealed bundle", "",
            _table(["Bundle", "Round", "Training raw", "Training clean", "Validation raw", "Validation clean", "Coverage", "Cells that flipped", "Spent so far"],
@@ -398,6 +410,27 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
             f"Totals: {json.dumps(s['experiments'])}. Repair turns: {s['repairs']['offered']} offered, {s['repairs']['accepted']} accepted "
             f"afterwards. Mean of predicted minus measured fixes: {s['prediction']['mean_predicted_minus_measured']} "
             f"cells over {s['prediction']['n']} scored predictions.", ""]
+    moves = ws.read("moves")
+    if any(m["chosen_by"] == "trainer" or m.get("overruled") for m in moves):
+        out += ["## The trainer's moves", "",
+                _table(["Round", "Step", "Move", "Fields", "Chosen by", "Why"],
+                       [[m["round"], m["step"], m["move"], ", ".join(m["fields"]) or "-",
+                         "code, overruling the trainer" if m.get("overruled") else m["chosen_by"],
+                         (f"overruled: {m['overruled']} · " if m.get("overruled") else "") + m["reason"][:140].replace("|", "/").replace("\n", " ")]
+                        for m in moves]), "",
+                f"{s['moves_overruled']} of {len(moves)} moves were overruled by code.", ""]
+    consults = ws.read("consults")
+    if consults:
+        c = s["consults"]
+        out += ["## Consultations with the senior", "",
+                _table(["ID", "Round", "During", "Topic", "Rounds", "Closed by", "Cost", "Proposal that followed"],
+                       [[x["id"], x["round"], x["step"], x["topic"][:70].replace("|", "/"), x["rounds"], x["closed_by"], f"${x['cost']:.2f}",
+                         next((f"{e['id']} {e['verdict']}" for e in exps if x["id"] in e.get("consults", [])), "-")] for x in consults]), "",
+                f"{c['experiments_after_a_consult']} proposals followed a consultation; {c['accepted_after_a_consult']} of them passed the gate. "
+                f"Code removed {c['edits_removed']} edit block(s) the senior wrote. Total cost of consultations: ${c['cost']:.2f}.", ""]
+        state = ws.state("tutor", {}).get("state")
+        if state:
+            out += ["The senior's skill map of the trainer after the last consultation:", "", "```", state, "```", ""]
     out += ["## Knowledge base", "",
             f"{s['kb']['items']} items · by kind {s['kb']['by_kind']} · by status {s['kb']['by_status']} · senior operations {s['kb']['ops']}.",
             f"{s['kb']['ever_opened']} items were opened by the trainer at least once; {s['kb']['ever_cited_by_trainer']} were cited as used in a proposal.", ""]
@@ -475,21 +508,22 @@ def compare(workspaces: list[str], out_dir: str) -> str:
              "repairs_offered": sum(1 for e in exps if e.get("repair")),
              "repairs_accepted": sum(1 for e in exps if e.get("repair") and e["verdict"] == "accepted"),
              "rounds_to_plateau": next((s["round"] for s in seals if s["val_raw"] >= max(x["val_raw"] for x in seals) - 0.01), None),
-             "code_version": ctx.cfg.get("code_version"),
+             "code_version": ctx.cfg.get("code_version"), "flow": ctx.flow["name"],
+             "consults": len(ctx.ws.read("consults")), "moves_by_trainer": sum(1 for m in ctx.ws.read("moves") if m["chosen_by"] == "trainer"),
              "fields_fixed_on_first_try": first_try, "fields_tried": len(fields_tried),
              "mean_abs_prediction_error": err, "test_raw": tests[-1]["test_raw"] if tests else None,
              "kb_items_cited": len({i for e in exps for i in e["kb_used"]}), "cost": round(cost, 2),
              "trainer_cost": round(sum(c["cost"] for c in ctx.ws.read("llm_calls") if c["role"] == "trainer"), 2)}
         data.append(d)
-        rows.append([d["run"], d["trainer"], d["kb"], d["seed"], " → ".join(f"{v:.1%}" for v in d["val_by_round"]),
+        rows.append([d["run"], d["trainer"], d["flow"], d["kb"], d["seed"], " → ".join(f"{v:.1%}" for v in d["val_by_round"]),
                      d["first_step_gain"], f"{d['accepted']} of {d['proposals']}",
                      d["rejected_by_gate"], d["rejected_by_lint"] + d["no_change"],
-                     f"{d['repairs_accepted']} of {d['repairs_offered']}", f"{first_try} of {len(fields_tried)}", d["kb_items_cited"],
+                     f"{d['repairs_accepted']} of {d['repairs_offered']}", d["consults"], f"{first_try} of {len(fields_tried)}", d["kb_items_cited"],
                      f"{d['test_raw']:.1%}" if d["test_raw"] is not None else "-", f"${d['cost']:.2f}"])
     chart_compare(ctxs, out)
     md = ["# Runs side by side", "", f"Problem `{ctxs[0].ds.name}`. Built by `amls compare` from the workspace records.", "",
-          _table(["Run", "Trainer", "Knowledge base", "Seed", "Validation raw by round", "Gain of the first step (cells)", "Proposals accepted",
-                  "Rejected by gate", "Rejected by lint or empty", "Repairs accepted", "Fields fixed on first try", "Lessons cited",
+          _table(["Run", "Trainer", "Flow", "Knowledge base", "Seed", "Validation raw by round", "Gain of the first step (cells)", "Proposals accepted",
+                  "Rejected by gate", "Rejected by lint or empty", "Repairs accepted", "Asked the senior", "Fields fixed on first try", "Lessons cited",
                   "Locked test", "Cost"], rows), ""]
     (out / "COMPARE.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     write_json(out / "compare.json", data)

@@ -17,6 +17,7 @@ from . import audit, brief, gate, senior, trainer
 from .bundle import Bundle, apply_edits, lint
 from .context import DEFAULTS, Context
 from .dataset import Dataset
+from . import flow as flowmod
 from .llm import BudgetExceeded, UsageLimit
 from .store import Workspace
 from .util import clip, write_json
@@ -44,8 +45,11 @@ def init(problem_root: str, workspace: str, **overrides) -> Context:
     cfg = {**DEFAULTS, **{k: v for k, v in overrides.items() if v is not None},
            "problem_root": str(problem_root), "problem_name": ds.name, "code_version": _code_version()}
     ws.save_config(cfg)
+    # The trainer's loop is a file in the workspace, so that a person can edit it. The options given here set its first values.
+    flow_name = flowmod.write_initial(ws.root, cfg["flow"], max_steps=overrides.get("steps_per_round"),
+                                      turns=overrides.get("trainer_turns"), shown_cases=overrides.get("shown_cases"))
     ws.event("workspace_created", problem=ds.name, fields=ds.fields, sizes={k: len(v) for k, v in ds.splits.items()},
-             backend=cfg["backend"], kb=cfg["kb"], senior=cfg["senior"])
+             backend=cfg["backend"], kb=cfg["kb"], senior=cfg["senior"], flow=flow_name)
     # Label audit: every label classified by code, on every split.
     ledger = audit.initial_ledger(ds)
     keys = audit.discover_keys(ds.view("train"), ledger)
@@ -157,7 +161,7 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
            "turns": prop["turns"], "trainer_cost": prop["cost"], "trainer_calls": prop["call_ids"],
            "visible": prop["visible"], "held_out": prop["held_out"], "hints": prop.get("hints", {}),
            "top_hint": prop.get("top_hint", ""), "dropped_edits": prop.get("dropped_edits", []),
-           "kb_arm": prop.get("kb_arm", "off"),
+           "kb_arm": prop.get("kb_arm", "off"), "consults": list(prop.get("consults", [])), "move": prop.get("move"),
            "fix_types": sorted({FIX_TYPE.get(e.get("op", ""), "other") for e in prop["edits"]}),
            "applied": [], "problems": [], "reasons": [], "result": None, "verdict": "", "new_version": None}
     working, runs = base, base_runs
@@ -230,6 +234,7 @@ def _test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list
                     for k in ("kb_listed", "kb_opened"):
                         rec[k] = sorted(set(rec[k]) | set(rep[k]))
                     rec["kb_used"] = sorted(set(rec["kb_used"]) | {i for i in rep["kb_used"] if i in known})
+                    rec["consults"] = rec["consults"] + rep.get("consults", [])
                     if rep["edits"]:
                         fixed, applied2, problems2 = apply_edits(cand, rep["edits"], exp_id, ctx.train, ctx.ledger)
                         info["applied"], info["problems"] = applied2, problems2
@@ -279,59 +284,215 @@ def _test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list
     return rec, working, runs
 
 
-def _pick_field(ctx, runs: list[dict], tried: set[str]) -> str | None:
-    """The field with the most stable errors on clean cells that is still worth a step."""
-    stall = ctx.ws.state("stall", {})
+def _stable_errors(ctx, runs: list[dict]) -> dict:
+    """field -> number of stable errors on clean training cells."""
     train = ctx.ds.splits["train"]
     m = gate.matrix(ctx.runner.values(runs), ctx.ds.labels, train, ctx.ds.fields)
     clean = set(audit.clean_cells(ctx.ledger, train, ctx.ds.fields))
+    return {f: len([k for k in gate.stable_errors(m, [(c, f) for c in train]) if k in clean]) for f in ctx.ds.fields}
+
+
+def _pick_field(ctx, runs: list[dict], tried: set[str]) -> str | None:
+    """The field with the most stable errors on clean cells that is still worth a step."""
+    stall = ctx.ws.state("stall", {})
+    limit = ctx.flow["round"]["stall_after"]
     best, best_n = None, 1
-    for f in ctx.ds.fields:
-        if f in tried or stall.get(f, 0) >= 2:
+    for f, n in _stable_errors(ctx, runs).items():
+        if f in tried or stall.get(f, 0) >= limit:
             continue
-        n = len([k for k in gate.stable_errors(m, [(c, f) for c in train]) if k in clean])
         if n > best_n:
             best, best_n = f, n
     return best
 
 
-def run_round(ctx) -> dict:
-    ws, cfg = ctx.ws, ctx.cfg
-    if not ws.state("round0"):
-        round0(ctx)
-    st = ws.state("round")
-    if not st["open"]:
-        st = {"n": st["n"] + 1, "done": [], "open": True}
-        ws.save_state("round", st)
-        ws.event("round_started", round=st["n"], working=ws.state("pointers")["working"])
-    n = st["n"]
-    base = ctx.working()
-    runs = ctx.runner.ensure(base, ctx.ds.splits["train"], cfg["repeats_train"])
+def _bundle_empty(b: Bundle) -> bool:
+    d = b.d
+    return not (d["tools"] or d["memory"] or d["sop"].get("shared_rules", "").strip()
+                or any(s.strip() for card in d["cards"].values() for s in card.values()))
+
+
+def _note_stall(ctx, fields: list[str], accepted: bool) -> None:
+    stall = ctx.ws.state("stall", {})
+    for f in fields:
+        stall[f] = 0 if accepted else stall.get(f, 0) + 1
+    ctx.ws.save_state("stall", stall)
+
+
+def _move(ctx, round_no: int, step: int, move: str, fields: list[str], reason: str, chosen_by: str, **more) -> dict:
+    """Every move is recorded when it is decided, whoever decided it."""
+    return ctx.ws.append("moves", {"round": round_no, "step": step, "move": move, "fields": fields, "reason": clip(reason, 400),
+                                   "chosen_by": chosen_by, "flow": ctx.flow.get("_hash"), **more})
+
+
+def _steps_fixed(ctx, n: int, st: dict, base: Bundle, runs: list[dict], results: list) -> tuple:
+    """planner = "code": the first bundle, then the field with the most errors, one at a time."""
+    ws, cfg, flow = ctx.ws, ctx.cfg, ctx.flow
     flags = ws.state("flags", {})
-    results = []
-    if not flags.get("bootstrapped"):
+    if not flags.get("bootstrapped") and flow["moves"]["bootstrap"]["enabled"]:
+        mv = _move(ctx, n, len(st["done"]), "bootstrap", [], "the bundle is empty", "code")
         prop = trainer.bootstrap(ctx, n, runs)
+        prop["move"] = {"step": mv["step"], "chosen_by": "code"}
         rec, base, runs = test_proposal(ctx, n, prop, base, runs)
         results.append(rec)
         flags["bootstrapped"] = True
         ws.save_state("flags", flags)
         st["done"].append("bootstrap")
         ws.save_state("round", st)
-    while len(st["done"]) < cfg["steps_per_round"]:
+    while len(st["done"]) < flow["round"]["max_steps"]:
         tried = {d.split(":", 1)[1] for d in st["done"] if d.startswith("fix:")}
         field = _pick_field(ctx, runs, tried)
         if not field:
             break
+        mv = _move(ctx, n, len(st["done"]), "fix", [field], "the field with the most stable errors", "code")
         # In "random" mode code flips a coin per step: the knowledge base is on or off for that step.
         kb_on = None if cfg["kb"] != "random" else random.Random(f"{cfg['seed']}|kb|{n}|{field}").random() < 0.5
         prop = trainer.fix_field(ctx, n, field, runs, len(st["done"]), kb_on)
+        prop["move"] = {"step": mv["step"], "chosen_by": "code"}
         rec, base, runs = test_proposal(ctx, n, prop, base, runs)
         results.append(rec)
-        stall = ws.state("stall", {})
-        stall[field] = 0 if rec["verdict"] == "accepted" else stall.get(field, 0) + 1
-        ws.save_state("stall", stall)
+        _note_stall(ctx, [field], rec["verdict"] == "accepted")
         st["done"].append(f"fix:{field}")
         ws.save_state("round", st)
+    return base, runs
+
+
+def check_move(ctx, decision: dict, open_moves: dict, errors: dict, tried: set[str], bundle_empty: bool) -> dict:
+    """Code checks the trainer's choice against the flow. A choice that is not allowed is replaced, and the record says so.
+    Returns the decision with `move`, `fields`, `overruled` (None or the reason) and `reopened` set."""
+    flow, stall = ctx.flow, ctx.ws.state("stall", {})
+    limit = flow["round"]["stall_after"]
+    d = {**decision, "overruled": None, "reopened": []}
+
+    def fallback(why: str) -> dict:
+        if bundle_empty and "bootstrap" in open_moves and not ctx.ws.state("flags", {}).get("bootstrapped"):
+            mv, fields = "bootstrap", []
+        else:
+            best = max((f for f in errors if errors[f] >= 2 and stall.get(f, 0) < limit and f not in tried),
+                       key=lambda f: errors[f], default=None)
+            mv, fields = ("fix", [best]) if best and "fix" in open_moves else ("stop", [])
+        return {**d, "move": mv, "fields": fields, "overruled": why, "asked_for": {"move": decision.get("move"), "fields": decision.get("fields")}}
+
+    move = d.get("move")
+    if not d.get("parsed", True) or not move:
+        return fallback("the reply named no move")
+    if move not in open_moves:
+        return fallback(f"`{move}` is not open now (open: {', '.join(open_moves)})")
+    if move != "fix":
+        d["fields"] = []
+        return d
+    fields = list(dict.fromkeys(d.get("fields") or []))
+    unknown = [f for f in fields if f not in ctx.ds.fields]
+    if unknown or not fields:
+        return fallback("no valid field was named" if not fields else f"unknown field(s): {', '.join(unknown)}")
+    if len(fields) > open_moves["fix"]["max_fields"]:
+        return fallback(f"{len(fields)} fields named; the flow allows {open_moves['fix']['max_fields']} per move")
+    keep, dropped = [], []
+    for f in fields:
+        if errors.get(f, 0) < 2:
+            dropped.append(f"{f} has fewer than two stable errors")
+        elif stall.get(f, 0) >= limit:
+            if flow["round"]["reopen_after_consult"] and d.get("consults"):
+                d["reopened"].append(f)
+                keep.append(f)
+            else:
+                dropped.append(f"{f} is closed after {stall.get(f, 0)} failed proposals")
+        else:
+            keep.append(f)
+    if not keep:
+        return fallback("; ".join(dropped))
+    d["fields"] = keep
+    if dropped:
+        d["dropped_fields"] = dropped
+    return d
+
+
+def _steps_chosen(ctx, n: int, st: dict, base: Bundle, runs: list[dict], results: list) -> tuple:
+    """planner = "trainer": before each step the trainer reads the board and chooses one of the moves the flow allows."""
+    ws, cfg, flow = ctx.ws, ctx.cfg, ctx.flow
+    moves = flow["moves"]
+
+    def gated() -> int:
+        return len([d for d in st["done"] if d.split(":")[0] in ("bootstrap", "fix")])
+
+    while gated() < flow["round"]["max_steps"] and len(st["done"]) < flow["round"]["max_steps"] + 4:
+        empty = _bundle_empty(base)
+        errors = _stable_errors(ctx, runs)
+        if not empty and not any(v >= 2 for v in errors.values()):
+            break   # nothing left that a proposal could be judged on
+        flags = ws.state("flags", {})
+        open_moves = {}
+        if empty and moves["bootstrap"]["enabled"]:
+            open_moves["bootstrap"] = moves["bootstrap"]
+        if any(v >= 2 for v in errors.values()):
+            open_moves["fix"] = moves["fix"]
+        if moves["survey"]["enabled"] and st["done"].count("survey") < moves["survey"]["max_per_round"]:
+            open_moves["survey"] = moves["survey"]
+        if moves["stop"]["enabled"]:
+            open_moves["stop"] = moves["stop"]
+        step = len(st["done"])
+        tried = {f for d in st["done"] if d.startswith("fix:") for f in d.split(":", 1)[1].split("+")}
+        if empty and "bootstrap" in open_moves and not flags.get("bootstrapped"):
+            d = {"move": "bootstrap", "fields": [], "reason": "the bundle is empty", "consults": [], "overruled": None, "reopened": []}
+            mv = _move(ctx, n, step, "bootstrap", [], d["reason"], "code")
+        else:
+            d = trainer.plan_move(ctx, n, runs, step, open_moves, flow["round"]["max_steps"] - gated())
+            d = check_move(ctx, d, open_moves, errors, tried, empty)
+            mv = _move(ctx, n, step, d["move"], d["fields"], d["reason"], "code" if d["overruled"] else "trainer",
+                       overruled=d["overruled"], asked_for=d.get("asked_for"), reopened=d["reopened"],
+                       dropped_fields=d.get("dropped_fields", []), open_moves=list(open_moves), consults=d.get("consults", []),
+                       planner_calls=d.get("call_ids", []), cost=d.get("cost", 0.0))
+        if d["move"] == "stop":
+            st["done"].append("stop")
+            ws.save_state("round", st)
+            break
+        if d["move"] == "survey":
+            s = trainer.survey(ctx, n, runs)
+            ws.event("survey", round=n, step=step, plan=clip(s["plan"], 600), consults=s["consults"], cost=s["cost"])
+            st["done"].append("survey")
+            ws.save_state("round", st)
+            continue
+        if d["move"] == "bootstrap":
+            prop = trainer.bootstrap(ctx, n, runs)
+            flags["bootstrapped"] = True
+            ws.save_state("flags", flags)
+            label = "bootstrap"
+        else:
+            fields = d["fields"]
+            if d["reopened"]:
+                stall = ws.state("stall", {})
+                for f in d["reopened"]:
+                    stall[f] = flow["round"]["stall_after"] - 1   # one more try, earned by asking
+                ws.save_state("stall", stall)
+            kb_on = None if cfg["kb"] != "random" else random.Random(f"{cfg['seed']}|kb|{n}|{fields[0]}").random() < 0.5
+            prop = trainer.fix_fields(ctx, n, fields, runs, step, kb_on, reason=d["reason"])
+            label = "fix:" + "+".join(fields)
+        prop["consults"] = list(d.get("consults", [])) + prop.get("consults", [])
+        prop["move"] = {"step": mv["step"], "chosen_by": mv["chosen_by"], "reason": mv["reason"]}
+        rec, base, runs = test_proposal(ctx, n, prop, base, runs)
+        results.append(rec)
+        if d["move"] == "fix":
+            _note_stall(ctx, d["fields"], rec["verdict"] == "accepted")
+        st["done"].append(label)
+        ws.save_state("round", st)
+    return base, runs
+
+
+def run_round(ctx) -> dict:
+    ws, cfg = ctx.ws, ctx.cfg
+    if not ws.state("round0"):
+        round0(ctx)
+    flow = ctx.reload_flow()      # the flow file is read once per round; an edit takes effect at the next round
+    st = ws.state("round")
+    if not st["open"]:
+        st = {"n": st["n"] + 1, "done": [], "open": True}
+        ws.save_state("round", st)
+        ws.event("round_started", round=st["n"], working=ws.state("pointers")["working"], flow=flow["name"], flow_hash=flow["_hash"])
+    n = st["n"]
+    base = ctx.working()
+    runs = ctx.runner.ensure(base, ctx.ds.splits["train"], cfg["repeats_train"])
+    results = []
+    steps = _steps_fixed if flow["round"]["planner"] == "code" else _steps_chosen
+    base, runs = steps(ctx, n, st, base, runs, results)
     sealed = seal(ctx, n)
     distilled = None
     if cfg["senior"] and ctx.kb.enabled and results:
@@ -344,7 +505,9 @@ def run_round(ctx) -> dict:
     ws.event("round_finished", round=n, steps=st["done"], accepted=[r["id"] for r in results if r["verdict"] == "accepted"],
              working=ws.state("pointers")["working"], champion=ws.state("pointers")["champion"],
              val_raw=sealed["val_raw"], cost_so_far=round(ctx.llm.spent, 4))
-    return {"round": n, "experiments": results, "seal": sealed, "senior": distilled}
+    return {"round": n, "experiments": results, "seal": sealed, "senior": distilled,
+            "moves": [m for m in ws.read("moves") if m["round"] == n],
+            "consults": [c for c in ws.read("consults") if c["round"] == n]}
 
 
 def seal(ctx, round_no: int) -> dict:

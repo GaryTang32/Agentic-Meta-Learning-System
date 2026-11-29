@@ -33,6 +33,8 @@ def build(ctx) -> Path:
     create table kb_items(id primary key, kind, scope, status, tried, worked, applies_when, statement, general);
     create virtual table kb_fts using fts5(id, applies_when, statement, general);
     create table llm_calls(id primary key, role, model, purpose, cost, seconds, input_tokens, output_tokens);
+    create table moves(round, step, move, fields, chosen_by, overruled, reason);
+    create table consults(id primary key, round, step, topic, rounds, closed_by, cost, edits_removed, settled);
     create table links(src, type, dst);
     create index links_src on links(src); create index links_dst on links(dst);
     create index cells_cf on cells(case_id, field);
@@ -50,8 +52,16 @@ def build(ctx) -> Path:
             db.execute("insert into links values(?,?,?)", (f"{b['version']}:{item}", "produced_in", exp))
         for m in b["memory"]:
             db.execute("insert into links values(?,?,?)", (f"{b['version']}:memory:{m['field']}", "keyed_on", f"{m['key_field']}={m['key']}"))
+    for m in ws.read("moves"):
+        db.execute("insert into moves values(?,?,?,?,?,?,?)", (m["round"], m["step"], m["move"], ",".join(m["fields"]), m["chosen_by"],
+                                                               m.get("overruled"), m["reason"]))
+    for c in ws.read("consults"):
+        db.execute("insert into consults values(?,?,?,?,?,?,?,?,?)", (c["id"], c["round"], c["step"], c["topic"], c["rounds"], c["closed_by"],
+                                                                     c["cost"], c["edits_removed"], c["settled"]))
     for e in ws.read("experiments"):
         r = e.get("result") or {}
+        for cid in e.get("consults", []):
+            db.execute("insert into links values(?,?,?)", (e["id"], "followed_consultation", cid))
         db.execute("insert into experiments values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
             e["id"], e["round"], e["kind"], ",".join(e["targets"]), e["verdict"], e.get("top_hint", ""), ",".join(e["fix_types"]),
             e["prediction"].get("fixed"), r.get("fixed"), r.get("broken"), r.get("target_gain"), r.get("unseen_gain"),

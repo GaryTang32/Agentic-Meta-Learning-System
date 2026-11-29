@@ -14,7 +14,7 @@ def problem(tmp_path_factory):
 def finished(problem, tmp_path_factory):
     """A complete simulated run: Round 0, three rounds, the locked test."""
     ws = tmp_path_factory.mktemp("runs") / "sim"
-    ctx = loop.init(str(problem), str(ws), backend="sim", steps_per_round=4)
+    ctx = loop.init(str(problem), str(ws), backend="sim", flow="classic", steps_per_round=4)
     loop.round0(ctx)
     for _ in range(3):
         loop.run_round(ctx)
@@ -24,4 +24,16 @@ def finished(problem, tmp_path_factory):
 
 @pytest.fixture()
 def fresh(problem, tmp_path):
-    return loop.init(str(problem), str(tmp_path / "ws"), backend="sim")
+    return loop.init(str(problem), str(tmp_path / "ws"), backend="sim", flow="classic")
+
+
+@pytest.fixture(scope="session")
+def dyn(problem, tmp_path_factory):
+    """A complete simulated run on the dynamic flow: the trainer chooses its moves and may ask the senior."""
+    ws = tmp_path_factory.mktemp("runs") / "dyn"
+    ctx = loop.init(str(problem), str(ws), backend="sim", flow="dynamic")
+    loop.round0(ctx)
+    for _ in range(3):
+        loop.run_round(ctx)
+    loop.final_test(ctx)
+    return ctx

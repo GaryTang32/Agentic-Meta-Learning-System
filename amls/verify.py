@@ -6,6 +6,7 @@ trust from an agent.
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 from . import audit, gate
 from .bundle import Bundle, lint
@@ -130,6 +131,44 @@ def run(ctx) -> list[tuple[str, bool, str]]:
     add("A repair turn was given only for measured collateral damage and edited only the target and damaged fields", not wrong,
         f"{len(repaired)} repair turns, {sum(1 for e in repaired if e['verdict'] == 'accepted')} accepted after repair"
         + (": " + "; ".join(wrong[:3]) if wrong else ""))
+
+    # 6c. Asking the senior: within the flow's limits, word for word on record, and no edit reached the trainer.
+    consults = ws.read("consults")
+    wrong = []
+    per_round = Counter(c["round"] for c in consults)
+    for c in consults:
+        if c["rounds"] > c["limits"]["max_rounds"]:
+            wrong.append(f"{c['id']}: {c['rounds']} rounds, the flow allowed {c['limits']['max_rounds']}")
+        if per_round[c["round"]] > c["limits"]["max_per_round"]:
+            wrong.append(f"{c['id']}: round {c['round']} had {per_round[c['round']]} consultations, the flow allowed {c['limits']['max_per_round']}")
+        if any(m["who"] == "senior" and re.search(r"<edits?\b", m["text"]) for m in c["messages"]):
+            wrong.append(f"{c['id']}: an edit block from the senior reached the trainer")
+        if any(by_id.get(x, {}).get("role") != "senior" for x in c["senior_calls"]):
+            wrong.append(f"{c['id']}: a turn of the senior has no recorded senior call")
+    known_c = {c["id"] for c in consults}
+    wrong += [f"{e['id']}: cites a consultation that is not on record" for e in exps if set(e.get("consults", [])) - known_c]
+    add("Every consultation stayed within the flow's limits, and no edit written by the senior reached the trainer", not wrong,
+        f"{len(consults)} consultations, {sum(c['rounds'] for c in consults)} rounds, "
+        f"{sum(c['edits_removed'] for c in consults)} edit blocks removed by code" + (": " + "; ".join(wrong[:3]) if wrong else ""))
+
+    # 6d. Every flow that ran is on file, unchanged and valid.
+    from . import flow as flowmod
+    from .util import sha
+    loaded = [e["data"] for e in ws.read("events") if e["type"] == "flow_loaded"]
+    bad_flow = []
+    for d in loaded:
+        if d["hash"] == "none":
+            continue
+        f = ws.root / "flow_history" / f"{d['hash']}.toml"
+        if not f.exists():
+            bad_flow.append(f"{d['hash']}: no copy kept")
+        else:
+            text = f.read_text(encoding="utf-8")
+            if sha(text)[:12] != d["hash"] or flowmod.parse(text)[1]:
+                bad_flow.append(f"{d['hash']}: the kept copy was changed or is not valid")
+    add("Every version of the flow file that ran is kept, unchanged", not bad_flow,
+        f"{len(loaded)} flow version(s) ran" + (": " + ", ".join(d["name"] for d in loaded) if loaded else " (a workspace from before flow files)")
+        + ("; " + "; ".join(bad_flow[:3]) if bad_flow else ""))
 
     # 7. The senior changed nothing but the knowledge base.
     ops = {o["id"] for o in ws.read("kb_ops") if o["ok"]}

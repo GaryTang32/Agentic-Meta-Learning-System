@@ -16,14 +16,19 @@ from collections import Counter
 
 from . import audit, brief, kb as kbmod
 from .protocol import parse_ops, run_agent
-from .trainer import TrainerTools, error_rows, skill
+from . import flow as flowmod
+from .consult import experiment_tool
+from .trainer import TrainerTools, error_rows
 from .util import clip
 
 MAX_OPS = 6
 
 
-def system_prompt() -> str:
-    return skill("senior_role") + "\n" + kbmod.CHECK_HELP + "\n\n" + skill("scientific_method")
+def system_prompt(ctx) -> str:
+    """The skills the flow lists for distilling, with the list of checks code can run placed after the first."""
+    names = ctx.flow["prompts"]["senior_distil"]
+    texts = [flowmod.skill_text(n, ctx.ws.root) for n in names]
+    return texts[0] + "\n" + kbmod.CHECK_HELP + "\n\n" + "\n\n".join(texts[1:])
 
 
 def _exp_line(e: dict) -> str:
@@ -73,6 +78,16 @@ def digest(ctx, round_no: int) -> str:
     if changes:
         cnt = Counter((c["to"], c["cell"].split("|")[1]) for c in changes)
         out += ["", "## Label status changes made by code this round"] + [f"- {n} cells of {f} → {to}" for (to, f), n in cnt.most_common()]
+    moves = [m for m in ws.read("moves") if m["round"] == round_no and (m["chosen_by"] == "trainer" or m.get("overruled"))]
+    if moves:
+        out += ["", "## Moves the trainer chose this round"] + [
+            f"- step {m['step']}: {m['move']} {','.join(m['fields'])} · {clip(m['reason'], 160)}"
+            + (f" · OVERRULED by code: {m['overruled']}" if m.get("overruled") else "") for m in moves]
+    consults = [c for c in ws.read("consults") if c["round"] == round_no]
+    if consults:
+        out += ["", "## Consultations this round (the trainer asked you; you answered with questions)"] + [
+            f"- {c['id']} during {c['step']} · topic: {c['topic']} · {c['rounds']} round(s) · settled: {clip(c['settled'], 240) or '-'}"
+            for c in consults]
     notes = [e for e in this if e.get("note")]
     if notes:
         out += ["", "## The trainer's notes this round"] + [f"- ({e['id']}) {clip(e['note'], 300)}" for e in notes]
@@ -183,16 +198,7 @@ def distil(ctx, round_no: int, runs: list[dict]) -> dict:
     base = TrainerTools(ctx, runs, set(), f"senior-r{round_no}")
     experiments = ctx.ws.read("experiments")
 
-    def experiment(a, body):
-        e = next((x for x in experiments if x["id"] == a.get("id", "").strip()), None)
-        if not e:
-            raise KeyError(f"no experiment {a.get('id')!r}")
-        keep = {k: e.get(k) for k in ("id", "round", "kind", "targets", "verdict", "reasons", "claim", "diagnosis", "form",
-                                      "prediction", "applied", "problems", "fix_types", "hints", "kb_used", "kb_opened", "note")}
-        keep["result"] = {k: v for k, v in (e.get("result") or {}).items() if k != "per_field"}
-        keep["per_field_gain"] = {f: p["gain"] for f, p in (e.get("result") or {}).get("per_field", {}).items() if p["gain"]}
-        keep["trainer_tool_calls"] = [f"{t['tool']} {t['attrs']}" for t in e.get("tool_calls", [])]
-        return json.dumps(keep, indent=1, ensure_ascii=False)
+    experiment = experiment_tool(ctx)
 
     def errors(a, body):
         f = base._field(a)
@@ -210,7 +216,7 @@ def distil(ctx, round_no: int, runs: list[dict]) -> dict:
 
     tools = {"experiment": experiment, "errors": errors, "card": base.card, "transcript": base.transcript,
              "label_profile": base.label_profile, "crosstab": base.crosstab, "check": check, "kb_open": kb_open}
-    agent = run_agent(ctx.llm, "senior", system_prompt(), digest(ctx, round_no), tools, "kb_ops",
+    agent = run_agent(ctx.llm, "senior", system_prompt(ctx), digest(ctx, round_no), tools, "kb_ops",
                       purpose=f"senior distil r{round_no}", max_turns=ctx.cfg["senior_turns"],
                       sim_meta={"step": "distil", "round": round_no, "experiments": [e for e in experiments if e["round"] == round_no],
                                 "kb": ctx.kb.items()})

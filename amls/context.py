@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import flow as flowmod
 from .bundle import Bundle
 from .dataset import Dataset
 from .kb import KB
@@ -16,7 +17,7 @@ DEFAULTS = {
     "kb": "on", "senior": True, "kb_from": None,
     "repeats_train": 2, "repeats_val": 3, "steps_per_round": 3,
     "min_gain": 2.0, "noise_mult": 2.0, "trainer_turns": 5, "senior_turns": 4, "seed": 0,
-    "shown_cases": 3, "repair": True,
+    "shown_cases": 3, "repair": True, "flow": "dynamic",
 }
 
 
@@ -28,6 +29,20 @@ class Context:
     llm: LLM
     runner: Runner
     kb: KB
+    flow_now: dict | None = None     # the flow as loaded at the start of the round in progress
+
+    @property
+    def flow(self) -> dict:
+        """The trainer's loop as data (see flow.py). Fixed for the length of a round."""
+        if self.flow_now is None:
+            flow, h, _ = flowmod.load(self.ws)      # reading the flow leaves no trace; only a round records which flow it ran
+            flow["_hash"] = h
+            self.flow_now = flow
+        return self.flow_now
+
+    def reload_flow(self) -> dict:
+        self.flow_now = flowmod.active(self.ws)
+        return self.flow_now
 
     @classmethod
     def open(cls, workspace: str | Path) -> "Context":

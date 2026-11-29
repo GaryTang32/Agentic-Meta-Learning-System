@@ -21,6 +21,7 @@ import sys
 
 from . import datagen, index, loop, verify
 from .context import Context
+from .flow import FlowError
 from .llm import BudgetExceeded, UsageLimit
 
 
@@ -40,15 +41,24 @@ def cmd_init(a) -> None:
     ctx = loop.init(a.problem, a.workspace, backend=a.backend, kb=a.kb, senior=not a.no_senior, kb_from=a.kb_from,
                     budget_usd=a.budget, steps_per_round=a.steps, seed=a.seed, concurrency=a.concurrency,
                     models=models or None, model_gap=a.model_gap or None, trainer_turns=a.trainer_turns,
-                    repair=False if a.no_repair else None)
+                    repair=False if a.no_repair else None, flow=a.flow)
     led = ctx.ledger
+    fl = ctx.flow
     print(f"workspace {a.workspace} created for problem {ctx.ds.name!r}")
     print(f"  backend {ctx.cfg['backend']} · models {ctx.llm.models} · knowledge base {ctx.cfg['kb']} · senior {ctx.cfg['senior']}")
+    print(f"  flow {fl['name']!r} in {a.workspace}/flow.toml · moves chosen by {'the trainer' if fl['round']['planner'] == 'trainer' else 'code'} · "
+          f"{fl['round']['max_steps']} steps per round · asking the senior {'on' if fl['consult']['enabled'] else 'off'}")
     print(f"  approved memory keys: {led['keys']} · mapped fields found by the audit: {list(led['mapped_fields'])}")
 
 
 def _round_line(r: dict) -> None:
     s = r["seal"]
+    for m in r.get("moves", []):
+        if m["chosen_by"] == "trainer" or m.get("overruled"):
+            who = "code, overruling the trainer: " + m["overruled"] if m.get("overruled") else "trainer"
+            print(f"   move  step {m['step']}: {m['move']} {','.join(m['fields'])} ({who}) · {m['reason'][:110]}")
+    for c in r.get("consults", []):
+        print(f"   asked the senior {c['id']} while {c['step']}: {c['topic'][:60]!r} · {c['rounds']} round(s) · closed by {c['closed_by']} · ${c['cost']:.2f}")
     print(f"round {r['round']}: {len(r['experiments'])} experiments · working {s['version']} · "
           f"train raw {s['train_raw']:.1%} clean {s['train_clean']:.1%} · val raw {s['val_raw']:.1%} · coverage {s['coverage']:.1%}")
     for e in r["experiments"]:
@@ -131,10 +141,88 @@ def cmd_log(a) -> None:
         elif a.name == "seals":
             print(f"{r['version']} r{r['round']} train raw {r['train_raw']:.3f} clean {r['train_clean']:.3f} "
                   f"val raw {r['val_raw']:.3f} clean {r['val_clean']:.3f} cov {r['coverage']:.3f} flips {r['train_flips']} ${r['cost_so_far']:.2f}")
+        elif a.name == "moves":
+            print(f"r{r['round']} step {r['step']} {r['move']:9} {','.join(r['fields'])[:34]:34} by {r['chosen_by']:7} "
+                  + (f"OVERRULED: {r['overruled'][:70]} " if r.get("overruled") else "") + f"| {r['reason'][:110]}")
+        elif a.name == "consults":
+            print(f"{r['id']} r{r['round']} {r['step'][:40]:40} {r['rounds']} round(s) closed by {r['closed_by']:22} ${r['cost']:.2f} "
+                  f"edits removed {r['edits_removed']} | {r['topic'][:70]}")
         elif a.name == "events":
             print(f"{r['seq']:4} {r['ts']} {r['type']:22} {json.dumps(r['data'], ensure_ascii=False)[:150]}")
         else:
             print(json.dumps(r, ensure_ascii=False)[:300])
+
+
+def cmd_flow(a) -> None:
+    """Show, check, reset the trainer's loop, or copy a skill out for editing."""
+    from pathlib import Path
+
+    from . import flow as flowmod
+    ctx = Context.open(a.workspace)
+    path = ctx.ws.root / "flow.toml"
+    if a.action == "reset":
+        text = flowmod.preset_text(a.arg or "dynamic")
+        path.write_text(text, encoding="utf-8")
+        print(f"{path} now holds the '{a.arg or 'dynamic'}' preset. It takes effect at the next round.")
+        return
+    if a.action == "edit-skill":
+        if not a.arg:
+            raise SystemExit("name the skill, for example: amls flow edit-skill trainer_role --workspace <dir>")
+        target = ctx.ws.root / "skills" / f"{a.arg}.md"
+        if target.exists():
+            print(f"{target} already exists; edit it there.")
+            return
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(flowmod.skill_text(a.arg, None), encoding="utf-8")
+        print(f"copied the built-in skill to {target}. Edit it there: this workspace now uses that file.")
+        return
+    if not path.exists():
+        print(f"{a.workspace} has no flow file (it was made before flow files existed); it runs the fixed order from its config.")
+        return
+    flow, problems = flowmod.parse(path.read_text(encoding="utf-8"))
+    if problems:
+        print(f"{path} is NOT valid. Nothing will run until this is fixed:")
+        for p in problems:
+            print(f"  - {p}")
+        raise SystemExit(2)
+    if a.action == "check":
+        print(f"{path} is valid.")
+        return
+    r, c = flow["round"], flow["consult"]
+    print(f"flow {flow['name']!r} · {path}")
+    print(f"  moves are chosen by {'the trainer' if r['planner'] == 'trainer' else 'code (fixed order)'} · {r['max_steps']} proposals per round · "
+          f"a field closes after {r['stall_after']} failed proposals" + (" and reopens after a consultation" if r["reopen_after_consult"] else ""))
+    print(f"  holdout: {r['holdout']} ({r['holdout_share']:.0%} of the training cases)")
+    for name in flowmod.MOVES:
+        m = flow["moves"][name]
+        extra = f" · up to {m['max_fields']} fields" if name == "fix" else (f" · at most {m['max_per_round']} per round" if name == "survey" else "")
+        print(f"  move {name:9} {'on ' if m['enabled'] else 'off'}{extra}" + (f" · {m['when'][:90]}" if m["enabled"] and m["when"] else ""))
+    print(f"  asking the senior: {'on' if c['enabled'] else 'off'}" + (f" · {c['max_per_round']} per round · {c['max_rounds']} rounds each" if c["enabled"] else ""))
+    print("  prompts (skill files, in order; 'workspace' means this workspace's own copy is used):")
+    for which in flowmod.PROMPTS:
+        parts = [f"{n} [{flowmod.skill_path(n, ctx.ws.root)[1]}]" for n in flow["prompts"][which]]
+        print(f"    {which:16} {' + '.join(parts)}")
+    seen = ctx.ws.state("flow", {"versions": []})
+    print(f"  versions that have run: {len(seen['versions'])} (kept in {ctx.ws.root / 'flow_history'})")
+
+
+def cmd_consult(a) -> None:
+    """Print a consultation word for word."""
+    ctx = Context.open(a.workspace)
+    rows = ctx.ws.read("consults")
+    if not a.id:
+        for r in rows:
+            print(f"{r['id']} round {r['round']} · {r['step']} · {r['rounds']} round(s) · closed by {r['closed_by']} · {r['topic']}")
+        if not rows:
+            print("no consultations in this workspace")
+        return
+    c = next((r for r in rows if r["id"] == a.id), None)
+    if not c:
+        raise SystemExit(f"no consultation {a.id}")
+    print(f"# {c['id']} · round {c['round']} · {c['step']}\nTopic: {c['topic']}\n")
+    for m in c["messages"]:
+        print(f"## {'Trainer' if m['who'] == 'trainer' else 'Senior'} · round {m['round']}\n{m['text']}\n")
+    print(f"Closed by {c['closed_by']} after {c['rounds']} round(s). Cost ${c['cost']:.2f}. Edit blocks removed by code: {c['edits_removed']}.")
 
 
 def cmd_kb(a) -> None:
@@ -210,8 +298,12 @@ def main(argv=None) -> None:
                    help="do not give the trainer a repair turn when a proposal reaches its target and damages another field")
     i.add_argument("--kb-from", help="workspace to import domain and universal lessons from")
     i.add_argument("--budget", type=float, default=25.0, help="spending cap in US dollars")
-    i.add_argument("--steps", type=int, default=3, help="trainer steps per round")
-    i.add_argument("--trainer-turns", type=int, default=5)
+    i.add_argument("--flow", default="dynamic",
+                   help="the trainer's loop: 'dynamic' (the trainer chooses its moves and may ask the senior), "
+                        "'classic' (fixed order, no asking), or a path to a flow .toml file. It is copied to <workspace>/flow.toml, "
+                        "which you can edit between rounds")
+    i.add_argument("--steps", type=int, default=None, help="proposals tested per round (sets round.max_steps in the flow file)")
+    i.add_argument("--trainer-turns", type=int, default=None, help="tool turns per trainer step (sets trainer.turns in the flow file)")
     i.add_argument("--seed", type=int, default=0)
     i.add_argument("--concurrency", type=int, default=12)
     i.add_argument("--model", action="append", help="role=model, e.g. extractor=haiku")
@@ -237,11 +329,17 @@ def main(argv=None) -> None:
     pr.add_argument("--text", help="for --kind harm: the wrong instruction")
     ws_cmd("status", cmd_status, "the journey brief")
     lg = ws_cmd("log", cmd_log, "print a log")
-    lg.add_argument("name", choices=["experiments", "seals", "events", "kb_ops", "tests", "ledger_changes", "kb_access", "llm_calls", "probes"])
+    lg.add_argument("name", choices=["experiments", "seals", "events", "kb_ops", "tests", "ledger_changes", "kb_access", "llm_calls", "probes",
+                                     "moves", "consults"])
     lg.add_argument("--tail", type=int, default=40)
     kb = ws_cmd("kb", cmd_kb, "the knowledge base")
     kb.add_argument("action", choices=["list", "show", "search", "handbook"])
     kb.add_argument("arg", nargs="?")
+    fl = ws_cmd("flow", cmd_flow, "the trainer's loop: show it, check an edit, reset it, or copy a skill out for editing")
+    fl.add_argument("action", choices=["show", "check", "reset", "edit-skill"])
+    fl.add_argument("arg", nargs="?", help="for reset: a preset name; for edit-skill: the skill's name, e.g. trainer_role")
+    co = ws_cmd("consult", cmd_consult, "the conversations in which the trainer asked the senior")
+    co.add_argument("--id", help="print this consultation in full, e.g. C-0001")
     ws_cmd("index", cmd_index, "rebuild the database views")
     q = ws_cmd("query", cmd_query, "read-only SQL over the views")
     q.add_argument("sql")
@@ -261,6 +359,9 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     try:
         a.fn(a)
+    except FlowError as e:
+        print(f"STOPPED: {e}")
+        sys.exit(2)
     except (BudgetExceeded, UsageLimit) as e:
         # Not a crash: the run stops where it is, the records are complete up to here, and the same command resumes it.
         why = "the spending cap of this workspace was reached" if isinstance(e, BudgetExceeded) else "the model account has no usage left for now"

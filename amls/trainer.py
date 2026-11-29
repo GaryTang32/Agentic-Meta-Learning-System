@@ -4,12 +4,18 @@ It diagnoses the extractor's errors and proposes itemised edits to the
 bundle. It never extracts, never sees validation or test cases, and
 never decides whether its own proposal is kept.
 
-Three kinds of step:
+Its steps:
+  plan        choose the next move from the ones the flow allows
+  survey      look at every field's errors together and write a plan
   bootstrap   the first, whole-bundle step: a first card for every field
-  fix         one field at a time, aimed at that field's stable errors
+  fix         one field, or a few that fail for the same reason
   repair      one more turn on a proposal that helped its target and hurt
               other fields: the trainer is shown the damage and may edit
               the damaged fields too
+
+In any step the trainer may ask the senior, if the flow allows it
+(consult.py). Which steps exist, how many, and which skill files make up
+the prompts is set in the workspace's flow file (flow.py).
 
 Every step runs in a fresh context. What the trainer knows about the
 past arrives as the journey brief and through its search tools.
@@ -22,8 +28,9 @@ import re
 from collections import Counter
 from importlib import resources
 
-from . import audit, brief, gate
-from .protocol import parse_edits, parse_form, run_agent, tag
+from . import audit, brief, flow as flowmod, gate
+from .consult import Consult
+from .protocol import attrs, parse_edits, parse_form, run_agent, tag
 from .scoring import is_correct
 from .util import clip
 
@@ -32,8 +39,24 @@ def skill(name: str) -> str:
     return resources.files("amls").joinpath("skills", f"{name}.md").read_text(encoding="utf-8")
 
 
-def system_prompt() -> str:
-    return skill("trainer_role") + "\n\n" + skill("scientific_method")
+def system_prompt(ctx, planner: bool = False, consult: bool = False) -> str:
+    """The trainer's system prompt: the skill files the flow lists, plus the planner and consult pages when they apply."""
+    root = ctx.ws.root
+    parts = [flowmod.prompt(ctx.flow, "trainer", root)]
+    if planner:
+        parts.append(flowmod.prompt(ctx.flow, "trainer_planner", root))
+    if consult:
+        parts.append(flowmod.prompt(ctx.flow, "trainer_consult", root))
+    return "\n\n".join(parts)
+
+
+def reserve(ctx) -> set[str]:
+    """With a fixed holdout, the training cases the trainer never sees. Every proposal is tested on them."""
+    if ctx.flow["round"]["holdout"] != "fixed":
+        return set()
+    cases = ctx.train.case_ids
+    rng = random.Random(f"{ctx.cfg['seed']}-reserve")
+    return set(rng.sample(cases, max(2, round(len(cases) * ctx.flow["round"]["holdout_share"]))))
 
 
 def fmt_case(ctx, case_id: str, values: list[dict], fields: list[str] | None = None) -> str:
@@ -76,6 +99,7 @@ class TrainerTools:
                  bundle=None):
         self.ctx, self.runs, self.held_out, self.context_id = ctx, runs, held_out, context_id
         self.bundle = bundle   # the bundle the runs came from, when it is a candidate and not the working bundle
+        self.consult: Consult | None = None   # set when the flow lets the trainer ask the senior in this step
         self.kb_on = ctx.kb.enabled if kb_on is None else (kb_on and ctx.kb.enabled)
         self.values = ctx.runner.values(runs)
         self.opened_cases: set[str] = set()
@@ -207,8 +231,11 @@ class TrainerTools:
                    "Treat it as a hypothesis to test here.\n" if it.get("origin") else ""))
 
     def table(self) -> dict:
-        return {n: getattr(self, n) for n in ("case", "errors", "transcript", "doc_search", "label_profile", "crosstab",
-                                              "card", "history", "kb_search", "kb_open")}
+        t = {n: getattr(self, n) for n in ("case", "errors", "transcript", "doc_search", "label_profile", "crosstab",
+                                           "card", "history", "kb_search", "kb_open")}
+        if self.consult is not None:
+            t["ask_senior"] = self.consult.ask
+        return t
 
 
 def _hit_list(ctx, tools: TrainerTools, query: str, k: int) -> str:
@@ -249,6 +276,10 @@ def _finish(ctx, agent: dict, tools: TrainerTools, kind: str, targets: list[str]
         except (ValueError, IndexError):
             return None
 
+    consults = []
+    if tools.consult is not None:
+        tools.consult.finish()
+        consults = list(tools.consult.ids)
     used = sorted(set(re.findall(r"K-\d{4}", form.get("kb_used", ""))))
     return {"kind": kind, "targets": targets, "visible": sorted(set(visible) | tools.opened_cases),
             "held_out": sorted(held_out), "diagnosis": tag(text, "diagnosis") or "", "form": form,
@@ -256,18 +287,180 @@ def _finish(ctx, agent: dict, tools: TrainerTools, kind: str, targets: list[str]
             "edits": parse_edits(text), "note": tag(text, "note") or "", "kb_used": used,
             "kb_listed": sorted(set(tools.kb_listed)), "kb_opened": sorted(set(tools.kb_opened)),
             "tool_calls": agent["tool_log"], "turns": agent["turns"], "call_ids": agent["call_ids"], "cost": agent["cost"],
-            "has_edits_tag": tag(text, "edits") is not None}
+            "has_edits_tag": tag(text, "edits") is not None, "consults": consults}
 
+
+# ---- shared by every step: tools, the consult, and the agent call --------------------------------------
+
+def _situation(ctx, tools: TrainerTools, fields: list[str]) -> str:
+    """What the senior is told about the step it is consulted in. Facts only, measured by code."""
+    visible = [c for c in ctx.train.case_ids if c not in tools.held_out]
+    stall = ctx.ws.state("stall", {})
+    lines = []
+    for f in fields:
+        rows, hints = error_rows(ctx, f, tools.values, visible, limit=10 ** 6)
+        lines.append(f"- {f}: {len(rows)} stable errors among the {len(visible)} cases the trainer may see · hints {dict(hints) or '{}'} · "
+                     f"proposals failed in a row: {stall.get(f, 0)}")
+    return "\n".join(lines)
+
+
+def _step_tools(ctx, runs, held_out: set[str], context_id: str, round_no: int, step: str, targets: list[str],
+                kb_on: bool | None = None, bundle=None) -> TrainerTools:
+    tools = TrainerTools(ctx, runs, held_out, context_id, kb_on, bundle)
+    if ctx.flow["consult"]["enabled"]:
+        shown = targets if len(targets) <= 4 else [f for f in ctx.ds.fields]
+        tools.consult = Consult(ctx, tools, ctx.flow, round_no, step, targets, _situation(ctx, tools, shown))
+    return tools
+
+
+def _consult_note(ctx, tools: TrainerTools, fields: list[str]) -> list[str]:
+    """One paragraph in the evidence pack: may the trainer ask the senior here, and is this a moment to?"""
+    c = tools.consult
+    if c is None:
+        return []
+    left = c.left()
+    if left <= 0:
+        return ["", "## Asking the senior", "No consultations are left this round."]
+    stall = ctx.ws.state("stall", {})
+    failed = {f: stall.get(f, 0) for f in fields if stall.get(f, 0) >= max(1, ctx.flow["consult"]["suggest_after_rejections"])}
+    out = ["", "## Asking the senior", f"You may ask the senior with `ask_senior`. Consultations left this round: {left}. "
+           f"When to ask: {ctx.flow['consult']['when']}"]
+    if failed and ctx.flow["consult"]["suggest_after_rejections"]:
+        out.append("Proposals for " + ", ".join(f"`{f}` ({n} in a row)" for f, n in failed.items())
+                   + " have failed. This is a moment to ask before you propose again.")
+    return out
+
+
+def _run(ctx, tools: TrainerTools, pack: list[str], final_tag, purpose: str, sim_meta: dict, planner: bool = False) -> dict:
+    c = tools.consult
+    can_ask = c is not None and c.left() > 0
+    free = c.cfg["max_rounds"] * c.left() if can_ask else 0
+    return run_agent(ctx.llm, "trainer", system_prompt(ctx, planner=planner, consult=can_ask), "\n".join(pack), tools.table(),
+                     final_tag, purpose=purpose, max_turns=ctx.flow["trainer"]["turns"],
+                     sim_meta={**sim_meta, "can_consult": can_ask}, free_tools=("ask_senior",), max_free_turns=free)
+
+
+def in_scope(e: dict, kind: str, fields: set[str]) -> bool:
+    """May this edit be part of a step of this kind aimed at these fields?"""
+    if kind == "bootstrap":
+        return e.get("op") in ("set_card", "set_shared_rules")
+    return e.get("field") in fields or (e.get("op") == "add_tool" and e.get("kind") == "pre") or e.get("op") == "remove_tool"
+
+
+def _plan_note(ctx) -> list[str]:
+    plan = ctx.ws.root / "notes" / "_plan.md"
+    return ["", "## Your plan from the last survey", clip(plan.read_text(encoding="utf-8"), 1800)] if plan.exists() else []
+
+
+# ---- plan: choose the next move ----------------------------------------------------------------------
+
+def board(ctx, values: list[dict], hidden: set[str]) -> tuple[str, dict]:
+    """The situation board: one line per field, measured by code. Returns (text, facts per field)."""
+    cases = [c for c in ctx.train.case_ids if c not in hidden]
+    stall = ctx.ws.state("stall", {})
+    exps = ctx.ws.read("experiments")
+    working = ctx.working()
+    lines, facts = [], {}
+    for f in ctx.ds.fields:
+        rows, hints = error_rows(ctx, f, values, cases, limit=10 ** 6)
+        clean = [c for c in cases if ctx.ledger["cells"][f"{c}|{f}"]["status"] == "ok"]
+        clean_err = sum(1 for r in rows if "label marked" not in r)
+        last = next((e for e in reversed(exps) if f in e["targets"] and e["kind"] in ("fix", "repair")), None)
+        card = "empty" if not any(working.d["cards"][f].values()) else "written"
+        closed = stall.get(f, 0) >= ctx.flow["round"]["stall_after"]
+        facts[f] = {"errors": clean_err, "hints": dict(hints), "closed": closed, "card": card, "failed": stall.get(f, 0)}
+        lines.append(f"- {f}: {clean_err} stable errors on {len(clean)} clean cells · hints {dict(hints) or '{}'} · card {card} · "
+                     + (f"last proposal {last['id']} {last['verdict']}" + (f" ({clip(last['reasons'][0], 90)})" if last["reasons"] else "")
+                        if last else "no proposal yet")
+                     + (f" · CLOSED after {stall.get(f, 0)} failed proposals" if closed else ""))
+    return "\n".join(lines), facts
+
+
+def plan_move(ctx, round_no: int, runs: list[dict], step_no: int, open_moves: dict, steps_left: int) -> dict:
+    """One planning turn. The trainer reads the board and names its next move."""
+    hidden = reserve(ctx)
+    tools = _step_tools(ctx, runs, hidden, f"plan-r{round_no}-s{step_no}", round_no, f"choosing the next move (round {round_no})",
+                        list(ctx.ds.fields))
+    text, facts = board(ctx, tools.values, hidden)
+    reopen = ctx.flow["round"]["reopen_after_consult"] and tools.consult is not None
+    pack = [brief.build(ctx, kb_on=tools.kb_on), "", f"# Choose your next move (round {round_no}, {steps_left} step(s) left)", "",
+            "## Situation board, measured by code on the training cases you may see", text, "",
+            "## Moves open to you now"]
+    pack += [f"- `{name}`" + (f" (up to {m['max_fields']} fields)" if name == "fix" and m.get("max_fields", 1) > 1 else "")
+             + f": {m['when']}" for name, m in open_moves.items()]
+    if any(v["closed"] for v in facts.values()):
+        pack.append("A CLOSED field cannot be chosen" + (", unless you ask the senior about it in this turn first." if reopen else "."))
+    pack += _plan_note(ctx) + _consult_note(ctx, tools, [f for f, v in facts.items() if v["failed"]])
+    agent = _run(ctx, tools, pack, "move", f"trainer plan r{round_no} s{step_no}", planner=True,
+                 sim_meta={"step": "plan", "problem_root": str(ctx.ds.root), "bundle": ctx.working().d, "facts": facts,
+                           "open_moves": list(open_moves), "seed": f"{ctx.cfg['seed']}-{round_no}-{step_no}"})
+    consults = []
+    if tools.consult is not None:
+        tools.consult.finish()
+        consults = list(tools.consult.ids)
+    m = re.search(r"<move\b((?:[^>\"]|\"[^\"]*\")*?)>(.*?)</move>", agent["text"], re.S) or \
+        re.search(r"<move\b((?:[^>\"]|\"[^\"]*\")*?)/>()", agent["text"], re.S)
+    a = attrs(m.group(1)) if m else {}
+    fields = [f.strip() for f in a.get("fields", "").replace(";", ",").split(",") if f.strip()]
+    return {"move": a.get("name", "").strip(), "fields": fields, "reason": clip((m.group(2) if m else "").strip(), 400),
+            "facts": facts, "consults": consults, "call_ids": agent["call_ids"], "cost": agent["cost"], "turns": agent["turns"],
+            "tool_calls": agent["tool_log"], "parsed": bool(m)}
+
+
+# ---- survey: every field's errors together, and a plan ---------------------------------------------------
+
+def survey(ctx, round_no: int, runs: list[dict]) -> dict:
+    """Changes nothing in the bundle. The trainer writes down which errors share a cause and in what order to fix them."""
+    hidden = reserve(ctx)
+    tools = _step_tools(ctx, runs, hidden, f"survey-r{round_no}", round_no, f"surveying every field's errors (round {round_no})",
+                        list(ctx.ds.fields))
+    visible = [c for c in ctx.train.case_ids if c not in hidden]
+    text, facts = board(ctx, tools.values, hidden)
+    by_hint: dict[str, list[str]] = {}
+    sections = []
+    for f in ctx.ds.fields:
+        rows, hints = error_rows(ctx, f, tools.values, visible, limit=8)
+        if not rows:
+            continue
+        top = hints.most_common(1)[0][0]
+        by_hint.setdefault(top, []).append(f)
+        sections += [f"### {f} · hints {dict(hints)}"] + rows
+    shared = [f"- {h} ({audit.HINTS[h]}): {', '.join(fs)}" for h, fs in by_hint.items() if len(fs) > 1]
+    pack = [brief.build(ctx, kb_on=tools.kb_on), "", "# This step: survey the errors of every field and write a plan",
+            "You change nothing in the bundle in this step. Look across the fields: which errors have the same cause, which "
+            "fields can be fixed together in one move, which fix has to come first because another depends on it, and which "
+            "errors no bundle could fix. Your plan is shown to you again each time you choose a move.",
+            "", "## Situation board", text, "",
+            "## Fields whose commonest error is of the same type (counted by code; the same type is not yet the same cause)",
+            "\n".join(shared) or "(none)", "", "## Up to eight stable errors per field", "\n".join(sections) or "(no stable errors)"]
+    pack += _consult_note(ctx, tools, []) + ["", "End with:", "<plan>", "One line per group: the fields, the shared cause as you see it, "
+                                             "the kind of fix, and the order.", "</plan>"]
+    agent = _run(ctx, tools, pack, "plan", f"trainer survey r{round_no}",
+                 sim_meta={"step": "survey", "problem_root": str(ctx.ds.root), "bundle": ctx.working().d, "facts": facts})
+    consults = []
+    if tools.consult is not None:
+        tools.consult.finish()
+        consults = list(tools.consult.ids)
+    plan = (tag(agent["text"], "plan") or "").strip()
+    if plan:
+        (ctx.ws.root / "notes" / "_plan.md").write_text(f"(survey of round {round_no})\n{clip(plan, 2400)}\n", encoding="utf-8")
+    return {"plan": plan, "groups_by_hint": by_hint, "consults": consults, "call_ids": agent["call_ids"], "cost": agent["cost"],
+            "turns": agent["turns"], "tool_calls": agent["tool_log"], "visible": sorted(tools.opened_cases)}
+
+
+# ---- bootstrap -------------------------------------------------------------------------------------------
 
 def bootstrap(ctx, round_no: int, runs: list[dict]) -> dict:
     """The first step: a first description of every field, from a sample of cases."""
     rng = random.Random(f"{ctx.cfg['seed']}-bootstrap-{round_no}")
     cases = ctx.train.case_ids
-    held_out = set(rng.sample(cases, len(cases) // 2))
+    held_out = reserve(ctx) or set(rng.sample(cases, len(cases) // 2))
     visible = [c for c in cases if c not in held_out]
-    shown = rng.sample(visible, min(ctx.cfg["shown_cases"] + 1, len(visible)))
-    tools = TrainerTools(ctx, runs, held_out, f"bootstrap-r{round_no}")
+    shown = rng.sample(visible, min(ctx.flow["trainer"]["shown_cases"] + 1, len(visible)))
+    tools = _step_tools(ctx, runs, held_out, f"bootstrap-r{round_no}", round_no, f"writing the first bundle (round {round_no})",
+                        list(ctx.ds.fields))
     values = tools.values
+    past = [e for e in ctx.ws.read("experiments") if e["kind"] == "bootstrap"]
     pack = [brief.build(ctx, kb_on=tools.kb_on), "",
             "# This step: write the first bundle",
             f"Problem: {ctx.ds.description}",
@@ -278,20 +471,24 @@ def bootstrap(ctx, round_no: int, runs: list[dict]) -> dict:
                 "the documents print it. Work this out from the labels. In this first step you may use only `set_card` and "
                 "`set_shared_rules`; tools and memory come later, one field at a time, so that each can be tested on its own. "
                 "This one proposal is tested as a whole: it must raise the total, and no field may get worse.",
-            "", "## Every field, measured by code on the training split", _field_stats(ctx, values), "",
-            _hit_list(ctx, tools, "first bundle new problem label format convention mapping code default when documents silent "
-                                   "several versions revision which candidate derived value normaliser tool", 8),
-            f"## {len(shown)} training cases in full",
-            "\n\n".join(fmt_case(ctx, c, values) for c in shown), "",
-            f"You may open more of the {len(visible)} visible training cases with the case tool: {', '.join(visible[:40])}"
-            + (" …" if len(visible) > 40 else ""),
-            f"{len(held_out)} training cases are held back to test your proposal on cases you did not see."]
+            "", "## Every field, measured by code on the training split", _field_stats(ctx, values), ""]
+    if past:
+        pack += ["## Earlier attempts at a first bundle", "\n".join(
+            f"{e['id']} [{e['verdict']}] edits: {clip('; '.join(e['applied']), 200)} · gate: {clip('; '.join(e['reasons']), 240) or '-'}"
+            for e in past[-3:]), ""]
+    pack += [_hit_list(ctx, tools, "first bundle new problem label format convention mapping code default when documents silent "
+                                    "several versions revision which candidate derived value normaliser tool", 8),
+             f"## {len(shown)} training cases in full",
+             "\n\n".join(fmt_case(ctx, c, values) for c in shown), "",
+             f"You may open more of the {len(visible)} visible training cases with the case tool: {', '.join(visible[:40])}"
+             + (" …" if len(visible) > 40 else ""),
+             f"{len(held_out)} training cases are held back to test your proposal on cases you did not see."]
+    pack += _plan_note(ctx) + _consult_note(ctx, tools, [])
     for c in shown:
         tools.opened_cases.add(c)
-    agent = run_agent(ctx.llm, "trainer", system_prompt(), "\n".join(pack), tools.table(), "edits",
-                      purpose=f"trainer bootstrap r{round_no}", max_turns=ctx.cfg["trainer_turns"],
-                      sim_meta={"step": "bootstrap", "problem_root": str(ctx.ds.root), "bundle": ctx.working().d,
-                                "kb": [i for i in ctx.kb.items()] if tools.kb_on else [], "seed": f"{ctx.cfg['seed']}-{round_no}"})
+    agent = _run(ctx, tools, pack, "edits", f"trainer bootstrap r{round_no}",
+                 sim_meta={"step": "bootstrap", "problem_root": str(ctx.ds.root), "bundle": ctx.working().d,
+                           "kb": [i for i in ctx.kb.items()] if tools.kb_on else [], "seed": f"{ctx.cfg['seed']}-{round_no}"})
     out = _finish(ctx, agent, tools, "bootstrap", list(ctx.ds.fields), shown, held_out)
     kept = [e for e in out["edits"] if in_scope(e, "bootstrap", set())]
     out["dropped_edits"] = [f"{e.get('op')} {e.get('field', '')}".strip() for e in out["edits"] if e not in kept]
@@ -299,64 +496,81 @@ def bootstrap(ctx, round_no: int, runs: list[dict]) -> dict:
     return out
 
 
-def fix_field(ctx, round_no: int, field: str, runs: list[dict], step_no: int, kb_on: bool | None = None) -> dict:
-    """One field, aimed at its stable errors. Half of them are held back for the gate."""
-    rng = random.Random(f"{ctx.cfg['seed']}-fix-{round_no}-{field}")
+# ---- fix: one field, or a few that fail for the same reason ------------------------------------------------
+
+def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no: int, kb_on: bool | None = None,
+               reason: str = "") -> dict:
+    """Aimed at the stable errors of the target fields. Part of the cases is held back for the gate."""
+    key = "+".join(fields)
+    rng = random.Random(f"{ctx.cfg['seed']}-fix-{round_no}-{key}")
     values = ctx.runner.values(runs)
     cases = ctx.train.case_ids
-    m = gate.matrix(values, ctx.train.labels, cases, [field])
-    clean = set(audit.clean_cells(ctx.ledger, cases, [field]))
-    err_cases = sorted(c for (c, f) in gate.stable_errors(m, [(c, field) for c in cases]) if (c, f) in clean)
-    held_err = set(rng.sample(err_cases, len(err_cases) // 2)) if len(err_cases) >= 4 else set()
-    ok_cases = [c for c in cases if c not in err_cases]
-    held_out = held_err | set(rng.sample(ok_cases, len(ok_cases) // 3))
+    m = gate.matrix(values, ctx.train.labels, cases, fields)
+    clean = set(audit.clean_cells(ctx.ledger, cases, fields))
+    err_by_field = {f: sorted(c for (c, g) in gate.stable_errors(m, [(c, f) for c in cases]) if (c, g) in clean) for f in fields}
+    err_cases = sorted({c for cs in err_by_field.values() for c in cs})
+    fixed = reserve(ctx)
+    if fixed:
+        held_out = set(fixed)
+    else:
+        held_err = set(rng.sample(err_cases, len(err_cases) // 2)) if len(err_cases) >= 4 else set()
+        ok_cases = [c for c in cases if c not in err_cases]
+        held_out = held_err | set(rng.sample(ok_cases, len(ok_cases) // 3))
     visible_err = [c for c in err_cases if c not in held_out]
-    shown = rng.sample(visible_err, min(ctx.cfg["shown_cases"], len(visible_err)))
-    tools = TrainerTools(ctx, runs, held_out, f"fix-r{round_no}-{field}", kb_on)
-    rows, hints = error_rows(ctx, field, values, [c for c in cases if c not in held_out])
-    hint_text = " ".join(audit.HINTS[h] for h, _ in hints.most_common(3))
-    past = tools.history({"field": field}, "")
-    notes = ctx.ws.root / "notes" / f"{field}.md"
+    shown = rng.sample(visible_err, min(ctx.flow["trainer"]["shown_cases"], len(visible_err)))
+    names = ", ".join(f"`{f}`" for f in fields)
+    tools = _step_tools(ctx, runs, held_out, f"fix-r{round_no}-{key}", round_no, f"fixing {', '.join(fields)} (round {round_no})",
+                        fields, kb_on)
+    visible = [c for c in cases if c not in held_out]
+    all_hints: Counter = Counter()
     pack = [brief.build(ctx, kb_on=tools.kb_on), "",
-            f"# This step: fix the field `{field}`",
-            f"Your edits must concern `{field}` only: its card, post tools for it, pre tools, and memory for it. "
-            "Edits to other fields are dropped.",
-            f"`{field}` has {len(err_cases)} stable errors on clean training cells. {len(visible_err)} are listed below; "
-            f"the other {len(held_err)} are held back to test your change on cases you did not see.",
-            f"Approved memory key types: {ctx.approved_keys or 'none'}",
-            "", "## Current card, tools and memory", tools.card({"field": field}, ""),
-            "", "## Stable errors you may see", "\n".join(rows) or "(none)",
-            "", "## Past experiments on this field", past]
-    if notes.exists():
-        pack += ["", "## Your earlier notes on this field", clip(notes.read_text(encoding="utf-8"), 1500)]
-    pack += ["", _hit_list(ctx, tools, f"{hint_text} {field.replace('_', ' ')}", 5),
+            f"# This step: fix the field{'s' if len(fields) > 1 else ''} {names}"]
+    if reason:
+        pack.append(f"Why you chose this move: {reason}")
+    pack += [f"Your edits must concern {names} only: the card, post tools and memory of "
+             + ("that field" if len(fields) == 1 else "those fields") + ", and pre tools. Edits to other fields are dropped.",
+             f"Approved memory key types: {ctx.approved_keys or 'none'}"]
+    for f in fields:
+        rows, hints = error_rows(ctx, f, values, visible)
+        all_hints.update(hints)
+        held = len([c for c in err_by_field[f] if c in held_out])
+        notes = ctx.ws.root / "notes" / f"{f}.md"
+        pack += ["", f"## `{f}`", f"{len(err_by_field[f])} stable errors on clean training cells. {len(err_by_field[f]) - held} are listed "
+                 f"below; the other {held} are held back to test your change on cases you did not see.",
+                 "", "### Current card, tools and memory", tools.card({"field": f}, ""),
+                 "", "### Stable errors you may see", "\n".join(rows) or "(none)",
+                 "", "### Past experiments on this field", tools.history({"field": f}, "")]
+        if notes.exists():
+            pack += ["", "### Your earlier notes on this field", clip(notes.read_text(encoding="utf-8"), 1500)]
+    hint_text = " ".join(audit.HINTS[h] for h, _ in all_hints.most_common(3))
+    pack += ["", _hit_list(ctx, tools, f"{hint_text} {' '.join(f.replace('_', ' ') for f in fields)}", 5),
              f"## {len(shown)} of the error cases in full",
              "\n\n".join(fmt_case(ctx, c, values) for c in shown)]
+    pack += _plan_note(ctx) + _consult_note(ctx, tools, fields)
     for c in shown:
         tools.opened_cases.add(c)
-    agent = run_agent(ctx.llm, "trainer", system_prompt(), "\n".join(pack), tools.table(), "edits",
-                      purpose=f"trainer fix {field} r{round_no}", max_turns=ctx.cfg["trainer_turns"],
-                      sim_meta={"step": "fix", "field": field, "problem_root": str(ctx.ds.root), "bundle": ctx.working().d,
-                                "kb": [i for i in ctx.kb.items()] if tools.kb_on else [],
-                                "top_hint": hints.most_common(1)[0][0] if hints else "", "seed": f"{ctx.cfg['seed']}-{round_no}-{step_no}",
-                                "attempts": len([e for e in ctx.ws.read("experiments") if field in e["targets"] and e["kind"] == "fix"])})
-    out = _finish(ctx, agent, tools, "fix", [field], shown + visible_err, held_out)
-    out["top_hint"] = hints.most_common(1)[0][0] if hints else ""
-    out["hints"] = dict(hints)
+    agent = _run(ctx, tools, pack, "edits", f"trainer fix {key} r{round_no}",
+                 sim_meta={"step": "fix", "field": fields[0], "fields": fields, "problem_root": str(ctx.ds.root),
+                           "bundle": ctx.working().d, "kb": [i for i in ctx.kb.items()] if tools.kb_on else [],
+                           "top_hint": all_hints.most_common(1)[0][0] if all_hints else "",
+                           "seed": f"{ctx.cfg['seed']}-{round_no}-{step_no}",
+                           "attempts": len([e for e in ctx.ws.read("experiments") if fields[0] in e["targets"] and e["kind"] == "fix"])})
+    out = _finish(ctx, agent, tools, "fix", list(fields), shown + visible_err, held_out)
+    out["top_hint"] = all_hints.most_common(1)[0][0] if all_hints else ""
+    out["hints"] = dict(all_hints)
     out["kb_arm"] = "on" if tools.kb_on else "off"
-    # One change at a time: drop edits that reach outside the target field.
-    kept = [e for e in out["edits"] if in_scope(e, "fix", {field})]
+    # One reason at a time: drop edits that reach outside the target fields.
+    kept = [e for e in out["edits"] if in_scope(e, "fix", set(fields))]
     out["dropped_edits"] = [f"{e.get('op')} {e.get('field', '')}".strip() for e in out["edits"] if e not in kept]
     out["edits"] = kept
     return out
 
 
-def in_scope(e: dict, kind: str, fields: set[str]) -> bool:
-    """May this edit be part of a step of this kind aimed at these fields?"""
-    if kind == "bootstrap":
-        return e.get("op") in ("set_card", "set_shared_rules")
-    return e.get("field") in fields or (e.get("op") == "add_tool" and e.get("kind") == "pre") or e.get("op") == "remove_tool"
+def fix_field(ctx, round_no: int, field: str, runs: list[dict], step_no: int, kb_on: bool | None = None) -> dict:
+    return fix_fields(ctx, round_no, [field], runs, step_no, kb_on)
 
+
+# ---- repair --------------------------------------------------------------------------------------------------
 
 def damage_rows(ctx, field: str, old_values: list[dict], new_values: list[dict], cases: list[str], limit: int = 12) -> list[str]:
     """Cells of a field that were right more often before the proposal than after it."""
@@ -382,7 +596,8 @@ def repair(ctx, round_no: int, exp_id: str, prop: dict, cand, base_runs: list[di
     held_out = set(prop["held_out"])
     kind = prop["kind"]
     scope = sorted(set(prop["targets"]) | set(lost))
-    tools = TrainerTools(ctx, cand_runs, held_out, f"repair-{exp_id}", kb_on=prop.get("kb_arm") == "on", bundle=cand)
+    tools = _step_tools(ctx, cand_runs, held_out, f"repair-{exp_id}", round_no, f"repairing proposal {exp_id} (round {round_no})",
+                        scope if kind == "fix" else lost, kb_on=prop.get("kb_arm") == "on", bundle=cand)
     old_values, new_values = ctx.runner.values(base_runs), tools.values
     visible = [c for c in ctx.train.case_ids if c not in held_out]
     damage, shown = [], []
@@ -418,10 +633,10 @@ def repair(ctx, round_no: int, exp_id: str, prop: dict, cand, base_runs: list[di
     pack += ["", "## Damage, field by field, on training cases you may see"] + damage
     pack += ["The tools `case`, `errors`, `transcript` and `card` now show the run WITH your edits.",
              f"{len(held_out)} training cases stay held back, the same ones as before."]
-    agent = run_agent(ctx.llm, "trainer", system_prompt(), "\n".join(pack), tools.table(), "edits",
-                      purpose=f"trainer repair {exp_id} r{round_no}", max_turns=ctx.cfg["trainer_turns"],
-                      sim_meta={"step": "repair", "problem_root": str(ctx.ds.root), "bundle": cand.d, "lost": lost,
-                                "kb": [], "seed": f"{ctx.cfg['seed']}-{round_no}-repair"})
+    pack += _consult_note(ctx, tools, lost)
+    agent = _run(ctx, tools, pack, "edits", f"trainer repair {exp_id} r{round_no}",
+                 sim_meta={"step": "repair", "problem_root": str(ctx.ds.root), "bundle": cand.d, "lost": lost,
+                           "kb": [], "seed": f"{ctx.cfg['seed']}-{round_no}-repair"})
     out = _finish(ctx, agent, tools, "repair", scope, sorted(set(shown)), held_out)
     kept = [e for e in out["edits"] if in_scope(e, kind, set(scope))]
     out["dropped_edits"] = [f"{e.get('op')} {e.get('field', '')}".strip() for e in out["edits"] if e not in kept]

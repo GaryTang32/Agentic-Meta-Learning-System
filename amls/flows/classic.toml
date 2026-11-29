@@ -1,0 +1,54 @@
+# The trainer's loop, fixed order: the first bundle, then one field at a time, the one with the most errors.
+# The trainer does not choose its moves and cannot ask the senior. This is the loop the first runs used.
+#
+# Edit this file to change how the trainer works. It is read again at the start of every round,
+# and every version that ran is kept in flow_history/. Check an edit with:  amls flow check --workspace <dir>
+#
+# The gate, the lint and the split guard are code. Nothing in this file can loosen them.
+
+name = "classic"
+
+[round]
+planner = "code"               # "code": a fixed order. "trainer": the trainer chooses each move.
+max_steps = 3                  # proposals tested per round
+stall_after = 2                # a field whose proposals failed this many times in a row is closed
+reopen_after_consult = false
+holdout = "per_step"           # a fresh random part of the training cases is hidden from the trainer at each step
+holdout_share = 0.34
+
+[trainer]
+turns = 5                      # tool turns per step
+shown_cases = 3                # cases printed in full in each evidence pack
+
+[moves.bootstrap]
+enabled = true
+when = "The bundle is still empty. Write a first card for every field in one proposal."
+
+[moves.fix]
+enabled = true
+max_fields = 1
+when = "Fix the field with the most stable errors."
+
+[moves.survey]
+enabled = false
+max_per_round = 1
+when = ""
+
+[moves.stop]
+enabled = true
+when = "Nothing the bundle can express would fix the errors that are left."
+
+[consult]
+enabled = false
+max_per_round = 0
+max_rounds = 3
+senior_turns = 3
+suggest_after_rejections = 1
+when = ""
+
+[prompts]
+trainer = ["trainer_role", "scientific_method"]
+trainer_planner = ["trainer_planner"]
+trainer_consult = ["trainer_consult", "vendor/grill-me", "vendor/socratic-tutor"]
+senior_distil = ["senior_role", "scientific_method"]
+senior_consult = ["senior_consult_role", "vendor/socratic-tutor", "vendor/grilling", "scientific_method"]

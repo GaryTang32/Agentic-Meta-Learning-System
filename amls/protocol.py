@@ -101,36 +101,52 @@ def parse_ops(text: str) -> list[dict]:
     return out
 
 
-def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final_tag: str, purpose: str,
-              max_turns: int = 5, sim_meta: dict | None = None) -> dict:
-    """Drive one agent step. tools: name -> fn(attrs, body) -> str."""
+def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final_tag: str | tuple, purpose: str,
+              max_turns: int = 5, sim_meta: dict | None = None, free_tools: tuple = (), max_free_turns: int = 0) -> dict:
+    """Drive one agent step. tools: name -> fn(attrs, body) -> str.
+
+    final_tag may be several tags: any of them ends the step.
+    A turn whose calls are all to `free_tools` does not use up one of `max_turns` (a conversation with the
+    senior is not tool use), up to `max_free_turns` such turns."""
+    finals = (final_tag,) if isinstance(final_tag, str) else tuple(final_tag)
+    shown = " or ".join(f"<{t}>" for t in finals)
     transcript = first_prompt
     tool_log, call_ids, cost = [], [], 0.0
     text = ""
-    for turn in range(1, max_turns + 1):
-        last = turn == max_turns
+    used = free_used = turn = 0
+    while True:
+        turn += 1
+        last = used + 1 >= max_turns
         prompt = transcript + ("\n\n[This is your last turn. Give your final answer now and do not call tools.]" if last else "")
         res = llm.complete(role, system, prompt, purpose=f"{purpose} · turn {turn}", sim_meta=sim_meta)
         call_ids.append(res.call_id)
         cost += res.cost
         text = res.text
-        final = f"<{final_tag}" in text
+        final = any(f"<{t}" in text for t in finals)
         calls = [] if (last or final) else parse_calls(text)
         if not calls:
             if final or last:
                 break
             # Neither a tool call nor a final answer: say so and give the agent another turn.
+            used += 1
             transcript += (f"\n\n--- Your reply, turn {turn} ---\n{text}\n\n--- Note from the code ---\n"
-                           f'That reply contained no tool call in the form <call tool="..." .../> and no <{final_tag}> block, '
+                           f'That reply contained no tool call in the form <call tool="..." .../> and no {shown} block, '
                            "so nothing was done. Use exactly the formats described in your instructions.")
             tool_log.append({"turn": turn, "tool": "(unparsed reply)", "attrs": {}, "chars": len(text), "error": True})
             continue
+        free = bool(free_tools) and all(c["tool"] in free_tools for c in calls) and free_used < max_free_turns
+        if free:
+            free_used += 1
+        else:
+            used += 1
         results = []
         for call in calls[:10]:
             fn = tools.get(call["tool"])
             try:
                 out = fn(call["attrs"], call["body"]) if fn else f"error: unknown tool {call['tool']!r}. Available: {', '.join(sorted(tools))}"
             except Exception as e:  # a tool refusing is information for the agent, not a crash
+                if type(e).__name__ in ("BudgetExceeded", "UsageLimit"):
+                    raise           # the run is stopping; that is not something for the agent to work around
                 out = f"error: {type(e).__name__}: {e}"
             tool_log.append({"turn": turn, "tool": call["tool"], "attrs": call["attrs"], "chars": len(str(out)),
                              "error": str(out).startswith("error:")})

@@ -119,7 +119,7 @@ def test_trainer_tools_refuse_validation_test_and_held_back_cases(fresh):
 
 
 def test_knowledge_base_tools_are_silent_when_the_base_is_off(problem, tmp_path):
-    ctx = loop.init(str(problem), str(tmp_path / "off"), backend="sim", kb="off")
+    ctx = loop.init(str(problem), str(tmp_path / "off"), backend="sim", flow="classic", kb="off")
     t = _tools(ctx)
     assert "off" in t.kb_search({"text": "date format"}, "")
     assert not t.kb_listed
@@ -198,7 +198,7 @@ def test_senior_operations_are_validated_by_code(finished):
 
 
 def test_transferred_lessons_arrive_as_unverified_hypotheses(finished, problem, tmp_path):
-    ctx = loop.init(str(problem), str(tmp_path / "b"), backend="sim", kb_from=str(finished.ws.root))
+    ctx = loop.init(str(problem), str(tmp_path / "b"), backend="sim", flow="classic", kb_from=str(finished.ws.root))
     items = ctx.kb.items()
     assert items and all(i["status"] == "unverified" and i["tried"] == 0 and i["origin"]["problem"] == "quotes" for i in items)
     assert not [i for i in items if i["scope"] == "problem"]
@@ -245,7 +245,7 @@ def test_planted_wrong_labels_are_flagged_and_not_fitted(finished):
 
 
 def test_a_run_resumes_from_its_records(problem, tmp_path):
-    ctx = loop.init(str(problem), str(tmp_path / "r"), backend="sim", steps_per_round=2)
+    ctx = loop.init(str(problem), str(tmp_path / "r"), backend="sim", flow="classic", steps_per_round=2)
     loop.run_round(ctx)
     calls_before = len(ctx.ws.read("llm_calls"))
     again = Context.open(tmp_path / "r")                    # a new process: nothing in memory
@@ -258,7 +258,7 @@ def test_a_run_resumes_from_its_records(problem, tmp_path):
 
 def test_budget_cap_stops_spending(problem, tmp_path):
     from amls.llm import BudgetExceeded
-    ctx = loop.init(str(problem), str(tmp_path / "c"), backend="sim", budget_usd=0.0)
+    ctx = loop.init(str(problem), str(tmp_path / "c"), backend="sim", flow="classic", budget_usd=0.0)
     with pytest.raises(BudgetExceeded):
         loop.round0(ctx)
 
@@ -333,7 +333,7 @@ def test_cited_knowledge_items_are_read_even_with_prose_around_them():
     from amls.trainer import _finish
 
     class T:
-        opened_cases, kb_listed, kb_opened = set(), [], []
+        opened_cases, kb_listed, kb_opened, consult = set(), [], [], None
 
     text = "<form>\nclaim: x\nprediction_fixed: 3\nkb_used: K-0001 (by analogy), and K-0012\n</form><edits></edits>"
     out = _finish(None, {"text": text, "tool_log": [], "turns": 1, "call_ids": [], "cost": 0}, T(), "fix", ["a"], [], set())
@@ -373,7 +373,7 @@ def test_an_unparseable_reply_gets_one_more_turn_instead_of_ending_the_step():
 
 def test_the_verifier_catches_a_real_leak_of_validation_content(problem, tmp_path):
     """Plant a validation document in a trainer prompt after the fact: the audit must notice."""
-    ctx = loop.init(str(problem), str(tmp_path / "leak"), backend="sim", steps_per_round=1)
+    ctx = loop.init(str(problem), str(tmp_path / "leak"), backend="sim", flow="classic", steps_per_round=1)
     loop.run_round(ctx)
     assert all(ok for _, ok, _ in verify.run(ctx))
     val_case = ctx.ds.splits["val"][0]
@@ -413,7 +413,7 @@ def test_an_interrupted_experiment_leaves_a_record_and_the_run_resumes(fresh):
 def test_the_command_line_stops_cleanly_when_usage_runs_out(problem, tmp_path, capsys):
     from amls import cli
     ws = str(tmp_path / "w")
-    loop.init(str(problem), ws, backend="sim", budget_usd=0.0)
+    loop.init(str(problem), ws, backend="sim", flow="classic", budget_usd=0.0)
     with pytest.raises(SystemExit) as stop:
         cli.main(["run", "--workspace", ws, "--rounds", "1"])
     assert stop.value.code == 3 and "STOPPED" in capsys.readouterr().out
@@ -426,7 +426,7 @@ def test_the_third_problem_generates_and_runs_end_to_end(tmp_path):
     from amls import datagen, verify
     s = datagen.generate("claims", tmp_path / "claims", n_train=40, n_val=20, n_test=20)
     assert s["fields"] == 11 and s["planted"]["corrupt"] > 0 and s["planted"]["unseen_key"] > 0
-    ctx = loop.init(str(tmp_path / "claims"), str(tmp_path / "w"), backend="sim", steps_per_round=4)
+    ctx = loop.init(str(tmp_path / "claims"), str(tmp_path / "w"), backend="sim", flow="classic", steps_per_round=4)
     assert ctx.approved_keys == ["adjuster_name"] and "adjuster_code" in ctx.ledger["mapped_fields"]
     loop.round0(ctx)
     for _ in range(2):
