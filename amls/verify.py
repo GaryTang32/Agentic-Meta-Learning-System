@@ -54,7 +54,11 @@ def run(ctx) -> list[tuple[str, bool, str]]:
         f"{len(ws.read('seals'))} seal records checked" + (": " + "; ".join(mism[:3]) if mism else ""))
 
     # 3. The trainer and the senior never saw validation or test content.
-    train_text = norm("\n".join(d["text"] for c in ds.splits["train"] for d in ds.docs(c)))
+    # Markers must be unique to a held-out case, or a coincidence looks like a leak: a date label can
+    # equal the extractor's wrong answer on a training case. So only high-entropy markers are used:
+    # case identifiers, reference-like label values, and document lines found in no training document.
+    train_lines = {norm(ln) for c in ds.splits["train"] for d in ds.docs(c) for ln in d["text"].splitlines()}
+    train_text = "\n".join(train_lines)
     train_labels = {norm(v) for c in ds.splits["train"] for v in ds.labels(c).values()}
     secrets = {}
     for split in ("val", "test"):
@@ -62,18 +66,23 @@ def run(ctx) -> list[tuple[str, bool, str]]:
             secrets[c] = c
             for v in ds.labels(c).values():
                 nv = norm(v)
-                if len(nv) >= 7 and nv not in train_labels and nv not in train_text:
+                if len(nv) >= 7 and re.search(r"[a-z]", nv) and re.search(r"\d", nv) and nv not in train_labels and nv not in train_text:
                     secrets[nv] = c
+            lines = [norm(ln) for d in ds.docs(c) for ln in d["text"].splitlines()]
+            unique = [ln for ln in lines if len(ln) >= 30 and re.search(r"\d", ln) and ln not in train_lines]
+            for ln in unique[:4]:
+                secrets[ln] = c
     leaks = []
     for c in calls:
         if c["role"] in ("trainer", "senior"):
             text = norm(blobs.get(c["prompt"], "") + "\n" + blobs.get(c["system"], ""))
+            text = re.sub(r" +", " ", text)
             hit = next((s for s in secrets if s in text), None)
             if hit:
                 leaks.append(f"{c['id']} contains {hit!r} (case {secrets[hit]})")
     n_ts = sum(1 for c in calls if c["role"] in ("trainer", "senior"))
     add("No trainer or senior prompt contains validation or test content", not leaks,
-        f"{n_ts} prompts scanned for {len(secrets)} validation/test markers" + (": " + "; ".join(leaks[:3]) if leaks else ""))
+        f"{n_ts} prompts scanned for {len(secrets)} markers unique to validation and test cases" + (": " + "; ".join(leaks[:3]) if leaks else ""))
 
     # 4. The extractor never saw a case identifier, the experiment log or the knowledge base.
     marks = re.compile(r"\bc\d{4}\b|\bE-\d{4}\b|\bK-\d{4}\b")

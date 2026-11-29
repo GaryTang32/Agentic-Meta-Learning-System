@@ -322,3 +322,17 @@ def test_an_unparseable_reply_gets_one_more_turn_instead_of_ending_the_step():
     out = run_agent(llm, "trainer", "sys", "start", {"echo": lambda a, b: a["text"]}, "edits", "test", max_turns=5)
     assert out["turns"] == 3 and "<edits>" in out["text"]
     assert "nothing was done" in llm.prompts[1] and "hi" in llm.prompts[2]
+
+
+def test_the_verifier_catches_a_real_leak_of_validation_content(problem, tmp_path):
+    """Plant a validation document in a trainer prompt after the fact: the audit must notice."""
+    ctx = loop.init(str(problem), str(tmp_path / "leak"), backend="sim", steps_per_round=1)
+    loop.run_round(ctx)
+    assert all(ok for _, ok, _ in verify.run(ctx))
+    val_case = ctx.ds.splits["val"][0]
+    leaked = ctx.ds.docs(val_case)[0]["text"]
+    ctx.ws.append("llm_calls", {"id": "L-9999", "role": "trainer", "model": "x", "purpose": "planted", "backend": "sim",
+                                "system": ctx.ws.put_blob("sys"), "prompt": ctx.ws.put_blob("look at this:\n" + leaked),
+                                "reply": ctx.ws.put_blob("ok"), "cost": 0.0, "input_tokens": 0, "output_tokens": 0, "seconds": 0})
+    failed = [n for n, ok, _ in verify.run(Context.open(tmp_path / "leak")) if not ok]
+    assert failed == ["No trainer or senior prompt contains validation or test content"]
