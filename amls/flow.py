@@ -15,6 +15,7 @@ from __future__ import annotations
 import difflib
 import re
 import tomllib
+from functools import lru_cache
 from importlib import resources
 from pathlib import Path
 
@@ -23,6 +24,8 @@ from .util import sha
 PRESETS = ("dynamic", "classic")
 MOVES = ("bootstrap", "fix", "survey", "stop")
 PROMPTS = ("trainer", "trainer_planner", "trainer_consult", "senior_distil", "senior_consult")
+
+_NAME = r"[a-z0-9_\-]+(/[a-z0-9_\-]+)?"
 
 # key -> (type, check, what it must be)
 _SCHEMA = {
@@ -51,7 +54,11 @@ _SCHEMA = {
     "consult.senior_turns": (int, lambda v: 1 <= v <= 6, "between 1 and 6"),
     "consult.suggest_after_rejections": (int, lambda v: 0 <= v <= 6, "between 0 and 6"),
     "consult.when": (str, None, "text"),
-    **{f"prompts.{p}": (list, lambda v: bool(v) and all(isinstance(x, str) and re.fullmatch(r"[a-z0-9_\-]+(/[a-z0-9_\-]+)?", x) for x in v),
+    "skills.trainer": (list, lambda v: all(isinstance(x, str) and re.fullmatch(_NAME, x) for x in v),
+                       "a list of skill names (it may be empty)"),
+    "rethink.required_after_rejections": (int, lambda v: 0 <= v <= 6, "between 0 and 6"),
+    "rethink.skill": (str, lambda v: bool(re.fullmatch(_NAME, v)), "a skill name"),
+    **{f"prompts.{p}": (list, lambda v: bool(v) and all(isinstance(x, str) and re.fullmatch(_NAME, x) for x in v),
                         "a list of skill names such as \"trainer_role\" or \"vendor/grilling\"") for p in PROMPTS},
 }
 
@@ -77,18 +84,34 @@ def _flat(d: dict, prefix: str = "") -> dict:
     return out
 
 
+@lru_cache(maxsize=1)
+def _classic() -> dict:
+    return tomllib.loads(preset_text("classic"))
+
+
+def _merge(base: dict, over: dict) -> dict:
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _merge(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict) else v
+    return out
+
+
 def parse(text: str) -> tuple[dict, list[str]]:
-    """Parse and validate. Returns (flow, problems). A flow with problems must not be run."""
+    """Parse and validate. Returns (flow, problems). A flow with problems must not be run.
+
+    A setting the file does not mention takes its value from the classic preset, so a flow file written for an
+    older version keeps working. A setting the file does mention must be known and in range."""
     try:
-        raw = tomllib.loads(text)
+        given = tomllib.loads(text)
     except tomllib.TOMLDecodeError as e:
         return {}, [f"not valid TOML: {e}"]
-    flat = _flat(raw)
     problems = []
-    for key in flat:
+    for key in _flat(given):
         if key not in _SCHEMA:
             near = difflib.get_close_matches(key, list(_SCHEMA), n=1)
             problems.append(f"unknown setting `{key}`" + (f" (did you mean `{near[0]}`?)" if near else ""))
+    raw = _merge(_classic(), given)
+    flat = _flat(raw)
     for key, (typ, check, must) in _SCHEMA.items():
         if key not in flat:
             problems.append(f"`{key}` is missing: it must be {must}")
@@ -175,6 +198,22 @@ def skill_path(name: str, ws_root: Path | None) -> tuple[Path | None, str]:
         if p.exists():
             return p, "workspace"
     return None, "built-in"
+
+
+def skill_body(name: str, ws_root: Path | None = None) -> str:
+    """A skill's text without its front matter."""
+    return re.sub(r"\A---\n.*?\n---\n", "", skill_text(name, ws_root), flags=re.S).strip()
+
+
+def skill_summary(name: str, ws_root: Path | None = None) -> str:
+    """One line for the catalogue: the `description` of the skill's front matter, or its first sentence."""
+    text = skill_text(name, ws_root)
+    m = re.search(r"\A---\n(.*?)\n---\n", text, re.S)
+    d = re.search(r"(?m)^description:\s*(.+)$", m.group(1)) if m else None
+    if d:
+        return d.group(1).strip().strip('"').strip("'")
+    body = [ln.strip() for ln in skill_body(name, ws_root).splitlines() if ln.strip() and not ln.startswith("#")]
+    return (body[0] if body else name)[:240]
 
 
 def skill_text(name: str, ws_root: Path | None = None) -> str:

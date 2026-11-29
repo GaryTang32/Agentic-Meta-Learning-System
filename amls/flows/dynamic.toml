@@ -52,6 +52,21 @@ senior_turns = 3               # tool turns the senior may use in a round to loo
 suggest_after_rejections = 1   # the trainer is reminded that it may ask once a field has failed this often
 when = "You feel lost: you cannot explain the errors, a proposal was rejected and you do not know why, or you cannot choose between plans."
 
+# ---- skills the trainer may load and apply to itself --------------------------------------------------
+# Each name is a Markdown file, built in or in <workspace>/skills/. The trainer sees one line per skill and loads
+# the full text with the tool `use_skill` when it wants it. To add a skill of your own, put the file in
+# <workspace>/skills/ and add its name here.
+
+[skills]
+trainer = ["critical_thinking", "vendor/grilling", "vendor/socratic-tutor"]
+
+# ---- rethinking after a failure -----------------------------------------------------------------------
+
+[rethink]
+required_after_rejections = 1  # once a field's proposals have failed this often, the next proposal for that field
+                               # must carry a written rethink. 0 = never required.
+skill = "critical_thinking"    # the skill that defines the rethink. Its text is put in front of the trainer.
+
 # ---- prompts: the skill files that make up each system prompt, in order ---------------------------
 # A file <workspace>/skills/<name>.md replaces the built-in skill of the same name.
 # Copy one out for editing with:  amls flow edit-skill <name> --workspace <dir>

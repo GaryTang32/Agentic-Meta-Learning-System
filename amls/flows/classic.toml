@@ -46,6 +46,13 @@ senior_turns = 3
 suggest_after_rejections = 1
 when = ""
 
+[skills]
+trainer = []                   # no skills to load
+
+[rethink]
+required_after_rejections = 0  # no written rethink is required
+skill = "critical_thinking"
+
 [prompts]
 trainer = ["trainer_role", "scientific_method"]
 trainer_planner = ["trainer_planner"]

@@ -231,3 +231,74 @@ def test_turns_spent_talking_to_the_senior_do_not_use_up_the_trainers_turns():
 def test_a_dynamic_run_passes_every_verification_check(dyn):
     results = verify.run(dyn)
     assert len(results) == 13 and all(ok for _, ok, _ in results), [n for n, ok, _ in results if not ok]
+
+
+# ---- skills the trainer uses itself, and the rethink ---------------------------------------------------------
+
+def test_a_flow_file_that_leaves_settings_out_takes_the_classic_values_for_them():
+    flow, problems = flowmod.parse('name = "mine"\n[round]\nmax_steps = 7\n')
+    assert not problems and flow["round"]["max_steps"] == 7 and flow["round"]["planner"] == "code" and flow["skills"]["trainer"] == []
+
+
+def test_the_trainer_sees_a_catalogue_of_skills_and_can_load_only_those(dyn):
+    ctx = dyn
+    prompt = system_prompt(ctx)
+    assert "## Skills you can load" in prompt and "`critical_thinking`: Rethink a problem" in prompt and "`vendor/grilling`" in prompt
+    runs = ctx.runner.ensure(ctx.working(), ctx.train.case_ids, 2)
+    tools = TrainerTools(ctx, runs, set(), "t")
+    text = tools.table()["use_skill"]({"name": "critical_thinking"}, "")
+    assert "Observed or assumed" in text and "rival explanations" in text and not text.startswith("---")
+    assert tools.skills_used == ["critical_thinking"]
+    with pytest.raises(KeyError):
+        tools.use_skill({"name": "senior_role"}, "")                # a skill the flow does not list cannot be loaded
+
+
+def test_a_skill_of_your_own_becomes_available_by_naming_it_in_the_flow(problem, tmp_path):
+    ctx = loop.init(str(problem), str(tmp_path / "w"), backend="sim", flow="dynamic")
+    (ctx.ws.root / "skills").mkdir()
+    (ctx.ws.root / "skills" / "five_whys.md").write_text("---\nname: five_whys\ndescription: Ask why five times.\n---\n# Five whys\nAsk why.\n")
+    f = ctx.ws.root / "flow.toml"
+    f.write_text(f.read_text().replace('trainer = ["critical_thinking",', 'trainer = ["five_whys", "critical_thinking",'))
+    ctx = Context.open(ctx.ws.root)
+    assert "`five_whys`: Ask why five times." in system_prompt(ctx)
+    loop.round0(ctx)
+    runs = ctx.runner.ensure(ctx.working(), ctx.train.case_ids, 2)
+    assert TrainerTools(ctx, runs, set(), "t").use_skill({"name": "five_whys"}, "").endswith("# Five whys\nAsk why.")
+
+
+def test_after_a_failed_proposal_the_next_one_carries_a_written_rethink(dyn):
+    exps = dyn.ws.read("experiments")
+    required = [e for e in exps if e["rethink_required"]]
+    assert required, "the simulated trainer's first idea for some field fails"
+    for e in required:
+        earlier = [x for x in exps if x["id"] < e["id"] and set(x["targets"]) & set(e["targets"]) and x["kind"] == "fix"]
+        assert earlier and earlier[-1]["verdict"] != "accepted"            # required only after a failure on that field
+        assert all(k in e["rethink"] for k in ("believed:", "observed:", "wrong_assumption:", "rivals:", "checked:", "decision:"))
+        assert "critical_thinking" in e["skills_used"]
+    assert not any(e["rethink_required"] for e in exps if e["kind"] == "bootstrap")
+    first_tries = [e for e in exps if e["kind"] == "fix" and not e["rethink_required"]]
+    assert first_tries and all(e["rethink"] == "" for e in first_tries)
+
+
+def test_an_answer_without_the_required_block_is_sent_back_once():
+    class LLM:
+        n = 0
+
+        def complete(self, role, system, prompt, purpose, sim_meta=None):
+            self.n += 1
+            text = "<edits></edits>" if self.n == 1 else "<rethink>believed: x</rethink><edits></edits>"
+            self.last = prompt
+            return type("R", (), {"text": text, "cost": 0.0, "call_id": f"L{self.n}"})()
+
+    llm = LLM()
+    out = run_agent(llm, "trainer", "s", "p", {}, "edits", "t", max_turns=4, require=("rethink",))
+    assert out["turns"] == 2 and "<rethink>" in out["text"] and "has no <rethink> block" in llm.last
+    out = run_agent(LLM(), "trainer", "s", "p", {}, "edits", "t", max_turns=4)
+    assert out["turns"] == 1                                             # nothing is required unless the step says so
+
+
+def test_the_classic_flow_offers_no_skills_and_requires_no_rethink(finished):
+    runs = finished.runner.ensure(finished.working(), finished.train.case_ids, 2)
+    assert "use_skill" not in TrainerTools(finished, runs, set(), "t").table()
+    assert "Skills you can load" not in system_prompt(finished)
+    assert not any(e.get("rethink_required") or e.get("skills_used") for e in finished.ws.read("experiments"))

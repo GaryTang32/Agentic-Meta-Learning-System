@@ -13,8 +13,10 @@ Its steps:
               other fields: the trainer is shown the damage and may edit
               the damaged fields too
 
-In any step the trainer may ask the senior, if the flow allows it
-(consult.py). Which steps exist, how many, and which skill files make up
+In any step the trainer has three ways to think harder, if the flow allows
+them: load a skill and apply it to itself (`use_skill`), write a rethink
+after a failed proposal (required, see the critical_thinking skill), and
+ask the senior (consult.py). Which steps exist, how many, and which skill files make up
 the prompts is set in the workspace's flow file (flow.py).
 
 Every step runs in a fresh context. What the trainer knows about the
@@ -45,6 +47,13 @@ def system_prompt(ctx, planner: bool = False, consult: bool = False) -> str:
     parts = [flowmod.prompt(ctx.flow, "trainer", root)]
     if planner:
         parts.append(flowmod.prompt(ctx.flow, "trainer_planner", root))
+    names = ctx.flow["skills"]["trainer"]
+    if names:
+        parts.append("## Skills you can load\n\nA skill is a written procedure for thinking. Load one with "
+                     '`<call tool="use_skill" name="NAME"/>` and apply it to your own problem. Where a skill speaks of "the user", '
+                     "that is you; if it describes an interviewer or a tutor, play that part for yourself and answer your own "
+                     "questions from the evidence. Loading a skill does not use up a turn.\n\n"
+                     + "\n".join(f"- `{n}`: {flowmod.skill_summary(n, root)}" for n in names))
     if consult:
         parts.append(flowmod.prompt(ctx.flow, "trainer_consult", root))
     return "\n\n".join(parts)
@@ -100,6 +109,7 @@ class TrainerTools:
         self.ctx, self.runs, self.held_out, self.context_id = ctx, runs, held_out, context_id
         self.bundle = bundle   # the bundle the runs came from, when it is a candidate and not the working bundle
         self.consult: Consult | None = None   # set when the flow lets the trainer ask the senior in this step
+        self.skills_used: list[str] = []
         self.kb_on = ctx.kb.enabled if kb_on is None else (kb_on and ctx.kb.enabled)
         self.values = ctx.runner.values(runs)
         self.opened_cases: set[str] = set()
@@ -230,9 +240,20 @@ class TrainerTools:
                 + (f"Origin: transferred from problem {it['origin']['problem']}; there it was used {it['origin']['tried']} times and passed the gate {it['origin']['worked']} times. "
                    "Treat it as a hypothesis to test here.\n" if it.get("origin") else ""))
 
+    def use_skill(self, a, body):
+        names = self.ctx.flow["skills"]["trainer"]
+        name = a.get("name", "").strip()
+        if name not in names:
+            raise KeyError(f"no skill {name!r} to load. Available: {', '.join(names) or 'none'}")
+        self.skills_used.append(name)
+        return (f"Skill `{name}`. Apply it to the problem in front of you now, and show the work in your answer.\n\n"
+                + flowmod.skill_body(name, self.ctx.ws.root))
+
     def table(self) -> dict:
         t = {n: getattr(self, n) for n in ("case", "errors", "transcript", "doc_search", "label_profile", "crosstab",
                                            "card", "history", "kb_search", "kb_open")}
+        if self.ctx.flow["skills"]["trainer"]:
+            t["use_skill"] = self.use_skill
         if self.consult is not None:
             t["ask_senior"] = self.consult.ask
         return t
@@ -287,7 +308,8 @@ def _finish(ctx, agent: dict, tools: TrainerTools, kind: str, targets: list[str]
             "edits": parse_edits(text), "note": tag(text, "note") or "", "kb_used": used,
             "kb_listed": sorted(set(tools.kb_listed)), "kb_opened": sorted(set(tools.kb_opened)),
             "tool_calls": agent["tool_log"], "turns": agent["turns"], "call_ids": agent["call_ids"], "cost": agent["cost"],
-            "has_edits_tag": tag(text, "edits") is not None, "consults": consults}
+            "has_edits_tag": tag(text, "edits") is not None, "consults": consults,
+            "rethink": (tag(text, "rethink") or "").strip(), "skills_used": list(tools.skills_used)}
 
 
 # ---- shared by every step: tools, the consult, and the agent call --------------------------------------
@@ -331,13 +353,31 @@ def _consult_note(ctx, tools: TrainerTools, fields: list[str]) -> list[str]:
     return out
 
 
-def _run(ctx, tools: TrainerTools, pack: list[str], final_tag, purpose: str, sim_meta: dict, planner: bool = False) -> dict:
+def _run(ctx, tools: TrainerTools, pack: list[str], final_tag, purpose: str, sim_meta: dict, planner: bool = False,
+         require: tuple = ()) -> dict:
     c = tools.consult
     can_ask = c is not None and c.left() > 0
-    free = c.cfg["max_rounds"] * c.left() if can_ask else 0
+    skills = ctx.flow["skills"]["trainer"]
+    free = (c.cfg["max_rounds"] * c.left() if can_ask else 0) + (2 if skills else 0)   # talking and loading a skill are not tool turns
     return run_agent(ctx.llm, "trainer", system_prompt(ctx, planner=planner, consult=can_ask), "\n".join(pack), tools.table(),
                      final_tag, purpose=purpose, max_turns=ctx.flow["trainer"]["turns"],
-                     sim_meta={**sim_meta, "can_consult": can_ask}, free_tools=("ask_senior",), max_free_turns=free)
+                     sim_meta={**sim_meta, "can_consult": can_ask, "skills": skills, "rethink_required": bool(require)},
+                     free_tools=("ask_senior", "use_skill"), max_free_turns=free, require=require)
+
+
+def _rethink_note(ctx, fields: list[str]) -> tuple[list[str], bool]:
+    """After a failed proposal the next one for that field must carry a written rethink. Returns (pack lines, required?)."""
+    need = ctx.flow["rethink"]["required_after_rejections"]
+    stall = ctx.ws.state("stall", {})
+    failed = {f: stall.get(f, 0) for f in fields if need and stall.get(f, 0) >= need}
+    if not failed:
+        return [], False
+    return ["", "## Rethink first (required in this step)",
+            "Proposals for " + ", ".join(f"`{f}` ({n} in a row)" for f, n in failed.items()) + " have failed. Their records are under "
+            "\"Past experiments\" above. Before you propose again, rethink the problem with the procedure below, using your tools at "
+            "step 5. Your answer must contain the `<rethink>` block, placed before `<edits>`. If the rethink shows that no edit "
+            "would help, give an empty `<edits></edits>`.", "",
+            flowmod.skill_body(ctx.flow["rethink"]["skill"], ctx.ws.root)], True
 
 
 def in_scope(e: dict, kind: str, fields: set[str]) -> bool:
@@ -546,10 +586,11 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
     pack += ["", _hit_list(ctx, tools, f"{hint_text} {' '.join(f.replace('_', ' ') for f in fields)}", 5),
              f"## {len(shown)} of the error cases in full",
              "\n\n".join(fmt_case(ctx, c, values) for c in shown)]
-    pack += _plan_note(ctx) + _consult_note(ctx, tools, fields)
+    rethink_lines, need_rethink = _rethink_note(ctx, fields)
+    pack += _plan_note(ctx) + rethink_lines + _consult_note(ctx, tools, fields)
     for c in shown:
         tools.opened_cases.add(c)
-    agent = _run(ctx, tools, pack, "edits", f"trainer fix {key} r{round_no}",
+    agent = _run(ctx, tools, pack, "edits", f"trainer fix {key} r{round_no}", require=("rethink",) if need_rethink else (),
                  sim_meta={"step": "fix", "field": fields[0], "fields": fields, "problem_root": str(ctx.ds.root),
                            "bundle": ctx.working().d, "kb": [i for i in ctx.kb.items()] if tools.kb_on else [],
                            "top_hint": all_hints.most_common(1)[0][0] if all_hints else "",
@@ -559,6 +600,7 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
     out["top_hint"] = all_hints.most_common(1)[0][0] if all_hints else ""
     out["hints"] = dict(all_hints)
     out["kb_arm"] = "on" if tools.kb_on else "off"
+    out["rethink_required"] = need_rethink
     # One reason at a time: drop edits that reach outside the target fields.
     kept = [e for e in out["edits"] if in_scope(e, "fix", set(fields))]
     out["dropped_edits"] = [f"{e.get('op')} {e.get('field', '')}".strip() for e in out["edits"] if e not in kept]

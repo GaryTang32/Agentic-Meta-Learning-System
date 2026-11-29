@@ -102,18 +102,21 @@ def parse_ops(text: str) -> list[dict]:
 
 
 def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final_tag: str | tuple, purpose: str,
-              max_turns: int = 5, sim_meta: dict | None = None, free_tools: tuple = (), max_free_turns: int = 0) -> dict:
+              max_turns: int = 5, sim_meta: dict | None = None, free_tools: tuple = (), max_free_turns: int = 0,
+              require: tuple = ()) -> dict:
     """Drive one agent step. tools: name -> fn(attrs, body) -> str.
 
     final_tag may be several tags: any of them ends the step.
     A turn whose calls are all to `free_tools` does not use up one of `max_turns` (a conversation with the
-    senior is not tool use), up to `max_free_turns` such turns."""
+    senior is not tool use), up to `max_free_turns` such turns.
+    `require` names blocks the final answer must contain. If one is missing the agent is told so, once."""
     finals = (final_tag,) if isinstance(final_tag, str) else tuple(final_tag)
     shown = " or ".join(f"<{t}>" for t in finals)
     transcript = first_prompt
     tool_log, call_ids, cost = [], [], 0.0
     text = ""
     used = free_used = turn = 0
+    asked_again = False
     while True:
         turn += 1
         last = used + 1 >= max_turns
@@ -123,6 +126,15 @@ def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final
         cost += res.cost
         text = res.text
         final = any(f"<{t}" in text for t in finals)
+        missing = [t for t in require if f"<{t}" not in text]
+        if final and missing and not asked_again and not last:
+            asked_again = True
+            used += 1
+            transcript += (f"\n\n--- Your reply, turn {turn} ---\n{text}\n\n--- Note from the code ---\n"
+                           + " ".join(f"Your answer has no <{t}> block, and this step requires one." for t in missing)
+                           + " Give your whole final answer again with it. You may change the rest of the answer if writing it changes your mind.")
+            tool_log.append({"turn": turn, "tool": "(required block missing: " + ", ".join(missing) + ")", "attrs": {}, "chars": len(text), "error": True})
+            continue
         calls = [] if (last or final) else parse_calls(text)
         if not calls:
             if final or last:

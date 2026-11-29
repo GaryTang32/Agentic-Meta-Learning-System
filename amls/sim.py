@@ -13,6 +13,8 @@ models learn. The simulated world is closed:
   * The trainer proposes the capability the field's errors most need.
     Sometimes its first try is a harmful edit, which the gate must reject.
     Asked to repair collateral damage, it removes the wording that caused it.
+    After a failed proposal it loads the critical-thinking skill and writes the
+    rethink that the flow then requires.
     Asked to choose a move, it takes the open field with the most errors, and
     surveys once. When a field has failed before and the flow lets it ask the
     senior, it asks, answers the senior's questions, and then proposes.
@@ -70,7 +72,14 @@ def respond(role: str, purpose: str, meta: dict) -> str:
         if meta.get("step") == "survey":
             return "<plan>\n" + "\n".join(f"- {f}: {v['errors']} errors, hints {v['hints']}" for f, v in meta["facts"].items()
                                            if v["errors"]) + "\n</plan>"
-        return _talk(meta) or _train(meta)
+        out = _self_help(meta) or _talk(meta)
+        if out:
+            return out
+        rethink = ("<rethink>\nbelieved: the first idea would fix the field\nobserved: the run did not gain\n"
+                   "wrong_assumption: the edit matched what the errors need\nrivals: 1) wrong rule 2) rule not followed 3) side effect\n"
+                   "checked: the unmet capability of the failing cells\ndecision: add that capability and nothing else\n</rethink>\n"
+                   if meta.get("rethink_required") else "")
+        return rethink + _train(meta)
     if role == "senior":
         return _consult(meta) if meta.get("step") == "consult" else _distil(meta)
     raise ValueError(role)
@@ -197,6 +206,15 @@ def _plan(meta: dict) -> str:
         f = max(cand, key=cand.get)
         return f'<move name="fix" fields="{f}">it has the most stable errors ({cand[f]})</move>'
     return '<move name="stop">no open field has errors a proposal could be judged on</move>'
+
+
+def _self_help(meta: dict) -> str | None:
+    """After a failure the simulated trainer loads the critical-thinking skill once before anything else."""
+    if meta.get("step") != "fix" or meta.get("attempts", 0) < 1 or "critical_thinking" not in meta.get("skills", []):
+        return None
+    if '<result tool="use_skill"' in meta.get("_prompt", ""):
+        return None
+    return '<call tool="use_skill" name="critical_thinking"/>'
 
 
 def _talk(meta: dict) -> str | None:

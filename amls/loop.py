@@ -162,6 +162,8 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
            "visible": prop["visible"], "held_out": prop["held_out"], "hints": prop.get("hints", {}),
            "top_hint": prop.get("top_hint", ""), "dropped_edits": prop.get("dropped_edits", []),
            "kb_arm": prop.get("kb_arm", "off"), "consults": list(prop.get("consults", [])), "move": prop.get("move"),
+           "rethink": clip(prop.get("rethink", ""), 3000), "rethink_required": bool(prop.get("rethink_required")),
+           "skills_used": list(prop.get("skills_used", [])),
            "fix_types": sorted({FIX_TYPE.get(e.get("op", ""), "other") for e in prop["edits"]}),
            "applied": [], "problems": [], "reasons": [], "result": None, "verdict": "", "new_version": None}
     working, runs = base, base_runs
@@ -235,6 +237,7 @@ def _test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list
                         rec[k] = sorted(set(rec[k]) | set(rep[k]))
                     rec["kb_used"] = sorted(set(rec["kb_used"]) | {i for i in rep["kb_used"] if i in known})
                     rec["consults"] = rec["consults"] + rep.get("consults", [])
+                    rec["skills_used"] = rec["skills_used"] + rep.get("skills_used", [])
                     if rep["edits"]:
                         fixed, applied2, problems2 = apply_edits(cand, rep["edits"], exp_id, ctx.train, ctx.ledger)
                         info["applied"], info["problems"] = applied2, problems2

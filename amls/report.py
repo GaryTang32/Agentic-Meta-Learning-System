@@ -130,6 +130,10 @@ def summary(ctx) -> dict:
                      "edits_removed": sum(c["edits_removed"] for c in ws.read("consults")),
                      "experiments_after_a_consult": sum(1 for e in exps if e.get("consults")),
                      "accepted_after_a_consult": sum(1 for e in exps if e.get("consults") and e["verdict"] == "accepted")},
+        "rethinks": {"required": sum(1 for e in exps if e.get("rethink_required")),
+                     "written": sum(1 for e in exps if e.get("rethink")),
+                     "accepted_after_a_rethink": sum(1 for e in exps if e.get("rethink") and e["verdict"] == "accepted")},
+        "skills_loaded": dict(Counter(n for e in exps for n in e.get("skills_used", []))),
         "repairs": {"offered": sum(1 for e in exps if e.get("repair")),
                     "accepted": sum(1 for e in exps if e.get("repair") and e["verdict"] == "accepted")},
         "prediction": {"n": len(preds), "mean_predicted_minus_measured": round(sum(e["prediction"]["fixed"] - e["result"]["fixed"] for e in preds) / len(preds), 2) if preds else None},
@@ -361,6 +365,10 @@ def _table(head: list[str], rows: list[list]) -> str:
 def _why(e: dict) -> str:
     """The gate's first reason, and what a repair turn did about collateral damage."""
     bits = []
+    if e.get("rethink"):
+        bits.append("after a written rethink")
+    if e.get("consults"):
+        bits.append("after asking the senior (" + ", ".join(e["consults"]) + ")")
     if e.get("repair"):
         fa = e["first_attempt"]
         lost = ", ".join(f"{f} {fa['per_field'][f]['gain']:+.1f}" for f in fa["lost_fields"])
@@ -408,7 +416,9 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
                      e["verdict"] + (" after repair" if e.get("repair") and e["verdict"] == "accepted" else ""),
                      _why(e)] for e in exps]), "",
             f"Totals: {json.dumps(s['experiments'])}. Repair turns: {s['repairs']['offered']} offered, {s['repairs']['accepted']} accepted "
-            f"afterwards. Mean of predicted minus measured fixes: {s['prediction']['mean_predicted_minus_measured']} "
+            f"afterwards. Rethinks after a failure: {s['rethinks']['required']} required, {s['rethinks']['written']} written, "
+            f"{s['rethinks']['accepted_after_a_rethink']} of the proposals that followed passed the gate. "
+            f"Skills the trainer loaded for itself: {s['skills_loaded'] or 'none'}. Mean of predicted minus measured fixes: {s['prediction']['mean_predicted_minus_measured']} "
             f"cells over {s['prediction']['n']} scored predictions.", ""]
     moves = ws.read("moves")
     if any(m["chosen_by"] == "trainer" or m.get("overruled") for m in moves):
