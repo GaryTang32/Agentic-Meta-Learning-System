@@ -5,7 +5,8 @@
 This repository holds the design and a working proof of concept of a **meta-learning trainer**.
 
 - A mid-tier **trainer** agent studies labelled cases and the mistakes of a cheap **extractor** agent. It writes the rules, tools and memory the extractor runs with.
-- A top-tier **senior** agent distils everything that happened into a **knowledge base** the trainer can search next time.
+- A top-tier **senior** agent distils everything that happened into a **knowledge base** the trainer can search next time. When the trainer feels lost it may ask the senior, who answers with questions and never with edits.
+- The trainer's loop is a **file you can edit**: which moves it may make, which thinking skills it can load, and when it may ask for help.
 - **Code**, not an agent, decides whether a change is kept.
 
 The first problem is document extraction: 400 cases, over 1,600 raw documents and 16 fields per case, which is 6,400 labelled cells.
@@ -63,7 +64,10 @@ flowchart LR
     S -- "full history" --> SR
     SR -- "distils lessons" --> KB
     KB -- "searched by" --> T
+    T -- "asks when lost" --> SR
+    SR -- "answers with questions" --> T
     OP -. "approves releases and method changes" .-> S
+    OP -. "edits the loop and the skills" .-> T
 ```
 
 Three things hold the design together:
@@ -71,6 +75,7 @@ Three things hold the design together:
 - **Only the extractor extracts.** The trainer never fills in a field. It can only change what the extractor is given.
 - **Only measured runs count.** An agent saying "this helped" is a prediction. The result is whatever the next extraction run scores.
 - **What is learned is written down with its evidence.** Every rule, tool, memory entry and lesson links to the runs that justify it and carries a test that can be re-run.
+- **Help comes as questions.** The senior may tutor the trainer and stress-test its plan. It never writes the bundle, and the trainer's proposal is still judged by the run alone.
 
 ### What "meta-learning" means here
 
@@ -121,9 +126,11 @@ The working view is that the first loop proposed changes but had no selection st
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Extractor** · tier 3 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Trainer** · tier 2 | ❌ | Proposes only | ✅ | ❌ | ❌ | Notes only |
-| **Senior** · top tier | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ through code checks |
+| **Senior** · top tier | ❌ | ❌ · asks questions only | ✅ | ❌ | ❌ | ✅ through code checks |
 | **Code skeleton** | ❌ | Applies accepted edits | ✅ | Scores only | ✅ | Counts and tests |
 | **Operator** | ❌ | Releases | ❌ | ❌ | Method changes | ❌ |
+
+The senior has two jobs. After each round it distils the record into the knowledge base. During a round it answers when the trainer asks, and only then, and only with questions: code removes any edit it writes, and it reads nothing the trainer may not read.
 
 ### Seven principles
 
@@ -150,6 +157,29 @@ flowchart LR
 ```
 
 Code checks that the form is complete and every reference exists. The run does the criticising.
+
+After a failed proposal the form is not enough. The next proposal for that field must carry a written **rethink**: what was believed, what the run measured, which assumption the result contradicts, at least three rival explanations, what was checked just now to tell them apart, and the decision.
+
+### Three ways the trainer thinks harder
+
+```mermaid
+flowchart LR
+    T["Trainer<br/>in any step"] --> A["Load a skill<br/>and apply it to itself<br/>cheap, any time"]
+    T --> B["Rethink<br/>required after a failure"]
+    T --> C["Ask the senior<br/>when it feels lost<br/>a few times per round"]
+    A --> P["Proposal"]
+    B --> P
+    C --> P
+    P --> G{"Gate<br/>judges the run,<br/>not the reasoning"}
+```
+
+| | What it is | Where it comes from |
+| --- | --- | --- |
+| **Skills** | Written procedures for thinking that the trainer loads on demand: `critical_thinking`, and two it applies to its own plan, `grilling` and `socratic-tutor` | `critical_thinking` was written for this system. The other two are published skills, copied unchanged |
+| **Rethink** | The block described above, required after a failure | The `critical_thinking` skill |
+| **Asking the senior** | A conversation of a few rounds. The senior interviews the trainer about its plan and, where an answer shows a gap, teaches by asking one question at a time. It keeps a skill map of the trainer from one consultation to the next | [`grill-me`](https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md) by Matt Pocock and [`socratic-tutor`](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) by Jane Street, both MIT licensed |
+
+Which skills exist, when a rethink is required and how often the trainer may ask are settings in the flow file. Details are in [`docs/design.md`](docs/design.md), section 3.6.
 
 ---
 
@@ -619,7 +649,10 @@ The blueprint in [`docs/blueprint.md`](docs/blueprint.md) is the record as of 30
 
 | Topic | Blueprint | Now |
 | --- | --- | --- |
-| The senior's role | Mentor and reviewer the trainer can consult | Master of the knowledge base. It distils history into lessons. It does not help the trainer build the bundle. |
+| The senior's role | Mentor and reviewer the trainer can consult | Master of the knowledge base, and a tutor the trainer may ask when it feels lost. It answers with questions, following two published skills. It never writes the bundle. |
+| The trainer's loop | A fixed order of steps | A file per run, `flow.toml`, that a person can edit. In the `dynamic` flow the trainer reads a situation board and chooses its own next move; code checks the choice. The fixed order is kept as the `classic` flow. |
+| Thinking skills | The scientific-method form | The form, plus skills the trainer loads on demand and a written rethink after every failed proposal |
+| Lesson counts | Used and worked | Used, worked and contradicted. Naming a lesson while arguing against it gives it no credit. |
 | Kinds of knowledge | Bundle rules plus "in this scenario, do this" heuristics | Five kinds: data, extractor, fixing, generalising, behaviour |
 | Retrieval | "Facts are pushed, detail is pulled" | Designed: pushed pointers, three levels of depth, six search tools, every search logged |
 | Document reading | Not designed | Comes before Round 0, because the audit depends on it |
