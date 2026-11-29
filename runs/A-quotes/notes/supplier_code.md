@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): supplier_code is a lookup from supplier_name, not an extraction. Check whether the mapping covers every supplier, and whether the unexplained and conflicting cases (c0018, c0038, c0045, c0051) point to a supplier with two codes.

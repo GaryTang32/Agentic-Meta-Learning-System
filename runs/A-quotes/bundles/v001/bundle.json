@@ -1,0 +1,165 @@
+{
+  "cards": {
+    "currency": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "lead_time_days": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "payment_terms": {
+      "definition": "Payment terms of the quotation, as a short code: NET30, NET45, NET60 or COD.",
+      "format": "Return a code, not the phrase. \"Net 45\" or \"within 45 days\" gives NET45. \"cash on delivery\" gives COD. The number of days is written after NET with no space.",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Search the whole text for words such as \"days\", \"net\", \"COD\" or \"cash\" before returning an empty value.",
+      "where_to_look": "Lines such as \"Payment:\", \"Terms of payment:\" or \"Payment terms:\" near the totals. If there are several revisions, use the latest one."
+    },
+    "quote_date": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "quote_number": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "rfq_reference": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "supplier_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "supplier_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "total_amount": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "valid_until": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "b35e917a9d3a2733",
+  "fields": [
+    "quote_number",
+    "supplier_name",
+    "supplier_code",
+    "quote_date",
+    "total_amount",
+    "currency",
+    "payment_terms",
+    "valid_until",
+    "lead_time_days",
+    "rfq_reference"
+  ],
+  "memory": [],
+  "parent": "v000",
+  "problem": "quotes",
+  "provenance": {
+    "card:payment_terms:definition": "E-0002",
+    "card:payment_terms:format": "E-0002",
+    "card:payment_terms:when_not_found": "E-0002",
+    "card:payment_terms:where_to_look": "E-0002",
+    "tool:normalize_payment_terms": "E-0002"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one supplier quotation.",
+    "shared_rules": ""
+  },
+  "tools": {
+    "normalize_payment_terms": {
+      "code": "import re\n\ndef run(value):\n    if not value:\n        return value\n    v = value.strip()\n    low = v.lower()\n    if re.fullmatch(r\"net\\d+\", low):\n        return low.upper()\n    if \"cash on delivery\" in low or re.search(r\"\\bcod\\b\", low):\n        return \"COD\"\n    m = re.search(r\"net\\s*-?\\s*(\\d+)\", low)\n    if m:\n        return \"NET\" + m.group(1)\n    m = re.search(r\"(\\d+)\\s*days\", low)\n    if m:\n        return \"NET\" + m.group(1)\n    return value\n",
+      "field": "payment_terms",
+      "kind": "post",
+      "tests": [
+        [
+          "Net 45",
+          "NET45"
+        ],
+        [
+          "within 60 days of invoice date",
+          "NET60"
+        ],
+        [
+          "cash on delivery",
+          "COD"
+        ],
+        [
+          "NET30",
+          "NET30"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "Net30",
+          "NET30"
+        ]
+      ]
+    }
+  },
+  "version": "v001"
+}

@@ -1,0 +1,37 @@
+{
+  "baseline": {
+    "train_flips": 35,
+    "train_raw": 0.5242,
+    "val_flips": 27,
+    "val_raw": 0.49
+  },
+  "ceiling": {
+    "cells": 600,
+    "explained_share": 0.7583,
+    "support": {
+      "direct": 210,
+      "empty": 17,
+      "mapped": 84,
+      "normalised": 144,
+      "unexplained": 145
+    }
+  },
+  "model_gap": {
+    "stronger_extractor": "sonnet",
+    "val_raw_cheap": 0.49,
+    "val_raw_stronger": 0.67
+  },
+  "noise_floor_cells": {
+    "__all__": 3,
+    "currency": 1,
+    "lead_time_days": 0,
+    "payment_terms": 0,
+    "quote_date": 1,
+    "quote_number": 0,
+    "rfq_reference": 0,
+    "supplier_code": 0,
+    "supplier_name": 0,
+    "total_amount": 1,
+    "valid_until": 2
+  }
+}

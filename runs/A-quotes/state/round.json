@@ -1,0 +1,10 @@
+{
+  "done": [
+    "bootstrap",
+    "fix:payment_terms",
+    "fix:supplier_code",
+    "fix:lead_time_days"
+  ],
+  "n": 1,
+  "open": true
+}

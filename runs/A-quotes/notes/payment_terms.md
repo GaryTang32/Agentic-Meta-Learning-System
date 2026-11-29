@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): Labels are canonical codes, so a post tool does most of the work. Next: inspect the cases with empty output (c0006, c0017, c0074) to see how the terms are worded. Then check whether any supplier uses terms that don't map to NETn or COD.

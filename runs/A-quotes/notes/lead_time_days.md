@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): The lead_time_days labels are the upper bound in days. The extractor already converts weeks to days, so only the range collapse was missing. c0097 (7 weeks mapped to 28) looks like a suspect label. After this runs, check whether any remaining errors are single-value mismatches.

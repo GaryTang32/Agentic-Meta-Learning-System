@@ -1,0 +1,6032 @@
+{
+  "cells": {
+    "c0001|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0001|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0001|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0001|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0001|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0001|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0001|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0001|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0001|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0002|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0002|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0003|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0003|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0003|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0003|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0003|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0003|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0004|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0004|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0004|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0004|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0005|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0005|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0005|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0005|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0006|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0006|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0006|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0007|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0007|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0007|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0007|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0007|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0007|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0008|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0008|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0008|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0008|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0008|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0008|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0008|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0009|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0009|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0009|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0009|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0009|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0009|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0009|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0010|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0010|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0010|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0010|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0010|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0010|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0010|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0010|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0011|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0011|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0011|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0011|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0011|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0011|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0011|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0012|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0012|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0012|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0012|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0012|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0013|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0013|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0013|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0013|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0013|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0014|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0014|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0014|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0015|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0015|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0015|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0015|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0015|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0015|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0015|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0016|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0016|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0016|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0016|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0016|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0016|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0016|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0017|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0017|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0017|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0017|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0017|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0018|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0018|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0018|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0018|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0018|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|supplier_code": {
+      "reason": "disagrees with the consistent mapping supplier_name -> supplier_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0018|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0018|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0019|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0019|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0019|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0020|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0020|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0020|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0020|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0021|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0021|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0021|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0021|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0021|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0021|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0021|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0022|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0022|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0022|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0022|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0022|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0022|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0022|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0023|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0023|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0023|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0023|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0023|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0023|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0023|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0024|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0024|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0024|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0024|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0024|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0024|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0024|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0025|currency": {
+      "reason": "disagrees with the consistent mapping supplier_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0025|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0025|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0025|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0025|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0025|supplier_code": {
+      "reason": "disagrees with the consistent mapping supplier_name -> supplier_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0025|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0025|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0025|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0026|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0026|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0026|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0026|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0026|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0026|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0027|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0027|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0027|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0027|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0027|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0027|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0027|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0028|currency": {
+      "reason": "disagrees with the consistent mapping supplier_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0028|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0028|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0028|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0028|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0028|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0028|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0029|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0029|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0029|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0029|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0029|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0029|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0029|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0029|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0030|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0030|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0030|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0030|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0030|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0031|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0031|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0031|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0031|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0031|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0031|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0031|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0032|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0032|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0032|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0032|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0032|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0033|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0033|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0033|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0033|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0033|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0033|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0034|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0034|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0034|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0034|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0034|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0035|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0035|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0035|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0036|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0036|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0036|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0036|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0036|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0036|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0036|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0036|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0037|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0037|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0037|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0037|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0037|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0037|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0038|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0038|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0038|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0038|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0038|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0038|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0039|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0039|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0039|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0039|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0039|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0039|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0039|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0040|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0040|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0040|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0040|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0040|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0040|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0040|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0041|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0041|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0041|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0041|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0041|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0041|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0042|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0042|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0042|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0042|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0042|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0043|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0043|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0043|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0043|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0043|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0044|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0044|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0044|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0044|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0044|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0045|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0045|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0045|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0045|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0045|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0045|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0045|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0046|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0046|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0046|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0046|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0046|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0046|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0047|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0047|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0047|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0047|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0047|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0047|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0048|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0048|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0048|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0048|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0048|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0048|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0048|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0048|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0049|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0049|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0049|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0049|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0050|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0050|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0050|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0050|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0050|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0050|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0051|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0051|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0051|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0052|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0052|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0052|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0053|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0053|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0053|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0053|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0053|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0053|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0053|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0054|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0054|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0054|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0055|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0055|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0055|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0055|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0055|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0056|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0056|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0056|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0056|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0056|supplier_code": {
+      "reason": "disagrees with the consistent mapping supplier_name -> supplier_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0056|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0056|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0057|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0057|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0057|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0058|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0058|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0058|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0058|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0058|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0058|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0059|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0059|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0059|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0059|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0059|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0060|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0060|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0060|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0060|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0060|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0060|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0060|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0060|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0060|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0060|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0061|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0061|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0061|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0062|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0062|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0062|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0062|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0063|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0063|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0063|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0064|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0064|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0064|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0064|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0064|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0064|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0065|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0065|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0065|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0065|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0066|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0066|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0066|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0066|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0066|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0066|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0066|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0066|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0067|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0067|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0067|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0067|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0068|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0068|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0068|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0068|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0068|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0068|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0069|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0069|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0069|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0070|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0070|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0070|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0070|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0070|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0070|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0070|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0071|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0071|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0071|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0071|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0071|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0071|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0071|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0072|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0072|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0072|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0072|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0072|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0072|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0072|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0073|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0073|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0073|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0073|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0073|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0073|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0074|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0074|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0074|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0074|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0074|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0074|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0074|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0075|currency": {
+      "reason": "disagrees with the consistent mapping supplier_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0075|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0075|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0075|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0075|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0075|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0076|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0076|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0076|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0076|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0076|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0077|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0077|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0077|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0077|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0077|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0078|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0078|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0078|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0078|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0078|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0078|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0079|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0079|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0079|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0079|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0079|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0080|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0080|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0080|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0080|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0080|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0080|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0080|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0080|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0080|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0080|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0081|currency": {
+      "reason": "disagrees with the consistent mapping supplier_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0081|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0081|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0081|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0081|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0081|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0081|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0082|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0082|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0082|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0083|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0083|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0083|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0083|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0083|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0083|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0084|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0084|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0084|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0084|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0084|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0084|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0085|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0085|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0085|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0085|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0085|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0085|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0085|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0086|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0086|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0086|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0086|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0087|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0087|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0087|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0087|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0087|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0087|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0087|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0087|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0087|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0087|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0088|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0088|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0088|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0088|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0089|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0089|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0090|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0090|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0090|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0090|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0090|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0090|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0091|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0091|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0091|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0091|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0091|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0092|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0092|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0092|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0092|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0092|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0093|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0093|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0093|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0093|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0093|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0093|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0094|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0094|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0095|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0095|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0095|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0095|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0095|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0095|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0096|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0096|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0096|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0096|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0096|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0096|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0097|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0097|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0097|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0097|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0097|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0097|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0097|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0098|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0098|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0098|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0098|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0098|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0098|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0099|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0099|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0099|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0099|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0099|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0099|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0099|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0100|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0100|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0100|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0100|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0101|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0101|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0101|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0101|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0101|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0101|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0101|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0102|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0102|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0103|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0103|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0103|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0103|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0104|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0104|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0104|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0104|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0104|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0104|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0105|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0105|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0105|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0105|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0105|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0106|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0106|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0106|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0106|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0107|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0107|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0107|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0107|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0107|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0108|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0108|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0108|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0108|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0108|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0109|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0109|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0109|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0109|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0109|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0109|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0110|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0110|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0110|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0110|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0110|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0111|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0111|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0111|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0111|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0111|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0111|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0112|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0112|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0112|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0112|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0112|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0112|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0112|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0113|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0113|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0113|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0114|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0114|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0114|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0114|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0115|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0115|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0115|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0115|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0115|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0115|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0115|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0116|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0116|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0116|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0116|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0116|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0117|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0117|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0117|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0117|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0117|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0118|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0118|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0119|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0119|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0119|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0119|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0119|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0120|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0120|lead_time_days": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0120|quote_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0120|quote_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|rfq_reference": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0120|supplier_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0120|supplier_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|total_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0120|valid_until": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    }
+  },
+  "keys": [
+    "supplier_name"
+  ],
+  "mapped_fields": {
+    "currency": {
+      "key": "supplier_name",
+      "keys": {
+        "Brightwater Polymers LLC": "USD",
+        "Halvorsen Industrial Supply Ltd": "USD",
+        "Kestrel Hydraulics Inc": "GBP",
+        "Lumen Electrical Wholesale": "EUR",
+        "Meridian Fasteners GmbH": "EUR",
+        "Tanaka Precision Co., Ltd": "EUR"
+      }
+    },
+    "supplier_code": {
+      "key": "supplier_name",
+      "keys": {
+        "Brightwater Polymers LLC": "SUP-1082",
+        "Halvorsen Industrial Supply Ltd": "SUP-2210",
+        "Kestrel Hydraulics Inc": "SUP-4170",
+        "Lumen Electrical Wholesale": "SUP-8378",
+        "Meridian Fasteners GmbH": "SUP-6684",
+        "Tanaka Precision Co., Ltd": "SUP-5207"
+      }
+    }
+  },
+  "version": 1
+}
