@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import random
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -23,13 +24,24 @@ FIX_TYPE = {"set_card": "rule", "set_shared_rules": "rule", "set_goal": "rule", 
             "add_memory": "memory", "learn_mapping": "mapping", "remove_tool": "tool", "remove_memory": "memory"}
 
 
+def _code_version() -> str:
+    """The git commit the code is at, so every run records what produced it."""
+    try:
+        here = Path(__file__).resolve().parent
+        rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=here, capture_output=True, text=True, timeout=5).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", "amls"], cwd=here.parent, capture_output=True, text=True, timeout=5).stdout.strip()
+        return (rev + ("+uncommitted" if dirty else "")) if rev else "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
 def init(problem_root: str, workspace: str, **overrides) -> Context:
     ds = Dataset(problem_root)
     ws = Workspace(workspace, create=True)
     if (ws.root / "config.json").exists():
         raise FileExistsError(f"{workspace} already holds a workspace")
     cfg = {**DEFAULTS, **{k: v for k, v in overrides.items() if v is not None},
-           "problem_root": str(problem_root), "problem_name": ds.name}
+           "problem_root": str(problem_root), "problem_name": ds.name, "code_version": _code_version()}
     ws.save_config(cfg)
     ws.event("workspace_created", problem=ds.name, fields=ds.fields, sizes={k: len(v) for k, v in ds.splits.items()},
              backend=cfg["backend"], kb=cfg["kb"], senior=cfg["senior"])

@@ -289,3 +289,34 @@ def test_cited_knowledge_items_are_read_even_with_prose_around_them():
     text = "<form>\nclaim: x\nprediction_fixed: 3\nkb_used: K-0001 (by analogy), and K-0012\n</form><edits></edits>"
     out = _finish(None, {"text": text, "tool_log": [], "turns": 1, "call_ids": [], "cost": 0}, T(), "fix", ["a"], [], set())
     assert out["kb_used"] == ["K-0001", "K-0012"] and out["prediction"]["fixed"] == 3
+
+
+def test_protocol_reads_attributes_that_contain_a_greater_than_sign():
+    text = '<call tool="check" type="experiments" op=">=" min_accept_rate="0.6" min_n="2"/><call tool="card" field="a"/>'
+    calls = parse_calls(text)
+    assert [c["tool"] for c in calls] == ["check", "card"] and calls[0]["attrs"]["op"] == ">=" and calls[0]["attrs"]["min_n"] == "2"
+    ops = parse_ops('<kb_ops><op type="add" kind="fixing" scope="problem"><statement>s</statement>'
+                    '<check type="experiments" fix_type="tool" op="<=" min_accept_rate="0.2" min_n="3"/></op></kb_ops>')
+    assert ops[0]["check"] == {"type": "experiments", "fix_type": "tool", "op": "<=", "min_accept_rate": "0.2", "min_n": "3"}
+
+
+def test_protocol_accepts_the_invoke_spelling_of_a_tool_call():
+    calls = parse_calls('<invoke name="label_profile" field="payment_terms"/>\n<invoke name="errors" field="currency"/>')
+    assert [(c["tool"], c["attrs"]) for c in calls] == [("label_profile", {"field": "payment_terms"}), ("errors", {"field": "currency"})]
+
+
+def test_an_unparseable_reply_gets_one_more_turn_instead_of_ending_the_step():
+    from amls.protocol import run_agent
+
+    class FakeLLM:
+        replies = ["I will think about it.", '<call tool="echo" text="hi"/>', "<edits></edits>"]
+        prompts = []
+
+        def complete(self, role, system, prompt, purpose, sim_meta=None):
+            self.prompts.append(prompt)
+            return type("R", (), {"text": self.replies[len(self.prompts) - 1], "call_id": "L", "cost": 0.0})()
+
+    llm = FakeLLM()
+    out = run_agent(llm, "trainer", "sys", "start", {"echo": lambda a, b: a["text"]}, "edits", "test", max_turns=5)
+    assert out["turns"] == 3 and "<edits>" in out["text"]
+    assert "nothing was done" in llm.prompts[1] and "hi" in llm.prompts[2]

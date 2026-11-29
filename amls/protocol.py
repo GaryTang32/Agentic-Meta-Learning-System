@@ -7,20 +7,26 @@ every backend, because it needs nothing but text in and text out.
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 
 from .bundle import CARD_SECTIONS
 from .util import clip
 
-_CALL = re.compile(r"<call\b([^>]*?)(?:/>|>(.*?)</call>)", re.S)
-_EDIT = re.compile(r"<edit\b([^>]*?)(?:/>|>(.*?)</edit>)", re.S)
-_OP = re.compile(r"<op\b([^>]*?)(?:/>|>(.*?)</op>)", re.S)
+# Attributes may hold a ">" inside quotes (op=">="), so a tag's attribute part is
+# "anything but > or a quote, or a whole quoted string".
+_A = r'((?:[^>"]|"[^"]*")*?)'
+# Models sometimes write <invoke name="..."> for a tool call; it is accepted as <call tool="...">.
+_CALL = re.compile(r"<(?:call|invoke)\b" + _A + r"(?:/>|>(.*?)</(?:call|invoke)>)", re.S)
+_EDIT = re.compile(r"<edit\b" + _A + r"(?:/>|>(.*?)</edit>)", re.S)
+_OP = re.compile(r"<op\b" + _A + r"(?:/>|>(.*?)</op>)", re.S)
+_CHECK = re.compile(r"<check\b" + _A + r"/?>", re.S)
 _ATTR = re.compile(r'([\w-]+)\s*=\s*"([^"]*)"')
 
 
 def attrs(s: str) -> dict:
-    return {k: v for k, v in _ATTR.findall(s or "")}
+    return {k: html.unescape(v) for k, v in _ATTR.findall(s or "")}
 
 
 def tag(text: str, name: str) -> str | None:
@@ -32,8 +38,9 @@ def parse_calls(text: str) -> list[dict]:
     out = []
     for a, body in _CALL.findall(text or ""):
         at = attrs(a)
-        if "tool" in at:
-            out.append({"tool": at.pop("tool"), "attrs": at, "body": (body or "").strip()})
+        tool = at.pop("tool", None) or at.pop("name", None)
+        if tool:
+            out.append({"tool": tool, "attrs": at, "body": (body or "").strip()})
     return out
 
 
@@ -87,7 +94,7 @@ def parse_ops(text: str) -> list[dict]:
             v = tag(body, t)
             if v is not None:
                 o[t] = v.strip()
-        m = re.search(r"<check\b([^>]*?)/?>", body)
+        m = _CHECK.search(body)
         if m:
             o["check"] = attrs(m.group(1))
         out.append(o)
@@ -107,9 +114,17 @@ def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final
         call_ids.append(res.call_id)
         cost += res.cost
         text = res.text
-        calls = [] if (last or f"<{final_tag}" in text) else parse_calls(text)
+        final = f"<{final_tag}" in text
+        calls = [] if (last or final) else parse_calls(text)
         if not calls:
-            break
+            if final or last:
+                break
+            # Neither a tool call nor a final answer: say so and give the agent another turn.
+            transcript += (f"\n\n--- Your reply, turn {turn} ---\n{text}\n\n--- Note from the code ---\n"
+                           f'That reply contained no tool call in the form <call tool="..." .../> and no <{final_tag}> block, '
+                           "so nothing was done. Use exactly the formats described in your instructions.")
+            tool_log.append({"turn": turn, "tool": "(unparsed reply)", "attrs": {}, "chars": len(text), "error": True})
+            continue
         results = []
         for call in calls[:10]:
             fn = tools.get(call["tool"])
