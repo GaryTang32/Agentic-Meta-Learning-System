@@ -295,35 +295,43 @@ def chart_kb(ctx, out: Path) -> None:
 
 
 def chart_compare(ctxs: list, out: Path, name: str = "compare.png") -> None:
-    """Validation accuracy by round for several runs of the same problem, coloured by knowledge-base arm."""
+    """Validation accuracy by round for several runs of one problem.
+    One panel per trainer model; colour and marker show the knowledge-base arm."""
     plt = _plt()
-    fig, ax = plt.subplots(figsize=(7.4, 4.2))
-    style = {"on": (C["blue"], "o", "Knowledge base ON (transferred)"), "off": (C["orange"], "s", "Knowledge base OFF"),
-             "random": (C["aqua"], "^", "Knowledge base per-step coin flip")}
-    seen, ends = set(), []
-    for ctx in ctxs:
-        col, mk, label = style[ctx.cfg["kb"]]
-        seals = ctx.ws.read("seals")
-        x, y = [s["round"] for s in seals], [s["val_raw"] for s in seals]
-        ax.plot(x, y, color=col, marker=mk, label=label if label not in seen else None)
-        seen.add(label)
-        ends.append((y[-1], x[-1], Path(ctx.ws.root).name))
-    ends.sort()
-    last_y = -1.0
-    for y, x, nm in ends:
-        yy = max(y, last_y + 0.035)
-        ax.annotate(f"{nm} {y:.0%}", (x, y), xytext=(8, (yy - y) * 260), textcoords="offset points", va="center", color=INK, fontsize=8.5)
-        last_y = yy
+    style = {"on": (C["blue"], "o", "Knowledge base ON"), "off": (C["orange"], "s", "Knowledge base OFF"),
+             "random": (C["aqua"], "^", "Knowledge base by coin flip")}
+    trainers = []
+    for c in ctxs:
+        if c.llm.models["trainer"] not in trainers:
+            trainers.append(c.llm.models["trainer"])
     rounds = sorted({s["round"] for c in ctxs for s in c.ws.read("seals")})
-    ax.set_xticks(rounds)
-    ax.set_xticklabels([f"Round {r}" for r in rounds])
-    ax.set_xlim(rounds[0] - 0.2, rounds[-1] + 1.3)
-    ax.set_ylim(0, 1.05)
-    _pct(ax)
-    ax.set_ylabel("Validation accuracy (raw)")
-    ax.set_title(f"Same problem, with and without the knowledge base · “{ctxs[0].ds.name}”")
-    ax.legend(loc="lower right")
-    fig.tight_layout()
+    fig, axes = plt.subplots(1, len(trainers), figsize=(5.6 * len(trainers) + 0.6, 4.3), sharey=True, squeeze=False)
+    seen = set()
+    for ax, tr in zip(axes[0], trainers):
+        ends = []
+        for ctx in [c for c in ctxs if c.llm.models["trainer"] == tr]:
+            col, mk, label = style[ctx.cfg["kb"]]
+            seals = ctx.ws.read("seals")
+            x, y = [s["round"] for s in seals], [s["val_raw"] for s in seals]
+            ax.plot(x, y, color=col, marker=mk, label=label if label not in seen else None)
+            seen.add(label)
+            ends.append((y[-1], x[-1], Path(ctx.ws.root).name))
+        ends.sort()
+        last_y = -1.0
+        for y, x, nm in ends:
+            yy = max(y, last_y + 0.045)
+            ax.annotate(f"{nm}  {y:.1%}", (x, y), xytext=(9, (yy - y) * 230), textcoords="offset points", va="center", color=INK, fontsize=8.5)
+            last_y = yy
+        ax.set_xticks(rounds)
+        ax.set_xticklabels([f"Round {r}" for r in rounds])
+        ax.set_xlim(rounds[0] - 0.2, rounds[-1] + 1.6)
+        ax.set_ylim(0.4, 1.02)
+        _pct(ax)
+        ax.set_title(f"Trainer: {tr}")
+    axes[0][0].set_ylabel("Validation accuracy (raw)")
+    fig.legend(loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.01))
+    fig.suptitle(f"Problem “{ctxs[0].ds.name}”: learning with and without the knowledge base", x=0.02, ha="left", fontweight="bold", fontsize=12)
+    fig.tight_layout(rect=(0, 0.06, 1, 0.95))
     fig.savefig(out / name)
     plt.close(fig)
 
@@ -438,7 +446,9 @@ def compare(workspaces: list[str], out_dir: str) -> str:
         err = round(sum(abs(e["prediction"]["fixed"] - e["result"]["fixed"]) for e in preds) / len(preds), 1) if preds else None
         tests = ctx.ws.read("tests")
         cost = sum(c["cost"] for c in ctx.ws.read("llm_calls"))
-        d = {"run": Path(ctx.ws.root).name, "kb": ctx.cfg["kb"], "seed": ctx.cfg["seed"],
+        d = {"run": Path(ctx.ws.root).name, "kb": ctx.cfg["kb"], "seed": ctx.cfg["seed"], "trainer": ctx.llm.models["trainer"],
+             "rounds_with_experiments": len({e["round"] for e in exps}),
+             "first_step_gain": next((e["result"]["target_gain"] for e in exps if e["kind"] == "bootstrap" and e.get("result")), None),
              "val_by_round": [s["val_raw"] for s in seals], "train_by_round": [s["train_raw"] for s in seals],
              "proposals": len(exps), "accepted": len(acc), "rejected_by_gate": sum(1 for e in exps if e["verdict"] == "rejected"),
              "rejected_by_lint": sum(1 for e in exps if e["verdict"] == "lint_failed"),
@@ -448,13 +458,15 @@ def compare(workspaces: list[str], out_dir: str) -> str:
              "kb_items_cited": len({i for e in exps for i in e["kb_used"]}), "cost": round(cost, 2),
              "trainer_cost": round(sum(c["cost"] for c in ctx.ws.read("llm_calls") if c["role"] == "trainer"), 2)}
         data.append(d)
-        rows.append([d["run"], d["kb"], " → ".join(f"{v:.0%}" for v in d["val_by_round"]), f"{d['accepted']} of {d['proposals']}",
-                     d["rejected_by_gate"], d["rejected_by_lint"], f"{first_try} of {len(fields_tried)}", err,
+        rows.append([d["run"], d["trainer"], d["kb"], " → ".join(f"{v:.1%}" for v in d["val_by_round"]),
+                     d["first_step_gain"], f"{d['accepted']} of {d['proposals']}",
+                     d["rejected_by_gate"], d["rejected_by_lint"] + d["no_change"], f"{first_try} of {len(fields_tried)}", d["kb_items_cited"],
                      f"{d['test_raw']:.1%}" if d["test_raw"] is not None else "-", f"${d['cost']:.2f}"])
     chart_compare(ctxs, out)
     md = ["# Runs side by side", "", f"Problem `{ctxs[0].ds.name}`. Built by `amls compare` from the workspace records.", "",
-          _table(["Run", "Knowledge base", "Validation raw by round", "Proposals accepted", "Rejected by gate", "Rejected by lint",
-                  "Fields fixed on first try", "Mean prediction error (cells)", "Locked test", "Cost"], rows), ""]
+          _table(["Run", "Trainer", "Knowledge base", "Validation raw by round", "Gain of the first step (cells)", "Proposals accepted",
+                  "Rejected by gate", "Rejected by lint or empty", "Fields fixed on first try", "Lessons cited",
+                  "Locked test", "Cost"], rows), ""]
     (out / "COMPARE.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     write_json(out / "compare.json", data)
     return "\n".join(md)
