@@ -130,6 +130,10 @@
       "n": 4
     },
     "problem": "quotes",
+    "repairs": {
+      "accepted": 0,
+      "offered": 0
+    },
     "round0": {
       "baseline": {
         "train_flips": 37,

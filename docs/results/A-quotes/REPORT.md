@@ -29,7 +29,7 @@ Locked test split, used 1 time(s): shipped bundle `v004` scores **96.3%** raw; t
 | E-0003 | 1 | fix | payment_terms | on | mapping, rule | 14 | 15 / 0 | +15.0 | 2.0 | accepted |  |
 | E-0004 | 1 | fix | currency | on | mapping, rule | 10 | 13 / 0 | +13.0 | 2.0 | accepted |  |
 
-Totals: {"total": 4, "accepted": 4}. Mean of predicted minus measured fixes: -22.0 cells over 4 scored predictions.
+Totals: {"total": 4, "accepted": 4}. Repair turns: 0 offered, 0 accepted afterwards. Mean of predicted minus measured fixes: -22.0 cells over 4 scored predictions.
 
 ## Knowledge base
 
@@ -48,7 +48,7 @@ Total: $1.82 over 1119 model calls.
 
 ## Against the hidden truth (synthetic data only; no agent sees this)
 
-- Planted label problems in training and validation: {'corrupt': 31, 'unseen_key': 6, 'unsupported': 6}.
+- Planted label problems in training and validation: {'unseen_key': 6, 'corrupt': 31, 'unsupported': 6}.
 - Code flagged 34 cells; 30 of them are planted problems (precision 88%, recall 70%; caught by kind {'corrupt': 28, 'unsupported': 2}).
 - Of 19 planted wrong labels in training, the shipped bundle reproduces 0 and answers 18 with the true value instead.
 - val: 91.3% against the labels, 95.3% against the truth; 92.7% of cells are reachable, and on those the bundle scores 98.6%. Mapped code: 1.0 on seen keys, 0.0 on unseen keys.
