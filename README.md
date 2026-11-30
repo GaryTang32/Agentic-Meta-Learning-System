@@ -685,6 +685,29 @@ The blueprint in [`docs/blueprint.md`](docs/blueprint.md) is the record as of 30
 | Noise | "Bundle run twice, flip count" | The standard error of a gain, summed from each cell's own repeats. The net change between two runs understates noise, because flips in opposite directions cancel. |
 | A fix that breaks another field | Rejected | Rejected, after one repair turn in which the trainer sees the damage and may edit the damaged field |
 | Label statuses | Stable, document-backed disagreement marks a label conflicting | The same, with three limits: a printed label is never excluded, the field must already be 90% right, and if many cells would be excluded, none are |
+| The learning round | One note per error cell, then a "dream phase" per field that merges the notes into a card | The first step writes every card at once. After that one move at a time, each tested straight away. No notes and no dream phase |
+| The label audit | The trainer proposes explanations, and the senior blind-checks status changes | Code only |
+| Mastery map | One row per field, levels earned by measured results | The senior's skill map of the trainer's own skills, judged in conversation. The per-field view is the situation board |
+
+**In the blueprint and not built in the proof of concept**
+
+- Reading PDFs, scans and Excel files; the existing bundle schema; a run on Bedrock.
+- Learning structure: passes, grouping, the interference and co-error tables, the structure review, the assumption register.
+- The student profile of the extractor, and trying two or three forms of one rule.
+- The dream phase: analysing all error notes of a field together and consolidating them before a run.
+- The senior's blind second opinion, forced escalation after repeated failures, its own track record, and its audits of the trainer's diagnoses.
+- The semantic view (keyword search stands in for it) and the maintenance pass for duplicates and stale items.
+- The trainer proposing new tools and skills for itself, and the operator queue.
+- The held-out-fields test: learn on 12 fields and check whether the other 4 learn faster.
+
+**Built, and not in the blueprint**
+
+- The repair turn, the written rethink, and the `critical_thinking` skill.
+- The flow file, with the survey, multi-field fix and stop moves, and a fixed holdout.
+- `amls verify` with 13 checks, a hash-chained event log, and planted-error probes from the command line.
+- A clean stop and resume when the model account runs out of usage.
+- A "found false here" count per lesson, and the disputed status.
+- A third problem, written after the loop was frozen.
 
 ---
 
