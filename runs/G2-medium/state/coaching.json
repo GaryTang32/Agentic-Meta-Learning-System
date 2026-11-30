@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before opening a field, read its hint mix and key consistency. If most errors are label_not_in_docs and no key reaches 80% on the silent cases, record \"ceiling\" for that field in one line and move on.",
+    "Do not reopen a field that your last experiment closed below the evidence bar unless the reopen trigger you wrote for it has actually occurred.",
+    "When every remaining field is at its ceiling, stop and save the budget. A stop is an accepted result."
+  ],
+  "round": 3
+}

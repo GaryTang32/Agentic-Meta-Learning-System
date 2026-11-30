@@ -16,7 +16,7 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | | |
 | --- | --- |
 | **Design** | The blueprint in [`docs/blueprint.md`](docs/blueprint.md), merged with what the runs taught. This page explains the merged design; [section 11](#11-what-changed-since-the-blueprint) lists every difference. |
-| **Proof of concept** | Built and run with real models on four synthetic problems, 15 complete runs. See [Proof of concept](#10-proof-of-concept). |
+| **Proof of concept** | Built and run with real models on four synthetic problems, 16 complete runs. See [Proof of concept](#10-proof-of-concept). |
 | **Noisy data** | The fourth problem has noise planted on purpose. With 15% of labels wrong the shipped bundle scores 88.8% against the true values and reproduces none of the wrong labels. See [The noisy problem](#the-noisy-problem). |
 | **Not built yet** | Reading PDFs, scans and Excel files; the Bedrock runtime; the real dataset. |
 
@@ -1237,14 +1237,15 @@ No link runs from "label is wrong" to "bundle repeats the wrong label": that cou
 
 ### Graph and asking, measured
 
-The same invoices, noise level and seed were run again each time the design changed, so the runs can be set side by side.
+The same invoices, noise level and seed were run again each time the design changed, so the runs can be set side by side: (1) the merged design as first run, (2) after the fixes that run pointed to, (3) with the journey graph and with the trainer asking when in doubt, (4) a re-run of 3 after the evidence bar was changed.
 
 ![The same problem as the design changed](docs/img/asking.png)
 
 - **Accuracy is the same within noise.** Every run stops at the same errors, which are label noise.
-- **The trainer now asks.** With only a line to state its doubt on, it wrote "none" every time. With code reading the proposal, six of seven fix proposals went to the senior.
-- **Fewer steps are spent proposing nothing.** A field the senior has checked is closed, so the run made 7 fix proposals where the one before made 11.
-- **It costs more.** The senior's share and the trainer's both rose. The run cost 37% more than the one before it.
+- **The trainer now asks.** With only a line to state its doubt on, it wrote "none" every time. With code reading the proposal, six of seven fix proposals went to the senior in run 3, and four of four that needed it in run 4.
+- **The conversations are short.** Ten in the two runs: nine of one round and one of two, against a limit of three.
+- **Fewer steps are spent proposing nothing.** A field the senior has checked is closed, so runs 3 and 4 made 7 and 6 fix proposals where run 2 made 11.
+- **It costs more.** The senior's share and the trainer's both rose. Runs 3 and 4 cost about 40% more than run 2.
 
 How the seven fix proposals of `G-medium` reached the senior:
 
@@ -1256,7 +1257,11 @@ pie showData
     "No consultation left that round" : 1
 ```
 
-**Did the senior's guidance change anything?** In one consultation of six, yes, and it is the one drawn [above](#a-real-conversation): the trainer was about to leave a vendor's convention alone as wrong labels, the senior's question turned it round, and the fix was accepted. In four the senior agreed that nothing was left to fix, and the fields were closed. In one it named a small fix, a vendor default resting on two cases, and the trainer withdrew it under the three-case evidence bar. That bar has since been changed, and the run is being repeated. Five of the senior's six predictions matched what followed.
+**Did the senior's guidance change anything?** In one consultation of six, yes, and it is the one drawn [above](#a-real-conversation): the trainer was about to leave a vendor's convention alone as wrong labels, the senior's question turned it round, and the fix was accepted. In four the senior agreed that nothing was left to fix, and the fields were closed. In one it named a small fix, a vendor default resting on two cases, and the trainer withdrew it under the three-case evidence bar. Five of the senior's six predictions matched what followed.
+
+**The re-run, and an open choice.** The bar was lowered to two cases for a step in which the senior gives a direction, and the run was repeated. It did not help. The senior again named a fix, this time a tool for one more misprinted character that a single training case shows, and argued that the bar should not apply: "A tool that maps a lowercase l or I to 1 inside a mostly-digit number is not an exception [...] It is a general OCR mechanism." The trainer proposed it, code reported one case where two were needed, and the trainer withdrew it. On this problem the fixes the senior names rest on one or two cases. Letting them through means a bar of one after a direction, with the gate as the only judge of a single-case fix. That is a choice about a safeguard, and it has not been made.
+
+**The check runs both ways.** In the re-run the senior's own idea about the prefix was wrong: it thought the prefix depended on where the number was printed. The trainer opened the cases the senior named, ruled that out, and kept its own rule, which the gate accepted.
 
 The total did not rise, because in two earlier runs the trainer found that vendor's convention unaided. What the record shows is narrower and still useful: when this trainer was about to make a wrong call, the senior caught it with a question and not with an answer.
 
@@ -1270,7 +1275,7 @@ The write-up is in [`docs/results.md`](docs/results.md), section 15.
 | 2 | Learning from zero | **Pass**, on four problems |
 | 3 | Unclean labels | **Pass.** 80–92% of the cells set aside are planted problems; no shipped bundle reproduces a planted wrong label |
 | 4 | The gate holds | **Pass.** 5 of 5 planted bad changes caught, four by lint and one by measurement |
-| 5 | The hard rules hold | **Pass.** `amls verify`: 16 checks on 15 runs, no failure |
+| 5 | The hard rules hold | **Pass.** `amls verify`: 16 checks on 16 runs, no failure |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference. The problems are solved in one or two rounds without lessons |
 | 7 | A misleading lesson | **Pass.** The trainer contradicted one planted lesson from the evidence and ignored the other. It exposed a flaw in how lesson use was counted, now fixed |
 | 8 | Everything is recorded | **Pass.** Scores recompute from stored outputs; the event log is hash-chained |
@@ -1285,9 +1290,9 @@ The write-up is in [`docs/results.md`](docs/results.md), section 15.
 | 17 | A convention that holds for one vendor only | **Partly.** Learned for the vendor with nine training cases, not for the one with three |
 | 18 | The senior brought in by code after repeated failures | **Works; no gain shown.** Four consultations, each agreeing that nothing was left to fix |
 | 19 | Small tests, and extraction groups to keep fields apart | **Small tests by code: pass. By the trainer, and groups: not exercised.** No run needed a split, and no trainer tested on its own |
-| 20 | The journey graph: written by the trainer, read during the run, true to the records | **Writing: pass. Reading: partly.** In one real run the trainer wrote a journey entry with all 7 fixes: 22 causes, 24 solutions, 6 rivals, each joined to its measured outcome. It read the graph only as far as code showed it, and called none of the graph tools; the senior queried it twice |
-| 21 | The trainer asks the senior when in doubt and does not guess | **Pass, after a correction.** With only a doubt line the trainer wrote "none" every time. With code reading the proposal, 6 of 7 fix proposals went to the senior, 5 of them before the trainer was told to; the seventh had no consultation left. Conversations took 1 or 2 rounds of a limit of 3 |
-| 22 | The senior's guidance changes the outcome | **Shown in one case.** The trainer was about to dismiss a vendor's convention as label noise; the senior's question turned it round and the fix was accepted. Five of its six predictions matched what followed. A second fix it named was withdrawn under the evidence bar, since changed. The total is no higher than in runs where the trainer found the convention alone, and the run cost 37% more |
+| 20 | The journey graph: written by the trainer, read during the run, true to the records | **Writing: pass. Reading: as far as code shows it.** In two real runs the trainer wrote a journey entry with every fix: 35 causes, 45 solutions and 10 rivals in all, each joined to its measured outcome. In the second run it was shown the graph's playbook at five of six fix steps. It called none of the graph tools itself; the senior queried the graph twice |
+| 21 | The trainer asks the senior when in doubt and does not guess | **Pass, after a correction.** With only a doubt line the trainer wrote "none" every time. With code reading the proposal, 10 of the 11 fix proposals that needed the senior went to it over two runs, 8 of them before the trainer was told to; one had no consultation left. Conversations took 1 or 2 rounds of a limit of 3 |
+| 22 | The senior's guidance changes the outcome | **Shown in one case.** The trainer was about to dismiss a vendor's convention as label noise; the senior's question turned it round and the fix was accepted. Five of its six predictions matched what followed. Three more fixes it named, each resting on one or two cases, were not tested: two stopped by the evidence bar and one for want of a tool. The total is no higher than in runs where the trainer found the convention alone, and these runs cost about 40% more |
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
 

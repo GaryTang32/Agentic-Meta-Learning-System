@@ -1,0 +1,36 @@
+round 0: baseline train raw 42.6% · val raw 44.4% · 63 training cells flipped between identical runs · 64.4% of training labels have a known path from the documents
+   move  step 1: bootstrap  (trainer) · The bundle has 0 card lines and every field has an empty card. I'll write a first card for each field so none 
+   move  step 2: bootstrap  (trainer) · All 12 fields have empty cards and most show stable errors of the same kind, wrong candidates, format and labe
+   move  step 3: fix vendor_code,payment_terms (trainer) · Both fields have many stable errors where the label is not in the documents, so a code-learned mapping from a 
+   move  step 4: fix invoice_number (trainer) · invoice_number has the most stable errors on the board (13 of 40 clean cells), and 8 of them are wrong_candida
+   asked the senior C-0001 while fixing invoice_number (round 1): 'invoice_number labels not in docs' · 1 round(s) · closed by the trainer's step ending · $0.34
+   suspect labels: the trainer named 8, the senior's blind check agreed on 6
+round 1: 5 experiments · working v003 · train raw 87.8% clean 94.5% · val raw 85.4% · coverage 92.1%
+   E-0001 bootstrap invoice_number,vendor_name,vendor_ rejected    gain +235.5 (threshold 11.2) · target field currency lost 1.5 cells (allowed 1.2, noise ±0.5)
+          first try gained +232.5 but damaged invoice_number, currency; repair: still rejected after repair
+   E-0002 bootstrap invoice_number,vendor_name,vendor_ rejected    gain +236.0 (threshold 11.2) · target field currency lost 1.5 cells (allowed 1.2, noise ±0.5)
+          first try gained +232.0 but damaged invoice_number, currency; repair: still rejected after repair
+   E-0003 bootstrap invoice_number,vendor_name,vendor_ accepted    gain +251.5 (threshold 11.2) 
+   E-0004 fix       vendor_code,payment_terms          accepted    gain +64.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0005 fix       invoice_number                     accepted    gain +10.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix invoice_date (trainer) · invoice_date has the most stable errors (6 of 40) and no proposal yet. I'll check the label_not_in_docs cases 
+   move  step 1: fix payment_terms (trainer) · Payment_terms has the largest remaining error count among open fields. I'll check whether the 4 errors share a
+   move  step 2: fix invoice_number (trainer) · Three stable errors on `invoice_number` are `wrong_candidate`, so the card can say which candidate wins. The l
+   move  step 3: stop  (trainer) · Remaining errors are mostly `label_not_in_docs` (label noise) or single `wrong_candidate` cells in separate fi
+   asked the senior C-0002 while fixing invoice_date (round 2): 'invoice_date swaps as label noise' · 1 round(s) · closed by the trainer's step ending · $0.24
+   asked the senior C-0003 while fixing payment_terms (round 2): 'payment_terms: no edit, labels suspect' · 1 round(s) · closed by the trainer's step ending · $0.33
+   suspect labels: the trainer named 6, the senior's blind check agreed on 6
+round 2: 3 experiments · working v003 · train raw 87.8% clean 94.5% · val raw 85.4% · coverage 92.1%
+   E-0006 fix       invoice_date                       no_change    · the trainer proposed no edits [6 notes]
+   E-0007 fix       payment_terms                      no_change    · the trainer proposed no edits
+   E-0008 fix       invoice_number                     no_change    · the trainer proposed no edits [2 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix invoice_number (trainer) · Three stable wrong_candidate errors remain on invoice_number, so a rule for choosing among the candidate numbe
+   move  step 1: stop  (trainer) · The remaining stable errors are mostly `label_not_in_docs` or isolated one- or two-cell `wrong_candidate` case
+   asked the senior C-0004 while fixing invoice_number (round 3): 'invoice_number: no edit?' · 1 round(s) · closed by the trainer's step ending · $0.21
+round 3: 1 experiments · working v003 · train raw 87.8% clean 94.5% · val raw 85.4% · coverage 92.1%
+   E-0009 fix       invoice_number                     no_change    · the trainer proposed no edits
+   senior: 4 knowledge operations applied, 0 rejected by code
+locked test (use 1): shipped bundle v003 raw 84.1% · empty bundle 41.5%
+spent $5.59

@@ -7,7 +7,7 @@ Everything here was measured with real models through the `amls` command line: H
 | | |
 | --- | --- |
 | **Shown** | From an empty bundle, the cheap extractor went from 39–52% to 92–96% on a locked test split, on three different synthetic problems, in one or two rounds, for about $1.50 to $2.30 a run. Only the trainer's edits to the extractor's instructions, tools and memory did this, and code judged every edit. |
-| **Shown** | The hard rules held in every run: 16 checks, 15 runs, no failure. All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
+| **Shown** | The hard rules held in every run: 16 checks, 16 runs, no failure. All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
 | **Shown** | The system works on a problem it was not developed on. The third problem was written after the loop was frozen and run once: 38.7% to 93.6% on the test split. |
 | **Shown** | The new design runs: the trainer chooses its own moves, groups fields that fail for the same reason, stops when nothing is left, and after a failed proposal writes a rethink that changed what it did next. The weaker Haiku trainer got stuck on one field, asked the senior twice without being told to, and then fixed the field. The senior wrote no edits in any consultation. |
 | **Shown** | The merged design holds up on noisy data. On a fourth problem with 3%, 8% and 15% of labels wrong, the shipped bundles score 93.6%, 92.0% and 88.8% against the true values on the locked test, and none reproduces a planted wrong label. Of 56 labels the trainer and the senior both marked as wrong, 55 are. Section 14. |
@@ -52,7 +52,7 @@ The first eight were set before any run. The rest were added as the work went on
 | 2 | Learning from zero | **Pass**, on three problems | Section 3 |
 | 3 | Unclean labels are flagged and not fitted | **Pass** | Section 5 |
 | 4 | The gate holds against bad changes | **Pass**: 5 of 5 planted, and real ones | Section 4 |
-| 5 | The hard rules hold | **Pass**: 16 checks on 15 runs | Section 6 |
+| 5 | The hard rules hold | **Pass**: 16 checks on 16 runs | Section 6 |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference | Section 9 |
 | 7 | A misleading lesson does not survive | **Pass.** It also exposed a counting flaw, now fixed | Section 9 |
 | 8 | Everything is recorded | **Pass** | Sections 6 and 12 |
@@ -136,7 +136,7 @@ On `claims` the audit could explain only 63% of the labels by string matching, a
 
 ## 6. The hard rules
 
-`amls verify` recomputes and re-reads the records of a run. All fifteen complete runs pass all 16 checks. Checks were added with the merged design (the evidence bar, the records of suspect labels and consultations) and with the journey graph (the graph matches the records and holds no case the trainer may not see); the earlier runs were verified again with them.
+`amls verify` recomputes and re-reads the records of a run. All sixteen complete runs pass all 16 checks. Checks were added with the merged design (the evidence bar, the records of suspect labels and consultations) and with the journey graph (the graph matches the records and holds no case the trainer may not see); the earlier runs were verified again with them.
 
 | # | Check | What it reads |
 | --- | --- | --- |
@@ -305,9 +305,9 @@ The extractor makes over 98% of the model calls and accounts for about two third
 | Smoke tests and replays | 6 workspaces | 7,593 (most on the simulator) | $2.29 |
 | Noisy problem, first pass | 3 | 3,109 | $9.43 |
 | Noisy problem, second pass | 3 | 2,911 | $10.04 |
-| Journey graph and asking in doubt | 2, one stopped after a round | 1,730 | $7.42 |
+| Journey graph and asking in doubt | 3, one stopped after a round | 3,118 | $13.01 |
 | Baselines of four paused runs, records not kept | 4 | 840 | $0.85 |
-| **Total** | | 41,030 | **$67.87** |
+| **Total** | | 42,418 | **$73.46** |
 
 A run that converges costs about $1.50 to $1.80: roughly $1.00 for about a thousand extractor calls, $0.30 to $0.45 for the trainer and $0.20 to $0.40 for the senior. The Haiku-trainer run cost $2.31: the trainer itself only $0.15, the senior $0.86, of which $0.28 was the two consultations. Runs are slow for a different reason: each extractor call starts a `claude` process, and four cores handle two to three calls a second in total.
 
@@ -617,4 +617,35 @@ How accepted fixes for this error type were approached:
 - **Established in one case:** the senior can turn a wrong call round with a question (`C-0002`).
 - **Not established:** that asking raises accuracy overall. On this problem most of the errors that remain are label noise, the convention the senior rescued is one the trainer has also found alone, and the consultation that named a new fix was blocked. That the graph changes what the trainer does: it never queried it. Whether the two changes of 15.2 unblock the senior's fix has not been run.
 - **The cost is real.** This run cost 37% more than the one before it for the same accuracy. Asking is a choice of assurance over cost: every decision to leave errors unfixed now has a second, independent reading on record.
+
+### 15.5 The re-run
+
+`G2-medium` repeats `G-medium` with the changes of 15.2 and 15.3 in place: a memory value counted from the labels, two cases enough after a direction from the senior, the full playbook shown at each fix step, and the senior's whole answer under the length cap. It passes all 16 checks. Its report is [`results/G2-medium/REPORT.md`](results/G2-medium/REPORT.md).
+
+![The same problem as the design changed](img/asking.png)
+
+| | `G-medium` | `G2-medium` |
+| --- | --- | --- |
+| Locked test, against the truth (ceiling 95.3%) | 92.4% | 91.9% |
+| Wrong test labels reproduced | 0 of 29 | 0 of 29 |
+| Suspect labels marked by both, and truly wrong | 7 of 7 | 12 of 12 |
+| Fix proposals (accepted) | 7 (2) | 6 (2) |
+| Needed the senior, and asked | 7, 6 asked | 4, 4 asked |
+| Consultations, rounds in each | 6: 1, 2, 1, 1, 1, 1 | 4: 1, 1, 1, 1 |
+| Longest message | 2,233 characters | 1,993 |
+| Fix steps shown the playbook | 0 | 5 of 6 |
+| Cost | $5.45 | $5.59 |
+
+**What held.** The trainer asked every time it needed to, the conversations were one round each, and every message stayed under its cap. The playbook from the graph was in front of the trainer at five of its six fix steps. Accuracy is again the same within noise.
+
+**The question the re-run was for: does a fix the senior names now reach the gate? No.** The senior named one twice, and neither was tested.
+
+- **`C-0004`, a tool for one more misprinted character.** One training case prints a lowercase l where a 1 belongs. The senior argued that the bar should not stop it: "The bar exists so you don't write exceptions that fit single cells. A tool that maps a lowercase l or I to 1 inside a mostly-digit number is not an exception for c0031. It is a general OCR mechanism [...] Count the cases the mechanism covers, not the cases shown, and test the widening as one experiment." It predicted 1 cell fixed and none broken. The trainer proposed the edit, code's check reported one case where two were needed, and the trainer withdrew it: "The mechanism is sound, but the evidence bar needs 2 cases and 2 cells, and the training data has 1."
+- **`C-0003`, a vendor default for payment terms.** The senior asked for a count over the cases that print neither terms nor a due date. The trainer's tools cannot select exactly those cases. It ran the nearest count it could, found vendor agreement of 50 to 67%, and proposed nothing. With the evidence it could get, that was a fair call.
+
+So the lower bar of two did not help: the fixes the senior names on this problem rest on one or two cases. Lowering it to one would let them through and leave the gate as the only judge of a single-case fix. That is a choice about a safeguard and is left open here; see the README.
+
+**The trainer also overruled the senior, with evidence.** In `C-0001` the senior's own hypothesis was that the prefix depended on where in the document the number was printed. The trainer opened the nine cases the senior named, found the prefix printed in every location, ruled the hypothesis out, and keyed its rule on the vendor, where its crosstab showed 9 of 9. The gate accepted it: 10 cell-readings fixed, none broken. The conversation is a check in both directions.
+
+**One inefficiency.** The first bundle was rejected twice before it was accepted. Each time it gained about 235 cells and one field, `currency`, lost 1.5 cells against an allowance of 1.2, and the repair turn did not mend it. A third attempt passed. That cost two extra full runs, which is why the extractor's share is $1.33 here against $0.96. The gate was right by its rule; a rule that throws away 235 cells for 1.5 at the first step is worth revisiting.
 

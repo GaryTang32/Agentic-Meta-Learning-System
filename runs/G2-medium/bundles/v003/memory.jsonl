@@ -1,0 +1,9 @@
+{"field": "vendor_code", "key": "Halvorsen Industrial Supply AS", "key_field": "vendor_name", "note": "Vendor code is a function of the vendor name.", "value": "V-22537", "when": "always"}
+{"field": "vendor_code", "key": "Brightwater Polymers LLC", "key_field": "vendor_name", "note": "Vendor code is a function of the vendor name.", "value": "V-69742", "when": "always"}
+{"field": "vendor_code", "key": "Meridian Fasteners GmbH", "key_field": "vendor_name", "note": "Vendor code is a function of the vendor name.", "value": "V-25093", "when": "always"}
+{"field": "vendor_code", "key": "Kestrel Hydraulics Inc", "key_field": "vendor_name", "note": "Vendor code is a function of the vendor name.", "value": "V-26114", "when": "always"}
+{"field": "vendor_code", "key": "Orchard Valley Packaging Ltd", "key_field": "vendor_name", "note": "Vendor code is a function of the vendor name.", "value": "V-23081", "when": "always"}
+{"field": "vendor_code", "key": "Lumen Electrical Wholesale BV", "key_field": "vendor_name", "note": "Vendor code is a function of the vendor name.", "value": "V-82936", "when": "always"}
+{"field": "vendor_code", "key": "Quillon Aerospace Parts SAS", "key_field": "vendor_name", "note": "Vendor code is a function of the vendor name.", "value": "V-16167", "when": "always"}
+{"field": "vendor_code", "key": "Ironbridge Castings plc", "key_field": "vendor_name", "note": "Vendor code is a function of the vendor name.", "value": "V-47970", "when": "always"}
+{"field": "invoice_number", "key": "Meridian Fasteners GmbH", "key_field": "vendor_name", "note": "Meridian labels are always bare digits.", "rule": "Write invoice_number without the INV- prefix, as digits only (INV-12345 becomes 12345), even though the page prints the prefix.", "value": "", "when": "always"}

@@ -1,0 +1,1 @@
+- E-0006 (round 2, no_change): invoice_date has no learnable cause left. The swaps are spread across 4 vendors in both directions, and c0044's label matches nothing in its documents. Reopen only if the 5 held-back errors show a vendor with 3 or more consistent swaps.

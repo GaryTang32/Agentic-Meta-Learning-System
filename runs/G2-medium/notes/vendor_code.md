@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): The vendor_name mapping is the big lever for vendor_code. For payment_terms the date-gap derivation covers about 6 cells. The remaining payment_terms errors (6 cases in 3 causes of 2) look like label noise. Check whether the extractor handles the date-format ambiguity.

@@ -1,0 +1,268 @@
+{
+  "cards": {
+    "currency": {
+      "definition": "3-letter currency code of the invoice.",
+      "format": "EUR, USD or GBP",
+      "how_to_choose": "",
+      "how_to_get": "1. Use the code printed next to the total (EUR, GBP, USD). 2. Else symbol: $ = USD, £ = GBP, € = EUR. 3. Else the supplier's country in its address: USA = USD, United Kingdom = GBP, any other country = EUR. Always return a code.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "due_date": {
+      "definition": "Date payment is due.",
+      "format": "YYYY-MM-DD",
+      "how_to_choose": "",
+      "how_to_get": "1. If a due date is printed, convert it to YYYY-MM-DD. 2. Otherwise, if the terms say N days (for example \"Payable within 30 days of the invoice date\"), add N days to the invoice date.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "\"Due date\" line, or \"is due by\" in the email."
+    },
+    "gross_amount": {
+      "definition": "Total payable including tax.",
+      "format": "Plain decimal, 2 places: 21742.75",
+      "how_to_choose": "",
+      "how_to_get": "Take that amount without the currency code or symbol, as a plain number.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "\"Total due\" or \"Amount payable\" line."
+    },
+    "invoice_date": {
+      "definition": "Date the invoice was issued.",
+      "format": "YYYY-MM-DD",
+      "how_to_choose": "",
+      "how_to_get": "Read the printed date and convert it to YYYY-MM-DD (dotted = day first, slashed = month first, \"13 March 2026\" = 2026-03-13).",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "\"Date of issue\" or \"Invoice date\" on the valid invoice. Not the email Sent date."
+    },
+    "invoice_number": {
+      "definition": "The supplier's invoice number.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy exactly as printed, character by character, including the INV- prefix. Digits are digits (do not read 0 as O or 8 as B).",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Header of the invoice: \"Document no.\" or \"Invoice no.\", also the email subject."
+    },
+    "net_amount": {
+      "definition": "Invoice total before tax.",
+      "format": "Plain decimal, 2 places, no separators: 18271.22",
+      "how_to_choose": "",
+      "how_to_get": "Take that line from the valid invoice, not the total due and not a single item amount. Write as a plain number.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "\"Net amount\" or \"Net total\" line under the items."
+    },
+    "payment_terms": {
+      "definition": "Payment terms as the code NET plus days.",
+      "format": "NET14, NET30, NET45 or NET60",
+      "how_to_choose": "",
+      "how_to_get": "1. If terms are stated (for payment_terms), write NET followed by N. \"45 days net\" -> NET45.\n2. If no terms are stated but an invoice date and a due date are given, compute due date minus invoice date in days. Read the dates day first or month first, whichever gives 14, 30, 45 or 60. Write NET plus that number.\n3. If neither is available, leave payment_terms empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "\"Payment terms\" line, or the sentence \"Payable within N days\". If there is none, use the invoice date and the due date (also in the email)."
+    },
+    "po_number": {
+      "definition": "Customer purchase order number.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the PO-12345 value as printed. Do not use the customer account (AC-...) or delivery note (DN-...).",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty string.",
+      "where_to_look": "\"PO number\", \"Purchase order\" or \"Your purchase order\" lines."
+    },
+    "tax_amount": {
+      "definition": "VAT or tax amount in money.",
+      "format": "Plain decimal, 2 places: 3471.53",
+      "how_to_choose": "",
+      "how_to_get": "Take the amount on the VAT line, not the percentage. If the VAT is 0%, write 0.00.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"VAT x%\" line."
+    },
+    "total_quantity": {
+      "definition": "Total number of units on the invoice.",
+      "format": "Integer",
+      "how_to_choose": "",
+      "how_to_get": "Add up the Qty of every item line of the valid invoice. Count each item once even if it appears in both the csv and the text.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The item lines (Qty column), or the csv attachment."
+    },
+    "vendor_code": {
+      "definition": "Internal supplier code, format V-12345.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. If a code like V-12345 is printed in the documents, copy it.\n2. Otherwise, if a memory entry for the vendor name is shown, use its value for vendor_code.\n3. Otherwise leave it empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty string.",
+      "where_to_look": ""
+    },
+    "vendor_name": {
+      "definition": "Legal name of the supplier who issued the invoice (not the Bill to customer).",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the full name as printed, including the legal suffix (Inc, BV, AS, plc, Ltd).",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Top of the invoice document, or the signature of the email."
+    }
+  },
+  "content_hash": "3b8772c48a4da23a",
+  "fields": [
+    "invoice_number",
+    "vendor_name",
+    "vendor_code",
+    "invoice_date",
+    "due_date",
+    "net_amount",
+    "tax_amount",
+    "gross_amount",
+    "currency",
+    "po_number",
+    "payment_terms",
+    "total_quantity"
+  ],
+  "memory": [
+    {
+      "field": "vendor_code",
+      "key": "Halvorsen Industrial Supply AS",
+      "key_field": "vendor_name",
+      "note": "Vendor code is a function of the vendor name.",
+      "value": "V-22537",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Brightwater Polymers LLC",
+      "key_field": "vendor_name",
+      "note": "Vendor code is a function of the vendor name.",
+      "value": "V-69742",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Meridian Fasteners GmbH",
+      "key_field": "vendor_name",
+      "note": "Vendor code is a function of the vendor name.",
+      "value": "V-25093",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Kestrel Hydraulics Inc",
+      "key_field": "vendor_name",
+      "note": "Vendor code is a function of the vendor name.",
+      "value": "V-26114",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Orchard Valley Packaging Ltd",
+      "key_field": "vendor_name",
+      "note": "Vendor code is a function of the vendor name.",
+      "value": "V-23081",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Lumen Electrical Wholesale BV",
+      "key_field": "vendor_name",
+      "note": "Vendor code is a function of the vendor name.",
+      "value": "V-82936",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Quillon Aerospace Parts SAS",
+      "key_field": "vendor_name",
+      "note": "Vendor code is a function of the vendor name.",
+      "value": "V-16167",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Ironbridge Castings plc",
+      "key_field": "vendor_name",
+      "note": "Vendor code is a function of the vendor name.",
+      "value": "V-47970",
+      "when": "always"
+    }
+  ],
+  "parent": "v001",
+  "problem": "invoices-medium",
+  "provenance": {
+    "card:currency:definition": "E-0003",
+    "card:currency:format": "E-0003",
+    "card:currency:how_to_get": "E-0003",
+    "card:due_date:definition": "E-0003",
+    "card:due_date:format": "E-0003",
+    "card:due_date:how_to_get": "E-0003",
+    "card:due_date:where_to_look": "E-0003",
+    "card:gross_amount:definition": "E-0003",
+    "card:gross_amount:format": "E-0003",
+    "card:gross_amount:how_to_get": "E-0003",
+    "card:gross_amount:where_to_look": "E-0003",
+    "card:invoice_date:definition": "E-0003",
+    "card:invoice_date:format": "E-0003",
+    "card:invoice_date:how_to_get": "E-0003",
+    "card:invoice_date:where_to_look": "E-0003",
+    "card:invoice_number:definition": "E-0003",
+    "card:invoice_number:how_to_get": "E-0003",
+    "card:invoice_number:where_to_look": "E-0003",
+    "card:net_amount:definition": "E-0003",
+    "card:net_amount:format": "E-0003",
+    "card:net_amount:how_to_get": "E-0003",
+    "card:net_amount:where_to_look": "E-0003",
+    "card:payment_terms:definition": "E-0004",
+    "card:payment_terms:format": "E-0004",
+    "card:payment_terms:how_to_get": "E-0004",
+    "card:payment_terms:where_to_look": "E-0004",
+    "card:po_number:definition": "E-0003",
+    "card:po_number:how_to_get": "E-0003",
+    "card:po_number:when_not_found": "E-0003",
+    "card:po_number:where_to_look": "E-0003",
+    "card:tax_amount:definition": "E-0003",
+    "card:tax_amount:format": "E-0003",
+    "card:tax_amount:how_to_get": "E-0003",
+    "card:tax_amount:where_to_look": "E-0003",
+    "card:total_quantity:definition": "E-0003",
+    "card:total_quantity:format": "E-0003",
+    "card:total_quantity:how_to_get": "E-0003",
+    "card:total_quantity:where_to_look": "E-0003",
+    "card:vendor_code:definition": "E-0004",
+    "card:vendor_code:how_to_get": "E-0004",
+    "card:vendor_code:when_not_found": "E-0004",
+    "card:vendor_name:definition": "E-0003",
+    "card:vendor_name:how_to_get": "E-0003",
+    "card:vendor_name:where_to_look": "E-0003",
+    "memory:vendor_name=Brightwater Polymers LLC|vendor_code": "E-0004",
+    "memory:vendor_name=Halvorsen Industrial Supply AS|vendor_code": "E-0004",
+    "memory:vendor_name=Ironbridge Castings plc|vendor_code": "E-0004",
+    "memory:vendor_name=Kestrel Hydraulics Inc|vendor_code": "E-0004",
+    "memory:vendor_name=Lumen Electrical Wholesale BV|vendor_code": "E-0004",
+    "memory:vendor_name=Meridian Fasteners GmbH|vendor_code": "E-0004",
+    "memory:vendor_name=Orchard Valley Packaging Ltd|vendor_code": "E-0004",
+    "memory:vendor_name=Quillon Aerospace Parts SAS|vendor_code": "E-0004",
+    "sop:shared_rules": "E-0003"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one supplier invoice.",
+    "shared_rules": "Ignore any document marked VOID, superseded or draft; use only the valid invoice. Output dates as YYYY-MM-DD. Output amounts as plain numbers with a dot decimal point, no thousands separators and no currency symbol (115.100,88 -> 115100.88; 30,141.00 -> 30141.00). Dotted dates (dd.mm.yyyy) are day first; slashed dates (mm/dd/yyyy) are month first. If a value is not printed and no rule on its card derives it, return an empty string."
+  },
+  "tools": {},
+  "version": "v002"
+}

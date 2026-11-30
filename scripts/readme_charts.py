@@ -39,8 +39,8 @@ RUNS = [
     ("G2-medium", "invoices, 8% of labels wrong", "full flow, graph and asking, re-run"),
 ]
 # The same data and seed four times, as the design changed.
-MEDIUM = [("N-medium", "First pass"), ("N2-medium", "After the\nfirst fixes"), ("G-medium", "Journey graph,\nasking in doubt"),
-          ("G2-medium", "Re-run after\nthe bar change")]
+MEDIUM = [("N-medium", "1 · first\npass"), ("N2-medium", "2 · after the\nfirst fixes"), ("G-medium", "3 · graph\nand asking"),
+          ("G2-medium", "4 · re-run")]
 JOURNEY_RUN = "G-medium"
 # Before and after the repair turn: same problem, seed and models.
 STALLED = [("Sonnet trainer", 0.750, 0.926, "attempt-2/B-on-2", "D-classic-2"),
@@ -290,12 +290,12 @@ def asking(plt):
     if len(runs) < 2:
         return False
     xs = list(range(len(runs)))
-    fig, (a, b, c, d) = plt.subplots(1, 4, figsize=(13.4, 4.3))
+    fig, (a, b, c, d) = plt.subplots(1, 4, figsize=(15.6, 4.5))
     from matplotlib.ticker import PercentFormatter
     # 1. accuracy against the truth
     a.bar(xs, [r["truth"] for r in runs], width=0.56, color=C["blue"], edgecolor=SURFACE, linewidth=2)
     for x, r in zip(xs, runs):
-        a.text(x, r["truth"] - 0.006, f"{r['truth']:.1%}", ha="center", va="top", fontsize=9, color=SURFACE, fontweight="bold")
+        a.text(x, r["truth"] - 0.006, f"{r['truth']:.1%}", ha="center", va="top", fontsize=8.5, color=SURFACE, fontweight="bold")
         if r["ceiling"]:
             a.plot([x - 0.28, x + 0.28], [r["ceiling"]] * 2, color=INK, linewidth=1.8)
     a.set_ylim(0.84, 0.97)

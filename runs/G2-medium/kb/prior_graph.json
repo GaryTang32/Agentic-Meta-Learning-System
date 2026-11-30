@@ -1,0 +1,448 @@
+{
+  "nodes": {
+    "Approach": [
+      {
+        "asked_senior": false,
+        "id": "quotes/A:E-0001",
+        "problem": "quotes",
+        "rethought": false,
+        "skills": "",
+        "text": "",
+        "tools": "label_profile×3 > errors×3"
+      },
+      {
+        "asked_senior": false,
+        "id": "quotes/A:E-0003",
+        "problem": "quotes",
+        "rethought": false,
+        "skills": "",
+        "text": "",
+        "tools": "crosstab×2"
+      }
+    ],
+    "Cause": [],
+    "ErrorType": [
+      {
+        "id": "format",
+        "meaning": "output equals the label after normalising: a format or scoring issue"
+      },
+      {
+        "id": "wrong_candidate",
+        "meaning": "label and output both appear in the documents: the wrong candidate was chosen"
+      },
+      {
+        "id": "reading",
+        "meaning": "the label appears in the documents but the output does not: a reading error"
+      },
+      {
+        "id": "empty_output",
+        "meaning": "the output is empty: the value was not located"
+      },
+      {
+        "id": "should_be_empty",
+        "meaning": "the label is empty but the extractor returned a value"
+      },
+      {
+        "id": "label_not_in_docs",
+        "meaning": "the label appears nowhere in the documents: mapped, derived, default or unsupported"
+      }
+    ],
+    "Experiment": [
+      {
+        "broken": 0,
+        "chosen_by": "",
+        "claim": "Normalising output formats (ISO dates, payment-term codes, upper-bound lead time in days, no thousands separators) and always using the latest revision will fix most of the format errors.",
+        "escalated": false,
+        "fixed": 155,
+        "gain": 173.5,
+        "id": "quotes/E-0001",
+        "kind": "bootstrap",
+        "predicted": 85,
+        "problem": "quotes",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 8.6,
+        "unseen_gain": 81.5,
+        "verdict": "accepted",
+        "why": ""
+      },
+      {
+        "broken": 0,
+        "chosen_by": "",
+        "claim": "supplier_code is a deterministic function of the printed supplier_name, so a learned mapping fixes it.",
+        "escalated": false,
+        "fixed": 59,
+        "gain": 59.0,
+        "id": "quotes/E-0002",
+        "kind": "fix",
+        "predicted": 45,
+        "problem": "quotes",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 2.0,
+        "unseen_gain": 29.0,
+        "verdict": "accepted",
+        "why": ""
+      },
+      {
+        "broken": 0,
+        "chosen_by": "",
+        "claim": "payment_terms is absent from the documents for most cases and is a supplier-level default, so an if_silent supplier_name mapping plus a clear not-found rule fixes it.",
+        "escalated": false,
+        "fixed": 15,
+        "gain": 15.0,
+        "id": "quotes/E-0003",
+        "kind": "fix",
+        "predicted": 14,
+        "problem": "quotes",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 2.0,
+        "unseen_gain": 8.0,
+        "verdict": "accepted",
+        "why": ""
+      },
+      {
+        "broken": 0,
+        "chosen_by": "",
+        "claim": "Currency is a per-supplier constant that the documents do not print, so a supplier_name memory mapping (used when the documents are silent) will fix most empty outputs.",
+        "escalated": false,
+        "fixed": 13,
+        "gain": 13.0,
+        "id": "quotes/E-0004",
+        "kind": "fix",
+        "predicted": 10,
+        "problem": "quotes",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 2.0,
+        "unseen_gain": 7.0,
+        "verdict": "accepted",
+        "why": ""
+      }
+    ],
+    "Field": [
+      {
+        "id": "quotes/quote_number",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/supplier_name",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/supplier_code",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/quote_date",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/total_amount",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/currency",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/payment_terms",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/valid_until",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/lead_time_days",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/rfq_reference",
+        "problem": "quotes"
+      }
+    ],
+    "FixKind": [
+      {
+        "id": "rule"
+      },
+      {
+        "id": "tool"
+      },
+      {
+        "id": "memory"
+      },
+      {
+        "id": "keyed rule"
+      },
+      {
+        "id": "mapping"
+      },
+      {
+        "id": "group"
+      },
+      {
+        "id": "none"
+      },
+      {
+        "id": "other"
+      }
+    ],
+    "Problem": [
+      {
+        "id": "quotes/quotes"
+      }
+    ],
+    "Rival": [],
+    "Skill": [],
+    "Solution": []
+  },
+  "rels": {
+    "ADDRESSED": [],
+    "AIMED_AT": [
+      [
+        "Experiment",
+        "quotes/E-0002",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 31
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0003",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 10
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0004",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 8
+        }
+      ]
+    ],
+    "ANSWERS": [],
+    "APPROACHED_BY": [
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Approach",
+        "quotes/A:E-0001",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0003",
+        "Approach",
+        "quotes/A:E-0003",
+        {}
+      ]
+    ],
+    "CONSIDERED": [],
+    "OF_KIND": [],
+    "OF_TYPE": [],
+    "PROPOSED": [],
+    "RELATED": [],
+    "RIVAL_OF": [],
+    "TARGETS": [
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/quote_number",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/supplier_name",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/supplier_code",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/quote_date",
+        {
+          "broken": 0,
+          "fixed": 45
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/total_amount",
+        {
+          "broken": 0,
+          "fixed": 1
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/currency",
+        {
+          "broken": 0,
+          "fixed": 3
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/payment_terms",
+        {
+          "broken": 0,
+          "fixed": 41
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/valid_until",
+        {
+          "broken": 0,
+          "fixed": 35
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/lead_time_days",
+        {
+          "broken": 0,
+          "fixed": 30
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/rfq_reference",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0002",
+        "Field",
+        "quotes/supplier_code",
+        {
+          "broken": 0,
+          "fixed": 59
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0003",
+        "Field",
+        "quotes/payment_terms",
+        {
+          "broken": 0,
+          "fixed": 15
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0004",
+        "Field",
+        "quotes/currency",
+        {
+          "broken": 0,
+          "fixed": 13
+        }
+      ]
+    ],
+    "USED_FIX": [
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0002",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0002",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0003",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0003",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0004",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0004",
+        "FixKind",
+        "rule",
+        {}
+      ]
+    ],
+    "USED_SKILL": []
+  }
+}

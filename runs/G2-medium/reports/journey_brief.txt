@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem invoices-medium · round 3 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v000 43% / 44% → v003 95% / 85% → v003 95% / 85% → v003 95% / 85%
+Stable errors per field now (of clean training cells): currency 0/56 · due_date 0/54 · gross_amount 1/55 · invoice_date 11/60 · invoice_number 4/55 · net_amount 1/57 · payment_terms 8/56 · po_number 4/56 · tax_amount 3/57 · total_quantity 0/57 · vendor_code 4/54 · vendor_name 0/52
+Noise: 1 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0006 invoice_date: no_change (the trainer proposed no edits)
+  E-0007 payment_terms: no_change (the trainer proposed no edits)
+  E-0008 invoice_number: no_change (the trainer proposed no edits)
+  E-0009 invoice_number: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -91.6 cells over 5 experiments; 3 of 5 proposals passed the gate.
+Bundle: 48 card lines · 1 tools · 9 memory entries · 5005 characters
+Knowledge base: 11 items (0 proven, 2 transferred and unverified here)
+Coaching from the senior after round 3: Before opening a field, read its hint mix and key consistency. If most errors are label_not_in_docs and no key reaches 80% on the silent cases, record "ceiling" for that field in one line and move on. · Do not reopen a field that your last experiment closed below the evidence bar unless the reopen trigger you wrote for it has actually occurred. · When every remaining field is at its ceiling, stop and save the budget. A stop is an accepted result.
+Budget: $5.41 of $7.00 spent
