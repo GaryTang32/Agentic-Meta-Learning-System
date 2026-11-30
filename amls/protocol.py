@@ -23,6 +23,7 @@ _EDIT = re.compile(r"<edit\b" + _A + r"(?:/>|>(.*?)</edit>)", re.S)
 _OP = re.compile(r"<op\b" + _A + r"(?:/>|>(.*?)</op>)", re.S)
 _CHECK = re.compile(r"<check\b" + _A + r"/?>", re.S)
 _ATTR = re.compile(r'([\w-]+)\s*=\s*"([^"]*)"')
+_JITEM = re.compile(r"<(cause|solution|rival|related)\b" + _A + r"(?:/>|>(.*?)</\1>)", re.S)
 
 
 def attrs(s: str) -> dict:
@@ -32,6 +33,30 @@ def attrs(s: str) -> dict:
 def tag(text: str, name: str) -> str | None:
     m = re.search(rf"<{name}\b[^>]*>(.*?)</{name}>", text or "", re.S)
     return m.group(1).strip("\n") if m else None
+
+
+def parse_journey(text: str) -> dict | None:
+    """The trainer's own account of a step, as linked items: the causes it found, how it approached them, the
+    solutions it proposes for each, the rival explanations it ruled out, and how causes relate to each other."""
+    body = tag(text, "journey")
+    if body is None:
+        return None
+    out = {"approach": (tag(body, "approach") or "").strip(), "causes": [], "solutions": [], "rivals": [], "related": []}
+    for kind, a, inner in _JITEM.findall(body):
+        at, words = {k: v.strip() for k, v in attrs(a).items()}, (inner or "").strip()
+        if kind == "cause" and at.get("name"):
+            out["causes"].append({"name": at["name"], "error": at.get("error", ""), "text": words})
+        elif kind == "solution" and (words or at.get("kind")):
+            try:
+                expect = int(float(at["expect"])) if at.get("expect") else None
+            except ValueError:
+                expect = None
+            out["solutions"].append({"for": at.get("for", ""), "kind": at.get("kind", "").lower(), "expect": expect, "text": words})
+        elif kind == "rival" and words:
+            out["rivals"].append({"for": at.get("for", ""), "ruled_out": at.get("ruled_out", ""), "text": words})
+        elif kind == "related" and at.get("from") and at.get("to"):
+            out["related"].append({"from": at["from"], "to": at["to"], "how": at.get("how", "") or words})
+    return out if out["approach"] or out["causes"] or out["solutions"] else None
 
 
 def parse_calls(text: str) -> list[dict]:
@@ -110,15 +135,15 @@ def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final
     A turn whose calls are all to `free_tools` does not use up one of `max_turns` (a conversation with the
     senior is not tool use), up to `max_free_turns` such turns.
     `require` names blocks the final answer must contain. If one is missing the agent is told so, once.
-    `on_final(text)` is called once on a complete final answer. If it returns a note, the agent reads the note and
-    answers again; that answer stands."""
+    `on_final(text)` is called on a complete final answer. If it returns a note, the agent reads the note and may use
+    its tools before it answers again. It is called at most twice in a step, so the second answer can be checked too."""
     finals = (final_tag,) if isinstance(final_tag, str) else tuple(final_tag)
     shown = " or ".join(f"<{t}>" for t in finals)
     transcript = first_prompt
     tool_log, call_ids, cost = [], [], 0.0
     text = ""
     used = free_used = turn = 0
-    asked_again = checked = False
+    asked_again, checked = False, 0
     while True:
         turn += 1
         last = used + 1 >= max_turns
@@ -137,8 +162,8 @@ def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final
                            + " Give your whole final answer again with it. You may change the rest of the answer if writing it changes your mind.")
             tool_log.append({"turn": turn, "tool": "(required block missing: " + ", ".join(missing) + ")", "attrs": {}, "chars": len(text), "error": True})
             continue
-        if final and on_final is not None and not checked and not last and not (missing and not asked_again):
-            checked = True
+        if final and on_final is not None and checked < 2 and not last and not (missing and not asked_again):
+            checked += 1
             note = on_final(text)
             if note:
                 used += 1

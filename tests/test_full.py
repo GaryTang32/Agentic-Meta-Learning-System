@@ -211,7 +211,7 @@ def test_the_classic_and_dynamic_flows_have_no_proposal_check(finished, dyn):
         assert proposal_check(ctx, TrainerTools(ctx, runs, set(), "t"), "fix", ["quote_number"], [], False) is None
 
 
-def test_a_note_from_code_on_the_final_answer_gives_the_agent_one_more_turn():
+def test_a_note_from_code_on_the_final_answer_gives_the_agent_another_turn():
     from amls.protocol import run_agent
 
     class LLM:
@@ -224,12 +224,73 @@ def test_a_note_from_code_on_the_final_answer_gives_the_agent_one_more_turn():
 
     seen = []
     llm = LLM()
-    out = run_agent(llm, "trainer", "s", "p", {}, "edits", "t", max_turns=4, on_final=lambda text: seen.append(text) or "this broke a field")
-    assert out["turns"] == 2 and out["text"] == "<edits>v2</edits>" and len(seen) == 1 and "this broke a field" in llm.last
+    out = run_agent(llm, "trainer", "s", "p", {}, "edits", "t", max_turns=6, on_final=lambda text: seen.append(text) or "this broke a field")
+    assert out["turns"] == 3 and out["text"] == "<edits>v3</edits>" and len(seen) == 2      # at most two notes: a doubt, then the edits
+    assert "this broke a field" in llm.last
+    once = iter(["ask the senior", None])
+    out = run_agent(LLM(), "trainer", "s", "p", {}, "edits", "t", max_turns=6, on_final=lambda text: next(once))
+    assert out["turns"] == 2 and out["text"] == "<edits>v2</edits>"                        # a second answer with nothing to say stands
     out = run_agent(LLM(), "trainer", "s", "p", {}, "edits", "t", max_turns=4, on_final=lambda text: None)
     assert out["turns"] == 1                                             # nothing to say: the first answer stands
     out = run_agent(LLM(), "trainer", "s", "p", {}, "edits", "t", max_turns=1, on_final=lambda text: "x")
     assert out["turns"] == 1                                             # no turn left: no check
+
+
+def test_a_stated_doubt_that_was_not_taken_to_the_senior_is_sent_back_once(full):
+    from amls.trainer import proposal_check, stated_doubt, _doubt_record
+    assert stated_doubt({"doubt": "none"}) == "" and stated_doubt({"doubt": " None. "}) == "" and stated_doubt({}) == ""
+    assert stated_doubt({"doubt": "whether the swap is a rule"}) == "whether the swap is a rule"
+    ctx = full
+    assert ctx.flow["consult"]["ask_when_in_doubt"] and ctx.flow["consult"]["max_rounds"] == 3
+    runs = ctx.runner.ensure(ctx.working(), ctx.train.case_ids, 2)
+
+    class FakeConsult:
+        def __init__(self, left, ids=()):
+            self._left, self.ids = left, list(ids)
+
+        def left(self):
+            return self._left
+
+    def tools(consult):
+        t = TrainerTools(ctx, runs, reserve(ctx), "t-doubt")
+        t.consult = consult
+        return t
+
+    unsure = "<form>\nclaim: x\ndoubt: I cannot tell whether the swap is a rule or label noise\n</form>\n<edits></edits>"
+    sure = unsure.replace("I cannot tell whether the swap is a rule or label noise", "none")
+    t = tools(FakeConsult(left=2))
+    check = proposal_check(ctx, t, "fix", ["quote_number"], [], False)
+    note = check(unsure)
+    assert "Do not settle a doubt by guessing" in note and "ask_senior" in note and "at most 3 rounds" in note and "1500 characters" in note
+    assert t.doubt["sent_back"] and check(unsure) is None                    # sent back once only; the next answer goes on to the edits
+    rec = _doubt_record(t, {"doubt": "none"}, ["C-0009"])
+    assert rec["sent_back_by_code"] and rec["asked_senior"] and rec["still_open"] == ""
+    t = tools(FakeConsult(left=2))
+    assert proposal_check(ctx, t, "fix", ["quote_number"], [], False)(sure) is None and t.doubt["text"] == ""    # no doubt: nothing to ask
+    t = tools(FakeConsult(left=2, ids=["C-0001"]))
+    assert proposal_check(ctx, t, "fix", ["quote_number"], [], False)(unsure) is None and t.doubt["asked"]       # it already asked in this step
+    t = tools(FakeConsult(left=0))
+    assert proposal_check(ctx, t, "fix", ["quote_number"], [], False)(unsure) is None and t.doubt["no_allowance"]
+    assert _doubt_record(t, {"doubt": "still unsure"}, [])["no_consultation_left"]
+
+
+def test_a_consultation_is_kept_short_by_a_round_limit_and_a_cap_on_each_message(full):
+    ctx = full
+    cfg = ctx.flow["consult"]
+    assert cfg["max_rounds"] == 3 and cfg["max_question_chars"] == 1500 and cfg["max_answer_chars"] == 2000
+    runs = ctx.runner.ensure(ctx.working(), ctx.train.case_ids, 2)
+    c = Consult(ctx, TrainerTools(ctx, runs, reserve(ctx), "t-short"), ctx.flow, 77, "fixing total_amount (round 77)", ["total_amount"], "")
+    said = c.ask({"topic": "a doubt"}, "I am unsure. " + "x" * 5000)
+    assert "cut by code at 1500 characters" in c.session["messages"][0]["text"] and len(c.session["messages"][0]["text"]) < 1600
+    for _ in range(4):                                                   # keep answering: the round limit ends it
+        if c.session is None:
+            break
+        said = c.ask({}, "my answer")
+    assert c.session is None and "round limit" in said or "closed" in said.lower() or c.session is None
+    rec = ctx.ws.read("consults")[-1]
+    assert rec["rounds"] <= 3 and all(len(m["text"]) <= 2100 for m in rec["messages"] if m["who"] == "senior")
+    with pytest.raises(ValueError):
+        Consult(ctx, TrainerTools(ctx, runs, reserve(ctx), "t"), ctx.flow, 77, "s", ["total_amount"], "").ask({}, "  ")
 
 
 def test_code_takes_a_stuck_field_to_the_senior_without_waiting_to_be_asked(full, dyn):
@@ -417,4 +478,4 @@ def test_a_full_run_learns_and_passes_every_verification_check(full):
     seals = full.ws.read("seals")
     assert seals[-1]["val_raw"] > seals[0]["val_raw"] + 0.25
     results = verify.run(full)
-    assert len(results) == 15 and all(ok for _, ok, _ in results), [n for n, ok, _ in results if not ok]
+    assert len(results) == 16 and all(ok for _, ok, _ in results), [n for n, ok, _ in results if not ok]

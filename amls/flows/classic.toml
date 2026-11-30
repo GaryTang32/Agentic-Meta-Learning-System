@@ -48,6 +48,9 @@ blind_opinion = false
 direction = false
 escalate_after_rejections = 0
 when = ""
+ask_when_in_doubt = false
+max_question_chars = 0         # 0 = no limit on the length of a message
+max_answer_chars = 0
 
 [method]
 notes = false                  # no note per error cell: the trainer proposes edits straight from the error list
@@ -65,6 +68,12 @@ preflight = false              # code does not check a proposal before the full 
 [plan]
 max_groups = 1                 # always one model call per case
 
+[graph]
+enabled = false                # no journey graph is kept during the run (`amls graph rebuild` can still build one afterwards)
+journey = false
+tools = false
+push = false
+
 [audit]
 suspects = false
 max_suspects_per_round = 8
@@ -80,5 +89,6 @@ skill = "critical_thinking"
 trainer = ["trainer_role", "scientific_method"]
 trainer_planner = ["trainer_planner"]
 trainer_consult = ["trainer_consult", "vendor/grill-me", "vendor/socratic-tutor"]
+trainer_graph = ["trainer_graph"]
 senior_distil = ["senior_role", "scientific_method"]
 senior_consult = ["senior_consult_role", "vendor/socratic-tutor", "vendor/grilling", "scientific_method"]

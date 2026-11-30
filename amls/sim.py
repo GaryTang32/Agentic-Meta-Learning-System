@@ -184,6 +184,13 @@ def _train(meta: dict) -> str:
     lesson = (f'\n<heuristic scope="universal"><scenario>the errors of a field need {cap}</scenario><action>add {cap} to the card and '
               f"test it alone</action><general>add the one missing capability and test it alone</general></heuristic>"
               if meta.get("heuristics") else "")
+    if meta.get("journey"):
+        mine = [x for x in meta.get("notes", []) if x["field"] == field and x["fix"] != "none"]
+        cause = Counter(x["cause"] for x in mine).most_common(1)[0][0] if mine else f"missing {cap}"
+        lesson += (f'\n<journey>\n<cause name="{cause}" error="{meta.get("top_hint") or "wrong_candidate"}">The card lacks {cap}.</cause>\n'
+                   f"<approach>Read the error list, grouped the notes by cause, and checked the card for {cap}.</approach>\n"
+                   f'<solution for="{cause}" kind="rule" expect="{n}">Add {cap} to the card of {field}.</solution>\n'
+                   f'<rival for="{cause}" ruled_out="the counts">Label noise.</rival>\n</journey>')
     known = [i["id"] for i in meta.get("kb", []) if cap in i.get("statement", "") + i.get("general", "") and i.get("author") != "trainer"]
     rng = random.Random(f"{meta['seed']}|{field}|{cap}")
     draw = rng.random()

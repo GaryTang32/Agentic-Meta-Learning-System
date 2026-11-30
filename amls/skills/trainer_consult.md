@@ -1,19 +1,23 @@
 ## Asking the senior
 
-When you feel lost, you may ask the senior agent. It is a stronger model than you, and it has read the whole record of this run.
+Do not guess. When you are in doubt, ask the senior agent. It is a stronger model than you, and it has read the whole record of this run.
 
-Ask when one of these is true:
+You are in doubt when one of these is true:
 
-- You cannot explain the errors in front of you.
+- You cannot explain the errors in front of you, or two explanations fit and you have no check that separates them.
+- You cannot tell whether a pattern is a rule to learn or noise in the labels.
+- You are about to leave a cause alone, or to propose no edit, and you are not sure that is right.
+- You are choosing between two forms of fix, or between two plans, and cannot say why one is better.
 - A proposal of yours was rejected and you do not know why, or you are about to try the same idea again.
-- You have two plans and cannot choose.
-- You have a plan and want it tested before you spend a run on it.
+- The number you are about to predict is a guess.
 
-Do not ask when the next step is clear. A consultation is the most expensive thing you can do, and you have only a few per round.
+First try to settle the doubt with your own tools. A doubt that one `crosstab`, one `transcript` or one `playbook` call answers is not a question for the senior. What is left after that, ask. When you have no doubt, do not ask: go on with your step.
+
+A conversation is short by design. It has a fixed number of rounds and each message is cut at a fixed length; both limits are shown in your step. So ask one precise question at a time, and give the evidence that makes it a question: the cases, the counts, what you checked.
 
 ```
 <call tool="ask_senior" topic="a few words">
-What you are stuck on. What you think is going on. Your plan so far, however loose.
+The one thing you are unsure of. What you think is going on. What you have checked, with cases and counts.
 </call>
 ```
 

@@ -73,14 +73,26 @@ when = "Nothing the bundle can express would fix the errors that are left."
 
 [consult]
 enabled = true
-max_per_round = 2              # consultations per round
-max_rounds = 3                 # question-and-answer rounds in one consultation
+max_per_round = 3              # consultations per round
+max_rounds = 3                 # question-and-answer rounds in one consultation: the hard limit on its length
+max_question_chars = 1500      # each message of the trainer to the senior is cut at this length
+max_answer_chars = 2000        # each answer of the senior is cut at this length
+ask_when_in_doubt = true       # every proposal states its doubt, or "none". A doubt the trainer did not take to the senior
+                               # is sent back once: ask, do not guess
 senior_turns = 3               # tool turns the senior may use in a round to look up facts
 suggest_after_rejections = 1   # the trainer is reminded that it may ask once a field has failed this often
 blind_opinion = true           # the senior forms its own diagnosis from the evidence before it reads the trainer's
 direction = true               # the senior may end with a direction: the smallest next experiment. Never an edit.
 escalate_after_rejections = 2  # after this many failed proposals for a field, code opens the consultation itself
-when = "You feel lost: you cannot explain the errors, a proposal was rejected and you do not know why, or you cannot choose between plans."
+when = "You are in doubt and your own tools did not settle it: two explanations fit, you cannot tell a rule from label noise, you are about to leave a cause alone or propose no edit, you cannot choose between two fixes, or your prediction is a guess. Do not guess: ask."
+
+# ---- the journey graph -------------------------------------------------------------------------------
+
+[graph]
+enabled = true                 # keep the journey graph: a graph database rebuilt from the records whenever they change
+journey = true                 # the trainer ends each fix with a <journey> block: causes, approach, solutions, rivals
+tools = true                   # the trainer and the senior may query the graph during a run: playbook, trace, graph
+push = true                    # each fix step is shown what the graph already knows about the error types it faces
 
 # ---- labels ---------------------------------------------------------------------------------------------
 
@@ -111,5 +123,6 @@ skill = "critical_thinking"    # the skill that defines the rethink. Its text is
 trainer = ["trainer_role", "scientific_method"]
 trainer_planner = ["trainer_planner"]
 trainer_consult = ["trainer_consult", "vendor/grill-me", "vendor/socratic-tutor"]
+trainer_graph = ["trainer_graph"]
 senior_distil = ["senior_role", "scientific_method"]
 senior_consult = ["senior_consult_role", "vendor/socratic-tutor", "vendor/grilling", "scientific_method"]

@@ -219,4 +219,26 @@ def run(ctx) -> list[tuple[str, bool, str]]:
     add("Label statuses were changed only by code", True,
         f"ledger version {ctx.ledger['version']}, {len(ws.read('ledger_changes'))} status changes logged, "
         f"{sum(1 for v in ctx.ledger['cells'].values() if v['status'] != 'ok')} cells currently excluded from the clean score")
+
+    # 10. The journey graph says what the record says, and nothing an agent may not read.
+    from . import graph as graphmod
+    if graphmod.available():
+        from .trainer import reserve
+        try:
+            want, got = graphmod.collect(ctx), graphmod.dump(ctx)
+            nodes_off = [t for t in graphmod.NODES if sorted(want.nodes[t]) != got["nodes"][t]]
+            rels_off = [r for r in graphmod.RELS if len(want.rels[r]) != got["rels"][r]]
+            cases = set(got["nodes"]["TrainCase"])
+            outside = sorted(cases - set(ds.splits["train"])) + sorted(cases & reserve(ctx))
+            said = {j["experiment"] for j in ws.read("journey")}
+            orphan = sorted(said - {e["id"] for e in exps})
+            add("The journey graph matches the record and holds no case the trainer may not see",
+                not nodes_off and not rels_off and not outside and not orphan,
+                f"{sum(len(v) for v in got['nodes'].values())} nodes and {sum(got['rels'].values())} relationships rebuilt from the files; "
+                f"{len(said)} journey entries written by the trainer, each joined to its experiment; {len(cases)} training cases named"
+                + (f"; tables that differ: {nodes_off + rels_off}" if nodes_off or rels_off else "")
+                + (f"; cases that must not be there: {outside[:5]}" if outside else "")
+                + (f"; journey entries without an experiment: {orphan[:5]}" if orphan else ""))
+        except graphmod.GraphError as e:
+            add("The journey graph matches the record and holds no case the trainer may not see", False, f"the graph could not be read: {e}")
     return out

@@ -279,7 +279,39 @@ def cmd_query(a) -> None:
 
 
 def cmd_trace(a) -> None:
-    print("\n".join(index.trace(Context.open(a.workspace), a.node)) or "no links")
+    from . import graph
+    node = graph.cause_id(a.node.split(":", 1)[1]) if a.node.lower().startswith("cause:") else a.node
+    print("\n".join(graph.trace(Context.open(a.workspace), node)) or "nothing is joined to that record")
+
+
+def cmd_graph(a) -> None:
+    """The journey graph: rebuilt from the records whenever they have changed, then read."""
+    from . import graph
+    ctx = Context.open(a.workspace)
+    try:
+        if a.what == "rebuild":
+            counts = graph.rebuild(ctx)
+            print(f"rebuilt {ctx.ws.root / graph.FILE}: " + ", ".join(f"{v} {k}" for k, v in counts.items() if v))
+        elif a.what == "stats":
+            s = graph.stats(ctx)
+            print(f"{s['nodes']} nodes and {s['relationships']} relationships ({s['engine']})")
+            print("\n".join(f"  {k}: {v}" for k, v in s["by_table"].items()))
+        elif a.what == "schema":
+            print(graph.SCHEMA_HINT)
+        elif a.what == "query":
+            print(graph.table(*graph.run(ctx, a.arg or ""), limit=200))
+        elif a.what == "playbook":
+            print(graph.playbook(ctx, error="" if a.field else (a.arg or ""), field=a.field or ""))
+        elif a.what == "matrix":
+            rows = graph.error_fix_matrix(ctx)
+            print("problem | error type | kind of fix | tried | accepted | mean gain")
+            print("\n".join(f"{r['problem']} | {r['error_type']} | {r['fix']} | {r['tried']} | {r['accepted']} | {r['mean_gain'] if r['mean_gain'] is not None else ''}" for r in rows))
+        elif a.what == "mermaid":
+            print(graph.mermaid(ctx, field=a.field or ""))
+        elif a.what == "export":
+            print(graph.to_json(ctx))
+    except graph.GraphError as e:
+        raise SystemExit(f"graph: {e}")
 
 
 def cmd_verify(a) -> None:
@@ -384,8 +416,12 @@ def main(argv=None) -> None:
     ws_cmd("index", cmd_index, "rebuild the database views")
     q = ws_cmd("query", cmd_query, "read-only SQL over the views")
     q.add_argument("sql")
-    t = ws_cmd("trace", cmd_trace, "what a record is linked to")
+    t = ws_cmd("trace", cmd_trace, "what a record is joined to in the journey graph")
     t.add_argument("node")
+    g = ws_cmd("graph", cmd_graph, "the journey graph: rebuild, stats, schema, query, playbook, matrix, mermaid, export")
+    g.add_argument("what", choices=["rebuild", "stats", "schema", "query", "playbook", "matrix", "mermaid", "export"])
+    g.add_argument("arg", nargs="?", help="a Cypher query for `query`, an error type for `playbook`")
+    g.add_argument("--field", help="for `playbook` and `mermaid`: one field")
     ws_cmd("verify", cmd_verify, "audit the run against the hard rules")
     rp = ws_cmd("report", cmd_report, "charts and a written summary")
     rp.add_argument("--out", required=True)

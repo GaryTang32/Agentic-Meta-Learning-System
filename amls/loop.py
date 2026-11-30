@@ -14,6 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 from . import audit, brief, gate, senior, trainer
+from . import graph as graphmod
 from .bundle import Bundle, apply_edits, lint
 from .context import DEFAULTS, Context
 from .dataset import Dataset
@@ -24,7 +25,15 @@ from .store import Workspace
 from .util import clip, write_json
 
 FIX_TYPE = {"set_card": "rule", "set_shared_rules": "rule", "set_goal": "rule", "add_tool": "tool",
-            "add_memory": "memory", "learn_mapping": "mapping", "remove_tool": "tool", "remove_memory": "memory"}
+            "add_memory": "memory", "learn_mapping": "mapping", "remove_tool": "tool", "remove_memory": "memory",
+            "split_group": "group", "join_group": "group"}
+
+
+def fix_type(e: dict) -> str:
+    """The kind of fix an edit is. A memory entry that holds a rule and not an answer is its own kind."""
+    if e.get("op") == "add_memory" and (e.get("rule") or "").strip():
+        return "keyed rule"
+    return FIX_TYPE.get(e.get("op", ""), "other")
 
 
 def _code_version() -> str:
@@ -74,6 +83,12 @@ def init(problem_root: str, workspace: str, **overrides) -> Context:
         ids = ctx.kb.import_from(Path(cfg["kb_from"]))
         ws.event("knowledge_imported", source=str(cfg["kb_from"]), items=ids,
                  note="transferred lessons arrive as hypotheses with their counts reset")
+        if ctx.flow["graph"]["enabled"]:
+            # The method level of the earlier problem's journey graph comes too: which kind of fix fared how on which
+            # error type, and how fixes were approached. No notes, no cases, no bundles.
+            n = graphmod.import_from(ctx, Context.open(str(cfg["kb_from"])))
+            ws.event("journey_graph_imported", source=str(cfg["kb_from"]), nodes=n,
+                     note="marked with the earlier problem's name; shown to the trainer as leads to test")
     return ctx
 
 
@@ -178,7 +193,8 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
            "trials": prop.get("trials", 0), "escalated": bool(prop.get("escalated")), "heuristic": prop.get("heuristic"),
            "checked": prop.get("checked"),
            "groups": len(base.groups),
-           "fix_types": sorted({FIX_TYPE.get(e.get("op", ""), "other") for e in prop["edits"]}),
+           "fix_types": sorted({fix_type(e) for e in prop["edits"]}),
+           "graph_calls": list(prop.get("graph_calls", [])), "doubt": prop.get("doubt"),
            "applied": [], "problems": [], "reasons": [], "result": None, "verdict": "", "new_version": None}
     working, runs = base, base_runs
     try:
@@ -269,7 +285,7 @@ def _test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list
                             rec["targets_tested"] = sorted(set(prop["targets"]) | set(lost), key=ds.fields.index)
                             cmp, dec = measure(cand, rec["targets_tested"])
                             rec["applied"] = applied + [f"repair: {a}" for a in applied2]
-                            rec["fix_types"] = sorted(set(rec["fix_types"]) | {FIX_TYPE.get(e.get("op", ""), "other") for e in rep["edits"]})
+                            rec["fix_types"] = sorted(set(rec["fix_types"]) | {fix_type(e) for e in rep["edits"]})
                             info["outcome"] = "accepted after repair" if dec["accept"] else "still rejected after repair"
                     rec["repair"] = info
                 rec["result"] = {**{k: cmp[k] for k in ("target_gain", "target_noise", "total_gain", "unseen_gain",
@@ -295,6 +311,9 @@ def _test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list
     if lesson:
         rec["heuristic_id"] = lesson
     ws.append("experiments", rec)
+    # The trainer's own account of the step. Code joins it to the measured record in the journey graph.
+    if prop.get("journey") and ctx.flow["graph"]["enabled"] and ctx.flow["graph"]["journey"]:
+        ws.append("journey", {"experiment": exp_id, "round": round_no, "fields": list(prop["targets"]), **prop["journey"]})
     ws.event("experiment", id=exp_id, round=round_no, kind=rec["kind"], targets=rec["targets"], verdict=rec["verdict"],
              reasons=rec["reasons"][:3], new_version=rec["new_version"],
              target_gain=(rec["result"] or {}).get("target_gain"), kb_used=rec["kb_used"],
@@ -629,6 +648,11 @@ def run_round(ctx) -> dict:
     st["open"] = False
     ws.save_state("round", st)
     write_views(ctx)
+    if flow["graph"]["enabled"]:
+        try:                       # leave the graph on disk current for whoever opens the workspace next
+            ws.event("graph_built", round=n, **{k: v for k, v in graphmod.stats(ctx).items() if k != "by_table"})
+        except graphmod.GraphError as e:
+            ws.event("graph_error", where="round end", error=str(e)[:300])
     ws.event("round_finished", round=n, steps=st["done"], accepted=[r["id"] for r in results if r["verdict"] == "accepted"],
              working=ws.state("pointers")["working"], champion=ws.state("pointers")["champion"],
              val_raw=sealed["val_raw"], cost_so_far=round(ctx.llm.spent, 4))

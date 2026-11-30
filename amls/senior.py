@@ -29,6 +29,10 @@ def system_prompt(ctx) -> str:
     """The skills the flow lists for distilling, with the list of checks code can run placed after the first."""
     names = ctx.flow["prompts"]["senior_distil"]
     texts = [flowmod.skill_text(n, ctx.ws.root) for n in names]
+    g = ctx.flow["graph"]
+    if g["enabled"] and g["tools"]:
+        from . import graph as graphmod
+        texts.append(graphmod.SENIOR_NOTE + graphmod.SCHEMA_HINT)
     return texts[0] + "\n" + kbmod.CHECK_HELP + "\n\n" + "\n\n".join(texts[1:])
 
 
@@ -241,6 +245,8 @@ def distil(ctx, round_no: int, runs: list[dict]) -> dict:
 
     tools = {"experiment": experiment, "errors": errors, "card": base.card, "transcript": base.transcript,
              "label_profile": base.label_profile, "crosstab": base.crosstab, "check": check, "kb_open": kb_open}
+    if ctx.flow["graph"]["enabled"] and ctx.flow["graph"]["tools"]:
+        tools.update(playbook=base.playbook, trace=base.trace, graph=base.graph)
     agent = run_agent(ctx.llm, "senior", system_prompt(ctx), digest(ctx, round_no), tools, "kb_ops",
                       purpose=f"senior distil r{round_no}", max_turns=ctx.cfg["senior_turns"],
                       sim_meta={"step": "distil", "round": round_no, "experiments": [e for e in experiments if e["round"] == round_no],

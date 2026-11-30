@@ -23,7 +23,7 @@ from .util import sha
 
 PRESETS = ("full", "dynamic", "classic")
 MOVES = ("bootstrap", "fix", "survey", "stop")
-PROMPTS = ("trainer", "trainer_planner", "trainer_consult", "senior_distil", "senior_consult")
+PROMPTS = ("trainer", "trainer_planner", "trainer_consult", "trainer_graph", "senior_distil", "senior_consult")
 
 _NAME = r"[a-z0-9_\-]+(/[a-z0-9_\-]+)?"
 
@@ -54,6 +54,9 @@ _SCHEMA = {
     "consult.senior_turns": (int, lambda v: 1 <= v <= 6, "between 1 and 6"),
     "consult.suggest_after_rejections": (int, lambda v: 0 <= v <= 6, "between 0 and 6"),
     "consult.when": (str, None, "text"),
+    "consult.ask_when_in_doubt": (bool, None, "true or false"),
+    "consult.max_question_chars": (int, lambda v: v == 0 or 300 <= v <= 8000, "0 for no limit, or between 300 and 8000"),
+    "consult.max_answer_chars": (int, lambda v: v == 0 or 300 <= v <= 8000, "0 for no limit, or between 300 and 8000"),
     "method.notes": (bool, None, "true or false"),
     "method.notes_batch": (int, lambda v: 2 <= v <= 12, "between 2 and 12"),
     "method.notes_max_per_field": (int, lambda v: 4 <= v <= 40, "between 4 and 40"),
@@ -67,6 +70,10 @@ _SCHEMA = {
     "consult.blind_opinion": (bool, None, "true or false"),
     "consult.direction": (bool, None, "true or false"),
     "consult.escalate_after_rejections": (int, lambda v: 0 <= v <= 6, "between 0 and 6"),
+    "graph.enabled": (bool, None, "true or false"),
+    "graph.journey": (bool, None, "true or false"),
+    "graph.tools": (bool, None, "true or false"),
+    "graph.push": (bool, None, "true or false"),
     "audit.suspects": (bool, None, "true or false"),
     "audit.max_suspects_per_round": (int, lambda v: 0 <= v <= 20, "between 0 and 20"),
     "skills.trainer": (list, lambda v: all(isinstance(x, str) and re.fullmatch(_NAME, x) for x in v),
@@ -145,10 +152,19 @@ def parse(text: str) -> tuple[dict, list[str]]:
             problems.append("`moves.fix.enabled` is false: without the fix move the trainer has no way to improve a field")
         if raw["consult"]["enabled"] and raw["consult"]["max_per_round"] == 0:
             problems.append("`consult.enabled` is true but `consult.max_per_round` is 0")
+        if raw["consult"]["ask_when_in_doubt"] and not raw["consult"]["enabled"]:
+            problems.append("`consult.ask_when_in_doubt` is set but `consult.enabled` is false: there is nobody to ask")
         if raw["consult"]["escalate_after_rejections"] and not raw["consult"]["enabled"]:
             problems.append("`consult.escalate_after_rejections` is set but `consult.enabled` is false: there is nobody to escalate to")
         if raw["audit"]["suspects"] and not raw["method"]["notes"]:
             problems.append("`audit.suspects` needs `method.notes`: a suspect label is named in a note")
+        g = raw["graph"]
+        if not g["enabled"] and (g["journey"] or g["tools"] or g["push"]):
+            problems.append("`graph.journey`, `graph.tools` and `graph.push` need `graph.enabled`")
+        if g["enabled"]:
+            from . import graph as graphmod
+            if not graphmod.available():
+                problems.append("`graph.enabled` needs the graph database package: pip install real-ladybug")
     return raw, problems
 
 

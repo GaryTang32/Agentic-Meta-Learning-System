@@ -4,6 +4,9 @@ __pycache__/
 *.pyc
 /runs/_scratch*/
 index.sqlite
+# The journey graph is rebuilt from the records, like the index.
+graph.lbug*
+graph.meta.json
 
 # Runs still in progress: their records are committed when they finish.
 /runs/M-*

@@ -80,7 +80,10 @@ class Consult:
     def ask(self, a, body) -> str:
         body = (body or "").strip()
         if not body:
-            raise ValueError("say what you are stuck on, what you think is going on, and your plan so far")
+            raise ValueError("say what you are unsure of, what you think is going on, and what you have checked")
+        cap = self.cfg["max_question_chars"]
+        if cap and len(body) > cap:
+            body = body[:cap].rstrip() + f"\n[cut by code at {cap} characters: one precise question at a time]"
         if self.session is None:
             if self.left() <= 0:
                 raise PermissionError(f"no consultations left this round (the flow allows {self.cfg['max_per_round']})")
@@ -155,18 +158,30 @@ class Consult:
                    else "[Directions are not allowed in this run: questions only.]")
         out.append(f"[After this round, {m - r} round(s) remain.]" if r < m
                    else "[This is the last round. Close the session now with a <close> block.]")
+        if self.cfg["max_answer_chars"]:
+            out.append(f"[Keep it short: your answer is cut at {self.cfg['max_answer_chars']} characters. Ask at most three questions, "
+                       "the most decisive first. If the trainer came with one doubt, answer that doubt before anything else.]")
         return "\n".join(out)
 
     def _senior_tools(self) -> dict:
         t = self.tools
-        return {"experiment": experiment_tool(self.ctx), "history": t.history, "errors": t.errors, "case": t.case,
-                "transcript": t.transcript, "card": t.card, "label_profile": t.label_profile, "crosstab": t.crosstab,
-                "doc_search": t.doc_search}
+        out = {"experiment": experiment_tool(self.ctx), "history": t.history, "errors": t.errors, "case": t.case,
+               "transcript": t.transcript, "card": t.card, "label_profile": t.label_profile, "crosstab": t.crosstab,
+               "doc_search": t.doc_search}
+        g = self.ctx.flow["graph"]
+        if g["enabled"] and g["tools"]:        # the same journey graph the trainer reads
+            out.update(playbook=t.playbook, trace=t.trace, graph=t.graph)
+        return out
 
     def _senior_turn(self) -> str:
         s, ctx = self.session, self.ctx
         r, m = s["rounds"] + 1, self.cfg["max_rounds"]
-        agent = run_agent(ctx.llm, "senior", flowmod.prompt(self.flow, "senior_consult", ctx.ws.root), self._prompt(),
+        g = ctx.flow["graph"]
+        system = flowmod.prompt(self.flow, "senior_consult", ctx.ws.root)
+        if g["enabled"] and g["tools"]:
+            from . import graph as graphmod
+            system += "\n\n" + graphmod.SENIOR_NOTE + graphmod.SCHEMA_HINT
+        agent = run_agent(ctx.llm, "senior", system, self._prompt(),
                           self._senior_tools(), ("ask", "close"), purpose=f"senior consult {s['id']} round {r}",
                           max_turns=self.cfg["senior_turns"],
                           sim_meta={"step": "consult", "consult_round": r, "max_rounds": m, "topic": s["topic"], "targets": self.targets,
@@ -190,6 +205,9 @@ class Consult:
             return self._close("the senior", settled, state)
         said, n = strip_edits((tag(text, "ask") if tag(text, "ask") is not None else text).strip())
         s["edits_removed"] += n
+        cap = self.cfg["max_answer_chars"]
+        if cap and len(said) > cap:
+            said = said[:cap].rstrip() + f"\n[cut by code at {cap} characters]"
         if s["direction"] and s["direction"] not in said:
             said += "\n\nDirection, the smallest next experiment:\n" + s["direction"] + (
                 "\nThe senior's own prediction: " + s["prediction"] if s["prediction"] else "")

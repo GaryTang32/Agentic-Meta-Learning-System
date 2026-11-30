@@ -141,6 +141,7 @@ prediction_fixed: how many currently wrong training cells in the target field(s)
 prediction_broken: how many currently right cells you expect to break (a number)
 would_disprove: the result that would show you are wrong
 alternative: one other explanation, and why you rejected it
+doubt: none, or the one thing you are still unsure of after using your tools
 kb_used: the knowledge base items you relied on, or none
 kb_contradicted: items you checked against the training cases and found false here, each with the case that shows it, or none
 </form>

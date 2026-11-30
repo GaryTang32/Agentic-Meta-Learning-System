@@ -31,9 +31,10 @@ from collections import Counter
 from importlib import resources
 
 from . import audit, brief, flow as flowmod, gate, kb as kbmod
+from . import graph as graphmod
 from .bundle import apply_edits, lint
 from .consult import Consult
-from .protocol import attrs, parse_edits, parse_form, run_agent, tag
+from .protocol import attrs, parse_edits, parse_form, run_agent, tag, parse_journey
 from .scoring import is_correct
 from .util import clip
 
@@ -57,6 +58,9 @@ def system_prompt(ctx, planner: bool = False, consult: bool = False) -> str:
                      + "\n".join(f"- `{n}`: {flowmod.skill_summary(n, root)}" for n in names))
     if consult:
         parts.append(flowmod.prompt(ctx.flow, "trainer_consult", root))
+    g = ctx.flow["graph"]
+    if g["enabled"] and (g["tools"] or g["journey"]):
+        parts.append(flowmod.prompt(ctx.flow, "trainer_graph", root) + "\n\n### What is in the graph\n\n" + graphmod.SCHEMA_HINT)
     return "\n\n".join(parts)
 
 
@@ -112,6 +116,8 @@ class TrainerTools:
         self.consult: Consult | None = None   # set when the flow lets the trainer ask the senior in this step
         self.skills_used: list[str] = []
         self.trial_cfg: dict | None = None    # set when the flow lets the trainer run small tests in this step
+        self.graph_calls: list[str] = []      # what this step asked of the journey graph
+        self.doubt: dict | None = None        # the doubt the proposal stated, and whether it went to the senior
         self.tried_hash: str | None = None    # the bundle the last small test ran, so code need not test the same edits again
         self.checked: dict | None = None      # what code's check of the proposal found, if it ran
         self.kb_on = ctx.kb.enabled if kb_on is None else (kb_on and ctx.kb.enabled)
@@ -322,9 +328,35 @@ class TrainerTools:
                          + ("\n" + "\n".join(rows[:14]) if rows else "\nNothing broke on this sample.")))
         return out
 
+    # ---- the journey graph: read-only, and always rebuilt from the records before it is read --------------
+    def playbook(self, a, body):
+        err, f = a.get("error", "").strip(), a.get("field", "").strip()
+        if f and f not in self.ctx.ds.fields:
+            raise ValueError(f"unknown field {f!r}. Fields: {', '.join(self.ctx.ds.fields)}")
+        if not err and not f:
+            raise ValueError('give error="ERROR_TYPE" or field="FIELD"')
+        self.graph_calls.append(f"playbook {err or f}")
+        return graphmod.playbook(self.ctx, error=err, field=f)
+
+    def trace(self, a, body):
+        node = (a.get("id") or a.get("node") or "").strip()
+        if not node:
+            raise ValueError('give id="..."; for a cause the id is cause: followed by its name in lower case with hyphens')
+        if node.lower().startswith("cause:"):
+            node = graphmod.cause_id(node.split(":", 1)[1])
+        self.graph_calls.append(f"trace {node}")
+        return "\n".join(graphmod.trace(self.ctx, node)) or f"nothing in the graph is joined to {node!r}"
+
+    def graph(self, a, body):
+        self.graph_calls.append("graph query")
+        return graphmod.cypher(self.ctx, body or a.get("query", ""))
+
     def table(self) -> dict:
         t = {n: getattr(self, n) for n in ("case", "errors", "transcript", "doc_search", "label_profile", "crosstab",
                                            "card", "history", "kb_search", "kb_open")}
+        g = self.ctx.flow["graph"]
+        if g["enabled"] and g["tools"]:
+            t.update(playbook=self.playbook, trace=self.trace, graph=self.graph)
         if self.trial_cfg is not None:
             t["try"] = self.trial
         if self.ctx.flow["skills"]["trainer"]:
@@ -399,7 +431,20 @@ def _finish(ctx, agent: dict, tools: TrainerTools, kind: str, targets: list[str]
             "tool_calls": agent["tool_log"], "turns": agent["turns"], "call_ids": agent["call_ids"], "cost": agent["cost"],
             "has_edits_tag": tag(text, "edits") is not None, "consults": consults,
             "rethink": (tag(text, "rethink") or "").strip(), "skills_used": list(tools.skills_used),
-            "heuristic": parse_heuristic(text), "trials": (getattr(tools, "trial_cfg", None) or {}).get("used", 0)}
+            "heuristic": parse_heuristic(text), "trials": (getattr(tools, "trial_cfg", None) or {}).get("used", 0),
+            "journey": parse_journey(text), "graph_calls": list(getattr(tools, "graph_calls", [])),
+            "doubt": _doubt_record(tools, form, consults)}
+
+
+def _doubt_record(tools: TrainerTools, form: dict, consults: list[str]) -> dict | None:
+    """What the step did about doubt: what it first stated, whether the senior was asked, what is still open at the end."""
+    first = getattr(tools, "doubt", None)
+    left = stated_doubt(form)
+    if first is None and not left:
+        return None
+    first = first or {"text": left, "asked": bool(consults), "sent_back": False}
+    return {"stated": first["text"], "asked_senior": bool(consults), "sent_back_by_code": first.get("sent_back", False),
+            "no_consultation_left": first.get("no_allowance", False), "still_open": left}
 
 
 # ---- shared by every step: tools, the consult, and the agent call --------------------------------------
@@ -438,8 +483,17 @@ def _consult_note(ctx, tools: TrainerTools, fields: list[str]) -> list[str]:
         return ["", "## Asking the senior", "No consultations are left this round."]
     stall = ctx.ws.state("stall", {})
     failed = {f: stall.get(f, 0) for f in fields if stall.get(f, 0) >= max(1, ctx.flow["consult"]["suggest_after_rejections"])}
+    cfg = ctx.flow["consult"]
     out = ["", "## Asking the senior", f"You may ask the senior with `ask_senior`. Consultations left this round: {left}. "
-           f"When to ask: {ctx.flow['consult']['when']}"]
+           f"When to ask: {cfg['when']}",
+           f"A conversation is short by design: at most {cfg['max_rounds']} rounds"
+           + (f", each message of yours cut at {cfg['max_question_chars']} characters" if cfg["max_question_chars"] else "")
+           + ". Ask one precise question, with the evidence that makes it a question."]
+    if cfg["ask_when_in_doubt"]:
+        out.append("Your final answer must state your doubt in the form, on the line `doubt:`. Write `none` only if you would stake the "
+                   "run on the proposal as it stands. If you write a doubt and have not asked the senior about it, your answer is sent "
+                   "back once and you are told to ask. So settle what your own tools can settle, and take what is left to the senior "
+                   "before you answer.")
     if failed and ctx.flow["consult"]["suggest_after_rejections"]:
         out.append("Proposals for " + ", ".join(f"`{f}` ({n} in a row)" for f, n in failed.items())
                    + " have failed. This is a moment to ask before you propose again.")
@@ -639,9 +693,30 @@ def proposal_check(ctx, tools: TrainerTools, kind: str, fields: list[str], notes
     Three things are checked, in the order the gate would meet them: edits the evidence bar would drop, the lint,
     and a small test run. If any of them finds a problem the trainer is told what, and has one turn to revise.
     A clean check costs no turn. The trainer still decides: it may send the same edits again."""
-    method, trial = ctx.flow["method"], ctx.flow["trial"]
+    method, trial, consult = ctx.flow["method"], ctx.flow["trial"], ctx.flow["consult"]
+    ask_doubt = consult["enabled"] and consult["ask_when_in_doubt"]
+    stage = {"doubt": False, "edits": False}
 
     def check(text: str) -> str | None:
+        # First the doubt. A trainer that says it is unsure and has not asked is told to ask: it must not guess.
+        if ask_doubt and not stage["doubt"]:
+            stage["doubt"] = True
+            doubt = stated_doubt(parse_form(text))
+            tools.doubt = {"text": doubt, "asked": bool(tools.consult and tools.consult.ids), "sent_back": False}
+            if doubt and tools.consult is not None and not tools.consult.ids:
+                if tools.consult.left() > 0:
+                    tools.doubt["sent_back"] = True
+                    cap = consult["max_question_chars"]
+                    return ("You state a doubt:\n  " + clip(doubt, 400) + "\n\nDo not settle a doubt by guessing. Ask the senior about it now:\n"
+                            '<call tool="ask_senior" topic="a few words">the doubt, what you think is going on, and what you have checked</call>\n'
+                            f"The conversation is at most {consult['max_rounds']} rounds"
+                            + (f", and each message of yours is cut at {cap} characters" if cap else "") + ". Ask one precise question. "
+                            "When it is over, give your whole final answer again, with `doubt: none` if the doubt is settled, or with what "
+                            "is still open.")
+                tools.doubt["no_allowance"] = True
+        if not trial["preflight"] or stage["edits"]:
+            return None
+        stage["edits"] = True
         edits = [e for e in parse_edits(text) if in_scope(e, kind, set(fields), groups=can_group)]
         found, lines = {"dropped": [], "violations": [], "broke": {}, "ran": False}, []
         if method["notes"] and kind == "fix":
@@ -663,7 +738,13 @@ def proposal_check(ctx, tools: TrainerTools, kind: str, fields: list[str], notes
                 "You have one more turn. Give your whole final answer again. Revise the edits so that the problem above is gone, "
                 "or withdraw the edit that causes it. If you judge the check wrong, you may send the same edits; say why in the diagnosis.")
 
-    return check if trial["preflight"] else None
+    return check if (trial["preflight"] or ask_doubt) else None
+
+
+def stated_doubt(form: dict) -> str:
+    """The doubt a proposal declares, or "" when it declares none."""
+    d = (form.get("doubt") or "").strip()
+    return "" if d.lower().strip(" .") in ("", "none", "no", "n/a", "na", "-", "nothing", "no doubt") else d
 
 
 
@@ -912,6 +993,20 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
                  '<heuristic scope="problem|domain|universal">', "<scenario>the situation, in words that would let you recognise it again</scenario>",
                  "<action>what to do in it</action>", "<general>the same lesson with this problem's field names and values removed</general>",
                  "</heuristic>", "Code records whether the proposal it came with passed the gate. A failed lesson is kept too, so it is not tried again."]
+    g = ctx.flow["graph"]
+    if g["enabled"] and g["push"]:
+        try:
+            known = graphmod.push(ctx, dict(all_hints), list(fields))
+        except graphmod.GraphError as e:
+            known = []
+            ctx.ws.event("graph_error", where="push", error=str(e)[:300])
+        if known:
+            pack += ["", "## From the journey graph", "What has been tried so far against the error types you face, in this run and on "
+                     "earlier problems (`playbook` gives the causes, the solutions and how the accepted fixes were approached):"] + known
+    if g["enabled"] and g["journey"]:
+        pack += ["", "## Your journey entry", "End your answer with a `<journey>` block, as described under \"Write your part of it\": "
+                 "one `<cause>` and one `<solution>` for every cause you acted on or left alone, and your `<approach>`. "
+                 "Use the cause names from your notes. Code joins the measured result to them."]
     senior_says = ""
     if escalate and tools.consult is not None and tools.consult.left() > 0:
         senior_says = tools.consult.escalate(escalate)
@@ -926,6 +1021,7 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
                            "seed": f"{ctx.cfg['seed']}-{round_no}-{step_no}",
                            "notes": [{"id": n["id"], "field": n["field"], "cause": n["cause"], "fix": n["fix"]} for n in notes],
                            "use_notes": method["notes"], "heuristics": method["heuristics"], "trials": bool(tools.trial_cfg),
+                           "journey": bool(g["enabled"] and g["journey"]),
                            "can_group": can_group,
                            "attempts": len([e for e in ctx.ws.read("experiments") if fields[0] in e["targets"] and e["kind"] == "fix"])})
     out = _finish(ctx, agent, tools, "fix", list(fields), shown + visible_err, held_out)
