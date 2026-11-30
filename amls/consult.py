@@ -205,12 +205,18 @@ class Consult:
             return self._close("the senior", settled, state)
         said, n = strip_edits((tag(text, "ask") if tag(text, "ask") is not None else text).strip())
         s["edits_removed"] += n
-        cap = self.cfg["max_answer_chars"]
-        if cap and len(said) > cap:
-            said = said[:cap].rstrip() + f"\n[cut by code at {cap} characters]"
+        # The direction is the part the trainer acts on, so it is kept whole where it can be and the rest is cut to fit.
+        extra = ""
         if s["direction"] and s["direction"] not in said:
-            said += "\n\nDirection, the smallest next experiment:\n" + s["direction"] + (
+            extra = "\n\nDirection, the smallest next experiment:\n" + s["direction"] + (
                 "\nThe senior's own prediction: " + s["prediction"] if s["prediction"] else "")
+        cap = self.cfg["max_answer_chars"]
+        if cap:
+            extra = extra[:cap]
+            room = max(0, cap - len(extra))
+            if len(said) > room:
+                said = (said[:max(0, room - 40)].rstrip() + f"\n[cut by code at {cap} characters]") if room > 80 else ""
+        said = (said + extra).strip()
         s["messages"].append({"who": "senior", "round": r, "text": said})
         if r >= m:
             return said + "\n\n" + self._close("the round limit", "", "")
