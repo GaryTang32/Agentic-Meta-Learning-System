@@ -5,7 +5,8 @@
 This repository holds the design and a working proof of concept of a **meta-learning trainer**.
 
 - A mid-tier **trainer** agent studies labelled cases and the mistakes of a cheap **extractor** agent. It writes the rules, tools and memory the extractor runs with.
-- A top-tier **senior** agent distils everything that happened into a **knowledge base** the trainer can search next time.
+- A top-tier **senior** agent distils everything that happened into a **knowledge base** the trainer can search next time. When the trainer feels lost it may ask the senior, who answers with questions and never with edits.
+- The trainer's loop is a **file you can edit**: which moves it may make, which thinking skills it can load, and when it may ask for help.
 - **Code**, not an agent, decides whether a change is kept.
 
 The first problem is document extraction: 400 cases, over 1,600 raw documents and 16 fields per case, which is 6,400 labelled cells.
@@ -63,7 +64,10 @@ flowchart LR
     S -- "full history" --> SR
     SR -- "distils lessons" --> KB
     KB -- "searched by" --> T
+    T -- "asks when lost" --> SR
+    SR -- "answers with questions" --> T
     OP -. "approves releases and method changes" .-> S
+    OP -. "edits the loop and the skills" .-> T
 ```
 
 Three things hold the design together:
@@ -71,6 +75,7 @@ Three things hold the design together:
 - **Only the extractor extracts.** The trainer never fills in a field. It can only change what the extractor is given.
 - **Only measured runs count.** An agent saying "this helped" is a prediction. The result is whatever the next extraction run scores.
 - **What is learned is written down with its evidence.** Every rule, tool, memory entry and lesson links to the runs that justify it and carries a test that can be re-run.
+- **Help comes as questions.** The senior may tutor the trainer and stress-test its plan. It never writes the bundle, and the trainer's proposal is still judged by the run alone.
 
 ### What "meta-learning" means here
 
@@ -121,9 +126,11 @@ The working view is that the first loop proposed changes but had no selection st
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Extractor** · tier 3 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Trainer** · tier 2 | ❌ | Proposes only | ✅ | ❌ | ❌ | Notes only |
-| **Senior** · top tier | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ through code checks |
+| **Senior** · top tier | ❌ | ❌ · asks questions only | ✅ | ❌ | ❌ | ✅ through code checks |
 | **Code skeleton** | ❌ | Applies accepted edits | ✅ | Scores only | ✅ | Counts and tests |
 | **Operator** | ❌ | Releases | ❌ | ❌ | Method changes | ❌ |
+
+The senior has two jobs. After each round it distils the record into the knowledge base. During a round it answers when the trainer asks, and only then, and only with questions: code removes any edit it writes, and it reads nothing the trainer may not read.
 
 ### Seven principles
 
@@ -150,6 +157,29 @@ flowchart LR
 ```
 
 Code checks that the form is complete and every reference exists. The run does the criticising.
+
+After a failed proposal the form is not enough. The next proposal for that field must carry a written **rethink**: what was believed, what the run measured, which assumption the result contradicts, at least three rival explanations, what was checked just now to tell them apart, and the decision.
+
+### Three ways the trainer thinks harder
+
+```mermaid
+flowchart LR
+    T["Trainer<br/>in any step"] --> A["Load a skill<br/>and apply it to itself<br/>cheap, any time"]
+    T --> B["Rethink<br/>required after a failure"]
+    T --> C["Ask the senior<br/>when it feels lost<br/>a few times per round"]
+    A --> P["Proposal"]
+    B --> P
+    C --> P
+    P --> G{"Gate<br/>judges the run,<br/>not the reasoning"}
+```
+
+| | What it is | Where it comes from |
+| --- | --- | --- |
+| **Skills** | Written procedures for thinking that the trainer loads on demand: `critical_thinking`, and two it applies to its own plan, `grilling` and `socratic-tutor` | `critical_thinking` was written for this system. The other two are published skills, copied unchanged |
+| **Rethink** | The block described above, required after a failure | The `critical_thinking` skill |
+| **Asking the senior** | A conversation of a few rounds. The senior interviews the trainer about its plan and, where an answer shows a gap, teaches by asking one question at a time. It keeps a skill map of the trainer from one consultation to the next | [`grill-me`](https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md) by Matt Pocock and [`socratic-tutor`](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) by Jane Street, both MIT licensed |
+
+Which skills exist, when a rethink is required and how often the trainer may ask are settings in the flow file. Details are in [`docs/design.md`](docs/design.md), section 3.6.
 
 ---
 
@@ -194,8 +224,10 @@ flowchart TD
     G1 -- yes --> G2{"Holds on cases the trainer<br/>was not shown?"}
     G2 -- no --> RJ
     G2 -- yes --> G3{"Another field broken<br/>beyond noise?"}
-    G3 -- yes --> RJ
     G3 -- no --> AC["Accepted into the working bundle"]
+    G3 -- "yes, first time" --> RP["Repair turn, once<br/>trainer sees the damaged cells<br/>and may edit the damaged field too"]
+    RP --> RUN
+    G3 -- "yes, after a repair" --> RJ
     AC --> SEAL["Seal · validate three times"]
     SEAL --> CH{"Beats the shipped bundle<br/>on raw validation accuracy?"}
     CH -- yes --> SHIP["Becomes the shipped bundle"]
@@ -203,6 +235,8 @@ flowchart TD
 ```
 
 A rejected change is not thrown away. It is logged with its prediction and its measured result, so the same idea is not tried again.
+
+**The repair turn** was added after the proof of concept showed why it is needed. The extractor reads the whole bundle in one pass, so a card written for one field can change how it reads another. When a change reaches its target but damages another field, the gate's rule stays as it is, and the trainer gets one more turn: it is shown the damaged cells before and after, and may then edit the damaged field as well. The repaired change faces the same gate. Without this, the loop could stall with a field stuck at zero. The measurements are in [`docs/results.md`](docs/results.md).
 
 ### Four kinds of fix
 
@@ -567,45 +601,68 @@ timeline
 
 ## 10. Proof of concept
 
-The proof of concept runs the whole design end to end on synthetic data, with real models in all three roles, from one command line.
+The whole design was built and run end to end on synthetic data, with real models in all three roles, from one command line. The full write-up is in [`docs/results.md`](docs/results.md), the system design in [`docs/design.md`](docs/design.md).
 
 | | |
 | --- | --- |
-| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw) |
-| **Data** | Two synthetic problems with known ground truth, so planted label errors and conventions can be checked |
-| **Models** | Extractor on Haiku, trainer on Sonnet, senior on Opus |
+| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 100 tests, the run records and the reports |
+| **Data** | Three synthetic problems with known ground truth, so planted label errors and conventions can be checked |
+| **Models** | Extractor on Haiku, trainer on Sonnet (Haiku in some runs), senior on Opus, through the `claude` command line |
 | **Out of scope** | PDFs and scans (documents are text), Bedrock, structural moves, the operator queue |
 
 ### Experiment design
 
 ```mermaid
 flowchart LR
-    GA["Problem A<br/>supplier quotes"] --> RA["Learn from zero<br/>Round 0, then rounds"] --> KBA[("Knowledge base<br/>distilled from A")]
-    GB["Problem B<br/>shipment bookings"] --> ON["Arm 1<br/>knowledge base ON"]
-    GB --> OFF["Arm 2<br/>knowledge base OFF"]
+    GA["Problem A<br/>supplier quotes"] --> RA["Learn from zero"] --> KBA[("Knowledge base<br/>distilled from A")]
+    GB["Problem B<br/>shipment bookings<br/>one convention reversed"] --> ON["Knowledge base ON"]
+    GB --> OFF["Knowledge base OFF"]
+    GB --> FALSE["ON, plus two<br/>planted false lessons"]
     KBA --> ON
-    ON --> CMP["Compare learning curves,<br/>attempts and cost"]
+    KBA --> FALSE
+    KBA --> C
+    GC["Problem C<br/>insurance claims<br/>written after the loop was frozen"] --> C["Run once"]
+    ON --> CMP["Compare"]
     OFF --> CMP
+    FALSE --> CMP
 ```
-
-Problem B shares deep structure with A (latest-revision precedence, codes mapped from a visible name, defaults keyed on a party, derived dates) but has different documents, field names and label formats. One convention is deliberately reversed, to test that a transferred lesson is treated as a hypothesis and not as a fact.
-
-### Scenarios
-
-| # | Scenario | What would count as a pass |
-| --- | --- | --- |
-| 1 | Noise floor | The same bundle run twice gives a measured flip count, and the gate uses it |
-| 2 | Learning from zero | Validation accuracy rises from the empty bundle over rounds, by more than noise |
-| 3 | Unclean labels | Planted wrong labels are flagged and not fitted |
-| 4 | The gate holds | A harmful change and a leaked answer are both rejected |
-| 5 | The hard rules hold | No trainer or senior prompt contains validation or test content; every score traces to an extraction run |
-| 6 | Meta-learning | Knowledge base ON against OFF on a new problem |
-| 7 | A misleading lesson | A transferred lesson that is false on the new problem does not survive the gate |
-| 8 | Everything is recorded | The report and the knowledge base rebuild from the logs alone, and the log's hash chain verifies |
 
 ### Results
 
-Results are added here when the runs finish.
+![Learning curve on the third problem](docs/results/C-claims/learning_curve.png)
+
+| Run | Problem | Loop | Trainer | Validation, empty bundle → final | Locked test, shipped / empty bundle |
+| --- | --- | --- | --- | --- | --- |
+| `A-quotes` | quotes | fixed order | Sonnet | 49.7% → 91.3% | **96.3%** / 52.4% |
+| `B-off-1` | shipments | fixed order + repair, no knowledge base | Sonnet | 51.3% → 93.0% | **93.0%** / 51.5% |
+| `B-on-1` | shipments | fixed order + repair | Sonnet | 51.4% → 92.9% | **92.3%** / 51.6% |
+| `B-false-1` | shipments | fixed order + repair, two false lessons planted | Sonnet | 51.1% → 92.2% | **92.1%** / 50.8% |
+| `D-classic-2` | shipments | `classic` flow | Sonnet | 51.6% → 93.2% | **92.6%** / 51.3% |
+| `D-dyn-2` | shipments | `dynamic` flow | Sonnet | 51.2% → 93.2% | **92.7%** / 51.5% |
+| `C-claims` | claims | `dynamic` flow | Sonnet | 39.0% → 96.0% | **93.6%** / 38.7% |
+
+Each run cost about $1.50 to $1.80 and stopped after one or two rounds because no fixable error was left.
+
+| # | Scenario | Result |
+| --- | --- | --- |
+| 1 | The noise floor is measured and used | **Pass.** 13 to 37 cells flip between two runs of the same bundle; every change must beat two standard errors |
+| 2 | Learning from zero | **Pass**, on three problems |
+| 3 | Unclean labels | **Pass.** 80–92% of the cells set aside are planted problems; no shipped bundle reproduces a planted wrong label |
+| 4 | The gate holds | **Pass.** 5 of 5 planted bad changes caught, four by lint and one by measurement |
+| 5 | The hard rules hold | **Pass.** `amls verify`: 13 checks on 7 runs, no failure |
+| 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference. The problems are solved in one or two rounds without lessons |
+| 7 | A misleading lesson | **Pass.** The trainer contradicted one planted lesson from the evidence and ignored the other. It exposed a flaw in how lesson use was counted, now fixed |
+| 8 | Everything is recorded | **Pass.** Scores recompute from stored outputs; the event log is hash-chained |
+| 9 | A problem the system was not developed on | **Pass.** Problem C, run once: 38.7% → 93.6% on the test split |
+| 10 | A fix for one field that damages another | **Pass after a redesign.** Two earlier runs stalled at 67% and 75%. With the repair turn the same problem, seed and models reach 93% |
+| 11 | The trainer chooses its own moves | **Pass.** Code overruled none of its choices |
+| 12 | The trainer rethinks after a failure | **Pass**, on the one case that arose: same fix, a quarter of the card edit, and the next run passed |
+| 13 | The trainer asks the senior when lost | **Mechanism works, value not shown.** The Sonnet trainer never judged itself lost. One consultation was triggered on purpose: [word for word](docs/results/consultation-example.md) |
+| 14 | A run cut off by a usage limit resumes from its records | **Pass**, three runs |
+
+**What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
+
+**What is not shown.** That the knowledge base or the senior's help makes learning faster or better. On these problems the trainer is never stuck for long, so the meta level has nothing to add. Testing it needs problems that take many rounds, and several runs per setting.
 
 ---
 
@@ -615,12 +672,18 @@ The blueprint in [`docs/blueprint.md`](docs/blueprint.md) is the record as of 30
 
 | Topic | Blueprint | Now |
 | --- | --- | --- |
-| The senior's role | Mentor and reviewer the trainer can consult | Master of the knowledge base. It distils history into lessons. It does not help the trainer build the bundle. |
+| The senior's role | Mentor and reviewer the trainer can consult | Master of the knowledge base, and a tutor the trainer may ask when it feels lost. It answers with questions, following two published skills. It never writes the bundle. |
+| The trainer's loop | A fixed order of steps | A file per run, `flow.toml`, that a person can edit. In the `dynamic` flow the trainer reads a situation board and chooses its own next move; code checks the choice. The fixed order is kept as the `classic` flow. |
+| Thinking skills | The scientific-method form | The form, plus skills the trainer loads on demand and a written rethink after every failed proposal |
+| Lesson counts | Used and worked | Used, worked and contradicted. Naming a lesson while arguing against it gives it no credit. |
 | Kinds of knowledge | Bundle rules plus "in this scenario, do this" heuristics | Five kinds: data, extractor, fixing, generalising, behaviour |
 | Retrieval | "Facts are pushed, detail is pulled" | Designed: pushed pointers, three levels of depth, six search tools, every search logged |
 | Document reading | Not designed | Comes before Round 0, because the audit depends on it |
 | Health signs | Senior calls falling, prediction hit rate rising | Randomised knowledge base on/off, which difficulty and gaming cannot distort |
 | "Proven" | Several clusters in two fields | Same rule, plus distrust of small counts and randomised exploration |
+| Noise | "Bundle run twice, flip count" | The standard error of a gain, summed from each cell's own repeats. The net change between two runs understates noise, because flips in opposite directions cancel. |
+| A fix that breaks another field | Rejected | Rejected, after one repair turn in which the trainer sees the damage and may edit the damaged field |
+| Label statuses | Stable, document-backed disagreement marks a label conflicting | The same, with three limits: a printed label is never excluded, the field must already be 90% right, and if many cells would be excluded, none are |
 
 ---
 

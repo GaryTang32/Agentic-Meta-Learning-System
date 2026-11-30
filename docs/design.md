@@ -1,0 +1,541 @@
+# System design: the proof of concept
+
+This document describes what was built in the `amls` package, how its parts connect and talk to each other, and where each hard rule is enforced. The concept and the plan are in the [README](../README.md); the measured results are in [results.md](results.md).
+
+## 1. Scope
+
+| Built and run | Not built |
+| --- | --- |
+| All three agents on real models, the code skeleton, the gate, the label audit, the knowledge base, logging, verification, reporting | Reading PDFs, scans and Excel files (documents are plain text) |
+| Two synthetic problems with known ground truth | The real dataset and the existing bundle schema |
+| A `claude -p` backend (used for every result here) and a deterministic simulator (used for tests) | The Bedrock backend is written but was not exercised: no AWS credentials were available |
+| Knowledge transfer from one problem to another | Structural moves (passes, grouping), the operator queue, an embedding index |
+| The trainer's loop as an editable file; the trainer choosing its own moves; loadable skills; a required rethink after a failure; asking the senior | A consolidation pass that checks all rules against each other before a run |
+
+## 2. Components
+
+```mermaid
+flowchart TB
+    CLI["cli.py<br/>every action starts here"] --> LOOP["loop.py<br/>init · round0 · round · seal · test"]
+
+    subgraph agents["Agents: the only places a model is called"]
+        EX["extractor.py<br/>inner loop"]
+        TR["trainer.py<br/>chooses moves, proposes edits"]
+        SR["senior.py<br/>writes knowledge"]
+        CO["consult.py<br/>the senior answers the trainer<br/>with questions"]
+    end
+    FLOW[("flow.toml + skills/*.md<br/>the trainer's loop, editable")]
+
+    subgraph skeleton["Code skeleton: no agent can edit it"]
+        RUN["runner.py<br/>runs and run cache"]
+        GATE["gate.py<br/>accept or reject"]
+        AUD["audit.py<br/>label support, hints, statuses"]
+        BND["bundle.py<br/>apply edits · lint"]
+        SBX["sandbox.py<br/>runs bundle tools"]
+        SCORE["scoring.py"]
+        DS["dataset.py<br/>split guard"]
+    end
+
+    subgraph records["Records: plain files"]
+        WS[("store.py<br/>workspace, logs, hash chain")]
+        KB[("kb.py<br/>knowledge items, checks, search")]
+    end
+
+    LOOP --> TR --> PROTO["protocol.py<br/>tagged text, tool loop"]
+    LOOP --> SR --> PROTO
+    TR -- "ask_senior" --> CO --> PROTO
+    FLOW --> LOOP
+    FLOW --> TR
+    FLOW --> CO
+    PROTO --> LLM["llm.py<br/>one door for every model call"]
+    LOOP --> RUN --> EX --> LLM
+    EX --> SBX
+    LOOP --> BND --> SBX
+    LOOP --> GATE --> SCORE
+    LOOP --> AUD
+    TR --> DS
+    SR --> KB
+    TR -. "search only" .-> KB
+    LLM --> WS
+    LOOP --> WS
+    VER["verify.py"] --> WS
+    REP["report.py · index.py · brief.py"] --> WS
+```
+
+| Module | Responsibility |
+| --- | --- |
+| `datagen.py` | Generates the two synthetic problems and their sealed truth |
+| `dataset.py` | Read access to a problem. A `View` limited to the training split raises `AccessError` for any other case |
+| `scoring.py` | Exact match after trimming, collapsing whitespace and ignoring case |
+| `audit.py` | Label support classes, error hints, memory-key discovery, mapping detection, cell statuses |
+| `bundle.py` | The bundle model, applying itemised edits, and the hard-rule lint |
+| `sandbox.py` | Static check and isolated execution of trainer-written tools |
+| `extractor.py` | Builds the extractor's prompt, parses its answer, runs the bundle's tools and memory |
+| `runner.py` | Runs the extractor over cases and repeats in parallel; caches every run |
+| `gate.py` | Cell-by-cell comparison, noise, and the accept or reject decision |
+| `protocol.py` | Parses calls, edits and knowledge operations; drives one agent step |
+| `flow.py` | Reads and validates `flow.toml`, keeps every version that ran, and builds each system prompt from the skill files the flow lists |
+| `trainer.py` | Evidence packs, the trainer's tools, and its steps: plan, survey, bootstrap, fix and repair |
+| `consult.py` | A consultation: the trainer asks, the senior answers with questions. Removes any edit the senior writes. Stores the conversation |
+| `senior.py` | The round digest, the senior's tools, validation of knowledge operations |
+| `kb.py` | Knowledge items as Markdown, checks, counts, search, transfer, the handbook |
+| `loop.py` | Orchestrates everything above |
+| `llm.py` | Backends, cost tracking, the budget cap, and a record of every call |
+| `store.py` | The workspace: append-only logs, the hash-chained event log, stored prompts |
+| `brief.py`, `index.py`, `report.py`, `verify.py` | Views and audits built from the records |
+| `sim.py` | A deterministic stand-in for the three models, for tests |
+
+## 3. How the parts communicate
+
+### 3.1 One round
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as loop.py
+    participant R as runner.py
+    participant X as Extractor (Haiku)
+    participant T as Trainer (Sonnet)
+    participant G as gate.py
+    participant S as Senior (Opus)
+    L->>R: ensure(working bundle, training cases, 2 repeats)
+    R->>X: one call per case per repeat
+    X-->>R: JSON, one value per field with source
+    L->>T: brief + field's stable errors (half held back) + pointers
+    loop up to 5 turns
+        T->>L: call tags
+        L-->>T: tool results, training split only
+    end
+    T->>L: diagnosis, form, edits
+    L->>L: apply_edits, then lint
+    L->>R: ensure(candidate, training cases, 2 repeats)
+    L->>G: compare old and new, decide
+    G-->>L: accept or reject with reasons
+    opt target reached, another field damaged
+        L->>T: the damaged cells before and after, scope widened to those fields
+        T->>L: repair edits
+        L->>R: ensure(repaired candidate, training cases, 2 repeats)
+        L->>G: compare and decide again, damaged fields count as targets
+        G-->>L: accept or reject
+    end
+    L->>R: ensure(working bundle, validation, 3 repeats)
+    L->>L: update label statuses, write the seal record
+    L->>S: round digest
+    loop up to 4 turns
+        S->>L: call tags
+        L-->>S: tool results
+    end
+    S->>L: knowledge operations
+    L->>L: validate evidence, run each check, write items
+```
+
+In the `dynamic` flow two things are added to this picture. Before each step the trainer takes a planning turn and chooses its move (section 3.5). Inside any step it may load a skill, and it may ask the senior (section 3.6).
+
+### 3.2 The protocol is tagged text
+
+Agents and code exchange plain text with tags, so the same loop works on any backend that takes text and returns text.
+
+| Direction | Tag | Meaning |
+| --- | --- | --- |
+| Agent to code | `<call tool="..." .../>` | Run a search tool. Several per turn are allowed. |
+| Code to agent | `<result tool="...">` | The tool's output, clipped to 7,000 characters |
+| Trainer to code | `<diagnosis>`, `<form>`, `<edits>`, `<note>` | The final answer of a step |
+| Trainer to code | `<rethink>` | Required before `<edits>` when the field's last proposal failed |
+| Trainer to code | `<move name="..." fields="...">` | The final answer of a planning turn |
+| Trainer to code | `<plan>` | The final answer of a survey |
+| Senior to trainer, through code | `<ask>`, `<close>` | One round of a consultation, or its end |
+| Senior to code | `<kb_ops>` | The final answer of a distil step |
+
+The trainer's `<form>` is the scientific-method template: claim, evidence, predicted fixes, predicted breakage, what would disprove it, one rival explanation, and the knowledge items it relied on. Code stores the prediction before the run and scores it afterwards.
+
+### 3.3 What the trainer can change
+
+| Edit | Effect |
+| --- | --- |
+| `set_card` | Replace sections of one field's output card |
+| `add_tool kind="post"` | A Python function applied to the extractor's value for one field |
+| `add_tool kind="pre"` | A Python function that reads the documents and adds a short note for the extractor |
+| `learn_mapping` | Code builds memory entries from training labels: key value → majority label |
+| `add_memory`, `remove_memory`, `remove_tool` | Single entries |
+| `set_shared_rules` | Rules for every field (first step only) |
+
+The first step may only write cards. Tools and memory come later, one field per step, so each change can be tested on its own. Code drops any edit that reaches outside the step's field. The one exception is the repair turn (section 4): there the fields the gate measured as damaged are in scope too.
+
+### 3.4 What the extractor receives
+
+```mermaid
+flowchart LR
+    B[("Sealed bundle")] --> SYS["System prompt<br/>task · shared rules · 1 card per field · output contract"]
+    D["Case documents"] --> K{"Key text visible<br/>in the documents?"}
+    B --> K
+    K -- yes --> MEM["Known facts<br/>from memory"]
+    D --> PRE["pre tools<br/>run in the sandbox"] --> NOTES["Tool notes"]
+    SYS --> CALL["One model call"]
+    MEM --> CALL
+    NOTES --> CALL
+    D --> CALL
+    CALL --> RAW["Value, source, snippet, how<br/>per field"]
+    RAW --> POST["post tools<br/>run in the sandbox"] --> OUT["Final values"]
+```
+
+The extractor never receives a label, a case identifier, the experiment log or the knowledge base. `amls verify` scans every stored extractor prompt to confirm it.
+
+### 3.5 The trainer's loop is a file
+
+Each workspace has a `flow.toml`. It says what the trainer may do, how often, and which skill files make up each prompt. A person edits it with a text editor. `amls init --flow dynamic|classic|<path>` writes the first version.
+
+```mermaid
+flowchart TD
+    S(["Start of a step"]) --> E{"Bundle empty?"}
+    E -- yes --> BO["bootstrap<br/>a first card for every field"]
+    E -- no --> PL["Planning turn<br/>the trainer reads the situation board"]
+    PL --> CH{"Its choice"}
+    CH -- survey --> SU["survey<br/>all fields' errors together,<br/>writes a plan, changes nothing"] --> PL
+    CH -- "fix (1 to 3 fields)" --> CK{"Code checks the choice<br/>against the flow"}
+    CH -- stop --> END(["Round ends"])
+    CK -- allowed --> FX["fix step"]
+    CK -- "not allowed" --> OV["Code's own choice<br/>recorded as overruled"] --> FX
+    BO --> G["Lint, run, gate<br/>repair turn if another field was damaged"]
+    FX --> G
+    G --> N{"Steps left?"}
+    N -- yes --> S
+    N -- no --> END
+```
+
+| Setting | What it controls | `dynamic` | `classic` |
+| --- | --- | --- | --- |
+| `round.planner` | Who chooses each move | `trainer` | `code` |
+| `round.max_steps` | Proposals tested per round | 5 | 3 |
+| `round.stall_after`, `reopen_after_consult` | A field closes after this many failed proposals in a row, and reopens when the trainer has asked the senior and chooses it again | 2, yes | 2, no |
+| `round.holdout` | `fixed`: one part of the training cases is hidden from the trainer for the whole run and is what every proposal is tested on as "unseen". `per_step`: a fresh part at each step | `fixed` | `per_step` |
+| `moves.*` | Which moves exist, their limits, and the guidance shown to the trainer for each | bootstrap, fix (up to 3 fields), survey, stop | bootstrap, fix (1 field) |
+| `skills.trainer` | Skills the trainer may load and apply to itself | critical_thinking, grilling, socratic-tutor | none |
+| `rethink.required_after_rejections` | When a written rethink is required | 1 | never |
+| `consult.*` | Whether the trainer may ask the senior, how often, and how many rounds | on, 2 per round, 3 rounds | off |
+| `prompts.*` | The skill files that make up each system prompt, in order | | |
+
+Rules that keep an edited flow safe:
+
+- **Validated before anything runs.** An unknown setting, a value out of range or a combination that cannot work stops the run with a message that names the line. `amls flow check` does the same without running.
+- **Read once per round.** An edit takes effect at the next round.
+- **Every version that ran is kept** in `flow_history/`, and the event log records which one each round used. `amls verify` checks the copies.
+- **A setting the file leaves out takes the `classic` value**, so a flow file written for an older version keeps working.
+- **The gate, the lint, the split guard and the label audit are not in the file.** No edit to the flow can make a change easier to accept.
+
+Skills are Markdown files. A file `<workspace>/skills/<name>.md` replaces the built-in skill of the same name, and `amls flow edit-skill <name>` copies a built-in one there for editing. Every system prompt is stored with each call, so a run remains readable after its skills change.
+
+**The planning turn.** The trainer is shown a situation board built by code: for each field the stable errors, the mix of error hints, whether its card is empty, the last proposal and why it failed, and whether the field is closed. It answers with one `<move>`. Code checks the move: the name must be open now, the fields must exist, a group may not be larger than the flow allows, a field with fewer than two stable errors is dropped, and a closed field is refused unless the trainer asked the senior in that turn. A choice that fails the check is replaced by the fixed-order choice, and `moves.jsonl` records what was asked for and why it was overruled.
+
+**The fixed holdout.** In the `dynamic` flow the planning turn, the survey and the senior all read training cases, and a plan written from them is carried into later steps. If the gate's "unseen" cases changed at every step, some of them would already have been seen. So one third of the training cases is reserved for the whole run: no tool shows them, in any step, to the trainer or to the senior, and every proposal is tested on them.
+
+### 3.6 Three ways the trainer thinks harder
+
+```mermaid
+flowchart LR
+    T["The trainer<br/>in any step"] --> A["1 · Load a skill<br/>use_skill<br/>cheap, any time"]
+    T --> B["2 · Rethink<br/>required after a failed proposal"]
+    T --> C["3 · Ask the senior<br/>ask_senior<br/>when it feels lost; a few per round"]
+    A --> P["Its proposal"]
+    B --> P
+    C --> P
+    P --> G{"The gate<br/>judges the run, not the reasoning"}
+```
+
+**1. Skills it applies to itself.** The system prompt lists the skills of `skills.trainer`, one line each. `use_skill` returns the full text. Three ship with the system: `critical_thinking`, written for it, and two published skills, `grilling` and `socratic-tutor`, which the trainer applies to its own plan by playing both parts. To add a skill, put its file in the workspace and name it in the flow.
+
+**2. The rethink.** Once a field's proposal has failed, the next proposal for that field must contain a `<rethink>` block. The `critical_thinking` skill defines it and is placed in the evidence pack:
+
+| Line | What it holds |
+| --- | --- |
+| `believed` | The earlier claim |
+| `observed` | What the run measured |
+| `wrong_assumption` | The assumption the result contradicts |
+| `rivals` | At least three explanations: the rule is wrong; the rule is right and was not followed; it was followed and something else broke |
+| `checked` | What the trainer looked at just now, with its tools, to tell the rivals apart |
+| `decision` | What it will do differently, and what would prove it wrong again |
+
+Code sends an answer without the block back once. The rethink is stored with the experiment and shown to the senior when it distils the round.
+
+**3. Asking the senior.** `ask_senior` opens a consultation of a few rounds.
+
+```mermaid
+sequenceDiagram
+    participant T as Trainer
+    participant C as consult.py
+    participant S as Senior
+    T->>C: ask_senior with what I am stuck on and my plan so far
+    C->>S: the request, the step, the saved skill map
+    S->>S: looks up facts with its own tools
+    S->>C: numbered questions with recommended answers
+    C->>C: remove any edit block
+    C->>T: the questions
+    T->>C: my answers, my push-back, I don't know
+    C->>S: the conversation so far
+    S->>C: one question that exposes a gap, no hints
+    C->>T: the question
+    T->>C: my answer
+    C->>S: the conversation so far
+    S->>C: closes with what the trainer settled and the skill map
+    C->>C: store the conversation and the skill map
+    C->>T: what you settled, then carry on with your step
+```
+
+The senior follows two published skills, copied unchanged into `amls/skills/vendor/` (both MIT licensed; sources and commits are in `NOTICE.md` there). In both, the trainer is "the user".
+
+| Skill | From | What the senior does with it |
+| --- | --- | --- |
+| `grilling` (the skill behind `grill-me`) | [mattpocock/skills](https://github.com/mattpocock/skills) | Maps the trainer's plan as a tree of decisions and asks every question that can be asked now, in one round, each with a recommended answer. Looks up facts itself. The decisions stay the trainer's. |
+| `socratic-tutor` | [janestreet/agent_skills](https://github.com/janestreet/agent_skills) | When an answer shows a gap, asks one question at a time and does not give the answer. Keeps a skill map of the trainer with levels 0 to 5. The map is saved when the consultation closes and handed back at the next one. |
+
+The trainer's side is the `grill-me` guide for the person being interviewed: you own the decisions, push back, say "I don't know" and mean it, and do not answer "agreed" to everything.
+
+What a consultation cannot do:
+
+- **The senior never writes the bundle.** Code removes any `<edit>` block from its message before the trainer sees it and counts the removals. The senior's role file also forbids handing over a card's content. That part is discipline and not enforcement, and it is why every consultation is stored word for word.
+- **The senior sees what the trainer may see.** Its tools in a consultation are the trainer's own tools for that step, so they refuse validation, test and held-back cases.
+- **The conversation is not evidence.** The proposal that follows goes through the same lint and gate as any other.
+- **It is rationed.** The flow sets how many consultations a round may have and how many rounds each lasts. Turns spent in one do not count against the trainer's tool turns.
+
+A first consultation run with real models is in [results.md](results.md).
+
+## 4. The gate
+
+For a candidate bundle against the working bundle, on all training cases with two repeats each:
+
+- A cell's score is the share of repeats in which it is correct.
+- **Gain** of a field is the sum of (new score − old score) over its clean cells.
+- **Noise** of a field is the standard error of that gain. A cell that gives different results in repeats of the same bundle is unstable, and each unstable cell adds its own variance. With two repeats, a field with *F* flipping cells on each side has a standard error of about √(*F*/2) cells.
+
+The net difference in totals between two runs is not used as the noise. Flips in opposite directions cancel in it. The first real run had a field with 19 flipping cells and a net difference of 1, and the gate rejected a +23 gain because that field dipped by 2.5 cells of churn.
+
+A change is accepted only if all four hold:
+
+| # | Condition | Default |
+| --- | --- | --- |
+| 1 | Target gain ≥ max(minimum gain, 2 × target noise), where target noise is the larger of this comparison's value and the Round 0 floor. For several target fields the floors add in quadrature. | 2 cells |
+| 2 | Gain on held-back cases > 0, when held-back error cells exist | |
+| 3 | No field loses more than max(1, 2.5 × its noise) | |
+| 4 | Total gain over all fields > 0 | |
+
+The bar for "another field broke" is 2.5 standard errors and not 2, because every other field is checked and one of many will dip by chance.
+
+If the target gain is within one cell of its threshold, both bundles get two more repeats and the decision is made again on four.
+
+### 4.1 The repair turn
+
+Condition 3 is the one that protects fields nobody was looking at. It is also the one that can deadlock the loop. The extractor reads the whole bundle in one pass, so a card written for one field can change another. In the second batch of runs a `ship_date` card raised its field from 0 to 40.5 of 60 cells and, in the same run, made `freight_cost` fall from 55 to 36.5: with no card of its own, the extractor had been taking the invoice total and now took the ocean-freight line. The gate rejected the change, which was right. The trainer then tried again with the same blind spot: it was never shown the damaged cells, and code dropped any edit to a field other than its target. Two of eight runs stalled this way, at 75% and 67% on the test split with whole fields left at zero. A third lost its first step the same way and needed three rounds to recover.
+
+The gate did not change. The loop did:
+
+```mermaid
+flowchart TD
+    P["Proposal for field X"] --> M["Run the candidate"] --> D{"Gate"}
+    D -- "all four conditions hold" --> OK(["Accepted"])
+    D -- "target missed, or no gain on held-back cases" --> NO(["Rejected"])
+    D -- "only condition 3 fails:<br/>X gained, field Y lost" --> R["Repair turn<br/>trainer sees Y's cells before and after<br/>may now edit Y as well as X"]
+    R --> M2["Run the repaired candidate"] --> D2{"Same gate<br/>X and Y are both targets"}
+    D2 -- pass --> OK
+    D2 -- fail --> NO
+```
+
+- A repair is offered once per proposal, and only when the claim itself held: the target reached its threshold and the gain showed on held-back cases.
+- The trainer is shown, for each damaged field, the training cells that got worse with the label, the value before and the value after. Held-back cases stay held back.
+- Its scope widens to the target plus the damaged fields. Nothing else.
+- The repaired candidate is compared with the same starting bundle. The damaged fields count as targets, so they must not lose.
+- The experiment record keeps both measurements (`first_attempt`, `repair`). `amls verify` checks that every repair stayed inside its scope.
+
+On the proposal described above, replayed with real models, the repair cost one trainer step of two turns ($0.06): it added a card and a formatting tool for each damaged field, and the result was `ship_date` +40, `freight_cost` 53.5 → 59 and `incoterm` 26.5 → 45 of 60. `amls init --no-repair` turns the repair off.
+
+The first design had a different answer for the first step only: drop the cards of the fields that lost and measure the rest. It did nothing when the damaged field had no card to drop, which was the usual case.
+
+At the end of a round the working bundle is validated three times. It replaces the shipped bundle only if it beats it on raw validation accuracy by more than two standard errors of the difference. If it is worse by more than that, the working bundle is rolled back.
+
+## 5. Labels as evidence
+
+```mermaid
+flowchart LR
+    A["initial_ledger<br/>string search, every split"] --> B["discover_keys<br/>visible and recurring"]
+    B --> C["apply_mappings<br/>key → label consistency on training"]
+    C --> D[("Ledger v1")]
+    D --> E["update_statuses<br/>at every seal, from the runs"]
+    E --> F[("Ledger v2, v3, …")]
+    F --> G["Clean score<br/>and coverage"]
+```
+
+| Status | Rule, applied by code |
+| --- | --- |
+| `conflicting` | The label disagrees with a consistent key → label mapping; **or** the label has no support in the documents while the extractor gives the same document-backed answer in every repeat |
+| `unsupported` | The label has no document support and the bundle cannot reproduce it |
+| `ok` | Everything else |
+
+Three limits keep these rules from hiding real errors:
+
+- **A label that is printed in the documents is never excluded.** If the extractor picked a different printed value, that is a wrong-candidate error to fix, however sure the extractor is.
+- **The field must be at least 90% right** before any of its cells is excluded on the evidence of the runs.
+- **Few, or none.** If more than about one cell in eight of a field would be excluded, none are. Many exceptions are a pattern still to be learned.
+
+The first real run used looser rules (80%, no cap, printed labels included). They marked fixable wrong-candidate errors as conflicting, the clean score reached 100% while the raw score stood at 96%, and no field had a stable clean error left to work on. Learning stopped two rounds early.
+
+Statuses are recomputed at every seal, so a cell can return to `ok`. The trainer has no way to change one. Validation labels go through the same code and no agent sees them.
+
+## 6. The knowledge base
+
+One Markdown file per item under `kb/items/`. The front matter holds what code writes; the body holds what the senior writes.
+
+```
+---
+id: K-0003
+kind: fixing
+scope: domain
+status: candidate
+tried: 2
+worked: 2
+evidence: ["E-0001", "E-0004"]
+check: {"type": "experiments", "fix_type": "tool", "hint": "format", "min_accept_rate": "0.6", "min_n": "2"}
+check_result: {"passed": true, "detail": "2 of 2 matching experiments passed the gate (100%; claim >= 60% over at least 2)"}
+---
+# K-0003 · fixing · candidate
+
+## Applies when
+...
+## Statement
+...
+## General form
+...
+```
+
+| What | Who | How |
+| --- | --- | --- |
+| Words: applies when, statement, general form | Senior | A knowledge operation |
+| Evidence | Senior cites; code confirms the experiments exist | Rejected if not |
+| Check | Senior chooses; code runs it at once and stores the result | Rejected if it fails |
+| General form free of this problem's words | Code | Rejected if it contains a field name, a key value or the problem's name |
+| `tried`, `worked`, status | Code | Recounted from the experiment log after every round |
+
+Check types: `label_regex`, `mapping`, `support_rate`, `experiments`, `prediction_bias`.
+
+Status moves to `proven` only when an item was cited in at least three accepted experiments across at least two fields, and was never contradicted.
+
+**Used or contradicted.** The trainer's form has two lines: `kb_used` for the items it relied on and `kb_contradicted` for items it checked against the training cases and found false. Code counts them separately. Naming an item is not relying on it: "none (K-0006 considered; the weight exception contradicts it)" relies on nothing and contradicts K-0006. An item contradicted more often than it helped is marked `disputed`, and the senior is told to narrow or retire it. The first version counted every item named in `kb_used`, and so gave a planted false lesson credit for a proposal that had argued against it.
+
+**Retrieval.** At each step code pushes up to five index lines chosen by keyword match on the field's error hints. The trainer pulls with `kb_search` and `kb_open`. Every list, search and open is logged in `kb_access.jsonl`, so the report can say which items were never looked at.
+
+**Transfer.** `amls init --kb-from <workspace>` copies items scoped `domain` or `universal`, and items scoped `problem` whose general form passes the same test as any general form: no field name, key value or problem name in it. Only the general form travels. Each item arrives with status `unverified`, counts at zero, and a note of where it came from and how it did there.
+
+## 7. Records
+
+```
+runs/<name>/
+  config.json              settings, and the git commit of the code that made the run
+  flow.toml                the trainer's loop; edit it between rounds
+  flow_history/<hash>.toml every version of the flow that ran
+  skills/<name>.md         optional: this workspace's own copy of a skill
+  bundles/v000 … vNNN/     bundle.json · extractor_prompt.md · tools/*.py · memory.jsonl
+  kb/items/K-*.md
+  notes/<field>.md         the trainer's notes to itself
+  state/                   ledger · pointers · noise · round · round0 · counters · flow · tutor (the senior's skill map of the trainer)
+  log/
+    events.jsonl           hash-chained timeline of everything that happened
+    llm_calls.jsonl        every model call: role, model, purpose, cost, tokens, seconds
+    blobs.jsonl.gz         every prompt and reply, stored once by hash
+    extractions.jsonl      every extractor run with its values, sources and tool trace
+    experiments.jsonl      every proposal: prediction, edits, measured result, verdict, any repair, rethink, skills loaded
+    moves.jsonl            every move: what was chosen, by whom, why, and whether code overruled it
+    consults.jsonl         every consultation with the senior, word for word
+    seals.jsonl            accuracy at every sealed bundle
+    kb_ops.jsonl           every knowledge operation, applied or rejected, with the reason
+    kb_access.jsonl        every hit list, search and open
+    ledger_changes.jsonl   every label status change
+    tests.jsonl            every use of the locked test split
+    probes.jsonl           every planted bad change and what caught it
+  reports/                 journey brief · handbook
+```
+
+- A run is keyed by (bundle content hash, model, case, repeat). Asking for an existing run returns the stored one, which makes a round resumable and lets `amls verify` recompute every score.
+- Each event carries the hash of the one before it. Editing or deleting a line breaks the chain.
+- `amls index` rebuilds `index.sqlite` from these files: tables for cells, experiments, seals, the ledger and knowledge items; a `links` table for the graph view; a full-text index over knowledge items.
+
+## 8. Where each hard rule is enforced
+
+| Rule | Enforced in | Tested by | Audited by `amls verify` |
+| --- | --- | --- | --- |
+| Only the extractor extracts | Values exist only in `extractions.jsonl`, written by `extractor.py` | `test_the_extractor_prompt_never_contains_labels…` | Every value has a recorded extractor call |
+| The trainer provides only tools, skills and instructions | Its only output path is `apply_edits` | `test_lint_*` | Every bundle version traces to an accepted experiment |
+| No answers in the bundle | `lint`: case identifiers, lists of single-case answers, memory key types, evidence bar | `test_lint_rejects_*` | Every bundle version passes lint |
+| The trainer never sees validation or test | `dataset.View`, `TrainerTools` | `test_trainer_tools_refuse_*`, `test_the_verifier_catches_a_real_leak…` | Stored trainer and senior prompts are scanned for markers unique to validation and test cases: case identifiers, reference-like labels, and document lines found in no training case |
+| Measured results only | `gate.decide` reads runs, never the form | `test_gate_*` | Every sealed score recomputes from stored outputs; no accepted change is below its threshold |
+| A change that damages another field is not kept | `gate.decide` condition 3; the repair turn faces the same gate | `test_gate_rejects_a_fix_that_breaks_another_field`, `test_a_field_fix_that_damages_another_field_may_repair…`, `test_without_repair_the_same_proposal_is_rejected…` | Every repair followed measured damage and edited only the target and the damaged fields |
+| The senior never writes the bundle | `senior.py` has no edit path; operations are validated. In a consultation `consult.strip_edits` removes any edit block | `test_senior_operations_are_validated_by_code`, `test_the_senior_cannot_write_edits_through_a_consultation` | Every item traces to a validated operation or an import; no stored message of the senior contains an edit block |
+| The senior sees only what the trainer may see | The senior's tools in a consultation are the trainer's tools for that step | `test_in_a_consultation_the_senior_sees_only_what_the_trainer_may_see` | Senior prompts are scanned for validation and test markers |
+| An edited flow cannot run unchecked or unrecorded | `flow.parse`, `flow.active` | `test_an_invalid_flow_file_stops_the_run…`, `test_an_edit_to_the_flow_takes_effect_next_round…` | Every flow version that ran is on file, unchanged and valid; consultations stayed inside the flow's limits |
+| A lesson gains no credit from a proposal that argued against it | `kb.citations`, `kb.refresh_counts` | `test_naming_a_lesson_is_not_relying_on_it`, `test_a_contradicted_lesson_is_marked_disputed…` | |
+| The extractor sees no labels or history | `build_prompts` takes a bundle and documents only | same as row 1 | Extractor prompts are scanned for case, experiment and knowledge identifiers |
+| Tools are safe to run | `sandbox.check_code`, isolated interpreter, CPU and memory limits | `test_sandbox_*`, `test_tools_may_parse_dates_with_strptime` | |
+| A change known to be bad is caught | `amls probe` plants one and runs it through the same lint and gate | `test_planted_errors_are_caught_and_never_applied` | |
+| The locked test split is counted | `final_test` | | Use counter equals test records |
+| Everything is recorded | `store.py`, `llm.py` | `test_event_log_detects_*`, `test_a_run_resumes_from_its_records` | Hash chain intact |
+
+## 9. The synthetic problems
+
+Both problems are generated by `datagen.py` from a seed. Each has 60 training, 30 validation and 30 test cases, with two to five text documents per case.
+
+| Planted feature | `quotes` | `shipments` |
+| --- | --- | --- |
+| Label format differs from the documents | Dates as `YYYY-MM-DD`, amounts without separators | Dates as `DD/MM/YYYY` |
+| Several versions; the label follows one | Latest revision for date and total | Latest amendment for date and cost, but the **first** version for `booked_weight_kg` |
+| A code in no document, mapped from a name | `supplier_code` | `carrier_code` |
+| A default keyed on the party when the documents are silent | `payment_terms`, `currency` | `incoterm`, `currency` |
+| Derived values | `valid_until` = date + N days; `lead_time_days` = upper bound of a range, weeks × 7 | `eta_date`, `transit_days` |
+| Distractors | Superseded date, subtotal, email date, PO number | Document issue date, container number |
+| Labels nothing supports | About 15% of cases with no RFQ in the documents | The same for the customs reference |
+| Wrong labels | 3% of non-empty cells | 3% |
+| Parties never seen in training | 2 parties, in validation and test only | 2 |
+
+The sealed truth file records, for every cell, the true value and whether its label was planted wrong. No agent reads it. Only `report.py` does, to score the audit.
+
+## 10. The simulator
+
+`sim.py` replaces the three models with deterministic functions so that the whole machine runs in seconds for tests. In its closed world the extractor answers a cell correctly only when the bundle carries every capability tag that cell needs, the trainer proposes the tag the errors most need, sometimes proposes a harmful edit first, and sometimes words a correct fix so loosely that it damages another field and has to repair it. The senior writes a templated lesson. On the `dynamic` flow the simulated trainer chooses the open field with the most errors, surveys now and then, and after a failure loads the critical-thinking skill, writes the rethink and asks the senior. The simulated senior asks one round of questions, tries once to write an edit, which code must remove, and closes with a skill map.
+
+It tests the machinery: scoring, repeats, noise, lint, the gate, sealing, statuses, the knowledge base, logging and resume. It says nothing about whether real models learn. No result in [results.md](results.md) comes from it.
+
+## 11. Command line
+
+```
+amls data generate --problem quotes --out data/quotes
+amls init --problem data/quotes --workspace runs/A --backend claude-cli --kb on --flow dynamic
+amls flow show --workspace runs/A            # the loop as it stands, and where each skill is read from
+amls flow check --workspace runs/A           # validate an edit to runs/A/flow.toml
+amls flow edit-skill trainer_role --workspace runs/A
+amls run --workspace runs/A --rounds 4 --test
+amls consult --workspace runs/A --id C-0001  # a consultation, word for word
+amls log moves --workspace runs/A
+amls status --workspace runs/A
+amls log experiments --workspace runs/A
+amls kb handbook --workspace runs/A
+amls verify --workspace runs/A
+amls probe --workspace runs/A --kind harm --field quote_date --text "Use the first date you find."
+amls report --workspace runs/A --out docs/results/A
+amls compare --workspace runs/B-off-1 --workspace runs/B-on-1 --out docs/results/B-compare
+amls index --workspace runs/A
+amls trace E-0004 --workspace runs/A
+amls query "select bundle, avg(correct) from cells group by 1" --workspace runs/A
+```
+
+| Option of `amls init` | Meaning |
+| --- | --- |
+| `--backend sim\|claude-cli\|bedrock` | Where model calls go |
+| `--flow dynamic\|classic\|<path>` | The trainer's loop. It is copied to `<workspace>/flow.toml` |
+| `--kb on\|off\|random` | Knowledge base for the trainer; `random` flips a coin per step |
+| `--kb-from <workspace>` | Import transferable lessons from another run |
+| `--no-senior` | Do not run the senior |
+| `--no-repair` | No repair turn: a proposal that damages another field is simply rejected |
+| `--seed` | Decides which training cases are held back and shown at each step |
+| `--steps`, `--trainer-turns` | Set `round.max_steps` and `trainer.turns` in the flow file |
+| `--budget` | Spending cap in US dollars; the run stops when it is reached |
+| `--model role=name` | Override a tier's model |
+| `--model-gap` | In Round 0, also run a stronger extractor once |
+
+## 12. Running on Bedrock
+
+`llm.py` has a Bedrock backend that uses the Anthropic SDK's Bedrock client. It needs `pip install "anthropic[bedrock]"`, AWS credentials and `AWS_REGION`. Model identifiers default to `anthropic.claude-haiku-5-5`, `anthropic.claude-sonnet-5-5` and `anthropic.claude-opus-5-5` and can be overridden with `--model`. This path has not been run. Cost is recorded as zero on it, because Bedrock prices are set by AWS and were not looked up.
