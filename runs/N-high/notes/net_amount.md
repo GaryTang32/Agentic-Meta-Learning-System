@@ -1,0 +1,1 @@
+- E-0014 (round 3, no_change): net_amount is at its ceiling at about 93%. The 4 errors are gross-total labels that the documents do not justify. Do not choose this field again unless a crosstab against vendor_name shows a consistent gross-vs-net pattern. Run that crosstab first.

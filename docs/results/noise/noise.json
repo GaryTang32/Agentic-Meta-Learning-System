@@ -1,0 +1,201 @@
+[
+  {
+    "by_scenario": {
+      "alias": {
+        "cells": 6,
+        "vs_truth": 1.0
+      },
+      "corrected": {
+        "cells": 42,
+        "vs_truth": 0.9762
+      },
+      "keyed": {
+        "cells": 6,
+        "vs_truth": 0.0
+      },
+      "label corrupt": {
+        "cells": 10,
+        "vs_truth": 1.0
+      },
+      "locale": {
+        "cells": 87,
+        "vs_truth": 0.977
+      },
+      "missing_doc": {
+        "cells": 6,
+        "vs_truth": 1.0
+      },
+      "ocr": {
+        "cells": 3,
+        "vs_truth": 0.0
+      },
+      "void": {
+        "cells": 30,
+        "vs_truth": 1.0
+      }
+    },
+    "cost": 2.21,
+    "empty_vs_labels": 0.4769,
+    "flag_precision": 0.542,
+    "flag_recall": 0.667,
+    "flagged": 48,
+    "flow": "full",
+    "label_ceiling": 0.9417,
+    "label_error_rate": 0.0278,
+    "on_clean_cells": 0.9558,
+    "problem": "invoices-low",
+    "proposals": 5,
+    "rounds": 2,
+    "run": "N-low",
+    "suspects": {
+      "checked": 8,
+      "marked": 2,
+      "truly_wrong": 2
+    },
+    "truth_ceiling": 0.9694,
+    "vs_labels": 0.9,
+    "vs_truth": 0.9278,
+    "wrong_labels_reproduced_test": 0,
+    "wrong_labels_reproduced_train": 0,
+    "wrong_labels_test": 10,
+    "wrong_labels_train": 19
+  },
+  {
+    "by_scenario": {
+      "alias": {
+        "cells": 14,
+        "vs_truth": 0.7857
+      },
+      "conflict": {
+        "cells": 6,
+        "vs_truth": 0.9444
+      },
+      "corrected": {
+        "cells": 42,
+        "vs_truth": 0.9762
+      },
+      "keyed": {
+        "cells": 6,
+        "vs_truth": 0.0
+      },
+      "label corrupt": {
+        "cells": 27,
+        "vs_truth": 0.963
+      },
+      "label systematic": {
+        "cells": 2,
+        "vs_truth": 1.0
+      },
+      "locale": {
+        "cells": 84,
+        "vs_truth": 0.9722
+      },
+      "missing_doc": {
+        "cells": 12,
+        "vs_truth": 1.0
+      },
+      "ocr": {
+        "cells": 3,
+        "vs_truth": 0.6667
+      },
+      "void": {
+        "cells": 30,
+        "vs_truth": 1.0
+      }
+    },
+    "cost": 2.46,
+    "empty_vs_labels": 0.4306,
+    "flag_precision": 0.759,
+    "flag_recall": 0.606,
+    "flagged": 79,
+    "flow": "full",
+    "label_ceiling": 0.8722,
+    "label_error_rate": 0.0833,
+    "on_clean_cells": 0.9575,
+    "problem": "invoices-medium",
+    "proposals": 5,
+    "rounds": 2,
+    "run": "N-medium",
+    "suspects": {
+      "checked": 8,
+      "marked": 6,
+      "truly_wrong": 6
+    },
+    "truth_ceiling": 0.9528,
+    "vs_labels": 0.838,
+    "vs_truth": 0.9157,
+    "wrong_labels_reproduced_test": 0,
+    "wrong_labels_reproduced_train": 0,
+    "wrong_labels_test": 29,
+    "wrong_labels_train": 61
+  },
+  {
+    "by_scenario": {
+      "alias": {
+        "cells": 14,
+        "vs_truth": 0.7857
+      },
+      "conflict": {
+        "cells": 8,
+        "vs_truth": 0.75
+      },
+      "corrected": {
+        "cells": 42,
+        "vs_truth": 0.9762
+      },
+      "keyed": {
+        "cells": 6,
+        "vs_truth": 0.0
+      },
+      "label corrupt": {
+        "cells": 46,
+        "vs_truth": 0.9275
+      },
+      "label systematic": {
+        "cells": 2,
+        "vs_truth": 1.0
+      },
+      "locale": {
+        "cells": 83,
+        "vs_truth": 0.9558
+      },
+      "missing_doc": {
+        "cells": 18,
+        "vs_truth": 0.963
+      },
+      "ocr": {
+        "cells": 9,
+        "vs_truth": 0.7778
+      },
+      "void": {
+        "cells": 38,
+        "vs_truth": 0.9386
+      }
+    },
+    "cost": 4.76,
+    "empty_vs_labels": 0.4139,
+    "flag_precision": 0.926,
+    "flag_recall": 0.33,
+    "flagged": 68,
+    "flow": "full",
+    "label_ceiling": 0.8083,
+    "label_error_rate": 0.1486,
+    "on_clean_cells": 0.9221,
+    "problem": "invoices-high",
+    "proposals": 14,
+    "rounds": 3,
+    "run": "N-high",
+    "suspects": {
+      "checked": 24,
+      "marked": 22,
+      "truly_wrong": 21
+    },
+    "truth_ceiling": 0.9417,
+    "vs_labels": 0.7537,
+    "vs_truth": 0.8778,
+    "wrong_labels_reproduced_test": 0,
+    "wrong_labels_reproduced_train": 0,
+    "wrong_labels_test": 48,
+    "wrong_labels_train": 103
+  }
+]

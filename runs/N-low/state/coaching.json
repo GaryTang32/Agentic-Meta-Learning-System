@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before any rule that changes output format, run label_profile and count how many of all labels (not only the errors) have the target shape; write that count into your broken prediction.",
+    "On fields whose value is unique per case, crosstab consistency is always near 1/n; read the shape of the distribution per key instead of the consistency number.",
+    "Submit a key-conditioned card rule on its own; never bundle it with a memory entry whose value differs in every case, because the memory lint will discard the whole experiment."
+  ],
+  "round": 1
+}

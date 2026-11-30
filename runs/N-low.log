@@ -1,0 +1,18 @@
+round 0: baseline train raw 46.0% · val raw 49.2% · 100 training cells flipped between identical runs · 70.3% of training labels have a known path from the documents
+   move  step 1: fix vendor_code,payment_terms,currency (trainer) · All three have labels that are not in the documents (39, 13 and 6 stable errors). That points to a learned map
+   move  step 2: fix invoice_number,po_number (trainer) · Both fields fail mainly because the extractor picks the wrong candidate. invoice_number has the most stable er
+   move  step 3: fix invoice_number (trainer) · All 8 stable errors are the same cause: for Meridian Fasteners and Ironbridge Castings the label drops the "IN
+   move  step 4: fix due_date,payment_terms (trainer) · Both fields show only label_not_in_docs errors (3 cells each), which suggests a shared cause: the due date fol
+   suspect labels: the trainer named 8, the senior's blind check agreed on 2
+round 1: 5 experiments · working v002 · train raw 93.2% clean 97.2% · val raw 89.5% · coverage 95.6%
+   E-0001 bootstrap invoice_number,vendor_name,vendor_ accepted    gain +261.0 (threshold 14.1) 
+   E-0002 fix       vendor_code,payment_terms,currency accepted    gain +79.0 (threshold 2.0)  [30 notes]
+   E-0003 fix       invoice_number,po_number           rejected    gain -36.0 (threshold 2.0) · target gain -36.0 cells is below the threshold 2.0 (noise ±0.0 cells) [12 notes]
+   E-0004 fix       invoice_number                     lint_failed  · memory vendor_name=Meridian Fasteners GmbH|invoice_number: evidence bar not met (0 agreein [8 notes]
+   E-0005 fix       due_date,payment_terms             no_change    · the trainer proposed no edits [3 notes]
+   senior: 4 knowledge operations applied, 2 rejected by code
+   move  step 0: stop  (trainer) · Remaining errors are mostly label_not_in_docs or single cells. The one fixable field, invoice_number, is close
+round 2: 0 experiments · working v002 · train raw 93.2% clean 97.2% · val raw 89.5% · coverage 95.6%
+   plateau: no field has two stable errors left on clean cells, or every such field is stalled; stopping
+locked test (use 1): shipped bundle v002 raw 90.0% · empty bundle 47.7%
+spent $2.21

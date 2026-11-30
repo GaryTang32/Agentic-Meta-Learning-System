@@ -1,0 +1,1 @@
+- E-0005 (round 1, no_change): invoice_date labels that swap month and day show no visible cue, so they look like label noise and not a format rule. For due_date, the 60-day vendor default has only 2 cases. Next time, check with crosstab whether those cases share a vendor_name; if 3 or more cases agree, use learn_mapping.

@@ -1,0 +1,1 @@
+- E-0003 (round 1, rejected): invoice_number: the card told the extractor to keep a prefix that the labels drop; check the label format before writing "copy exactly". po_number errors are missing-from-documents labels and one suspect label, so leave them alone.

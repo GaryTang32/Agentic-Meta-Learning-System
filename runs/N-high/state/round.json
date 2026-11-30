@@ -1,0 +1,11 @@
+{
+  "done": [
+    "fix:due_date",
+    "fix:total_quantity",
+    "fix:po_number",
+    "fix:net_amount",
+    "stop"
+  ],
+  "n": 3,
+  "open": false
+}

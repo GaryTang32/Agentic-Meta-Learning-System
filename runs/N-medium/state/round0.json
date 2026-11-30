@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "train_flips": 95,
+    "train_raw": 0.4493,
+    "val_flips": 67,
+    "val_raw": 0.4231
+  },
+  "ceiling": {
+    "cells": 720,
+    "explained_share": 0.6444,
+    "support": {
+      "direct": 188,
+      "empty": 14,
+      "mapped": 71,
+      "normalised": 191,
+      "unexplained": 256
+    }
+  },
+  "flips_per_field": {
+    "currency": 2,
+    "due_date": 8,
+    "gross_amount": 26,
+    "invoice_date": 6,
+    "invoice_number": 1,
+    "net_amount": 27,
+    "payment_terms": 0,
+    "po_number": 1,
+    "tax_amount": 22,
+    "total_quantity": 2,
+    "vendor_code": 0,
+    "vendor_name": 0
+  },
+  "noise_floor_cells": {
+    "__all__": 6.89,
+    "currency": 1.0,
+    "due_date": 2.0,
+    "gross_amount": 3.61,
+    "invoice_date": 1.73,
+    "invoice_number": 0.71,
+    "net_amount": 3.67,
+    "payment_terms": 0.0,
+    "po_number": 0.71,
+    "tax_amount": 3.32,
+    "total_quantity": 1.0,
+    "vendor_code": 0.0,
+    "vendor_name": 0.0
+  }
+}

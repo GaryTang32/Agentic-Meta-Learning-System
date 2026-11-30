@@ -1,0 +1,1 @@
+- E-0005 (round 1, accepted): Both fields are mostly label_not_in_docs. Payment_terms follows the date gap, so check that the extractor now counts days across documents. Currency memory depends on the vendor_name key matching its printed forms. Check Kestrel's abbreviated form. Labels that contradict a printed value or the vendor pattern are left alone.

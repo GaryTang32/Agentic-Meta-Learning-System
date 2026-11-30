@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): vendor_code is a pure vendor mapping, so learn_mapping suits it. payment_terms is date-derived in some cases and unreliable in others; check after the run whether the extractor computes day differences correctly. If not, build a pre tool from the actual document date formats.

@@ -1,0 +1,2 @@
+- E-0003 (round 1, rejected): invoice_number: the card told the extractor to keep a prefix that the labels drop; check the label format before writing "copy exactly". po_number errors are missing-from-documents labels and one suspect label, so leave them alone.
+- E-0004 (round 1, lint_failed): The convention is per vendor, not global: a blanket strip breaks the 49 labels that keep INV-. Next time run crosstab on the key before writing any strip rule. If the vendor entries do not load, check the key text matches the printed vendor name.

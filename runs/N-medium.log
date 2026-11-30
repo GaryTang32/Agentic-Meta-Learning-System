@@ -1,0 +1,20 @@
+round 0: baseline train raw 44.9% · val raw 42.3% · 95 training cells flipped between identical runs · 64.4% of training labels have a known path from the documents
+   move  step 1: fix vendor_code,payment_terms (trainer) · Both fields fail with the same hint: the label is not in the documents (37 of 37 and 15 of 40 cells). That poi
+   move  step 2: fix invoice_number (trainer) · invoice_number has the most stable errors on the board (11 of 40 clean cells). Seven of them are `wrong_candid
+   move  step 3: fix invoice_number (trainer) · Seven of the 11 stable errors are the extractor printing "INV-20177" where the label is "20177". The pattern p
+   move  step 4: fix invoice_date,due_date (trainer) · Both date fields have stable errors, mostly labels not found in the documents, and neither has had a proposal.
+   suspect labels: the trainer named 8, the senior's blind check agreed on 6
+round 1: 5 experiments · working v002 · train raw 86.5% clean 92.5% · val raw 84.5% · coverage 92.7%
+   E-0001 bootstrap invoice_number,vendor_name,vendor_ accepted    gain +236.5 (threshold 13.8) 
+          first try gained +230.5 but damaged invoice_number; repair: accepted after repair
+   E-0002 fix       vendor_code,payment_terms          accepted    gain +64.0 (threshold 2.0)  [24 notes]
+   E-0003 fix       invoice_number                     no_change    · the trainer proposed no edits [11 notes]
+   E-0004 fix       invoice_number                     lint_failed  · memory vendor_name=Meridian Fasteners GmbH|invoice_number: evidence bar not met (0 agreein
+   E-0005 fix       invoice_date,due_date              no_change    · the trainer proposed no edits [9 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: survey  (trainer) · Most remaining errors are `label_not_in_docs`, and the two fields with the most errors (`invoice_number`, `inv
+   move  step 1: stop  (trainer) · The remaining errors are suspect or unsupported labels. In c0063 and c0111 the extractor's dates agree with th
+round 2: 0 experiments · working v002 · train raw 86.5% clean 92.5% · val raw 84.5% · coverage 92.7%
+   plateau: no field has two stable errors left on clean cells, or every such field is stalled; stopping
+locked test (use 1): shipped bundle v002 raw 83.8% · empty bundle 43.1%
+spent $2.46

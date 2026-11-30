@@ -1,0 +1,295 @@
+{
+  "cards": {
+    "currency": {
+      "definition": "The 3-letter currency code of the amounts.",
+      "format": "3 capital letters.",
+      "how_to_choose": "",
+      "how_to_get": "1. Use the code printed next to the total, such as EUR, GBP or USD. A $ sign means USD.\n2. If no code or symbol is printed, return an empty string. Do not guess from the number format. A stored vendor default will be supplied for that case.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "due_date": {
+      "definition": "The payment due date.",
+      "format": "YYYY-MM-DD only.",
+      "how_to_choose": "",
+      "how_to_get": "1. Take \"Due date\" or \"due by\" if it is printed. 2. If only \"within N days of invoice date\" is printed, add N days to the invoice date.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "gross_amount": {
+      "definition": "The total payable, including tax.",
+      "format": "Plain number with a dot decimal, no thousands separators and no currency symbol.",
+      "how_to_choose": "",
+      "how_to_get": "Take \"Total due\" or \"Amount payable\" from the non-void invoice. Do not take the net amount.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "invoice_date": {
+      "definition": "The date the invoice was issued.",
+      "format": "YYYY-MM-DD only.",
+      "how_to_choose": "",
+      "how_to_get": "Take \"Invoice date\" or \"Date of issue\" from the non-void invoice. Dotted dates are DD.MM.YYYY. Slashed dates are MM/DD/YYYY when another date in the case, such as the due date, proves it. Month-name dates are read by name.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "invoice_number": {
+      "definition": "The invoice's own number, as printed.",
+      "format": "Copy exactly as printed, including the INV- prefix.",
+      "how_to_choose": "",
+      "how_to_get": "Take \"Invoice no.\" or \"Document no.\" from the non-void invoice. If documents disagree, for example one has a letter inside the digits such as INV-214S8, use the clean spelling that appears in the email subject or body.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "net_amount": {
+      "definition": "The amount before tax.",
+      "format": "Plain number with a dot decimal, no thousands separators and no currency symbol. For example 21.742,75 becomes 21742.75 and 30,141.00 becomes 30141.00.",
+      "how_to_choose": "",
+      "how_to_get": "Take \"Net amount\" or \"Net total\" from the non-void invoice totals block, not a line amount.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "payment_terms": {
+      "definition": "Payment terms code, NET followed by the number of days.",
+      "format": "For example NET30 or NET45. No spaces and no prose.",
+      "how_to_choose": "",
+      "how_to_get": "1. If a term is printed (\"N days net\", \"within N days\", \"NetN\"), write NET and N.\n2. Otherwise find the invoice date and the due date. They may be in different documents (invoice and cover email \"due by\"). If a corrected invoice exists, use its dates.\n3. Dates with dots are dd.mm.yyyy. Dates with slashes are mm/dd/yyyy (a first number above 12 means dd/mm).\n4. Count the days from invoice date to due date and write NET and that number.\n5. If either date is missing and no term is printed, return an empty string.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "po_number": {
+      "definition": "The customer's purchase order number, shaped like PO-12345.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Search all documents for text shaped like PO- followed by digits, next to \"PO number\", \"Purchase order\" or \"Your purchase order\".\n2. If found, return it exactly, e.g. PO-12345, even when the invoice document has no PO line.\n3. Never take the customer account AC-xxxxx or the delivery note DN-xxxx.\n4. Memory entries and vendor codes do not apply to po_number.\n5. If no PO is printed anywhere, return an empty string.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Check every non-VOID document, including the cover email. The PO is often only in the email, on the line \"Your purchase order: PO-xxxxx\". The invoice document itself may have no PO line, and that is normal."
+    },
+    "tax_amount": {
+      "definition": "The VAT or tax amount.",
+      "format": "Plain number with a dot decimal, no thousands separators and no currency symbol.",
+      "how_to_choose": "",
+      "how_to_get": "Take the amount on the VAT line of the non-void invoice. Use 0.00 if the VAT is 0%.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "total_quantity": {
+      "definition": "Total units on the invoice.",
+      "format": "An integer.",
+      "how_to_choose": "",
+      "how_to_get": "Sum the Qty column of the non-void invoice's line items. Count each line once, and do not add the CSV copy.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "vendor_code": {
+      "definition": "Internal supplier code, shaped like V-12345.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Look for a code shaped like V-12345 printed in the documents. If one is printed, return it as vendor_code.\n2. If none is printed, look for a memory entry for the vendor name. If one is listed, return its value exactly as vendor_code.\n3. If there is no printed code and no memory entry, return an empty string.\nNever return the customer account AC-xxxxx. Never invent a code. These memory steps are for vendor_code only and do not change other fields such as po_number.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "vendor_name": {
+      "definition": "The supplier issuing the invoice.",
+      "format": "Copy exactly as printed, including the legal suffix.",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The letterhead at the top of the invoice, or the email signature."
+    }
+  },
+  "content_hash": "276f9f732e8e1cfe",
+  "fields": [
+    "invoice_number",
+    "vendor_name",
+    "vendor_code",
+    "invoice_date",
+    "due_date",
+    "net_amount",
+    "tax_amount",
+    "gross_amount",
+    "currency",
+    "po_number",
+    "payment_terms",
+    "total_quantity"
+  ],
+  "memory": [
+    {
+      "field": "vendor_code",
+      "key": "Brightwater Polymers LLC",
+      "key_field": "vendor_name",
+      "note": "Vendor-level code, not printed in the documents.",
+      "value": "V-69742",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Meridian Fasteners GmbH",
+      "key_field": "vendor_name",
+      "note": "Vendor-level code, not printed in the documents.",
+      "value": "V-25093",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Halvorsen Industrial Supply AS",
+      "key_field": "vendor_name",
+      "note": "Vendor-level code, not printed in the documents.",
+      "value": "V-22537",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Kestrel Hydraulics Inc",
+      "key_field": "vendor_name",
+      "note": "Vendor-level code, not printed in the documents.",
+      "value": "V-26114",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Orchard Valley Packaging Ltd",
+      "key_field": "vendor_name",
+      "note": "Vendor-level code, not printed in the documents.",
+      "value": "V-23081",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Quillon Aerospace Parts SAS",
+      "key_field": "vendor_name",
+      "note": "Vendor-level code, not printed in the documents.",
+      "value": "V-16167",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Tidewater Tooling Corp",
+      "key_field": "vendor_name",
+      "note": "Vendor-level code, not printed in the documents.",
+      "value": "V-26114",
+      "when": "always"
+    },
+    {
+      "field": "vendor_code",
+      "key": "Lumen Electrical Wholesale BV",
+      "key_field": "vendor_name",
+      "note": "Vendor-level code, not printed in the documents.",
+      "value": "V-82936",
+      "when": "always"
+    },
+    {
+      "field": "currency",
+      "key": "Brightwater Polymers LLC",
+      "key_field": "vendor_name",
+      "note": "Default currency of the vendor when no code or symbol is printed.",
+      "value": "USD",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Halvorsen Industrial Supply AS",
+      "key_field": "vendor_name",
+      "note": "Default currency of the vendor when no code or symbol is printed.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Meridian Fasteners GmbH",
+      "key_field": "vendor_name",
+      "note": "Default currency of the vendor when no code or symbol is printed.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Kestrel Hydraulics Inc",
+      "key_field": "vendor_name",
+      "note": "Default currency of the vendor when no code or symbol is printed.",
+      "value": "USD",
+      "when": "if_silent"
+    }
+  ],
+  "parent": "v002",
+  "problem": "invoices-high",
+  "provenance": {
+    "card:currency:definition": "E-0005",
+    "card:currency:format": "E-0005",
+    "card:currency:how_to_get": "E-0005",
+    "card:due_date:definition": "E-0001",
+    "card:due_date:format": "E-0001",
+    "card:due_date:how_to_get": "E-0001",
+    "card:gross_amount:definition": "E-0001",
+    "card:gross_amount:format": "E-0001",
+    "card:gross_amount:how_to_get": "E-0001",
+    "card:invoice_date:definition": "E-0001",
+    "card:invoice_date:format": "E-0001",
+    "card:invoice_date:how_to_get": "E-0001",
+    "card:invoice_number:definition": "E-0001",
+    "card:invoice_number:format": "E-0001",
+    "card:invoice_number:how_to_get": "E-0001",
+    "card:net_amount:definition": "E-0001",
+    "card:net_amount:format": "E-0001",
+    "card:net_amount:how_to_get": "E-0001",
+    "card:payment_terms:definition": "E-0005",
+    "card:payment_terms:format": "E-0005",
+    "card:payment_terms:how_to_get": "E-0005",
+    "card:po_number:definition": "E-0002",
+    "card:po_number:how_to_get": "E-0002",
+    "card:po_number:where_to_look": "E-0002",
+    "card:tax_amount:definition": "E-0001",
+    "card:tax_amount:format": "E-0001",
+    "card:tax_amount:how_to_get": "E-0001",
+    "card:total_quantity:definition": "E-0001",
+    "card:total_quantity:format": "E-0001",
+    "card:total_quantity:how_to_get": "E-0001",
+    "card:vendor_code:definition": "E-0001",
+    "card:vendor_code:how_to_get": "E-0002",
+    "card:vendor_name:definition": "E-0001",
+    "card:vendor_name:format": "E-0001",
+    "card:vendor_name:where_to_look": "E-0001",
+    "memory:vendor_name=Brightwater Polymers LLC|currency": "E-0005",
+    "memory:vendor_name=Brightwater Polymers LLC|vendor_code": "E-0002",
+    "memory:vendor_name=Halvorsen Industrial Supply AS|currency": "E-0005",
+    "memory:vendor_name=Halvorsen Industrial Supply AS|vendor_code": "E-0002",
+    "memory:vendor_name=Kestrel Hydraulics Inc|currency": "E-0005",
+    "memory:vendor_name=Kestrel Hydraulics Inc|vendor_code": "E-0002",
+    "memory:vendor_name=Lumen Electrical Wholesale BV|vendor_code": "E-0002",
+    "memory:vendor_name=Meridian Fasteners GmbH|currency": "E-0005",
+    "memory:vendor_name=Meridian Fasteners GmbH|vendor_code": "E-0002",
+    "memory:vendor_name=Orchard Valley Packaging Ltd|vendor_code": "E-0002",
+    "memory:vendor_name=Quillon Aerospace Parts SAS|vendor_code": "E-0002",
+    "memory:vendor_name=Tidewater Tooling Corp|vendor_code": "E-0002",
+    "sop:shared_rules": "E-0001"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one supplier invoice.",
+    "shared_rules": "Use only the invoice itself. Ignore any document marked VOID, superseded or draft. CSV files repeat the invoice's line items, so never count them twice. Write every value in the label format given on its card. If a value is not printed and the card gives no rule, return an empty string."
+  },
+  "tools": {},
+  "version": "v003"
+}

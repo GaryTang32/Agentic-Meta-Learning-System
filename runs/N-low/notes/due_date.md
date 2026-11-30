@@ -1,0 +1,1 @@
+- E-0005 (round 1, no_change): The remaining errors in these fields are unprinted values or suspect labels, with only 2 cases per cause. Next, check with crosstab on vendor_name whether payment_terms is consistent among cases where the documents are silent (only_unexplained). Propose a memory entry only if at least 2 silent cases agree on a vendor.

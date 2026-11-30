@@ -1,0 +1,42 @@
+round 0: baseline train raw 38.3% · val raw 40.5% · 92 training cells flipped between identical runs · 51.4% of training labels have a known path from the documents
+   move  step 1: fix vendor_code (trainer) · vendor_code is wrong in all 40 clean cells and every label is "not in docs", so it is probably a code that map
+   move  step 2: survey  (trainer) · More than three fields still have errors, and most are labelled label_not_in_docs (currency, payment_terms, ve
+   move  step 3: fix invoice_number (trainer) · The 8 wrong_candidate errors, such as the INV- prefix on c0016 and the choice between two printed invoice numb
+   move  step 4: fix vendor_name (trainer) · vendor_name has the most stable errors (15 of 40 clean cells), all `label_not_in_docs`, and it has had no prop
+   move  step 5: fix payment_terms,currency (trainer) · Both fields have many stable errors, and every one is `label_not_in_docs`, so the labels probably follow the v
+   suspect labels: the trainer named 8, the senior's blind check agreed on 7
+round 1: 5 experiments · working v003 · train raw 77.3% clean 81.2% · val raw 71.5% · coverage 95.0%
+   E-0001 bootstrap invoice_number,vendor_name,vendor_ accepted    gain +200.0 (threshold 13.6) 
+   E-0002 fix       vendor_code                        accepted    gain +51.0 (threshold 2.0)  [12 notes]
+          first try gained +50.0 but damaged po_number; repair: accepted after repair
+   E-0003 fix       invoice_number                     no_change    · the trainer proposed no edits [12 notes]
+   E-0004 fix       vendor_name                        no_change    · the trainer proposed no edits [12 notes]
+   E-0005 fix       payment_terms,currency             accepted    gain +26.5 (threshold 2.0)  [24 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix invoice_date (trainer) · invoice_date has 13 stable errors and no proposal yet. The round 1 survey found day and month swapped in about
+   move  step 1: fix invoice_number (trainer) · invoice_number has 8 wrong_candidate errors, a choice between numbers printed in the documents that a card can
+   move  step 2: fix vendor_name,vendor_code (trainer) · Vendor name and code share one cause: the label is a canonical form that the documents print in several varian
+   move  step 3: fix invoice_date (trainer) · invoice_date has the most stable errors (13 of 40 clean cells), and the last attempt proposed nothing. The sur
+   move  step 4: fix invoice_number (trainer) · invoice_number has 8 `wrong_candidate` errors, which are the kind a card can fix by saying which candidate win
+   suspect labels: the trainer named 8, the senior's blind check agreed on 7
+round 2: 5 experiments · working v005 · train raw 79.4% clean 85.4% · val raw 73.2% · coverage 93.7%
+   E-0006 fix       invoice_date                       no_change    · the trainer proposed no edits [12 notes]
+   E-0007 fix       invoice_number                     accepted    gain +4.0 (threshold 2.0)  [1 notes]
+   E-0008 fix       vendor_name,vendor_code            accepted    gain +10.0 (threshold 2.0)  [8 notes]
+   E-0009 fix       invoice_date                       no_change    · the trainer proposed no edits [1 notes]
+   E-0010 fix       invoice_number                     no_change    · the trainer proposed no edits [1 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix due_date (trainer) · Untried field with the most stable errors. The first action is a probe (crosstab against payment_terms, plus a
+   move  step 1: fix total_quantity (trainer) · Untried field with the most stable errors (8). I'll start the step with label_profile and a transcript probe t
+   move  step 2: fix po_number (trainer) · po_number has the most stable errors of the untried fields (8 on 40 clean cells, 9 of them `label_not_in_docs`
+   move  step 3: fix net_amount (trainer) · Both fields have untried proposals and share the `wrong_candidate` hint (net_amount 4, gross_amount 2). One ca
+   move  step 4: stop  (trainer) · The remaining invoice_number errors are unprefixed labels with no visible cue in the documents or in vendor, p
+   suspect labels: the trainer named 8, the senior's blind check agreed on 8
+round 3: 4 experiments · working v005 · train raw 79.4% clean 85.4% · val raw 73.2% · coverage 93.7%
+   E-0011 fix       due_date                           no_change    · the trainer proposed no edits [8 notes]
+   E-0012 fix       total_quantity                     no_change    · the trainer proposed no edits [8 notes]
+   E-0013 fix       po_number                          no_change    · the trainer proposed no edits [8 notes]
+   E-0014 fix       net_amount                         no_change    · the trainer proposed no edits [4 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+locked test (use 1): shipped bundle v005 raw 75.4% · empty bundle 41.4%
+spent $4.76

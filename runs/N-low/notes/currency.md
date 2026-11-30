@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three fields have labels that are not printed: the code is a vendor constant, payment terms come from date arithmetic, and currency comes from the vendor address. Next time check whether payment_terms gains from the card alone or needs a tested pre tool, and whether a vendor default helps the cases with no due date.

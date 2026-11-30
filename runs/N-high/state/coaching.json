@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before choosing a field, check whether its stable errors are mostly label_not_in_docs and a key crosstab has already failed. If so, the field is at its ceiling: skip it, and stop the round when every remaining field is like t …[truncated]",
+    "If your own note says \"run X first\", run X before you write the diagnosis. In E-0014 the diagnosis says no probe was run, even though the note named one.",
+    "When a probe tests whether a convention depends on a key, crosstab the key against the class of the label (which printed candidate it equals), never against values that are unique per document."
+  ],
+  "round": 3
+}

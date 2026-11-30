@@ -1,0 +1,2 @@
+- E-0002 (round 1, accepted): changed while repairing vendor_code
+- E-0013 (round 3, no_change): po_number: 9 of the stable errors are label_not_in_docs, and vendor_name does not predict the PO (consistency 25–67%, mostly n=1–5). The labels are customer order numbers, which are unique per order. Do not return to this field unless a new visible key appears. The next field to probe is invoice_number or total_quantity, and a probe (transcript or crosstab) must be the first action.

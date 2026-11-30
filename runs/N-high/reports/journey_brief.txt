@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem invoices-high · round 3 · working bundle v005 · shipped bundle v005
+
+Accuracy by sealed bundle (training clean / validation raw): v000 38% / 40% → v003 81% / 71% → v005 85% / 73% → v005 85% / 73%
+Stable errors per field now (of clean training cells): currency 0/50 · due_date 12/59 · gross_amount 2/56 · invoice_date 29/60 · invoice_number 16/60 · net_amount 4/54 · payment_terms 11/60 · po_number 12/58 · tax_amount 2/51 · total_quantity 9/60 · vendor_code 0/55 · vendor_name 0/47
+Noise: 2 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0011 due_date: no_change (the trainer proposed no edits)
+  E-0012 total_quantity: no_change (the trainer proposed no edits)
+  E-0013 po_number: no_change (the trainer proposed no edits)
+  E-0014 net_amount: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -25.2 cells over 5 experiments; 5 of 5 proposals passed the gate.
+Bundle: 50 card lines · 2 tools · 12 memory entries · 5836 characters
+Knowledge base: 15 items (0 proven, 2 transferred and unverified here)
+Coaching from the senior after round 3: Before choosing a field, check whether its stable errors are mostly label_not_in_docs and a key crosstab has already failed. If so, the field is at its ceiling: skip it, and stop the round when every remaining field is like t …[truncated] · If your own note says "run X first", run X before you write the diagnosis. In E-0014 the diagnosis says no probe was run, even though the note named one. · When a probe tests whether a convention depends on a key, crosstab the key against the class of the label (which printed candidate it equals), never against values that are unique per document.
+Budget: $4.56 of $6.00 spent
