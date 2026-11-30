@@ -1,0 +1,9 @@
+From: dmitri@northgate.example
+To: maintenance desk
+Subject: WO-40910
+
+The fault on AT-08910 was reported on 06.08.2026.
+The job took 1 hours and was finished on 06.08.2026.
+
+Regards,
+Dmitri Volkov

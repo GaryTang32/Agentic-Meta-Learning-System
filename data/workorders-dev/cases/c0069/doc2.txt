@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41178
+Raised: 31.03.2026
+Asset: AT-01898  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 31.03.2026
+Warranty: No
+Requested by: Ingrid Solberg

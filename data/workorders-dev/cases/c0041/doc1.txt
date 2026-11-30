@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40703
+Date raised: 24.07.2026
+Asset: AT-01226  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 4 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 26.07.2026
+Warranty: No
+Requested by: Samuel Achterberg

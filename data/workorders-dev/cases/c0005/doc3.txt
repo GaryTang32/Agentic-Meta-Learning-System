@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40087
+Raised: 12.03.2026
+Asset: AT-04905  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: High
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 14.03.2026
+Warranty: Yes
+Requested by: Ingrid Solberg

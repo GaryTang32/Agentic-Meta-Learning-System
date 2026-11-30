@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40703
+Site: Juniper Lane Bakery
+Technician: Yusuf Demir
+Work completed on: 26.07.2026
+Time on site: 0.75 h
+Rate: 68.50 per hour
+Downtime: 2 h
+Parts used: see the parts list
+Parts total: 119.00
+Remarks: Tested under load, all in order.

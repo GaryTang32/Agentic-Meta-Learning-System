@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41819
+Date raised: 12 March 2026
+Asset: AT-01538  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 4 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 13 March 2026
+Warranty: No
+Requested by: Ingrid Solberg

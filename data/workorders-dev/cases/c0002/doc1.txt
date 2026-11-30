@@ -1,0 +1,16 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40039
+Site: Hollins Feed Mill
+Technician: Oksana Bilyk
+Work completed on: 19.06.2026
+Time on site: 0.5 h
+Rate: 68.50 per hour
+Downtime: 60 min
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  2 x Grease cartridge EP2 at 6.40
+  1 x Solenoid valve at 119.00
+Parts total: 169.70
+Total charge: 203.95
+Follow-up required: [ ]
+Remarks: Work carried out as described.

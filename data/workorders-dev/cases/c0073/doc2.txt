@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41247
+Reported on: 05/03/2026
+Asset: AT-06847  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Normal
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 05/06/2026
+Requested by: Priya Raman

@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41453
+Reported on: 2 March 2026
+Asset: AT-05561  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 48 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 6 March 2026
+Requested by: Ingrid Solberg

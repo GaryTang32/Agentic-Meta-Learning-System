@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41639
+Raised: 23.06.2026
+Asset: AT-05696  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 72 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 27.06.2026
+Warranty: No
+Requested by: Dmitri Volkov

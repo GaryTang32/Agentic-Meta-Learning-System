@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41333
+Raised: 1 March 2026
+Asset: AT-08085  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 8 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 7 March 2026
+Warranty: No
+Requested by: Kenji Morita

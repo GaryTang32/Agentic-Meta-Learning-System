@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-41583
+Reported on: 22 April 2026
+Asset: AT-06176  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 4 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 24 April 2026
+Requested by: Helena Duarte

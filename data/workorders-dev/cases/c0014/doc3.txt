@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40240
+Site: Inverloch Distillery
+Technician: Goran Petrovic
+Work completed on: 11.04.2026
+Time on site: 1 h 15 min
+Rate: 74.00 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Remarks: Part on order, a second visit is needed to fit it.

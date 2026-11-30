@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40564
+Raised: 28.07.2026
+Asset: AT-05737  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 4 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 02.08.2026
+Requested by: Kenji Morita

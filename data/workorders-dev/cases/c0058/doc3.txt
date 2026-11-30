@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40989
+Raised: 06/02/2026
+Asset: AT-00701  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 5 h
+Planned completion: 06/03/2026
+Requested by: Ingrid Solberg

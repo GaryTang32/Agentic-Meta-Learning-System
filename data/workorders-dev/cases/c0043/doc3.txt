@@ -1,0 +1,15 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40734
+Date raised: 28.03.2026
+Asset: AT-04342  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 8 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 05.04.2026
+Warranty: No
+Requested by: Kenji Morita

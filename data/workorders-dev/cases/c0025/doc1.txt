@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40433
+Date raised: 3 June 2026
+Asset: AT-06916  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 2.5 h
+Planned completion: 7 June 2026
+Warranty: Yes
+Requested by: Lucia Ferrante

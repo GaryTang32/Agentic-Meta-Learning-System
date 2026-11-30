@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41734
+Site: Marlow Creek Dairy
+Technician: Maeve Lindqvist
+Work completed on: 6 February 2026
+Time on site: 3:00
+Rate: 85.00 per hour
+Downtime: 1 h
+Parts used: see the parts list
+Parts total: 119.60
+Remarks: Temporary repair only, a return visit is needed.

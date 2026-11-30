@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40957
+Site: Marlow Creek Dairy
+Technician: Rhys Calloway
+Work completed on: 31 March 2026
+Time on site: 6 h 30 min
+Rate: 74.00 per hour
+Downtime: 2 h
+Parts used:
+  1 x Contactor 24V 40A at 88.00
+  1 x Solenoid valve at 119.00
+Total charge: 688.00
+Remarks: No further action required.

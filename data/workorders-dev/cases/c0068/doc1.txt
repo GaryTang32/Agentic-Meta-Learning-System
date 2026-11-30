@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41158
+Reported on: 06/16/2026
+Asset: AT-05654  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 06/21/2026
+Requested by: Aoife Brennan

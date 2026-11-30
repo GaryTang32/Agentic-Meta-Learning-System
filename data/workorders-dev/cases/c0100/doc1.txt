@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41708
+Date raised: 3 February 2026
+Asset: AT-06815  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Urgent
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 6 February 2026
+Warranty: Yes
+Requested by: Ingrid Solberg

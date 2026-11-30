@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41980
+Site: Juniper Lane Bakery
+Technician: Maeve Lindqvist
+Work completed on: 03.07.2026
+Time on site: 2:30
+Rate: 85.00 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Total charge: 565.60
+Remarks: Monitor for a week and inspect again.

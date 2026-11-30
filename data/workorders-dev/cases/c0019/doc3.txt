@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40327
+Raised: 04.06.2026
+Asset: AT-00998  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Urgent
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 04.06.2026
+Warranty: Yes
+Requested by: Priya Raman

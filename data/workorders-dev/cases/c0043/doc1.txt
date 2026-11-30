@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40734
+Date raised: 28.03.2026
+Asset: AT-04342  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 4 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 02.04.2026
+Warranty: No
+Requested by: Kenji Morita

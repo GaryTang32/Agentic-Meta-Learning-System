@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40087
+Site: Northgate Press Shop
+Technician: Maeve Lindqvist
+Work completed on: 18.03.2026
+Time on site: 0:45
+Rate: 85.00 per hour
+Downtime: 1.5 h
+Parts used:
+  1 x Contactor 24V 40A at 88.00
+Parts total: 88.00
+Total charge: 151.75
+Follow-up required: [x]
+Remarks: Work carried out as described.

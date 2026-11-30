@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41955
+Site: Dunmore Paper Mill
+Technician: Yusuf Demir
+Work completed on: 09.05.2026
+Time on site: 3 h
+Rate: 68.50 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Total charge: 585.80
+Remarks: Tested under load, all in order.

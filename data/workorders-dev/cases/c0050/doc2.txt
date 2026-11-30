@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-40859
+Reported on: 14 May 2026
+Asset: AT-06768  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 21 May 2026
+Warranty: Yes
+Requested by: Priya Raman

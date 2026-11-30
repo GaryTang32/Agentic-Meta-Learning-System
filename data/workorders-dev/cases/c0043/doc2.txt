@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40734
+Site: Juniper Lane Bakery
+Technician: Maeve Lindqvist
+Work completed on: 29.03.2026
+Time on site: 3:00
+Rate: 85.00 per hour
+Downtime: 7 h
+Parts used:
+  1 x Fuse set 32A at 9.75
+  1 x V-belt SPB 2000 at 23.60
+  1 x Seal kit SK-12 at 37.90
+Remarks: Tested under load, all in order.

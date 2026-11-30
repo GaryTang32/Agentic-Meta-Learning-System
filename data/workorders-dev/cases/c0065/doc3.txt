@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41107
+Site: Birchfield Foundry
+Technician: Rhys Calloway
+Work completed on: 05/24/2026
+Time on site: 1 h 15 min
+Rate: 74.00 per hour
+Downtime: 4 h
+Parts used: see the parts list
+Parts total: 75.80
+Remarks: No further action required.

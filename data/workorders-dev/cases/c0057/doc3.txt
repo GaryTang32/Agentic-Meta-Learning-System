@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40972
+Raised: 31.07.2026
+Asset: AT-01950  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 8 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 07.08.2026
+Requested by: Helena Duarte

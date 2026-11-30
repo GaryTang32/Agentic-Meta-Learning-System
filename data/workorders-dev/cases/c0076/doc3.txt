@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41295
+Site: Birchfield Foundry
+Technician: Oksana Bilyk
+Work completed on: 04/19/2026
+Time on site: 3.5 h
+Rate: 68.50 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Total charge: 286.95
+Remarks: Tested under load, all in order.

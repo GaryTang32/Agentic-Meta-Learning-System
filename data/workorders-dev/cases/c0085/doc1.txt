@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-41453
+Reported on: 2 March 2026
+Asset: AT-05561  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 24 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 8 March 2026
+Requested by: Ingrid Solberg

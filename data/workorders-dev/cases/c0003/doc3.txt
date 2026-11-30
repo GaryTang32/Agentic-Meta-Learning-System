@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-40052
+Reported on: 04/09/2026
+Asset: AT-06310  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: High
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 1.5 h
+Planned completion: 04/09/2026
+Warranty: No
+Requested by: Samuel Achterberg

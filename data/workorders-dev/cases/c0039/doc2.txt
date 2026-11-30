@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40671
+Site: Northgate Press Shop
+Technician: Felix Aubert
+Work completed on: 27.04.2026
+Time on site: 0:30
+Rate: 85.00 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Parts total: 88.00
+Total charge: 130.50
+Remarks: Tested under load, all in order.

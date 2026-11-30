@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-42048
+Date raised: 27.06.2026
+Asset: AT-03042  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 72 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 04.07.2026
+Requested by: Kenji Morita

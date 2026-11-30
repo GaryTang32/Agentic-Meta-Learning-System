@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41687
+Raised: 10.06.2026
+Asset: AT-01278  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 12.06.2026
+Requested by: Kenji Morita

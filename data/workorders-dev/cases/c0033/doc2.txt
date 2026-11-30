@@ -1,0 +1,9 @@
+From: kenji@northgate.example
+To: maintenance desk
+Subject: WO-40564
+
+The fault on AT-05737 was reported on 28.07.2026.
+We were told to expect about 2 hours of work.
+
+Regards,
+Kenji Morita

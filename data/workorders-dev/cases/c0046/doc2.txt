@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40788
+Date raised: 07.07.2026
+Asset: AT-03215  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 1.5 h
+Planned completion: 11.07.2026
+Requested by: Kenji Morita

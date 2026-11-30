@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41040
+Site: Juniper Lane Bakery
+Technician: Elsie Thornbury
+Work completed on: 28.04.2026
+Time on site: 8 h
+Rate: 68.50 per hour
+Downtime: 1.5 h
+Parts used:
+  1 x Coupling insert 95A at 28.30
+  1 x Hydraulic hose 2m at 62.50
+Parts total: 90.80
+Remarks: Recommend replacing the coupling at the next shutdown.

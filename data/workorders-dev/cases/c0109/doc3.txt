@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41857
+Date raised: 14.04.2026
+Asset: AT-08637  Tannhauser Pumps TP 55
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 72 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 16.04.2026
+Warranty: Yes
+Requested by: Ingrid Solberg

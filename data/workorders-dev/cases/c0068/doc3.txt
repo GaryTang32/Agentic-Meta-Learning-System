@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41158
+Site: Birchfield Foundry
+Technician: Elsie Thornbury
+Work completed on: 06/19/2026
+Time on site: 2 h
+Rate: 68.50 per hour
+Downtime: 2.5 h
+Parts used:
+  1 x Coupling insert 95A at 28.30
+  1 x Hydraulic hose 2m at 62.50
+Parts total: 90.80
+Remarks: Part on order, a second visit is needed to fit it.

@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40476
+Date raised: 16.06.2026
+Asset: AT-01767  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 24 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 19.06.2026
+Requested by: Lucia Ferrante

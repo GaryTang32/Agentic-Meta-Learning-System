@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41499
+Site: Northgate Press Shop
+Technician: Maeve Lindqvist
+Work completed on: 30.07.2026
+Time on site: 4:00
+Rate: 85.00 per hour
+Downtime: 0.75 h
+Parts used: see the parts list
+Parts total: 56.05
+Remarks: Tested under load, all in order.

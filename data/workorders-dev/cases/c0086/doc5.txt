@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41471
+Date raised: 19.03.2026
+Asset: AT-00908  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 24.03.2026
+Requested by: Tomasz Wieczorek

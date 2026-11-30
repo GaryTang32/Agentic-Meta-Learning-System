@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-40445
+Reported on: 03/19/2026
+Asset: AT-06754  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 48 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 03/22/2026
+Requested by: Aoife Brennan

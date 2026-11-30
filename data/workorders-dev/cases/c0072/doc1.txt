@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41232
+Site: Kirkstead Sawmill
+Technician: Rhys Calloway
+Work completed on: 30 June 2026
+Time on site: 4 h 00 min
+Rate: 74.00 per hour
+Downtime: 60 min
+Parts used:
+  1 x Fuse set 32A at 9.75
+  1 x Contactor 24V 40A at 88.00
+  4 x V-belt SPB 2000 at 23.60
+Parts total: 192.15
+Remarks: No further action required.

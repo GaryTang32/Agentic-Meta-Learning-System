@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40920
+Date raised: 22 July 2026
+Asset: AT-04789  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 24 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 1.25 h
+Planned completion: 26 July 2026
+Warranty: Yes
+Requested by: Ingrid Solberg

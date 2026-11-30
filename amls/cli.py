@@ -345,7 +345,7 @@ def main(argv=None) -> None:
     d = sub.add_parser("data", help="synthetic problems")
     ds = d.add_subparsers(dest="sub", required=True)
     g = ds.add_parser("generate")
-    g.add_argument("--problem", required=True, choices=sorted(datagen.PROBLEMS) + ["claims", "invoices"])
+    g.add_argument("--problem", required=True, choices=sorted(datagen.PROBLEMS) + ["claims", "invoices", "workorders"])
     g.add_argument("--noise", default="medium", choices=["low", "medium", "high"],
                    help="for the invoices problem: how much error and inconsistency is planted in labels and documents")
     g.add_argument("--out", required=True)

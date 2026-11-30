@@ -1,0 +1,15 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40893
+Raised: 8 March 2026
+Asset: AT-05358  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 10 March 2026
+Warranty: No
+Requested by: Lucia Ferrante

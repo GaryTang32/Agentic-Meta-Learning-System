@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41384
+Site: Kirkstead Sawmill
+Technician: Yusuf Demir
+Work completed on: 6 July 2026
+Time on site: 2 h
+Rate: 68.50 per hour
+Downtime: 180 min
+Parts used: see the parts list
+Total charge: 717.10
+Remarks: Recommend replacing the coupling at the next shutdown.

@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-40603
+Reported on: 03/04/2026
+Asset: AT-05196  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 4 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 03/06/2026
+Requested by: Aoife Brennan

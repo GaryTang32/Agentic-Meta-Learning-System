@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41980
+Date raised: 02.07.2026
+Asset: AT-06671  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 03.07.2026
+Warranty: No
+Requested by: Helena Duarte

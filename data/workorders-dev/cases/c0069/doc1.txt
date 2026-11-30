@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41178
+Site: Northgate Press Shop
+Technician: Goran Petrovic
+Work completed on: 06.04.2026
+Time on site: 4 h 00 min
+Rate: 74.00 per hour
+Downtime: 0.75 h
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+Total charge: 319.60
+Remarks: Tested under load, all in order.

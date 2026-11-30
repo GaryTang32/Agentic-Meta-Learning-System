@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40632
+Date raised: 3 August 2026
+Asset: AT-00468  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Urgent
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 8 August 2026
+Warranty: No
+Requested by: Helena Duarte

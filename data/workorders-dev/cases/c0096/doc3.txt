@@ -1,0 +1,15 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41639
+Raised: 23.06.2026
+Asset: AT-05696  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 2 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 26.06.2026
+Warranty: No
+Requested by: Dmitri Volkov

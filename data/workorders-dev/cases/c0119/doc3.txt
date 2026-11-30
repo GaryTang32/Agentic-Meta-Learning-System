@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-42024
+Raised: 07/25/2026
+Asset: AT-02982  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 07/30/2026
+Warranty: Yes
+Requested by: Ingrid Solberg

@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40872
+Site: Northgate Press Shop
+Technician: Rhys Calloway
+Work completed on: 01.08.2026
+Time on site: 0 h 45 min
+Rate: 74.00 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Follow-up required: [x]
+Remarks: Work carried out as described.

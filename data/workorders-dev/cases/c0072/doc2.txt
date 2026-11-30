@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41232
+Date raised: 29 June 2026
+Asset: AT-02384  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Urgent
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 29 June 2026
+Requested by: Helena Duarte

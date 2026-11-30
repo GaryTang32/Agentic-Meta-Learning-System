@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41533
+Site: Marlow Creek Dairy
+Technician: Felix Aubert
+Work completed on: 25 May 2026
+Time on site: 2:30
+Rate: 85.00 per hour
+Downtime: 3 h
+Parts used: none
+Remarks: Part on order, a second visit is needed to fit it.

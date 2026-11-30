@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41315
+Reported on: 02/04/2026
+Asset: AT-00259  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 24 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 02/07/2026
+Warranty: No
+Requested by: Aoife Brennan

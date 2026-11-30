@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40799
+Date raised: 17 June 2026
+Asset: AT-01215  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 17 June 2026
+Requested by: Tomasz Wieczorek

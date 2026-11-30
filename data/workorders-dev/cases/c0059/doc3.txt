@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41009
+Reported on: 04/27/2026
+Asset: AT-01735  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 4 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 04/29/2026
+Warranty: No
+Requested by: Marcus Oyelaran

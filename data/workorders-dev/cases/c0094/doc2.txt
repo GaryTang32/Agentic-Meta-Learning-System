@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41602
+Date raised: 1 July 2026
+Asset: AT-07057  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 72 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 1.25 h
+Planned completion: 4 July 2026
+Requested by: Lucia Ferrante

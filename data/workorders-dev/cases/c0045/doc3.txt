@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40765
+Date raised: 17 April 2026
+Asset: AT-02702  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 21 April 2026
+Warranty: No
+Requested by: Aoife Brennan

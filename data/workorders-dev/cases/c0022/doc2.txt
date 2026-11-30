@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-40379
+Reported on: 05/31/2026
+Asset: AT-08894  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 6.5 h
+Planned completion: 06/03/2026
+Requested by: Samuel Achterberg

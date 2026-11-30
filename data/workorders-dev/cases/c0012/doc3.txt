@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40207
+Date raised: 6 May 2026
+Asset: AT-07492  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Normal
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 9 May 2026
+Requested by: Samuel Achterberg

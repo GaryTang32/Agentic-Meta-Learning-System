@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-42048
+Site: Juniper Lane Bakery
+Technician: Rhys Calloway
+Work completed on: 28.06.2026
+Time on site: 3 h 30 min
+Rate: 74.00 per hour
+Downtime: 5 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  2 x Solenoid valve at 119.00
+Follow-up required: [x]
+Remarks: Work carried out as described.

@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41717
+Reported on: 04/16/2026
+Asset: AT-08481  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 4 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 04/23/2026
+Requested by: Priya Raman

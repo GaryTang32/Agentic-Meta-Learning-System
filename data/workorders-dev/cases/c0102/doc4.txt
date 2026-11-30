@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-41734
+Reported on: 3 February 2026
+Asset: AT-02465  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 72 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 8 February 2026
+Warranty: No
+Requested by: Ingrid Solberg

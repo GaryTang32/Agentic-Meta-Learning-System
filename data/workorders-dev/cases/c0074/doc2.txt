@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41258
+Site: Kirkstead Sawmill
+Technician: Yusuf Demir
+Work completed on: 16 May 2026
+Time on site: 0.5 h
+Rate: 68.50 per hour
+Downtime: 30 min
+Parts used:
+  4 x Bearing 6205-2RS at 14.80
+Total charge: 93.45
+Remarks: No further action required.

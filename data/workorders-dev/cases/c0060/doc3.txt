@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41028
+Date raised: 14.06.2026
+Asset: AT-06199  Tannhauser Pumps TP 55
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 8 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 15.06.2026
+Requested by: Kenji Morita

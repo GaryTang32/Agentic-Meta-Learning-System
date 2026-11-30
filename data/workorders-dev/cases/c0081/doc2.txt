@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41384
+Date raised: 1 July 2026
+Asset: AT-08244  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 2 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 10 July 2026
+Warranty: Yes
+Requested by: Dmitri Volkov

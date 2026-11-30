@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-40277
+Reported on: 15 February 2026
+Asset: AT-03935  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 3.5 h
+Planned completion: 18 February 2026
+Warranty: No
+Requested by: Helena Duarte

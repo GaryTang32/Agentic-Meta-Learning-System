@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41921
+Site: Garrow Hill Quarry
+Technician: Elsie Thornbury
+Work completed on: 06/28/2026
+Time on site: 8 h
+Rate: 68.50 per hour
+Downtime: 120 min
+Parts used:
+  2 x Solenoid valve at 119.00
+Parts total: 238.00
+Total charge: 786.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-41533
+Reported on: 23 May 2026
+Asset: AT-08134  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 30 May 2026
+Requested by: Kenji Morita

@@ -1,0 +1,9 @@
+From: tomasz@kirkstead.example
+To: maintenance desk
+Subject: WO-40799
+
+The fault on AT-01215 was reported on 17 June 2026.
+We were told to expect about 3 hours of work.
+
+Regards,
+Tomasz Wieczorek

@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41547
+Raised: 20 April 2026
+Asset: AT-07934  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 23 April 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41654
+Date raised: 8 April 2026
+Asset: AT-04987  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 14 April 2026
+Warranty: No
+Requested by: Helena Duarte

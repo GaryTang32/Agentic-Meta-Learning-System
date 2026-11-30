@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41857
+Site: Hollins Feed Mill
+Technician: Elsie Thornbury
+Work completed on: 16.04.2026
+Time on site: 0.5 h
+Rate: 68.50 per hour
+Downtime: 60 min
+Parts used:
+  1 x Proximity sensor M18 at 41.25
+Parts total: 41.25
+Total charge: 75.50
+Follow-up required: [ ]
+Remarks: Work carried out as described.

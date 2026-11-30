@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41479
+Site: Fenwick Cold Store
+Technician: Elsie Thornbury
+Work completed on: 18 May 2026
+Time on site: 3 h
+Rate: 68.50 per hour
+Downtime: 5 h
+Parts used:
+  1 x Proximity sensor M18 at 41.25
+Remarks: Unit returned to service, nothing outstanding.

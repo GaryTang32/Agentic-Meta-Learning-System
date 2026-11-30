@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41210
+Site: Kirkstead Sawmill
+Technician: Tariq Haddad
+Work completed on: 16 February 2026
+Time on site: 2 h 00 min
+Rate: 74.00 per hour
+Downtime: 120 min
+Parts used:
+  4 x Proximity sensor M18 at 41.25
+Follow-up required: [ ]
+Remarks: Work carried out as described.

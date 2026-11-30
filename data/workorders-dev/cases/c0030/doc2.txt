@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40512
+Date raised: 5 March 2026
+Asset: AT-09230  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 5 March 2026
+Warranty: No
+Requested by: Dmitri Volkov

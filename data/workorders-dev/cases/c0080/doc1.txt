@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41361
+Site: Northgate Press Shop
+Technician: Tariq Haddad
+Work completed on: 23.03.2026
+Time on site: 0 h 30 min
+Rate: 74.00 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Parts total: 251.30
+Total charge: 288.30
+Follow-up required: [ ]
+Remarks: Work carried out as described.

@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41675
+Reported on: 03/29/2026
+Asset: AT-09223  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 72 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 03/29/2026
+Warranty: No
+Requested by: Samuel Achterberg

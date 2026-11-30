@@ -343,6 +343,9 @@ def generate(problem: str, out_dir: str | Path, seed: int = 7, n_train: int = 60
     if problem == "claims":   # the third problem has its own generator and shares no code path with the first two
         from . import datagen_claims
         return datagen_claims.generate(out_dir, seed, n_train, n_val, n_test, corrupt_rate, unsupported_rate, rare_per_split)
+    if problem == "workorders":  # the problem kept apart for the pre-registered test; each seed is its own world
+        from . import datagen_workorders
+        return datagen_workorders.generate(out_dir, seed, n_train, n_val, n_test, rare_per_split)
     if problem == "invoices":  # the noisy problem: label and document noise at three levels
         from . import datagen_invoices
         return datagen_invoices.generate(out_dir, seed, n_train, n_val, n_test, noise, unsupported_rate, rare_per_split)

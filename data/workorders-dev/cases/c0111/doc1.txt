@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41887
+Site: Dunmore Paper Mill
+Technician: Felix Aubert
+Work completed on: 11.02.2026
+Time on site: 3:30
+Rate: 85.00 per hour
+Downtime: 1 h
+Parts used: see the parts list
+Remarks: Unit returned to service, nothing outstanding.

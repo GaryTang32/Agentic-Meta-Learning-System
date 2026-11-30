@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40841
+Raised: 23.07.2026
+Asset: AT-09354  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 31.07.2026
+Warranty: Yes
+Requested by: Kenji Morita

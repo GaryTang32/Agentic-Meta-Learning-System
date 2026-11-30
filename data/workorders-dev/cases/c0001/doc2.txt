@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-40019
+Reported on: 07/16/2026
+Asset: AT-01119  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Urgent
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 07/20/2026
+Requested by: Aoife Brennan

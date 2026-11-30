@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40718
+Raised: 05.06.2026
+Asset: AT-00783  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 4 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 10.06.2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

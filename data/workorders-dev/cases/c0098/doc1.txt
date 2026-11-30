@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41675
+Site: Birchfield Foundry
+Technician: Goran Petrovic
+Work completed on: 03/29/2026
+Time on site: 3 h 00 min
+Rate: 74.00 per hour
+Downtime: 2.5 h
+Parts used:
+  2 x Fuse set 32A at 9.75
+  1 x Coupling insert 95A at 28.30
+Parts total: 47.80
+Remarks: Fault cleared and the job is closed.

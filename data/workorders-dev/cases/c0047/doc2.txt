@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40799
+Site: Kirkstead Sawmill
+Technician: Maeve Lindqvist
+Work completed on: 17 June 2026
+Time on site: 3:00
+Rate: 85.00 per hour
+Downtime: 150 min
+Parts used: see the parts list
+Total charge: 349.40
+Remarks: Fault cleared and the job is closed.

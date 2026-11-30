@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41787
+Raised: 20.02.2026
+Asset: AT-07871  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 24.02.2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

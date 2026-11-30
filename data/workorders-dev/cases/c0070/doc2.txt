@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41194
+Site: Northgate Press Shop
+Technician: Maeve Lindqvist
+Work completed on: 25.05.2026
+Time on site: 5:00
+Rate: 85.00 per hour
+Downtime: 3 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  4 x Contactor 24V 40A at 88.00
+Total charge: 814.90
+Follow-up required: [x]
+Remarks: Work carried out as described.

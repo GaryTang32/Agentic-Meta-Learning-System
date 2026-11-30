@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41146
+Date raised: 21 July 2026
+Asset: AT-05847  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 21 July 2026
+Warranty: No
+Requested by: Helena Duarte

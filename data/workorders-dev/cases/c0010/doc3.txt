@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40179
+Raised: 10 March 2026
+Asset: AT-01147  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 15 March 2026
+Requested by: Kenji Morita

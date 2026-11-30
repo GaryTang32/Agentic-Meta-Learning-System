@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41522
+Date raised: 12 July 2026
+Asset: AT-05732  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 20 July 2026
+Warranty: No
+Requested by: Samuel Achterberg

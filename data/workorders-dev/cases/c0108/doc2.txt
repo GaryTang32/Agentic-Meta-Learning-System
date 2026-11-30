@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41843
+Reported on: 03/31/2026
+Asset: AT-02387  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 8 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 1.25 h
+Planned completion: 04/03/2026
+Requested by: Ingrid Solberg

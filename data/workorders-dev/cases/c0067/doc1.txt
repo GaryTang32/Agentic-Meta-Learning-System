@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41146
+Site: Kirkstead Sawmill
+Technician: Goran Petrovic
+Work completed on: 21 July 2026
+Time on site: 4 h 00 min
+Rate: 74.00 per hour
+Downtime: 30 min
+Parts used:
+  4 x Fuse set 32A at 9.75
+  4 x Contactor 24V 40A at 88.00
+Parts total: 391.00
+Remarks: Fault cleared and the job is closed.

@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-40957
+Reported on: 30 March 2026
+Asset: AT-01644  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 31 March 2026
+Warranty: No
+Requested by: Priya Raman

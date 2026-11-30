@@ -1,0 +1,9 @@
+From: aoife@kirkstead.example
+To: maintenance desk
+Subject: WO-41073
+
+The fault on AT-09384 was reported on 4 August 2026.
+We were told to expect about 2 hours of work.
+
+Regards,
+Aoife Brennan

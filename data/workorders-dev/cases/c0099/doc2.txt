@@ -1,0 +1,15 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41687
+Site: Inverloch Distillery
+Technician: Elsie Thornbury
+Work completed on: 12.06.2026
+Time on site: 1 h
+Rate: 68.50 per hour
+Downtime: 5 h
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+  2 x Proximity sensor M18 at 41.25
+  4 x Contactor 24V 40A at 88.00
+Parts total: 458.10
+Total charge: 526.60
+Remarks: Part on order, a second visit is needed to fit it.

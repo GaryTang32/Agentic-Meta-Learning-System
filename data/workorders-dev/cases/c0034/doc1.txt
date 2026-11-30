@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40580
+Raised: 19.02.2026
+Asset: AT-09073  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 19.02.2026
+Requested by: Lucia Ferrante

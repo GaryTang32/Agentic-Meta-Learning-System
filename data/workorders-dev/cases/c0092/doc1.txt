@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41571
+Reported on: 04/28/2026
+Asset: AT-05498  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 8 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 05/03/2026
+Requested by: Marcus Oyelaran

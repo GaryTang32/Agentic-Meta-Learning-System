@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40445
+Reported on: 03/19/2026
+Asset: AT-06754  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 2 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 03/19/2026
+Requested by: Aoife Brennan

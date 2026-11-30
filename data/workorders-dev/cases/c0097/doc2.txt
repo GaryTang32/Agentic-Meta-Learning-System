@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41654
+Site: Kirkstead Sawmill
+Technician: Elsie Thornbury
+Work completed on: 9 April 2026
+Time on site: 3 h
+Rate: 68.50 per hour
+Downtime: 240 min
+Parts used: see the parts list
+Total charge: 264.70
+Remarks: Fault cleared and the job is closed.

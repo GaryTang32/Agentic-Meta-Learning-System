@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41028
+Date raised: 14.06.2026
+Asset: AT-06199  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 2 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 17.06.2026
+Requested by: Kenji Morita

@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40684
+Date raised: 10 August 2026
+Asset: AT-04901  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 10 August 2026
+Warranty: No
+Requested by: Kenji Morita

@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41583
+Site: Marlow Creek Dairy
+Technician: Rhys Calloway
+Work completed on: 24 April 2026
+Time on site: 1 h 00 min
+Rate: 74.00 per hour
+Downtime: 3 h
+Parts used: none
+Remarks: Recommend replacing the coupling at the next shutdown.

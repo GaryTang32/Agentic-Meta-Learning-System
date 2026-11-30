@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41806
+Site: Birchfield Foundry
+Technician: Goran Petrovic
+Work completed on: 06/04/2026
+Time on site: 6 h 30 min
+Rate: 74.00 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Parts total: 41.25
+Remarks: Part on order, a second visit is needed to fit it.

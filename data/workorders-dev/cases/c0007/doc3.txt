@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40119
+Raised: 09.08.2026
+Asset: AT-08727  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 09.08.2026
+Requested by: Lucia Ferrante
