@@ -224,16 +224,18 @@ sequenceDiagram
     loop Sittings of six error cells
         T->>C: One note per cell with cause, evidence and kind of fix
     end
-    T->>C: Draft edits, to try on eight cases
-    C->>X: Run the draft
-    X-->>C: Outputs
-    C-->>T: Per field, cells right before and after
     opt The trainer feels lost, or has failed twice on one field
         T->>S: Its question and its current plan
         S-->>T: Questions, then a direction with a prediction
     end
     T->>C: Consolidated edits that name their notes, a prediction, a lesson
-    C->>C: Lint and evidence bar
+    C->>C: Check the proposal. Evidence bar, then lint
+    C->>X: Small test of the edits on eight cases
+    X-->>C: Outputs
+    opt The check found a problem
+        C-->>T: What would be dropped, refused or broken
+        T->>C: Revised proposal, once
+    end
     C->>X: Old bundle against new, every case twice
     X-->>C: Outputs
     C->>C: Gate. Gain beyond noise, held-back cases, no field broken
@@ -280,9 +282,10 @@ flowchart TD
     Q -- yes --> SUS["No rule for this cell<br/>the senior checks it blind"]
     Q -- no --> G["Consolidation<br/>group the notes by cause, count the cases,<br/>resolve contradictions, choose the form"]
     G --> ED["Itemised edits<br/>each names its notes"]
-    ED --> BAR{"Notes from at least<br/>3 different cases?"}
-    BAR -- no --> DROP["Edit dropped by code"]
-    BAR -- yes --> GATE["Lint, run, gate"]
+    ED --> BAR{"Notes from at least 3 cases<br/>that show the cause,<br/>2 of them cells it would turn right?"}
+    BAR -- no --> BACK["Trainer is told,<br/>one turn to revise"]
+    BACK --> DROP["Still short: edit dropped by code"]
+    BAR -- yes --> GATE["Lint, small test, full run, gate"]
 ```
 
 Each note then has a life of its own, settled by measured runs and never by the trainer's opinion:
@@ -302,6 +305,7 @@ stateDiagram-v2
 | Why this guards against noisy labels | |
 | --- | --- |
 | A cause seen in one or two cells is more likely a wrong label than a rule | The evidence bar drops the edit |
+| A cell with a doubtful label can still show a cause, such as a misprinted character | It counts towards the three cases, but two of them must be cells the fix would turn right |
 | The same cause must be named in the same words to be counted | Code shows the trainer the causes already named for the field |
 | A rule that fits a wrong label fails on the cases the trainer was not shown | The gate tests on held-back cases |
 | The trainer may say "this label is wrong", and may not act on it | Only the senior's blind check and code can set a label aside |
@@ -313,6 +317,7 @@ flowchart TD
     P["Proposed change"] --> L{"Passes lint?<br/>no case IDs · no leaked answers<br/>tools pass their own tests"}
     L -- no --> RJ["Rejected and logged"]
     L -- yes --> E{"Evidence bar met?<br/>each edit names notes<br/>from 3 or more cases"}
+    E -. "first miss: the trainer may revise once" .-> P
     E -- no --> RJ
     E -- yes --> RUN["Replay old bundle against new<br/>equal repeats · every field checked"]
     RUN --> G1{"Target field gains<br/>more than the noise floor?"}
@@ -362,7 +367,7 @@ flowchart LR
     end
 ```
 
-- **Inside a group** the trainer manages the error, the fix and the disturbance itself, with small tests before the full run.
+- **Inside a group** the trainer manages the error, the fix and the disturbance itself, with small tests before the full run. If it does not test its final edits, code does: every fix is tried on eight cases before the full run, and a field that breaks there goes back to the trainer for one revision.
 - **Between groups** nothing can leak: wording in one call is never read by the other.
 - **A group costs a model call per case**, so the flow file caps the number of groups, and a split is offered only when the proposal is ahead over all fields.
 
@@ -397,7 +402,7 @@ sequenceDiagram
 | **Questions** | Interview and tutoring, following two published skills | The trainer has to do the reasoning; the answer is never handed over |
 | **Direction** | What to check or change, on which cases, and what result would decide | Questions do not always unblock. Never card text, tool code or an answer |
 | **Prediction** | The senior states the result it expects, as a number | Its advice is a hypothesis like any other, and this is its track record |
-| **Escalation** | After two failed proposals on a field, code opens the consultation itself | The trainer may not notice that it is stuck |
+| **Escalation** | After two failed proposals in a row on a field, code takes the field to the senior at once and gives it one more try | The trainer may not notice that it is stuck, and its board tells it the field is closed |
 | **Skill map** | The senior's record of what the trainer has shown it can do | Kept between consultations, so teaching does not start over |
 
 ### The loop is a file
@@ -424,6 +429,7 @@ mindmap
     Trial
       Cases per small test
       Tests per step
+      Check before the full run
     Plan
       Extraction groups allowed
     Consult
@@ -443,7 +449,7 @@ mindmap
 
 | Preset | The loop | Used for |
 | --- | --- | --- |
-| `full` · the default | The trainer chooses its moves; notes and consolidation; small tests; extraction groups; the senior's blind opinion, direction and escalation; suspect labels | The merged design |
+| `full` · the default | The trainer chooses its moves; notes and consolidation; small tests and code's check before each full run; extraction groups; the senior's blind opinion, direction and escalation; suspect labels | The merged design |
 | `dynamic` | The trainer chooses its moves; skills, rethink and asking the senior. No notes | The runs `D-dyn-2`, `D-haiku-2`, `C-claims` |
 | `classic` | A fixed order: every card first, then one field at a time | The first runs, and comparisons |
 
@@ -453,10 +459,10 @@ mindmap
 | --- | --- | --- |
 | Generic rule | A cause shared across a cluster | A line in that field's output card |
 | Tool | Reading, parsing, format, arithmetic or lookup problems | Python with tests |
-| Memory entry | A business fact tied to one visible key, such as a supplier | Keyed lookup, loaded only on a match |
+| Memory entry | A business fact tied to one visible key, such as a supplier. Either a value ("its code is V-1") or a rule ("its invoice numbers are recorded without the prefix") | Keyed lookup, loaded only on a match |
 | Cell status | No path from the documents to the label | The status ledger, with evidence |
 
-A memory entry needs a visible key. "For supplier X, payment terms are 30 days" is usable. "For case 137, the total is 5,000" can never fire again and leaks an answer, so lint rejects it.
+A memory entry needs a visible key. "For supplier X, payment terms are 30 days" is usable. "For case 137, the total is 5,000" can never fire again and leaks an answer, so lint rejects it. A keyed rule holds no answer at all: its key must recur in three training cases, and the run decides whether it is right.
 
 ---
 
@@ -1128,7 +1134,9 @@ The full list, with notes on which were read directly, is in the [blueprint](doc
 | **Lesson** | A knowledge base item with evidence links and a re-runnable test |
 | **Note** | The trainer's record for one error cell: cause, evidence and kind of fix. Rules are written from notes, never straight from errors |
 | **Consolidation** | Turning all open notes of a field into one set of edits. The blueprint called it the dream phase |
-| **Evidence bar** | The rule, checked by code, that an edit must name notes from at least three different cases |
+| **Evidence bar** | The rule, checked by code, that an edit must name notes from at least three cases that show its cause, two of them cells it would turn right |
+| **Keyed rule** | A memory entry that says how a field is recorded when its key is visible, as opposed to a keyed value, which is the answer itself |
+| **Proposal check** | Code's check of a finished proposal before the full run: evidence bar, lint and a small test. A problem gives the trainer one turn to revise |
 | **Extraction group** | Fields filled by the same extractor call. Wording in one group is not seen by another |
 | **Small test** | A run of the trainer's draft edits on eight cases, before the full run |
 | **Repair turn** | One more turn for a change that reached its target and damaged another field |

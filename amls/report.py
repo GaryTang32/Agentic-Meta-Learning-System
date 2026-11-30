@@ -105,6 +105,22 @@ def truth_audit(ctx) -> dict:
                         if cell["planted"] in ("corrupt", "systematic"):
                             by_tag[f"label {cell['planted']}"].append(right)
             out[split]["by_scenario"] = {k: {"cells": len(x) // reps, "vs_truth": round(sum(x) / len(x), 4)} for k, x in sorted(by_tag.items())}
+            # What becomes of each kind of label: counted over cells and repeats, then divided by the repeats.
+            fate: dict[str, float] = defaultdict(float)
+            for v in vals:
+                for c in ids:
+                    for f in ds.fields:
+                        cell, got = truth[c][f], v[c].get(f, "")
+                        right = is_correct(got, cell["truth"])
+                        if cell["planted"] in ("corrupt", "systematic"):
+                            kind = "label wrong"
+                            end = "true value" if right else "the wrong label" if is_correct(got, ds.labels(c).get(f, "")) else "something else"
+                        elif cell["planted"] in ("unsupported", "unseen_key", "missing_doc"):
+                            kind, end = "no document can answer", ("true value" if right else "something else")
+                        else:
+                            kind, end = "label right", ("true value" if right else "something else")
+                        fate[f"{kind} -> {end}"] += 1 / reps
+            out[split]["fate"] = {k: round(x, 1) for k, x in sorted(fate.items())}
             wrong = [(c, f) for c in ids for f in ds.fields if truth[c][f]["planted"] in ("corrupt", "systematic")]
             out[split]["wrong_labels"] = len(wrong)
             out[split]["wrong_labels_reproduced"] = sum(1 for c, f in wrong if all(is_correct(v[c].get(f, ""), ds.labels(c).get(f, "")) for v in vals))

@@ -217,7 +217,7 @@ There are three presets. `full` is the default and is the merged design: the blu
 | `round.max_steps` | Proposals tested per round | 5 | 5 | 3 |
 | `method.notes`, `evidence_min_cases` | A note per error cell before any rule, and how many cases a rule needs behind it (section 3.7) | on, 3 | off | off |
 | `method.heuristics` | The trainer writes a lesson with each proposal | on | off | off |
-| `trial.*` | Small-sample test runs the trainer may request (section 3.8) | 2 per step, 8 cases | off | off |
+| `trial.*` | Small-sample test runs the trainer may request, and code's check of each fix before the full run (section 3.8) | 2 per step, 8 cases, check on | off | off |
 | `plan.max_groups` | How many extraction groups a bundle may have (section 3.8) | 3 | 1 | 1 |
 | `consult.blind_opinion`, `direction`, `escalate_after_rejections` | The senior's own diagnosis first, a direction with a prediction, and escalation by code (section 3.6) | on, on, 2 | off | off |
 | `audit.suspects` | The trainer may name suspect labels; the senior checks them blind (section 5) | on | off | off |
@@ -320,7 +320,7 @@ A first consultation run with real models is in [results.md](results.md).
 | Blind opinion | When the consultation is about particular fields, the senior is first shown the evidence without the trainer's message and writes its own diagnosis. Only then does it read the trainer's | A second opinion that has read the first is an echo |
 | Direction | The senior may end a round with the smallest next experiment: what to check or change, on which cases, and what result would decide. Never card text, tool code or an answer | Questions do not always unblock |
 | Prediction | With a direction the senior states what it expects, as a number. The experiment that follows is recorded beside it | The senior's advice is a hypothesis like any other, and this is its track record |
-| Escalation | When a field's proposals have failed twice and the trainer has not asked, code opens the consultation itself and puts the senior's direction in the trainer's next evidence pack | The trainer may not notice that it is stuck |
+| Escalation | When a field's proposals have failed twice in a row and it still has errors a proposal could be judged on, code makes the next step itself: a fix on that field, opened with a consultation, with the senior's direction in the trainer's evidence pack. Once per run of failures | The trainer may not notice that it is stuck. In the first runs on noisy data this waited for the trainer to choose a field its own board called closed, and so never happened |
 | Repeated ground | A consultation about fields that were consulted on before is given the earlier outcome and told not to repeat it | A lesson that was not usable the first time will not be usable the second |
 | Coaching | After each round the senior may write up to three one-line notes on how the trainer works. They are in the trainer's brief at every step of the next round | Repeated gaps should not depend on the trainer searching for them |
 
@@ -345,7 +345,8 @@ flowchart TD
 
 - **A note** has a cause in a few words, the evidence, and a suggested kind of fix: `rule`, `tool`, `memory`, `mapping` or `none`. The trainer is told to reuse the same words for the same cause so that notes can be counted, and code shows it the causes already named for the field.
 - **A sample, in sittings.** At most twelve new notes per field per move, six cells to a sitting, sorted so that similar errors sit together.
-- **The evidence bar is checked by code.** An edit that writes a rule, a tool or a memory entry must name notes from at least three different cases. A cause seen in one or two cells is more likely a wrong label than a rule, and a rule written for it would fit noise. Mappings keep their own bar.
+- **The evidence bar is checked by code.** An edit that writes a rule, a tool or a memory entry must name notes from at least three different cases that show its cause. A cause seen in one or two cells is more likely a wrong label than a rule, and a rule written for it would fit noise. Mappings keep their own bar.
+- **A doubtful label can still show a cause.** A note marked `none` says the trainer distrusts that cell's label. If the documents of the case show the same cause, such as a letter printed where a digit belongs, the note counts towards the three. At least two of the cases must be cells the fix would turn right, so suspect labels are never most of the evidence. Without this, a correct and tested tool was dropped in the first high-noise run.
 - **Notes are settled by the run.** After an accepted proposal, each note it named is `resolved` if its cell is now right and `failed` if not. A cell with a failed note is diagnosed again, and the trainer is shown the note that did not work.
 - **The first bundle needs no notes.** It is written from reading cases, as in the blueprint's day one.
 - With notes on, a field needs at least three stable errors before a fix for it can be chosen.
@@ -377,6 +378,16 @@ flowchart LR
 - A bundle with one group is stored exactly as before, so earlier runs keep their identity.
 
 **Small tests.** Inside a group the trainer manages side effects itself. `try` runs the extractor with the trainer's edits on eight training cases, half of them cases its target fields get wrong, and shows for every field how many cells were right before and after and which broke. Two test runs per step. The runs are extractor runs like any other and are recorded. The gate still runs every case twice.
+
+**The check before the full run** (`trial.preflight`). In the first three runs on noisy data no trainer called `try`, two proposals were lost to a lint failure and two edits to the evidence bar, each costing a whole step. So code now checks every finished fix proposal before the full run, in the order the gate would meet the problems:
+
+| Check | What the trainer is told |
+| --- | --- |
+| Evidence bar | Which edits would be dropped, and how many cases they are short |
+| Lint | What the gate would refuse without a run |
+| Small test | Run by code on the final edits, unless the trainer tried exactly those edits itself. Which cells broke, field by field |
+
+A clean check costs no turn. A problem gives the trainer one turn to revise, and its second answer stands. It may send the same edits again and say why.
 
 ## 4. The gate
 
