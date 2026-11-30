@@ -1,0 +1,59 @@
+{
+  "baseline": {
+    "train_flips": 14,
+    "train_raw": 0.4963,
+    "val_flips": 6,
+    "val_raw": 0.4722
+  },
+  "ceiling": {
+    "cells": 1080,
+    "explained_share": 0.5741,
+    "support": {
+      "direct": 485,
+      "mapped": 55,
+      "normalised": 80,
+      "unexplained": 460
+    }
+  },
+  "flips_per_field": {
+    "asset_tag": 0,
+    "completed_date": 2,
+    "downtime_minutes": 0,
+    "fault_class": 0,
+    "fault_code": 0,
+    "follow_up": 6,
+    "labour_hours": 1,
+    "manufacturer": 0,
+    "parts_cost": 1,
+    "priority": 0,
+    "reported_date": 2,
+    "site_code": 0,
+    "site_name": 0,
+    "technician_id": 0,
+    "technician_name": 0,
+    "total_cost": 2,
+    "warranty": 0,
+    "work_order_number": 0
+  },
+  "noise_floor_cells": {
+    "__all__": 2.65,
+    "asset_tag": 0.0,
+    "completed_date": 1.0,
+    "downtime_minutes": 0.0,
+    "fault_class": 0.0,
+    "fault_code": 0.0,
+    "follow_up": 1.73,
+    "labour_hours": 0.71,
+    "manufacturer": 0.0,
+    "parts_cost": 0.71,
+    "priority": 0.0,
+    "reported_date": 1.0,
+    "site_code": 0.0,
+    "site_name": 0.0,
+    "technician_id": 0.0,
+    "technician_name": 0.0,
+    "total_cost": 1.0,
+    "warranty": 0.0,
+    "work_order_number": 0.0
+  }
+}

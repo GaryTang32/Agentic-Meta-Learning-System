@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 5 · working bundle v004 · shipped bundle v004
+
+Accuracy by sealed bundle (training clean / validation raw): v000 50% / 48% → v002 87% / 80% → v004 92% / 84% → v004 92% / 84% → v004 92% / 84% → v004 92% / 84%
+Stable errors per field now (of clean training cells): asset_tag 0/55 · completed_date 0/56 · downtime_minutes 0/54 · fault_class 0/55 · fault_code 0/55 · follow_up 2/57 · labour_hours 3/54 · manufacturer 0/58 · parts_cost 0/57 · priority 0/60 · reported_date 1/51 · site_code 9/60 · site_name 0/56 · technician_id 60/60 · technician_name 0/53 · total_cost 0/54 · warranty 2/51 · work_order_number 0/55
+Noise: 7 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0003 technician_id,priority: predicted 12 fixed, measured 32 fixed / 1 broken, gain +32.5 → accepted
+  E-0004 technician_id,asset_tag: predicted 9 fixed, measured 12 fixed / 1 broken, gain +12.0 → accepted
+  E-0005 site_code: no_change (the trainer proposed no edits)
+  E-0006 technician_id: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -45.0 cells over 4 experiments; 4 of 4 proposals passed the gate.
+Bundle: 71 card lines · 0 tools · 15 memory entries · 6753 characters
+Knowledge base: 21 items (0 proven, 8 transferred and unverified here)
+Coaching from the senior after round 4: Before you name a field as a target, check its fixed count in every earlier experiment that named it. If it moved 0 cells two or more times for the same reason, record it as closed and do not list it again. · Judge a fix by the per-field fixed and broken counts, not by the experiment's overall verdict or gain. An accepted bundle can contain a target field that did not move at all. · When you write a prediction, count the records the mechanism will reach, not the notes you wrote. Then state the gate's noise level next to that number.
+Budget: $5.97 of $10.00 spent

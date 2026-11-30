@@ -1,0 +1,30 @@
+round 0: baseline train raw 49.4% · val raw 48.0% · 15 training cells flipped between identical runs · 54.6% of training labels have a known path from the documents
+   move  step 1: fix fault_code,priority,technician_id (trainer) · All three are wrong in every cell (40 of 40) and the labels are not found in the documents, so they look like 
+   suspect labels: the trainer named 3, the senior's blind check agreed on 2
+round 1: 2 experiments · working v002 · train raw 83.3% clean 87.7% · val raw 80.9% · coverage 94.9%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +204.0 (threshold 5.5) 
+   E-0002 fix       fault_code,priority,technician_id  accepted    gain +161.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix site_code (trainer) · Every site_code cell is wrong (38 of 38 clean cells) and the hint is label_not_in_docs. That points to a code 
+   move  step 1: fix warranty,asset_tag (trainer) · These two fields hold most of the remaining stable errors (warranty 19, asset_tag 17). Both are mostly `label_
+   asked the senior C-0001 while fixing warranty, asset_tag (round 2): 'asset_tag zero-strip and unexplained labels' · 1 round(s) · closed by the trainer's step ending · $0.37
+   suspect labels: the trainer named 5, the senior's blind check agreed on 3
+round 2: 2 experiments · working v004 · train raw 90.5% clean 95.7% · val raw 89.1% · coverage 94.3%
+   E-0003 fix       site_code                          accepted    gain +57.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       warranty,asset_tag                 accepted    gain +20.0 (threshold 2.0)  [24 notes]
+   senior: 3 knowledge operations applied, 1 rejected by code
+   move  step 0: fix asset_tag (trainer) · Asset_tag has the most stable errors (16 of 40, 13 of them reading errors), and E-0004 broke 17 cells, so foll
+   move  step 1: fix technician_id (trainer) · technician_id has the most stable errors left (6, against 3 for asset_tag). A single field keeps one cause per
+   asked the senior C-0002 while fixing asset_tag (round 3): 'site_name as guard for zero-stripping' · 1 round(s) · closed by the trainer's step ending · $0.12
+   asked the senior C-0003 while fixing technician_id (round 3): 'leave same-name-different-id as label noise' · 1 round(s) · closed by the trainer's step ending · $0.18
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 3: 2 experiments · working v005 · train raw 92.4% clean 98.1% · val raw 90.3% · coverage 93.8%
+   E-0005 fix       asset_tag                          accepted    gain +18.5 (threshold 3.2)  [12 notes]
+          first try gained +17.0 but damaged parts_cost, total_cost; repair: accepted after repair
+   E-0006 fix       technician_id                      no_change    · the trainer proposed no edits [5 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 1 rejected by code
+   move  step 0: stop  (trainer) · Every remaining error is either a one-off or labelled label_not_in_docs, with 3 or fewer stable errors in each
+round 4: 0 experiments · working v005 · train raw 92.4% clean 98.1% · val raw 90.3% · coverage 93.8%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v005 raw 90.1% · empty bundle 49.4%
+spent $9.17

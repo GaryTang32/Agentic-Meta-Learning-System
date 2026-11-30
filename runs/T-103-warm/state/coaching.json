@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before closing a field, write one line for each cell the errors tool lists. A closure that leaves any listed cell unnamed is not finished.",
+    "When two or more suspect labels share the same exact value, count that value across all labels of the field before calling them unrelated one-offs.",
+    "State the denominator of every tabulation. If it covers only visible or opened cases, say so and do not use it alone to reject a rule."
+  ],
+  "round": 5
+}

@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The shape crosstab by site_name showed the zero-strip is site-keyed, not universal. N-0056's claim that it does not depend on site is false, since Garrow Hill is itself a stripping site. Rule text must not contain tag values taken from training cases, or the lint refuses it. After the run, check whether the one 5-digit Aldgate label breaks.

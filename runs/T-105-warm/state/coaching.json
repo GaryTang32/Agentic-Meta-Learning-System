@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before you name a field as a target, check its fixed count in every earlier experiment that named it. If it moved 0 cells two or more times for the same reason, record it as closed and do not list it again.",
+    "Judge a fix by the per-field fixed and broken counts, not by the experiment's overall verdict or gain. An accepted bundle can contain a target field that did not move at all.",
+    "When you write a prediction, count the records the mechanism will reach, not the notes you wrote. Then state the gate's noise level next to that number."
+  ],
+  "round": 4
+}

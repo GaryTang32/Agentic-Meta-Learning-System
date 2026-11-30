@@ -1,0 +1,1 @@
+- E-0005 (round 3, no_change): reported_date is at about 90% and the remaining errors are not derivable. Both date labels I could trace equal another case's printed date at the same site. I checked only the cases shown to me, not the three held back. Move on to other fields: labour_hours (3) and follow_up (2) are next.

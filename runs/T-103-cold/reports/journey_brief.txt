@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 4 · working bundle v004 · shipped bundle v004
+
+Accuracy by sealed bundle (training clean / validation raw): v000 51% / 47% → v002 92% / 82% → v004 97% / 87% → v004 97% / 87% → v004 97% / 87%
+Stable errors per field now (of clean training cells): asset_tag 0/54 · completed_date 0/56 · downtime_minutes 0/56 · fault_class 1/58 · fault_code 0/55 · follow_up 2/54 · labour_hours 3/58 · manufacturer 0/56 · parts_cost 0/54 · priority 9/60 · reported_date 6/60 · site_code 0/52 · site_name 0/54 · technician_id 0/56 · technician_name 0/56 · total_cost 0/56 · warranty 1/48 · work_order_number 0/55
+Noise: 19 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0002 site_code,fault_code,technician_id: predicted 90 fixed, measured 163 fixed / 3 broken, gain +163.0 → accepted
+  E-0003 priority,asset_tag: predicted 14 fixed, measured 34 fixed / 3 broken, gain +35.5 → accepted
+  E-0004 priority: predicted 3 fixed, measured 4 fixed / 4 broken, gain +4.5 → accepted
+  E-0005 reported_date: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -47.8 cells over 4 experiments; 4 of 4 proposals passed the gate.
+Bundle: 67 card lines · 0 tools · 23 memory entries · 6669 characters
+Knowledge base: 10 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 3: Before saying a field is all noise, account for every stable error the errors tool lists, not only the cases you were shown. Errors with a different hint, such as a lone "reading" case, need their own one-line verdict. · Before you write an edit for a suspected copied or shifted label, write down a second value that must also match if the suspicion is true, and check it by reading. Drop the edit if that check fails. · Pick the next field by the number of stable errors that are not label_not_in_docs, rather than by the total error count.
+Budget: $3.95 of $10.00 spent

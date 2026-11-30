@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): technician_id stays blocked: the id follows the printed name (50 of 60), but technician_name is not an approved key. If it is ever approved, use learn_mapping from technician_name to technician_id. For priority, check afterwards which labels the 8 and 24 hour deadlines take. The completed_date break on c0047 may be noise or wording leakage.

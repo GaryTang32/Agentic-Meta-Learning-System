@@ -1,0 +1,975 @@
+{
+  "summary": {
+    "bundle": {
+      "card_lines": 64,
+      "chars": 6271,
+      "groups": 1,
+      "memory": 24,
+      "tools": 0
+    },
+    "config": {
+      "backend": "claude-cli",
+      "kb": "on",
+      "min_gain": 2.0,
+      "noise_mult": 2.0,
+      "repeats_train": 2,
+      "repeats_val": 3,
+      "seed": 1,
+      "senior": true,
+      "steps_per_round": 2
+    },
+    "consults": {
+      "accepted_after_a_consult": 2,
+      "cost": 0.688,
+      "edits_removed": 0,
+      "experiments_after_a_consult": 4,
+      "n": 4,
+      "rounds": 4
+    },
+    "cost": {
+      "by_role": {
+        "extractor": {
+          "calls": 1508,
+          "cost": 1.976,
+          "seconds": 16981.8
+        },
+        "senior": {
+          "calls": 23,
+          "cost": 2.4335,
+          "seconds": 468.9
+        },
+        "trainer": {
+          "calls": 55,
+          "cost": 2.6848,
+          "seconds": 631.2
+        }
+      },
+      "calls": 1586,
+      "total": 7.095
+    },
+    "experiments": {
+      "accepted": 4,
+      "lint_failed": 1,
+      "no_change": 1,
+      "rejected": 1,
+      "total": 7
+    },
+    "flow": {
+      "consult": true,
+      "name": "full",
+      "planner": "trainer",
+      "versions_run": 1
+    },
+    "kb": {
+      "by_kind": {
+        "behaviour": 3,
+        "data": 7,
+        "fixing": 11,
+        "generalising": 1
+      },
+      "by_status": {
+        "candidate": 12,
+        "failed": 1,
+        "unverified": 9
+      },
+      "ever_cited_by_trainer": 6,
+      "ever_opened": 0,
+      "found_false_by_trainer": [],
+      "items": 22,
+      "ops": {
+        "applied": 22
+      }
+    },
+    "kb_arms_fix_steps": {
+      "off": {
+        "accepted": 0,
+        "mean_gain_accepted": null,
+        "steps": 0,
+        "used_an_item": 0
+      },
+      "on": {
+        "accepted": 3,
+        "mean_gain_accepted": 66.0,
+        "steps": 6,
+        "used_an_item": 5
+      }
+    },
+    "ledger": {
+      "status": {
+        "conflicting": 89,
+        "ok": 2035,
+        "unsupported": 36
+      },
+      "support": {
+        "direct": 950,
+        "mapped": 291,
+        "normalised": 146,
+        "unexplained": 773
+      },
+      "version": 4
+    },
+    "method": {
+      "blind_opinions": 4,
+      "checks": {
+        "accepted_after_a_problem": 1,
+        "evidence_bar": 0,
+        "found_a_problem": 2,
+        "lint": 0,
+        "proposals_checked": 6,
+        "small_test_broke_a_field": 2
+      },
+      "coaching": [
+        "Before you close a field as noise, pull its current errors list and name every cell your explanation covers. A count carried over from an earlier round does not count.",
+        "When a cell flips between repeats, open both repeats' transcripts and compare which memory entries were loaded before you file it as run noise.",
+        "Your predictions are still about half of what is measured. Compute prediction_fixed as class size × key consistency, then check that number against the size of the class you counted from."
+      ],
+      "consults_opened_by": {
+        "the trainer": 4
+      },
+      "directions": 4,
+      "directions_followed": [
+        {
+          "consult": "C-0001",
+          "experiment": "E-0003",
+          "gain": 163.0,
+          "prediction": "I expect at most 3 of the ~10 broken total_cost cases to overlap with cases whose code fields changed. A mapping-only re",
+          "verdict": "accepted"
+        },
+        {
+          "consult": "C-0002",
+          "experiment": "E-0004",
+          "gain": null,
+          "prediction": "At most 2 of the 15 cases fall outside a single pair of N thresholds.",
+          "verdict": "lint_failed"
+        },
+        {
+          "consult": "C-0003",
+          "experiment": "E-0005",
+          "gain": 20.0,
+          "prediction": "11 priority cells fixed and 0 broken. c0004 and c0012 stay wrong. The table shows 0 currently correct cells that conflic",
+          "verdict": "accepted"
+        },
+        {
+          "consult": "C-0004",
+          "experiment": "E-0007",
+          "gain": null,
+          "prediction": "At most 1 of the 5 cases will be explained by a manufacturer split. Expected gain from any fault_code edit: 0 cells. Noi",
+          "verdict": "no_change"
+        }
+      ],
+      "doubt": {
+        "asked_the_senior": 3,
+        "consultations": 4,
+        "fields_settled_with_the_senior": [
+          "fault_code"
+        ],
+        "judged_alone": 2,
+        "longest_message_chars": 1993,
+        "needed_the_senior": 4,
+        "no_consultation_left": 0,
+        "proposals": 6,
+        "rounds": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rule_on": true,
+        "sent_back_by_code": 2,
+        "stated_a_doubt": 4,
+        "still_open_at_the_end": 3
+      },
+      "edits_dropped_below_the_bar": 0,
+      "escalations": 0,
+      "forced_escalations": 0,
+      "graph": {
+        "available": true,
+        "by_table": {
+          "ABOUT": 134,
+          "ADDRESSED": 43,
+          "AIMED_AT": 19,
+          "ANSWERS": 40,
+          "APPROACHED_BY": 15,
+          "Approach": 15,
+          "Bundle": 5,
+          "CHILD_OF": 4,
+          "CONSIDERED": 11,
+          "Cause": 30,
+          "Consultation": 4,
+          "EVIDENCE": 27,
+          "ErrorType": 6,
+          "Experiment": 18,
+          "FOLLOWED": 4,
+          "Field": 40,
+          "FixKind": 8,
+          "HAS_PATTERN": 30,
+          "IN_CASE": 102,
+          "LEARNED": 4,
+          "Lesson": 22,
+          "MATCHES": 102,
+          "Note": 102,
+          "OF_KIND": 40,
+          "OF_TYPE": 31,
+          "PRODUCED": 4,
+          "PROPOSED": 40,
+          "Pattern": 15,
+          "Problem": 3,
+          "RESTS_ON": 57,
+          "RIVAL_OF": 11,
+          "Rival": 11,
+          "SHOWS": 102,
+          "Solution": 40,
+          "TARGETS": 65,
+          "TESTED_ON": 7,
+          "TrainCase": 35,
+          "USED_FIX": 25,
+          "USED_LESSON": 8
+        },
+        "causes": 30,
+        "engine": "LadybugDB 0.15.3",
+        "journey_entries": 6,
+        "kept_during_the_run": true,
+        "matrix": [
+          {
+            "accepted": 1,
+            "error_type": "label_not_in_docs",
+            "fix": "rule",
+            "mean_gain": 64.0,
+            "problem": "invoices-medium",
+            "tried": 2
+          },
+          {
+            "accepted": 1,
+            "error_type": "label_not_in_docs",
+            "fix": "mapping",
+            "mean_gain": 64.0,
+            "problem": "invoices-medium",
+            "tried": 1
+          },
+          {
+            "accepted": 1,
+            "error_type": "label_not_in_docs",
+            "fix": "keyed rule",
+            "mean_gain": 7.0,
+            "problem": "invoices-medium",
+            "tried": 1
+          },
+          {
+            "accepted": 0,
+            "error_type": "label_not_in_docs",
+            "fix": "none",
+            "gain": 0.0,
+            "mean_gain": null,
+            "problem": "invoices-medium",
+            "tried": 3
+          },
+          {
+            "accepted": 1,
+            "error_type": "wrong_candidate",
+            "fix": "keyed rule",
+            "mean_gain": 7.0,
+            "problem": "invoices-medium",
+            "tried": 1
+          },
+          {
+            "accepted": 0,
+            "error_type": "wrong_candidate",
+            "fix": "rule",
+            "gain": 0.0,
+            "mean_gain": null,
+            "problem": "invoices-medium",
+            "tried": 1
+          },
+          {
+            "accepted": 0,
+            "error_type": "wrong_candidate",
+            "fix": "none",
+            "gain": 0.0,
+            "mean_gain": null,
+            "problem": "invoices-medium",
+            "tried": 2
+          },
+          {
+            "accepted": 3,
+            "error_type": "label_not_in_docs",
+            "fix": "rule",
+            "mean_gain": 29.0,
+            "problem": "quotes",
+            "tried": 3
+          },
+          {
+            "accepted": 3,
+            "error_type": "label_not_in_docs",
+            "fix": "mapping",
+            "mean_gain": 29.0,
+            "problem": "quotes",
+            "tried": 3
+          },
+          {
+            "accepted": 1,
+            "error_type": "label_not_in_docs",
+            "fix": "rule",
+            "mean_gain": 20.0,
+            "problem": "workorders",
+            "tried": 3
+          },
+          {
+            "accepted": 1,
+            "error_type": "label_not_in_docs",
+            "fix": "mapping",
+            "mean_gain": 163.0,
+            "problem": "workorders",
+            "tried": 2
+          },
+          {
+            "accepted": 1,
+            "error_type": "label_not_in_docs",
+            "fix": "keyed rule",
+            "mean_gain": 15.0,
+            "problem": "workorders",
+            "tried": 2
+          },
+          {
+            "accepted": 0,
+            "error_type": "label_not_in_docs",
+            "fix": "tool",
+            "gain": 0.0,
+            "mean_gain": null,
+            "problem": "workorders",
+            "tried": 1
+          },
+          {
+            "accepted": 0,
+            "error_type": "label_not_in_docs",
+            "fix": "none",
+            "gain": 0.0,
+            "mean_gain": null,
+            "problem": "workorders",
+            "tried": 1
+          }
+        ],
+        "mermaid": "flowchart LR\n    E_0001[\"E-0001 · bootstrap<br/>accepted +256.0\"]:::ok\n    E_0002[\"E-0002 · fix<br/>rejected +153.0\"]:::no\n    E_0003[\"E-0003 · fix<br/>accepted +163.0\"]:::ok\n    E_0004[\"E-0004 · fix<br/>lint_failed \"]:::no\n    E_0005[\"E-0005 · fix<br/>accepted +20.0\"]:::ok\n    E_0006[\"E-0006 · fix<br/>accepted +15.0\"]:::ok\n    E_0007[\"E-0007 · fix<br/>no_change \"]:::no\n    invoices_medium_E_0001[\"invoices-medium/E-0001 · bootstrap<br/>accepted +249.0\"]:::ok\n    invoices_medium_E_0002[\"invoices-medium/E-0002 · fix<br/>accepted +64.0\"]:::ok\n    invoices_medium_E_0003[\"invoices-medium/E-0003 · fix<br/>accepted +7.0\"]:::ok\n    invoices_medium_E_0004[\"invoices-medium/E-0004 · fix<br/>rejected +3.0\"]:::no\n    invoices_medium_E_0005[\"invoices-medium/E-0005 · fix<br/>no_change \"]:::no\n    invoices_medium_E_0006[\"invoices-medium/E-0006 · fix<br/>no_change \"]:::no\n    invoices_medium_E_0007[\"invoices-medium/E-0007 · fix<br/>no_change \"]:::no\n    cause_site_code_not_printed_derived_from_site_name([\"site code not printed, derived from site name<br/>24 cases\"]):::cause\n    cause_site_code_not_printed_derived_from_site_name --> E_0003\n    cause_site_code_not_printed_derived_from_site_name --> E_0002\n    cause_code_derived_from_fault_class([\"code derived from fault class<br/>18 cases\"]):::cause\n    cause_code_derived_from_fault_class --> E_0003\n    cause_code_derived_from_fault_class --> E_0002\n    cause_lubrication_class_maps_to_two_codes([\"lubrication class maps to two codes<br/>3 cases\"]):::cause\n    cause_lubrication_class_maps_to_two_codes --> E_0007\n    cause_lubrication_class_maps_to_two_codes --> E_0003\n    cause_lubrication_class_maps_to_two_codes --> E_0002\n    cause_id_not_printed_maps_from_technician_name([\"id not printed, maps from technician name<br/>6 cases\"]):::cause\n    cause_id_not_printed_maps_from_technician_name --> E_0002\n    cause_maps_from_technician_name([\"maps from technician name<br/>18 cases\"]):::cause\n    cause_maps_from_technician_name --> E_0003\n    cause_maps_from_technician_name --> E_0002\n    cause_superseded_card_has_a_different_fault_class([\"superseded card has a different fault class<br/>2 cases\"]):::cause\n    cause_superseded_card_has_a_different_fault_class --> E_0007\n    cause_label_disagrees_with_fault_class([\"label disagrees with fault class<br/>1 cases\"]):::cause\n    cause_label_disagrees_with_fault_class --> E_0007\n    cause_normal_priority_no_mapping([\"normal priority no mapping<br/>7 cases\"]):::cause\n    cause_normal_priority_no_mapping --> E_0005\n    cause_normal_priority_no_mapping --> E_0004\n    cause_urgent_not_always_p1([\"urgent not always p1<br/>1 cases\"]):::cause\n    cause_urgent_not_always_p1 --> E_0005\n    cause_urgent_not_always_p1 --> E_0004\n    cause_response_hours_label_p2([\"response hours label p2<br/>11 cases\"]):::cause\n    cause_response_hours_label_p2 --> E_0005\n    cause_response_hours_label_p2 --> E_0004\n    cause_leading_zeros_kept([\"leading zeros kept<br/>10 cases\"]):::cause\n    cause_leading_zeros_kept --> E_0006\n    cause_leading_zeros_kept --> E_0004\n    cause_label_not_derivable([\"label not derivable<br/>1 cases\"]):::cause\n    cause_label_not_derivable --> E_0006\n    cause_label_not_derivable --> E_0004\n    invoices_medium_cause_vendor_code_not_printed_follows_vendor_name([\"vendor code not printed, follows vendor name<br/>6 cases\"]):::cause\n    invoices_medium_cause_vendor_code_not_printed_follows_vendor_name --> invoices_medium_E_0002\n    invoices_medium_cause_follows_vendor_name([\"follows vendor name<br/>6 cases\"]):::cause\n    invoices_medium_cause_follows_vendor_name --> invoices_medium_E_0002\n    invoices_medium_cause_terms_derived_from_dates([\"terms derived from dates<br/>7 cases\"]):::cause\n    invoices_medium_cause_terms_derived_from_dates --> invoices_medium_E_0002\n    invoices_medium_cause_terms_with_no_date_or_text_evidence([\"terms with no date or text evidence<br/>3 cases\"]):::cause\n    invoices_medium_cause_terms_with_no_date_or_text_evidence --> invoices_medium_E_0007\n    invoices_medium_cause_terms_with_no_date_or_text_evidence --> invoices_medium_E_0002\n    invoices_medium_cause_printed_terms_disagree_with_label([\"printed terms disagree with label<br/>2 cases\"]):::cause\n    invoices_medium_cause_printed_terms_disagree_with_label --> invoices_medium_E_0007\n    invoices_medium_cause_printed_terms_disagree_with_label --> invoices_medium_E_0002\n    invoices_medium_cause_label_not_in_documents([\"label not in documents<br/>6 cases\"]):::cause\n    invoices_medium_cause_label_not_in_documents --> invoices_medium_E_0003\n    invoices_medium_cause_prefix_dropped_in_label([\"prefix dropped in label<br/>7 cases\"]):::cause\n    invoices_medium_cause_prefix_dropped_in_label --> invoices_medium_E_0003\n    invoices_medium_cause_label_not_derivable([\"label not derivable<br/>1 cases\"]):::cause\n    invoices_medium_cause_label_not_derivable --> invoices_medium_E_0006\n    invoices_medium_cause_label_not_derivable --> invoices_medium_E_0004\n    invoices_medium_cause_label_day_month_swapped([\"label day/month swapped<br/>5 cases\"]):::cause\n    invoices_medium_cause_label_day_month_swapped --> invoices_medium_E_0006\n    invoices_medium_cause_label_day_month_swapped --> invoices_medium_E_0004\n    invoices_medium_cause_email_due_date_conflicts_with_terms([\"email due date conflicts with terms<br/>1 cases\"]):::cause\n    invoices_medium_cause_email_due_date_conflicts_with_terms --> invoices_medium_E_0004\n    invoices_medium_cause_no_due_date_or_terms_printed_default_60_days([\"no due date or terms printed, default 60 days<br/>2 cases\"]):::cause\n    invoices_medium_cause_no_due_date_or_terms_printed_default_60_days --> invoices_medium_E_0004\n    invoices_medium_cause_label_not_derivable_from_documents([\"label not derivable from documents<br/>6 cases\"]):::cause\n    invoices_medium_cause_label_not_derivable_from_documents --> invoices_medium_E_0005\n    invoices_medium_cause_label_not_derivable_from_documents --> invoices_medium_E_0004\n    invoices_medium_cause_label_taken_from_superseded_document([\"label taken from superseded document<br/>2 cases\"]):::cause\n    invoices_medium_cause_label_taken_from_superseded_document --> invoices_medium_E_0005\n    invoices_medium_cause_vendor_name_printed_in_short_form_memory_key_not_matched([\"vendor name printed in short form, memory key…<br/>2 cases\"]):::cause\n    invoices_medium_cause_vendor_name_printed_in_short_form_memory_key_not_matched --> invoices_medium_E_0007\n    invoices_medium_cause_due_date_derived_from_invoice_date_plus_days([\"due date derived from invoice date plus days<br/>0 cases\"]):::cause\n    invoices_medium_cause_due_date_derived_from_invoice_date_plus_days --> invoices_medium_E_0004\n    invoices_medium_cause_net_gross_label_swap([\"net gross label swap<br/>0 cases\"]):::cause\n    invoices_medium_cause_net_gross_label_swap --> invoices_medium_E_0005\n    wrong_candidate{{\"wrong_candidate\"}}:::etype\n    wrong_candidate --> invoices_medium_cause_net_gross_label_swap\n    wrong_candidate --> invoices_medium_cause_label_taken_from_superseded_document\n    wrong_candidate --> invoices_medium_cause_label_day_month_swapped\n    wrong_candidate --> invoices_medium_cause_prefix_dropped_in_label\n    label_not_in_docs{{\"label_not_in_docs\"}}:::etype\n    label_not_in_docs --> invoices_medium_cause_due_date_derived_from_invoice_date_plus_days\n    label_not_in_docs --> invoices_medium_cause_vendor_name_printed_in_short_form_memory_key_not_matched\n    label_not_in_docs --> invoices_medium_cause_label_not_derivable_from_documents\n    label_not_in_docs --> invoices_medium_cause_no_due_date_or_terms_printed_default_60_days\n    label_not_in_docs --> invoices_medium_cause_email_due_date_conflicts_with_terms\n    label_not_in_docs --> invoices_medium_cause_label_day_month_swapped\n    label_not_in_docs --> invoices_medium_cause_label_not_derivable\n    label_not_in_docs --> invoices_medium_cause_label_not_in_documents\n    label_not_in_docs --> invoices_medium_cause_printed_terms_disagree_with_label\n    label_not_in_docs --> invoices_medium_cause_terms_with_no_date_or_text_evidence\n    label_not_in_docs --> invoices_medium_cause_terms_derived_from_dates\n    label_not_in_docs --> invoices_medium_cause_follows_vendor_name\n    label_not_in_docs --> invoices_medium_cause_vendor_code_not_printed_follows_vendor_name\n    label_not_in_docs --> cause_label_not_derivable\n    label_not_in_docs --> cause_leading_zeros_kept\n    label_not_in_docs --> cause_response_hours_label_p2\n    label_not_in_docs --> cause_urgent_not_always_p1\n    label_not_in_docs --> cause_normal_priority_no_mapping\n    label_not_in_docs --> cause_label_disagrees_with_fault_class\n    label_not_in_docs --> cause_superseded_card_has_a_different_fault_class\n    label_not_in_docs --> cause_maps_from_technician_name\n    label_not_in_docs --> cause_id_not_printed_maps_from_technician_name\n    label_not_in_docs --> cause_lubrication_class_maps_to_two_codes\n    label_not_in_docs --> cause_code_derived_from_fault_class\n    label_not_in_docs --> cause_site_code_not_printed_derived_from_site_name\n    S_E_0002_1[/\"mapping: learn_mapping from site_name to site_co…\"/]:::sol\n    E_0002 --> S_E_0002_1\n    S_E_0002_2[/\"mapping: learn_mapping from fault_class to fault…\"/]:::sol\n    E_0002 --> S_E_0002_2\n    S_E_0002_3[/\"mapping: learn_mapping from technician_name to t…\"/]:::sol\n    E_0002 --> S_E_0002_3\n    S_E_0002_4[/\"none: It is a single case and probably a nois…\"/]:::sol\n    E_0002 --> S_E_0002_4\n    S_E_0003_1[/\"mapping: learn_mapping site_name to site_code.\"/]:::sol\n    E_0003 --> S_E_0003_1\n    S_E_0003_2[/\"mapping: learn_mapping fault_class to fault_code.\"/]:::sol\n    E_0003 --> S_E_0003_2\n    S_E_0003_3[/\"mapping: learn_mapping technician_name to techni…\"/]:::sol\n    E_0003 --> S_E_0003_3\n    S_E_0003_4[/\"none: Suspect labels, each another class's ma…\"/]:::sol\n    E_0003 --> S_E_0003_4\n    S_E_0004_1[/\"keyed rule: Keyed rules for Kirkstead Sawmill and I…\"/]:::sol\n    E_0004 --> S_E_0004_1\n    S_E_0004_2[/\"rule: An hours-banded step 3 in the priority…\"/]:::sol\n    E_0004 --> S_E_0004_2\n    S_E_0004_3[/\"none: Estimated labour, downtime and fault_cl…\"/]:::sol\n    E_0004 --> S_E_0004_3\n    S_E_0004_4[/\"none: A single case, so it is a one-off.\"/]:::sol\n    E_0004 --> S_E_0004_4\n    S_E_0004_5[/\"none: A single case, so it is a one-off.\"/]:::sol\n    E_0004 --> S_E_0004_5\n    S_E_0005_1[/\"rule: Hours bands in the card, used only when…\"/]:::sol\n    E_0005 --> S_E_0005_1\n    S_E_0005_2[/\"rule: Normal gives P3.\"/]:::sol\n    E_0005 --> S_E_0005_2\n    S_E_0005_3[/\"none: One-off; the label is suspect.\"/]:::sol\n    E_0005 --> S_E_0005_3\n    S_E_0006_1[/\"keyed rule: A keyed rule at Kirkstead Sawmill and I…\"/]:::sol\n    E_0006 --> S_E_0006_1\n    S_E_0006_2[/\"none: A one-off in a single case; the label m…\"/]:::sol\n    E_0006 --> S_E_0006_2\n    S_E_0007_1[/\"none: No edit. The labels look wrong, and a r…\"/]:::sol\n    E_0007 --> S_E_0007_1\n    S_E_0007_2[/\"none: The manufacturer crosstab shows no hidd…\"/]:::sol\n    E_0007 --> S_E_0007_2\n    S_E_0007_3[/\"none: Only 2 cases show it and the label fits…\"/]:::sol\n    E_0007 --> S_E_0007_3\n    invoices_medium_S_E_0002_1[/\"mapping: learn_mapping from vendor_name to vendo…\"/]:::sol\n    invoices_medium_E_0002 --> invoices_medium_S_E_0002_1\n    invoices_medium_S_E_0002_2[/\"mapping: Covered by the same mapping.\"/]:::sol\n    invoices_medium_E_0002 --> invoices_medium_S_E_0002_2\n    invoices_medium_S_E_0002_3[/\"rule: Numbered procedure in the card: day gap…\"/]:::sol\n    invoices_medium_E_0002 --> invoices_medium_S_E_0002_3\n    invoices_medium_S_E_0002_4[/\"none: The documents do not support the labels…\"/]:::sol\n    invoices_medium_E_0002 --> invoices_medium_S_E_0002_4\n    invoices_medium_S_E_0002_5[/\"none: The extractor agrees with every visible…\"/]:::sol\n    invoices_medium_E_0002 --> invoices_medium_S_E_0002_5\n    invoices_medium_S_E_0003_1[/\"keyed rule: Memory rule for Meridian Fasteners GmbH…\"/]:::sol\n    invoices_medium_E_0003 --> invoices_medium_S_E_0003_1\n    invoices_medium_S_E_0003_2[/\"none: Four cases show it. No label can be der…\"/]:::sol\n    invoices_medium_E_0003 --> invoices_medium_S_E_0003_2\n    invoices_medium_S_E_0004_1[/\"none: Left alone. The swaps contradict the do…\"/]:::sol\n    invoices_medium_E_0004 --> invoices_medium_S_E_0004_1\n    invoices_medium_S_E_0004_2[/\"none: A one-off with a suspect label.\"/]:::sol\n    invoices_medium_E_0004 --> invoices_medium_S_E_0004_2\n    invoices_medium_S_E_0004_3[/\"rule: An ordered card procedure: printed due…\"/]:::sol\n    invoices_medium_E_0004 --> invoices_medium_S_E_0004_3\n    invoices_medium_S_E_0004_4[/\"none: A one-off with a suspect label.\"/]:::sol\n    invoices_medium_E_0004 --> invoices_medium_S_E_0004_4\n    invoices_medium_S_E_0005_1[/\"none: No rule. The labels cannot be derived f…\"/]:::sol\n    invoices_medium_E_0005 --> invoices_medium_S_E_0005_1\n    invoices_medium_S_E_0005_2[/\"none: No rule. Two cases that conflict with t…\"/]:::sol\n    invoices_medium_E_0005 --> invoices_medium_S_E_0005_2\n    invoices_medium_S_E_0005_3[/\"none: One case only, so it is left alone.\"/]:::sol\n    invoices_medium_E_0005 --> invoices_medium_S_E_0005_3\n    invoices_medium_S_E_0006_1[/\"none: Left alone as copied label noise. The r…\"/]:::sol\n    invoices_medium_E_0006 --> invoices_medium_S_E_0006_1\n    invoices_medium_S_E_0006_2[/\"none: A one-off with an underivable label. No…\"/]:::sol\n    invoices_medium_E_0006 --> invoices_medium_S_E_0006_2\n    invoices_medium_S_E_0007_1[/\"none: Only about 3 cells are reachable, below…\"/]:::sol\n    invoices_medium_E_0007 --> invoices_medium_S_E_0007_1\n    invoices_medium_S_E_0007_2[/\"none: The labels are unsupported and the Brig…\"/]:::sol\n    invoices_medium_E_0007 --> invoices_medium_S_E_0007_2\n    invoices_medium_S_E_0007_3[/\"none: Every visible source agrees with the ex…\"/]:::sol\n    invoices_medium_E_0007 --> invoices_medium_S_E_0007_3\n    C_0001((\"C-0001<br/>senior, opened by the trainer\")):::senior\n    C_0001 --> E_0003\n    C_0002((\"C-0002<br/>senior, opened by the trainer\")):::senior\n    C_0002 --> E_0004\n    C_0003((\"C-0003<br/>senior, opened by the trainer\")):::senior\n    C_0003 --> E_0005\n    C_0004((\"C-0004<br/>senior, opened by the trainer\")):::senior\n    C_0004 --> E_0007\n    v001[(\"v001\")]:::bundle\n    E_0001 --> v001\n    v002[(\"v002\")]:::bundle\n    E_0003 --> v002\n    v003[(\"v003\")]:::bundle\n    E_0005 --> v003\n    v004[(\"v004\")]:::bundle\n    E_0006 --> v004\n    classDef ok fill:#d8f5e9,stroke:#00b894,color:#191919\n    classDef no fill:#f3f3f3,stroke:#9a9a9a,color:#191919\n    classDef cause fill:#e3effd,stroke:#257de0,color:#191919\n    classDef etype fill:#fff3d6,stroke:#f2a600,color:#191919\n    classDef sol fill:#fde8de,stroke:#f47230,color:#191919\n    classDef senior fill:#fbe6ef,stroke:#ee7fac,color:#191919\n    classDef bundle fill:#ffffff,stroke:#666666,color:#191919",
+        "nodes": 354,
+        "reads_by_the_trainer": {
+          "shown": 6,
+          "trace": 1
+        },
+        "relations_between_causes": 0,
+        "relationships": 925,
+        "rivals": 11,
+        "solutions": 40
+      },
+      "groups_in_shipped_bundle": 1,
+      "lessons_by_author": {
+        "senior: candidate": 7,
+        "trainer: candidate": 3,
+        "trainer: failed": 1
+      },
+      "notes": 102,
+      "notes_by_fix": {
+        "mapping": 67,
+        "none": 9,
+        "rule": 22,
+        "tool": 4
+      },
+      "notes_by_status": {
+        "failed": 4,
+        "open": 9,
+        "resolved": 89
+      },
+      "patterns": {
+        "low_bar": 2,
+        "one_offs": [
+          {
+            "case": "c0057",
+            "cause": "code derived from fault class",
+            "field": "fault_code",
+            "instance": "",
+            "note": "N-0058",
+            "pattern": "empty_answer"
+          },
+          {
+            "case": "c0062",
+            "cause": "superseded card has a different fault class",
+            "field": "fault_code",
+            "instance": "",
+            "note": "N-0060",
+            "pattern": "empty_answer"
+          }
+        ],
+        "one_offs_recorded": 2,
+        "pooled": [],
+        "rows": [
+          {
+            "cases": 24,
+            "causes": [
+              "code derived from fault class",
+              "lubrication class maps to two codes",
+              "superseded card has a different fault class",
+              "label disagrees with fault class"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "fault_code",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 2,
+            "pattern": "empty_answer",
+            "reading": "open: 2 cases a fix could turn right",
+            "specific": false,
+            "still_open": 5,
+            "turned_right": 19
+          },
+          {
+            "cases": 24,
+            "causes": [
+              "site code not printed, derived from site name"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "site_code",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "empty_answer",
+            "reading": "all turned right",
+            "specific": false,
+            "still_open": 0,
+            "turned_right": 24
+          },
+          {
+            "cases": 24,
+            "causes": [
+              "id not printed, maps from technician name",
+              "maps from technician name"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "technician_id",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "empty_answer",
+            "reading": "all turned right",
+            "specific": false,
+            "still_open": 0,
+            "turned_right": 24
+          },
+          {
+            "cases": 12,
+            "causes": [
+              "urgent not always p1",
+              "response hours label p2"
+            ],
+            "cited_by_an_accepted_fix": 11,
+            "field": "priority",
+            "instances": {
+              "1→2": 1,
+              "3→1": 5,
+              "3→2": 6
+            },
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {
+              "3→1": 5,
+              "3→2": 6
+            },
+            "open_fixable": 0,
+            "pattern": "characters_differ",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 1,
+            "turned_right": 11
+          },
+          {
+            "cases": 11,
+            "causes": [
+              "leading zeros kept",
+              "label not derivable"
+            ],
+            "cited_by_an_accepted_fix": 10,
+            "field": "asset_tag",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 4,
+            "pattern": "another_value",
+            "reading": "open: 4 cases a fix could turn right",
+            "specific": false,
+            "still_open": 5,
+            "turned_right": 6
+          },
+          {
+            "cases": 7,
+            "causes": [
+              "normal priority no mapping"
+            ],
+            "cited_by_an_accepted_fix": 5,
+            "field": "priority",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "empty_answer",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 2,
+            "turned_right": 5
+          }
+        ],
+        "rule_on": true
+      },
+      "plan": [],
+      "regroupings": 0,
+      "test_runs": 5,
+      "test_runs_by": {
+        "code": 5
+      }
+    },
+    "models": {
+      "extractor": "haiku",
+      "senior": "opus",
+      "trainer": "sonnet"
+    },
+    "moves": {
+      "bootstrap by code": 1,
+      "fix by trainer": 6,
+      "stop by trainer": 2
+    },
+    "moves_overruled": 0,
+    "noise": {
+      "flips": {
+        "asset_tag": 0,
+        "completed_date": 0,
+        "downtime_minutes": 0,
+        "fault_class": 0,
+        "fault_code": 0,
+        "follow_up": 3,
+        "labour_hours": 1,
+        "manufacturer": 0,
+        "parts_cost": 2,
+        "priority": 0,
+        "reported_date": 0,
+        "site_code": 0,
+        "site_name": 0,
+        "technician_id": 0,
+        "technician_name": 0,
+        "total_cost": 0,
+        "warranty": 0,
+        "work_order_number": 0
+      },
+      "floor": {
+        "__all__": 1.73,
+        "asset_tag": 0.0,
+        "completed_date": 0.0,
+        "downtime_minutes": 0.0,
+        "fault_class": 0.0,
+        "fault_code": 0.0,
+        "follow_up": 1.22,
+        "labour_hours": 0.71,
+        "manufacturer": 0.0,
+        "parts_cost": 1.0,
+        "priority": 0.0,
+        "reported_date": 0.0,
+        "site_code": 0.0,
+        "site_name": 0.0,
+        "technician_id": 0.0,
+        "technician_name": 0.0,
+        "total_cost": 0.0,
+        "warranty": 0.0,
+        "work_order_number": 0.0
+      },
+      "net_spread": 2,
+      "repeats": 2
+    },
+    "pointers": {
+      "champion": "v004",
+      "working": "v004"
+    },
+    "prediction": {
+      "mean_predicted_minus_measured": -46.4,
+      "n": 5
+    },
+    "problem": "workorders",
+    "repairs": {
+      "accepted": 1,
+      "offered": 2
+    },
+    "rethinks": {
+      "accepted_after_a_rethink": 3,
+      "required": 3,
+      "written": 3
+    },
+    "round0": {
+      "baseline": {
+        "train_flips": 6,
+        "train_raw": 0.5,
+        "val_flips": 8,
+        "val_raw": 0.484
+      },
+      "ceiling": {
+        "cells": 1080,
+        "explained_share": 0.5944,
+        "support": {
+          "direct": 477,
+          "mapped": 97,
+          "normalised": 68,
+          "unexplained": 438
+        }
+      },
+      "flips_per_field": {
+        "asset_tag": 0,
+        "completed_date": 0,
+        "downtime_minutes": 0,
+        "fault_class": 0,
+        "fault_code": 0,
+        "follow_up": 3,
+        "labour_hours": 1,
+        "manufacturer": 0,
+        "parts_cost": 2,
+        "priority": 0,
+        "reported_date": 0,
+        "site_code": 0,
+        "site_name": 0,
+        "technician_id": 0,
+        "technician_name": 0,
+        "total_cost": 0,
+        "warranty": 0,
+        "work_order_number": 0
+      },
+      "noise_floor_cells": {
+        "__all__": 1.73,
+        "asset_tag": 0.0,
+        "completed_date": 0.0,
+        "downtime_minutes": 0.0,
+        "fault_class": 0.0,
+        "fault_code": 0.0,
+        "follow_up": 1.22,
+        "labour_hours": 0.71,
+        "manufacturer": 0.0,
+        "parts_cost": 1.0,
+        "priority": 0.0,
+        "reported_date": 0.0,
+        "site_code": 0.0,
+        "site_name": 0.0,
+        "technician_id": 0.0,
+        "technician_name": 0.0,
+        "total_cost": 0.0,
+        "warranty": 0.0,
+        "work_order_number": 0.0
+      }
+    },
+    "seals": [
+      {
+        "cost_so_far": 0.2559,
+        "coverage": 0.9883,
+        "round": 0,
+        "train_clean": 0.5037,
+        "train_flips": 6,
+        "train_raw": 0.5,
+        "val_clean": 0.494,
+        "val_raw": 0.484,
+        "version": "v000"
+      },
+      {
+        "cost_so_far": 1.5666,
+        "coverage": 0.9364,
+        "round": 1,
+        "train_clean": 0.7804,
+        "train_flips": 0,
+        "train_raw": 0.737,
+        "val_clean": 0.7653,
+        "val_raw": 0.7043,
+        "version": "v001"
+      },
+      {
+        "cost_so_far": 4.0301,
+        "coverage": 0.9333,
+        "round": 2,
+        "train_clean": 0.942,
+        "train_flips": 0,
+        "train_raw": 0.8917,
+        "val_clean": 0.9238,
+        "val_raw": 0.8543,
+        "version": "v002"
+      },
+      {
+        "cost_so_far": 5.755,
+        "coverage": 0.9253,
+        "round": 3,
+        "train_clean": 0.9757,
+        "train_flips": 23,
+        "train_raw": 0.9162,
+        "val_clean": 0.9816,
+        "val_raw": 0.8981,
+        "version": "v004"
+      },
+      {
+        "cost_so_far": 6.5067,
+        "coverage": 0.9253,
+        "round": 4,
+        "train_clean": 0.9757,
+        "train_flips": 23,
+        "train_raw": 0.9162,
+        "val_clean": 0.9816,
+        "val_raw": 0.8981,
+        "version": "v004"
+      },
+      {
+        "cost_so_far": 6.8596,
+        "coverage": 0.9253,
+        "round": 5,
+        "train_clean": 0.9757,
+        "train_flips": 23,
+        "train_raw": 0.9162,
+        "val_clean": 0.9816,
+        "val_raw": 0.8981,
+        "version": "v004"
+      }
+    ],
+    "skills_loaded": {},
+    "tests": [
+      {
+        "cells": 540,
+        "coverage": 0.9926,
+        "fields": {
+          "asset_tag": 0.8444,
+          "completed_date": 0.8,
+          "downtime_minutes": 0.8333,
+          "fault_class": 0.9,
+          "fault_code": 0.8667,
+          "follow_up": 0.9444,
+          "labour_hours": 0.8667,
+          "manufacturer": 1.0,
+          "parts_cost": 0.8667,
+          "priority": 0.8556,
+          "reported_date": 0.8333,
+          "site_code": 0.8111,
+          "site_name": 1.0,
+          "technician_id": 0.9111,
+          "technician_name": 0.9667,
+          "total_cost": 0.8778,
+          "warranty": 0.8333,
+          "work_order_number": 1.0
+        },
+        "test_raw": 0.8895,
+        "test_raw_v000": 0.4957,
+        "test_totals": [
+          481,
+          480,
+          480
+        ],
+        "ts": "2026-11-30T18:13:26Z",
+        "use": 1,
+        "version": "v004"
+      }
+    ]
+  },
+  "truth_audit": {
+    "caught_by_kind": {
+      "corrupt": 79,
+      "missing_doc": 9,
+      "unseen_key": 3
+    },
+    "cells": 1620,
+    "corrupt_answered_with_truth": 52,
+    "corrupt_cells": 54,
+    "corrupt_reproduced": 1,
+    "flag_precision": 0.752,
+    "flag_recall": 0.805,
+    "flagged": 121,
+    "flagged_planted": 91,
+    "label_error_rate": 0.0606,
+    "planted": {
+      "corrupt": 98,
+      "missing_doc": 12,
+      "unseen_key": 3
+    },
+    "shipped": "v004",
+    "suspects": {
+      "checked": 9,
+      "marked": 4,
+      "truly_wrong": 4
+    },
+    "test": {
+      "answerable_share": 0.9722,
+      "by_scenario": {
+        "conflict": {
+          "cells": 10,
+          "vs_truth": 0.9
+        },
+        "downtime in hours": {
+          "cells": 23,
+          "vs_truth": 1.0
+        },
+        "draft": {
+          "cells": 12,
+          "vs_truth": 1.0
+        },
+        "estimate differs from actual": {
+          "cells": 16,
+          "vs_truth": 1.0
+        },
+        "follow-up from the remark": {
+          "cells": 18,
+          "vs_truth": 0.9815
+        },
+        "hours as colon": {
+          "cells": 8,
+          "vs_truth": 1.0
+        },
+        "hours as decimal": {
+          "cells": 9,
+          "vs_truth": 1.0
+        },
+        "hours as h_min": {
+          "cells": 11,
+          "vs_truth": 1.0
+        },
+        "keyed": {
+          "cells": 8,
+          "vs_truth": 0.5833
+        },
+        "label corrupt": {
+          "cells": 33,
+          "vs_truth": 0.9293
+        },
+        "locale": {
+          "cells": 46,
+          "vs_truth": 0.8696
+        },
+        "parts cost not printed": {
+          "cells": 18,
+          "vs_truth": 1.0
+        },
+        "planned differs from actual": {
+          "cells": 16,
+          "vs_truth": 0.875
+        },
+        "priority from response time": {
+          "cells": 17,
+          "vs_truth": 0.9804
+        },
+        "report missing": {
+          "cells": 24,
+          "vs_truth": 1.0
+        },
+        "total not printed": {
+          "cells": 14,
+          "vs_truth": 0.9524
+        },
+        "warranty not printed": {
+          "cells": 15,
+          "vs_truth": 0.8
+        }
+      },
+      "fate": {
+        "label right -> something else": 14.0,
+        "label right -> true value": 478.0,
+        "label wrong -> something else": 2.0,
+        "label wrong -> the wrong label": 0.3,
+        "label wrong -> true value": 30.7,
+        "no document can answer -> something else": 13.0,
+        "no document can answer -> true value": 2.0
+      },
+      "mapped_code_seen_keys": 0.975,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9715,
+      "reachable_share": 0.9111,
+      "vs_labels": 0.8895,
+      "vs_truth": 0.9457,
+      "wrong_labels": 33,
+      "wrong_labels_reproduced": 0
+    },
+    "train": {
+      "answerable_share": 0.9889,
+      "on_reachable_cells": 0.9739,
+      "reachable_share": 0.9389,
+      "vs_labels": 0.9162,
+      "vs_truth": 0.9639
+    },
+    "val": {
+      "answerable_share": 0.9944,
+      "by_scenario": {
+        "conflict": {
+          "cells": 10,
+          "vs_truth": 0.9
+        },
+        "downtime in hours": {
+          "cells": 16,
+          "vs_truth": 1.0
+        },
+        "draft": {
+          "cells": 9,
+          "vs_truth": 1.0
+        },
+        "estimate differs from actual": {
+          "cells": 19,
+          "vs_truth": 1.0
+        },
+        "follow-up from the remark": {
+          "cells": 20,
+          "vs_truth": 1.0
+        },
+        "hours as colon": {
+          "cells": 5,
+          "vs_truth": 1.0
+        },
+        "hours as decimal": {
+          "cells": 17,
+          "vs_truth": 1.0
+        },
+        "hours as h_min": {
+          "cells": 8,
+          "vs_truth": 1.0
+        },
+        "keyed": {
+          "cells": 14,
+          "vs_truth": 0.8095
+        },
+        "label corrupt": {
+          "cells": 44,
+          "vs_truth": 0.9773
+        },
+        "locale": {
+          "cells": 34,
+          "vs_truth": 0.9412
+        },
+        "parts cost not printed": {
+          "cells": 22,
+          "vs_truth": 0.9848
+        },
+        "planned differs from actual": {
+          "cells": 21,
+          "vs_truth": 0.9524
+        },
+        "priority from response time": {
+          "cells": 15,
+          "vs_truth": 1.0
+        },
+        "total not printed": {
+          "cells": 14,
+          "vs_truth": 1.0
+        },
+        "warranty not printed": {
+          "cells": 12,
+          "vs_truth": 0.6667
+        }
+      },
+      "fate": {
+        "label right -> something else": 8.0,
+        "label right -> true value": 485.0,
+        "label wrong -> something else": 1.0,
+        "label wrong -> true value": 43.0,
+        "no document can answer -> something else": 3.0
+      },
+      "mapped_code_seen_keys": 1.0,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9838,
+      "reachable_share": 0.913,
+      "vs_labels": 0.8981,
+      "vs_truth": 0.9778,
+      "wrong_labels": 44,
+      "wrong_labels_reproduced": 0
+    }
+  }
+}

@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): The shapes crosstab on site_name separated the asset_tag conventions where manufacturer did not. Try several approved keys before calling labels noise. Dunmore Paper Mill's site_code is still mixed (50%, n=4), so check it against a second key. The same site_name key may explain other fields.

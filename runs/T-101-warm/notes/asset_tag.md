@@ -1,0 +1,2 @@
+- E-0003 (round 2, accepted): asset_tag zero-stripping holds for some cases only (11 stripped, many kept). Before another tool, crosstab stripped versus kept against manufacturer and site_name to look for a visible separator. Priority Normal gives P3 in c0007 and c0027, so check them again if more appear.
+- E-0005 (round 3, accepted): Pooling across sites hid a site-level convention; crosstab label shapes per key before calling labels mixed. Keyed rules must not contain case values, even as examples. c0027 stays a one-off.

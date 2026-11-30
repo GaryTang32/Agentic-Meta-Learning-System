@@ -1,0 +1,37 @@
+round 0: baseline train raw 49.6% · val raw 46.6% · 9 training cells flipped between identical runs · 59.7% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · These three fail on every clean cell (37/37, 37/37 and 38/38), each with the hint "label not in docs". That po
+round 1: 2 experiments · working v002 · train raw 87.0% clean 93.4% · val raw 82.7% · coverage 92.6%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +238.0 (threshold 4.2) 
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +163.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag (trainer) · asset_tag has the most stable errors (20 of 40 clean cells). In 16 of them the extractor's zero-padded 5-digit
+   move  step 1: fix priority (trainer) · Priority has the most stable errors (21 of 60 training cells, 14 of 40 in the visible cases). Every one is fla
+   suspect labels: the trainer named 2, the senior's blind check agreed on 2
+round 2: 2 experiments · working v004 · train raw 90.4% clean 97.2% · val raw 86.7% · coverage 92.5%
+   E-0003 fix       asset_tag                          accepted    gain +24.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       priority                           accepted    gain +10.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority has the most stable errors (7 on the visible clean cells, 11 overall). Its hints are all label_not_in
+   move  step 1: fix reported_date (trainer) · reported_date has the most open errors of the fields I may choose (3 on the visible clean cells, 5 of 60 overa
+   asked the senior C-0001 while fixing priority (round 3): 'priority: no edit' · 2 round(s) · closed by the trainer's step ending · $0.40
+   asked the senior C-0002 while fixing reported_date (round 3): 'reported_date residual labels' · 2 round(s) · closed by the trainer's step ending · $0.16
+   suspect labels: the trainer named 4, the senior's blind check agreed on 3
+round 3: 2 experiments · working v004 · train raw 90.4% clean 97.2% · val raw 86.7% · coverage 92.5%
+   E-0005 fix       priority                           no_change    · the trainer proposed no edits [1 notes]
+   E-0006 fix       reported_date                      no_change    · the trainer proposed no edits [3 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix follow_up (trainer) · follow_up has two wrong_candidate errors. That is the most actionable error type left. The other open fields h
+   move  step 1: stop  (trainer) · The remaining errors are label_not_in_docs, plus a few one-off reading errors in labour_hours and fault_class.
+   asked the senior C-0003 while fixing follow_up (round 4): 'follow_up remarks rule, evidence bar' · 1 round(s) · closed by the trainer's step ending · $0.24
+round 4: 1 experiments · working v005 · train raw 91.2% clean 97.4% · val raw 87.2% · coverage 92.9%
+   E-0007 fix       follow_up                          accepted    gain +3.0 (threshold 2.0)  [2 notes · 1 test run(s)]
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: fix labour_hours (trainer) · labour_hours has the most open errors outside the two closed fields, and two of its hints (reading, empty_outp
+   move  step 1: stop  (trainer) · Every field is either closed after the senior's check or has at most one stable error, which is a one-off. The
+   asked the senior C-0004 while fixing labour_hours (round 5): 'labour_hours no edit' · 1 round(s) · closed by the trainer's step ending · $0.11
+   suspect labels: the trainer named 2, the senior's blind check agreed on 1
+round 5: 1 experiments · working v005 · train raw 91.2% clean 97.4% · val raw 87.2% · coverage 92.9%
+   E-0008 fix       labour_hours                       no_change    · the trainer proposed no edits [2 notes]
+   senior: 2 knowledge operations applied, 0 rejected by code
+locked test (use 1): shipped bundle v005 raw 91.9% · empty bundle 49.3%
+spent $7.13

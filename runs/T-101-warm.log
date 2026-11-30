@@ -1,0 +1,71 @@
+round 0: baseline train raw 49.1% · val raw 50.0% · 11 training cells flipped between identical runs · 62.8% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · These three fields are wrong on every clean cell, and the board marks their labels as not in the documents. Th
+round 1: 2 experiments · working v002 · train raw 82.4% clean 88.1% · val raw 83.6% · coverage 92.5%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +189.5 (threshold 4.7) 
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +166.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority,asset_tag (trainer) · Priority (26 stable errors) and asset_tag (15) are the largest open groups, and both are flagged label_not_in_
+   move  step 1: fix labour_hours (trainer) · labour_hours has the most stable errors (20 of 40 clean cells) and no proposal yet. Its errors split between c
+   asked the senior C-0001 while fixing labour_hours (round 2): 'labour_hours unsupported labels' · 1 round(s) · closed by the trainer's step ending · $0.11
+   suspect labels: the trainer named 6, the senior's blind check agreed on 4
+round 2: 2 experiments · working v004 · train raw 87.7% clean 93.8% · val raw 90.2% · coverage 92.3%
+   E-0003 fix       priority,asset_tag                 accepted    gain +32.5 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0004 fix       labour_hours                       accepted    gain +24.0 (threshold 2.0)  [12 notes]
+   senior: 3 knowledge operations applied, 1 rejected by code
+   move  step 0: fix asset_tag (trainer) · asset_tag has the most stable errors (22 of 60), all hinted as label_not_in_docs. Under the senior's coaching,
+   move  step 1: fix follow_up (trainer) · follow_up has the most stable errors on the board (8 of 40 clean cells) and has never had a proposal. complete
+   asked the senior C-0002 while fixing follow_up (round 3): 'follow_up YES labels with no support' · 2 round(s) · closed by the trainer's step ending · $0.36
+   suspect labels: the trainer named 6, the senior's blind check agreed on 3
+round 3: 2 experiments · working v006 · train raw 89.9% clean 96.9% · val raw 92.0% · coverage 92.4%
+   E-0005 fix       asset_tag                          accepted    gain +20.5 (threshold 2.0)  [3 notes · 1 test run(s)]
+   E-0006 fix       follow_up                          accepted    gain +4.5 (threshold 2.0)  [8 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix completed_date (trainer) · completed_date has the most visible stable errors (7, with 9 on the full count), and no proposal has been made
+   move  step 1: fix priority (trainer) · Priority has the most stable errors left (5 visible on 40 clean cells, 12 of 60 overall). It has had only one 
+   asked the senior C-0003 while fixing completed_date (round 4): 'slash dates and suspect labels' · 1 round(s) · closed by the trainer's step ending · $0.17
+   asked the senior C-0004 while fixing priority (round 4): 'priority Normal to P3 labels' · 1 round(s) · closed by the trainer's step ending · $0.11
+   suspect labels: the trainer named 5, the senior's blind check agreed on 3
+round 4: 2 experiments · working v006 · train raw 89.9% clean 96.9% · val raw 92.0% · coverage 92.4%
+   E-0007 fix       completed_date                     rejected    gain +2.0 (threshold 2.4) · target gain +2.0 cells is below the threshold 2.4 (noise ±1.2 cells) [7 notes · 1 test run(s)]
+   E-0008 fix       priority                           no_change    · the trainer proposed no edits [3 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix completed_date (trainer) · completed_date has the most open errors (7 stable). E-0007 fixed 2 cells with 0 broken but fell just below the
+   move  step 1: stop  (trainer) · The two fields with real errors, priority and completed_date, are closed after the senior's checks (C-0004, C-
+   asked the senior C-0005 while fixing completed_date (round 5): 'completed_date slash rule below the evidence bar' · 1 round(s) · closed by the trainer's step ending · $0.31
+round 5: 1 experiments · working v006 · train raw 89.9% clean 96.9% · val raw 92.0% · coverage 92.4%
+   E-0009 fix       completed_date                     no_change    · the trainer proposed no edits [3 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+STOPPED: the model account has no usage left for now (You've hit your 5-hour limit · resets 7:50pm (UTC)). Nothing is lost: run the same command again to resume.
+{
+  "version": "v006",
+  "use": 2,
+  "test_raw": 0.8901,
+  "test_totals": [
+    481,
+    481,
+    480
+  ],
+  "cells": 540,
+  "coverage": 0.9704,
+  "fields": {
+    "work_order_number": 0.9667,
+    "site_name": 0.9,
+    "site_code": 0.8667,
+    "asset_tag": 1.0,
+    "manufacturer": 0.9667,
+    "fault_class": 0.7333,
+    "fault_code": 0.8,
+    "priority": 0.8,
+    "reported_date": 0.9,
+    "completed_date": 0.9,
+    "technician_name": 0.9,
+    "technician_id": 0.9667,
+    "labour_hours": 0.9667,
+    "downtime_minutes": 0.8333,
+    "parts_cost": 0.9333,
+    "total_cost": 0.8889,
+    "warranty": 0.8,
+    "follow_up": 0.9
+  },
+  "test_raw_v000": 0.4988
+}

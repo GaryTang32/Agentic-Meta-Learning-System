@@ -1,0 +1,27 @@
+round 0: baseline train raw 48.8% · val raw 49.4% · 8 training cells flipped between identical runs · 64.2% of training labels have a known path from the documents
+   move  step 1: fix fault_code,priority,technician_id (trainer) · These three fields fail on nearly every cell and the labels are not in the documents, so they probably share a
+round 1: 2 experiments · working v002 · train raw 84.4% clean 90.1% · val raw 84.1% · coverage 93.6%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +240.0 (threshold 4.0) 
+   E-0002 fix       fault_code,priority,technician_id  accepted    gain +143.5 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix site_code,asset_tag (trainer) · These two fields hold most of the remaining stable errors (40 of 40 and 13 of 40), and both are flagged as lab
+   move  step 1: fix fault_code (trainer) · fault_code has the most stable errors left (5 on 40 clean cells), all hinted as label_not_in_docs. I'll check 
+   asked the senior C-0001 while fixing site_code, asset_tag (round 2): 'asset_tag zero-stripping labels' · 1 round(s) · closed by the trainer's step ending · $0.15
+   asked the senior C-0002 while fixing fault_code (round 2): 'fault_code residual errors: noise or rule?' · 2 round(s) · closed by the trainer's step ending · $0.29
+   suspect labels: the trainer named 5, the senior's blind check agreed on 1
+round 2: 2 experiments · working v003 · train raw 91.6% clean 98.0% · val raw 89.4% · coverage 93.1%
+   E-0003 fix       site_code,asset_tag                accepted    gain +78.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0004 fix       fault_code                         no_change    · the trainer proposed no edits [4 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix labour_hours (trainer) · labour_hours has the most open stable errors outside the closed fault_code (3 of 40 clean cells, with a wrong_
+   move  step 1: stop  (code, overruling the trainer: fault_class has fewer than 3 stable errors) · fault_class is the one open field with several stable errors (2), and both are `wrong_candidate`, which a card
+   asked the senior C-0003 while fixing labour_hours (round 3): 'labour_hours: no edit, labels look wrong' · 1 round(s) · closed by the trainer's step ending · $0.17
+   suspect labels: the trainer named 3, the senior's blind check agreed on 2
+round 3: 1 experiments · working v003 · train raw 91.6% clean 98.0% · val raw 89.4% · coverage 93.1%
+   E-0005 fix       labour_hours                       no_change    · the trainer proposed no edits [3 notes]
+   senior: 2 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Nothing the bundle can express would fix what is left. The open errors are one-offs or labels not found in the
+round 4: 0 experiments · working v003 · train raw 91.6% clean 98.0% · val raw 89.4% · coverage 93.1%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v003 raw 89.9% · empty bundle 47.0%
+spent $4.20

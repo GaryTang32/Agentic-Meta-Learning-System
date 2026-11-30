@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three fields are one pattern (empty answer, code a lookup on a visible name). Other code fields in the bundle may be the same, so a later move can take them together. Check afterwards whether the extractor actually uses the memory entries.

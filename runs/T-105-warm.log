@@ -1,0 +1,36 @@
+round 0: baseline train raw 49.5% · val raw 47.6% · 13 training cells flipped between identical runs · 57.4% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · All three fail on every clean cell, and the board marks every error as label_not_in_docs. That points to codes
+   asked the senior C-0001 while fixing site_code, technician_id, fault_code (round 1): 'technician_id has no approved key' · 2 round(s) · closed by the trainer's step ending · $0.32
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 81.7% clean 87.1% · val raw 79.6% · coverage 93.0%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +235.5 (threshold 5.1) 
+          first try gained +226.0 but damaged total_cost; repair: accepted after repair
+   E-0002 fix       site_code,technician_id,fault_code accepted    gain +106.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 1 rejected by code
+   move  step 0: fix technician_id,priority (trainer) · Both fields return empty answers, and the label is not in the documents. technician_name has 0 stable errors, 
+   move  step 1: fix technician_id,asset_tag (trainer) · These two have the most stable errors on the board (technician_id 40 of 40, asset_tag 13 of 40). Every hint is
+   asked the senior C-0002 while fixing technician_id, priority (round 2): 'technician_id no edit' · 1 round(s) · closed by the trainer's step ending · $0.21
+   asked the senior C-0003 while fixing technician_id, asset_tag (round 2): 'asset_tag unsupported labels' · 1 round(s) · closed by the trainer's step ending · $0.14
+   suspect labels: the trainer named 5, the senior's blind check agreed on 3
+round 2: 2 experiments · working v004 · train raw 85.7% clean 92.0% · val raw 83.6% · coverage 92.5%
+   E-0003 fix       technician_id,priority             accepted    gain +32.5 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0004 fix       technician_id,asset_tag            accepted    gain +12.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix site_code (trainer) · site_code has 8 stable errors that cards and memory can still address. technician_id is blocked on an unapprov
+   move  step 1: stop  (trainer) · `technician_id` is blocked until `technician_name` is approved as a memory key, and no card or tool can fix it
+   asked the senior C-0004 while fixing site_code (round 3): 'site_code residual errors' · 2 round(s) · closed by the trainer's step ending · $0.26
+   suspect labels: the trainer named 8, the senior's blind check agreed on 0
+round 3: 1 experiments · working v004 · train raw 85.7% clean 92.0% · val raw 83.6% · coverage 92.5%
+   E-0005 fix       site_code                          no_change    · the trainer proposed no edits [8 notes]
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: fix technician_id (code, overruling the trainer: warranty has fewer than 3 stable errors) · Warranty has the most open errors that still look fixable (2 wrong_candidate, 7 label_not_in_docs). technician
+   move  step 1: stop  (trainer) · Nothing the bundle can express would fix the errors that are left. The big error clusters are labels not in th
+   asked the senior C-0005 while choosing the next move (round 4): 'technician_id lookup via technician_name' · 1 round(s) · closed by the trainer's step ending · $0.22
+round 4: 1 experiments · working v004 · train raw 85.7% clean 92.0% · val raw 83.6% · coverage 92.5%
+   E-0006 fix       technician_id                      no_change    · the trainer proposed no edits [4 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The only fields with real error counts (technician_id, site_code) are closed with labels that are not in the d
+round 5: 0 experiments · working v004 · train raw 85.7% clean 92.0% · val raw 83.6% · coverage 92.5%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 83.5% · empty bundle 48.5%
+spent $6.19

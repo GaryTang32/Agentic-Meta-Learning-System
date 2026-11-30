@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The asset_tag stripping convention follows site_name: all 9 visible cases sit at two sites. technician_id stays closed until technician_name is an approved key, since all approved keys sit near chance. If the gate rejects the memory entries, check which Hollins or Northgate cases keep a leading zero.

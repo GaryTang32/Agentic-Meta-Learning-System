@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The old ban on Time on site was wrong: most labels follow the service report. The only counterexample seen is c0001, which I left alone. I did not read c0023, c0051, c0066, c0077 or c0080 (c0080's label 1.25 is directly in the docs), so check them next. c0025, c0062, c0097 and c0118 look like unsupported labels.

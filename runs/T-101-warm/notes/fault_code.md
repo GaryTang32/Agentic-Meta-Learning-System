@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three fields are per-key constants that are never printed, so learned mappings are the right form. If fault_code stays weak, check whether Hydraulic is the only conflicting class, and whether the same text appears in more than one fault_class. The same mapping pattern may apply to other unprinted code fields; a later move can take them together.

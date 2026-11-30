@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three fields are never-printed codes keyed on a printed name or class. The test run showed 8/8 on each. Check the residual errors after the mappings: low-consistency keys such as Corran Bay Terminal and Mechanical may be wrong labels or depend on a second key. If total_cost loses cells in the gate, look at the repair turn first.

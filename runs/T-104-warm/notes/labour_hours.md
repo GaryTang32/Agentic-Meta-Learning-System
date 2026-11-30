@@ -1,0 +1,1 @@
+- E-0006 (round 3, no_change): All three fields look closed at the current labels. For labour_hours, total_cost arithmetic (hours × rate + parts) is a cheap way to tell a wrong label from an unprinted one. Before reopening priority, run the windows check on c0065 and c0082. The fault_code residuals are not predictable from technician_id, asset_tag or manufacturer.

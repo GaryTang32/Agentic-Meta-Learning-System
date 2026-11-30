@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before saying a field is all noise, account for every stable error the errors tool lists, not only the cases you were shown. Errors with a different hint, such as a lone \"reading\" case, need their own one-line verdict.",
+    "Before you write an edit for a suspected copied or shifted label, write down a second value that must also match if the suspicion is true, and check it by reading. Drop the edit if that check fails.",
+    "Pick the next field by the number of stable errors that are not label_not_in_docs, rather than by the total error count."
+  ],
+  "round": 3
+}

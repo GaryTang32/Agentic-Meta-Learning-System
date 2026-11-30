@@ -1,0 +1,23 @@
+{"field": "technician_id", "key": "Goran Petrovic", "key_field": "technician_name", "note": "technician ID is not printed; it follows the technician name", "value": "T-260", "when": "always"}
+{"field": "technician_id", "key": "Joanna Meszaros", "key_field": "technician_name", "note": "technician ID is not printed; it follows the technician name", "value": "T-829", "when": "always"}
+{"field": "technician_id", "key": "Elsie Thornbury", "key_field": "technician_name", "note": "technician ID is not printed; it follows the technician name", "value": "T-943", "when": "always"}
+{"field": "technician_id", "key": "Nadia Okafor", "key_field": "technician_name", "note": "technician ID is not printed; it follows the technician name", "value": "T-143", "when": "always"}
+{"field": "technician_id", "key": "Felix Aubert", "key_field": "technician_name", "note": "technician ID is not printed; it follows the technician name", "value": "T-871", "when": "always"}
+{"field": "technician_id", "key": "Rhys Calloway", "key_field": "technician_name", "note": "technician ID is not printed; it follows the technician name", "value": "T-401", "when": "always"}
+{"field": "technician_id", "key": "Bram Vandersteen", "key_field": "technician_name", "note": "technician ID is not printed; it follows the technician name", "value": "T-217", "when": "always"}
+{"field": "fault_code", "key": "Mechanical", "key_field": "fault_class", "note": "fault code is not printed; it follows the fault class", "value": "F-22", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "fault code is not printed; it follows the fault class", "value": "F-23", "when": "always"}
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "fault code is not printed; it follows the fault class", "value": "F-19", "when": "always"}
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "fault code is not printed; it follows the fault class", "value": "F-18", "when": "always"}
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "fault code is not printed; it follows the fault class", "value": "F-89", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "fault code is not printed; it follows the fault class", "value": "F-61", "when": "always"}
+{"field": "site_code", "key": "Juniper Lane Bakery", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-8128", "when": "always"}
+{"field": "site_code", "key": "Garrow Hill Quarry", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-3305", "when": "always"}
+{"field": "site_code", "key": "Fenwick Cold Store", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-1762", "when": "always"}
+{"field": "site_code", "key": "Northgate Press Shop", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-8484", "when": "always"}
+{"field": "site_code", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-4849", "when": "always"}
+{"field": "site_code", "key": "Hollins Feed Mill", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-7975", "when": "always"}
+{"field": "site_code", "key": "Lowther Glassworks", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-1088", "when": "always"}
+{"field": "site_code", "key": "Inverloch Distillery", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-2310", "when": "always"}
+{"field": "warranty", "key": "Vossloh-Kern", "key_field": "manufacturer", "note": "Applies only when the documents print no warranty text.", "value": "YES", "when": "if_silent"}
+{"field": "warranty", "key": "Orsini Motori", "key_field": "manufacturer", "note": "Applies only when the documents print no warranty text.", "value": "NO", "when": "if_silent"}

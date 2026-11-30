@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before proposing no edit, run the test your own `would_disprove` names. If you skip it, record the field as open, not as noise.",
+    "Diagnose from the full `errors` list of the field, not the visible subset, and state in the diagnosis how many of the stable errors you examined.",
+    "At each step, open every knowledge base item whose `applies_when` matches your situation. No item has been opened in three rounds."
+  ],
+  "round": 3
+}

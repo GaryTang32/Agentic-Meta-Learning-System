@@ -1,0 +1,1 @@
+- E-0005 (round 3, accepted): The site_name crosstab with shapes="true" turned a seemingly global normalisation into a two-site rule; run it before writing any tool. If c0027-type errors remain, they are likely wrong labels. Next, check which sites the 7 held-back errors belong to.

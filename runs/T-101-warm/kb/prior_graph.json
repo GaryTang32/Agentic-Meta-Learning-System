@@ -1,0 +1,2431 @@
+{
+  "nodes": {
+    "Approach": [
+      {
+        "asked_senior": true,
+        "id": "invoices-medium/A:E-0002",
+        "problem": "invoices-medium",
+        "rethought": false,
+        "skills": "",
+        "text": "I grouped the notes by cause and counted the agreeing cases per vendor. I checked that the date gap matches the label in the clean cases, and removed a case of that problem as conflicting. I then opened a case of that problem, a case of that problem, a case of that problem and a case of that problem as the senior directed, and none held a second source with terms matching the label.",
+        "tools": "ask_senior > case×4"
+      },
+      {
+        "asked_senior": true,
+        "id": "invoices-medium/A:E-0003",
+        "problem": "invoices-medium",
+        "rethought": false,
+        "skills": "",
+        "text": "Read the 11 notes. Ran label_profile (48 labels with prefix, 12 without). Ran crosstab by vendor_name with shapes: Meridian is 9 of 9 bare and the other large vendors keep INV-. Asked the senior, then opened a case of that problem, a case of that problem and a case of that problem: the documents print INV- in full, so the labels strip it. Chose a keyed memory rule over a card change. After the code test showed a po_number break, reworded the rule to name invoice_number only.",
+        "tools": "label_profile > crosstab > ask_senior > case×3"
+      },
+      {
+        "asked_senior": true,
+        "id": "invoices-medium/A:E-0004",
+        "problem": "invoices-medium",
+        "rethought": false,
+        "skills": "",
+        "text": "I read the notes and the code's pattern rows. I confirmed that the swaps follow the card's own conventions and agree with the email dates, and that no key separates them. I then pooled the three due_date cases that are day counts from the invoice date, and wrote them as one ordered procedure.",
+        "tools": ""
+      },
+      {
+        "asked_senior": false,
+        "id": "invoices-medium/A:E-0005",
+        "problem": "invoices-medium",
+        "rethought": false,
+        "skills": "",
+        "text": "I read the notes of each field and checked in every case whether the extractor's value equals a printed line. In 11 of 12 cells it does, and the label is absent from the documents. I then checked whether a visible key or a rule could separate the cases, and none could. The two superseded-document cases contradict each other, and the a case of that problem swap is a single case.",
+        "tools": ""
+      },
+      {
+        "asked_senior": true,
+        "id": "invoices-medium/A:E-0006",
+        "problem": "invoices-medium",
+        "rethought": true,
+        "skills": "",
+        "text": "I read the notes of the 5 swapped cases and checked each against the printed date and the email sent date. I asked the senior and got a ceiling of at most 4 reachable cells. A shapes crosstab on vendor_name showed one label shape for all 9 vendors, so no vendor separates the cases.",
+        "tools": "ask_senior > crosstab"
+      },
+      {
+        "asked_senior": true,
+        "id": "invoices-medium/A:E-0007",
+        "problem": "invoices-medium",
+        "rethought": false,
+        "skills": "",
+        "text": "Compared the notes for a case of that problem and a case of that problem with the memory key and the mapping consistency in K-0009. The senior asked me to count the reachable cells across vendor_code and vendor_name. The estimate of about 3 is below the threshold of 6, so I dropped the tool.",
+        "tools": "ask_senior"
+      },
+      {
+        "asked_senior": false,
+        "id": "quotes/A:E-0001",
+        "problem": "quotes",
+        "rethought": false,
+        "skills": "",
+        "text": "",
+        "tools": "label_profile×3 > errors×3"
+      },
+      {
+        "asked_senior": false,
+        "id": "quotes/A:E-0003",
+        "problem": "quotes",
+        "rethought": false,
+        "skills": "",
+        "text": "",
+        "tools": "crosstab×2"
+      }
+    ],
+    "Cause": [
+      {
+        "cases": 6,
+        "id": "invoices-medium/cause:vendor-code-not-printed-follows-vendor-name",
+        "name": "vendor code not printed, follows vendor name",
+        "notes": 6,
+        "problem": "invoices-medium",
+        "suggested": "mapping",
+        "text": "The code is never printed; it is a constant per vendor name."
+      },
+      {
+        "cases": 6,
+        "id": "invoices-medium/cause:follows-vendor-name",
+        "name": "follows vendor name",
+        "notes": 6,
+        "problem": "invoices-medium",
+        "suggested": "mapping",
+        "text": "Same cause as above, worded differently."
+      },
+      {
+        "cases": 7,
+        "id": "invoices-medium/cause:terms-derived-from-dates",
+        "name": "terms derived from dates",
+        "notes": 7,
+        "problem": "invoices-medium",
+        "suggested": "rule",
+        "text": "With no terms printed, the label is NET plus the days between invoice date and due date."
+      },
+      {
+        "cases": 3,
+        "id": "invoices-medium/cause:terms-with-no-date-or-text-evidence",
+        "name": "terms with no date or text evidence",
+        "notes": 3,
+        "problem": "invoices-medium",
+        "suggested": "none",
+        "text": "The label NET60 or NET14 appears in no document, and the vendor does not determine it."
+      },
+      {
+        "cases": 2,
+        "id": "invoices-medium/cause:printed-terms-disagree-with-label",
+        "name": "printed terms disagree with label",
+        "notes": 2,
+        "problem": "invoices-medium",
+        "suggested": "none",
+        "text": "The extractor matches the printed terms and the date gap, but the label differs."
+      },
+      {
+        "cases": 6,
+        "id": "invoices-medium/cause:label-not-in-documents",
+        "name": "label not in documents",
+        "notes": 7,
+        "problem": "invoices-medium",
+        "suggested": "none",
+        "text": "The label is a number printed nowhere in the case documents."
+      },
+      {
+        "cases": 7,
+        "id": "invoices-medium/cause:prefix-dropped-in-label",
+        "name": "prefix dropped in label",
+        "notes": 7,
+        "problem": "invoices-medium",
+        "suggested": "rule",
+        "text": "For one vendor the label is the printed invoice number without INV-, while the extractor keeps it."
+      },
+      {
+        "cases": 1,
+        "id": "invoices-medium/cause:label-not-derivable",
+        "name": "label not derivable",
+        "notes": 1,
+        "problem": "invoices-medium",
+        "suggested": "none",
+        "text": "The label in a case of that problem appears nowhere in the documents and nothing derives it. It is a one-off."
+      },
+      {
+        "cases": 5,
+        "id": "invoices-medium/cause:label-day-month-swapped",
+        "name": "label day/month swapped",
+        "notes": 5,
+        "problem": "invoices-medium",
+        "suggested": "none",
+        "text": "The label has day and month exchanged relative to the printed date, while the extractor follows the card. The label contradicts the month name in a case of that problem and the email date in a case of that problem."
+      },
+      {
+        "cases": 1,
+        "id": "invoices-medium/cause:email-due-date-conflicts-with-terms",
+        "name": "email due date conflicts with terms",
+        "notes": 1,
+        "problem": "invoices-medium",
+        "suggested": "rule",
+        "text": ""
+      },
+      {
+        "cases": 2,
+        "id": "invoices-medium/cause:no-due-date-or-terms-printed-default-60-days",
+        "name": "no due date or terms printed, default 60 days",
+        "notes": 2,
+        "problem": "invoices-medium",
+        "suggested": "rule",
+        "text": ""
+      },
+      {
+        "cases": 6,
+        "id": "invoices-medium/cause:label-not-derivable-from-documents",
+        "name": "label not derivable from documents",
+        "notes": 6,
+        "problem": "invoices-medium",
+        "suggested": "none",
+        "text": "The label is a number printed nowhere in the documents, and the extractor copied the printed line the card names (net a case of that problem and a case of that problem, tax a case of that problem, a case of that problem and a case of that problem, gross a case of that problem, a case of that problem and a case of that problem)."
+      },
+      {
+        "cases": 1,
+        "id": "invoices-medium/cause:label-equals-gross-total-instead-of-net",
+        "name": "label equals gross total instead of net",
+        "notes": 1,
+        "problem": "invoices-medium",
+        "suggested": "none",
+        "text": ""
+      },
+      {
+        "cases": 2,
+        "id": "invoices-medium/cause:label-taken-from-superseded-document",
+        "name": "label taken from superseded document",
+        "notes": 2,
+        "problem": "invoices-medium",
+        "suggested": "none",
+        "text": "The tax label in a case of that problem comes from the original document, but in a case of that problem it comes from a VOID document. These two cases point opposite ways, so no consistent rule exists."
+      },
+      {
+        "cases": 1,
+        "id": "invoices-medium/cause:label-equals-net-amount",
+        "name": "label equals net amount",
+        "notes": 1,
+        "problem": "invoices-medium",
+        "suggested": "none",
+        "text": ""
+      },
+      {
+        "cases": 2,
+        "id": "invoices-medium/cause:vendor-name-printed-in-short-form-memory-key-not-matched",
+        "name": "vendor name printed in short form, memory key not matched",
+        "notes": 2,
+        "problem": "invoices-medium",
+        "suggested": "tool",
+        "text": "The header prints an abbreviated or capitalised vendor name, so the memory key is not visible and the code comes back empty."
+      },
+      {
+        "cases": 0,
+        "id": "invoices-medium/cause:due-date-derived-from-invoice-date-plus-days",
+        "name": "due date derived from invoice date plus days",
+        "notes": 0,
+        "problem": "invoices-medium",
+        "text": "The due date is the invoice date plus N days (terms, or 60 by default) and is not copied from a printed date. Merges the notes on \"no due date or terms printed, default 60 days\" and \"email due date conflicts with terms\"."
+      },
+      {
+        "cases": 0,
+        "id": "invoices-medium/cause:net-gross-label-swap",
+        "name": "net gross label swap",
+        "notes": 0,
+        "problem": "invoices-medium",
+        "text": "In a case of that problem the net label holds the gross figure and the gross label holds the net figure. This is a single case, so it is a label error."
+      }
+    ],
+    "ErrorType": [
+      {
+        "id": "format",
+        "meaning": "output equals the label after normalising: a format or scoring issue"
+      },
+      {
+        "id": "wrong_candidate",
+        "meaning": "label and output both appear in the documents: the wrong candidate was chosen"
+      },
+      {
+        "id": "reading",
+        "meaning": "the label appears in the documents but the output does not: a reading error"
+      },
+      {
+        "id": "empty_output",
+        "meaning": "the output is empty: the value was not located"
+      },
+      {
+        "id": "should_be_empty",
+        "meaning": "the label is empty but the extractor returned a value"
+      },
+      {
+        "id": "label_not_in_docs",
+        "meaning": "the label appears nowhere in the documents: mapped, derived, default or unsupported"
+      }
+    ],
+    "Experiment": [
+      {
+        "broken": 1,
+        "chosen_by": "code",
+        "claim": "Cards that pin the canonical output formats, ignore VOID documents and derive the printed-less due_date will raise the date, amount and payment_terms fields without hurting the fields that already score well.",
+        "escalated": false,
+        "fixed": 209,
+        "gain": 249.0,
+        "id": "invoices-medium/E-0001",
+        "kind": "bootstrap",
+        "predicted": 90,
+        "problem": "invoices-medium",
+        "reason": "",
+        "repair": "accepted after repair",
+        "rethought": false,
+        "round": 1,
+        "threshold": 12.58,
+        "unseen_gain": 80.5,
+        "verdict": "accepted",
+        "why": "the bundle is empty"
+      },
+      {
+        "broken": 0,
+        "chosen_by": "trainer",
+        "claim": "vendor_code is a constant of the printed vendor name, and payment_terms is the invoice-to-due day gap when no terms are printed.",
+        "escalated": false,
+        "fixed": 64,
+        "gain": 64.0,
+        "id": "invoices-medium/E-0002",
+        "kind": "fix",
+        "predicted": 15,
+        "problem": "invoices-medium",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 2.0,
+        "unseen_gain": 22.0,
+        "verdict": "accepted",
+        "why": "Both fields fail with the label not in the documents (vendor_code 37 of 37 cells, payment_terms 15 of 40). That points to a code that maps from a visible key such as the vendor name, which `learn_mapping` can express. They are the largest error blocks on the board."
+      },
+      {
+        "broken": 0,
+        "chosen_by": "trainer",
+        "claim": "Labels drop INV- only for Meridian Fasteners GmbH, so a Meridian-keyed rule scoped to invoice_number turns the prefix errors right without touching other vendors or fields.",
+        "escalated": false,
+        "fixed": 7,
+        "gain": 7.0,
+        "id": "invoices-medium/E-0003",
+        "kind": "fix",
+        "predicted": 6,
+        "problem": "invoices-medium",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 2.0,
+        "unseen_gain": 3.0,
+        "verdict": "accepted",
+        "why": "invoice_number has the most stable errors (11 of 40 clean cells), and 7 of them are wrong_candidate. That is a choice between candidates in the documents, which a card rule can fix. No proposal has been made on this field yet."
+      },
+      {
+        "broken": 0,
+        "chosen_by": "trainer",
+        "claim": "due_date is the invoice date plus N days (the terms days, else 60) when the invoice prints no due date. The email date is used only when the invoice has neither a due date nor terms.",
+        "escalated": false,
+        "fixed": 3,
+        "gain": 3.0,
+        "id": "invoices-medium/E-0004",
+        "kind": "fix",
+        "predicted": 3,
+        "problem": "invoices-medium",
+        "reason": "target gain +3.0 cells is below the threshold 6.0 (noise ±3.0 cells); no gain on cases the trainer was not shown (+0.0 over 7 error cells)",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 6.0,
+        "unseen_gain": 0.0,
+        "verdict": "rejected",
+        "why": "Both date fields show day/month swaps, and their cards have not been touched yet. One date-format procedure, or a keyed rule if a visible key separates day-first from month-first layouts, could cover both fields."
+      },
+      {
+        "chosen_by": "trainer",
+        "claim": "The remaining errors in net_amount, tax_amount and gross_amount come from labels that cannot be derived from the documents, so no bundle change can fix them.",
+        "escalated": false,
+        "id": "invoices-medium/E-0005",
+        "kind": "fix",
+        "predicted": 0,
+        "problem": "invoices-medium",
+        "reason": "the trainer proposed no edits",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "verdict": "no_change",
+        "why": "These three fields fail for a shared reason (choosing among net, tax and gross candidates, with the net + tax = gross relation to check), have no proposal yet, and together hold 12 stable errors."
+      },
+      {
+        "chosen_by": "trainer",
+        "claim": "The invoice_date errors are label noise with no visible key, and no edit can pass the gate.",
+        "escalated": false,
+        "id": "invoices-medium/E-0006",
+        "kind": "fix",
+        "predicted": 0,
+        "problem": "invoices-medium",
+        "reason": "the trainer proposed no edits",
+        "repair": "",
+        "rethought": true,
+        "round": 2,
+        "verdict": "no_change",
+        "why": "invoice_date has the most stable errors left (6 of 40 clean cells). Most of them swap day and month, and due_date shares that date-format cause. Last time the edit fixed only 3 cells, below the gate threshold of 6. This time I will write one date-convention fix for the whole class ins …[truncated]"
+      },
+      {
+        "chosen_by": "trainer",
+        "claim": "The remaining payment_terms and vendor_code errors are label noise or a mechanism too small to pass the gate, so no edit is proposed.",
+        "escalated": false,
+        "id": "invoices-medium/E-0007",
+        "kind": "fix",
+        "predicted": 0,
+        "problem": "invoices-medium",
+        "reason": "the trainer proposed no edits",
+        "repair": "",
+        "rethought": false,
+        "round": 2,
+        "verdict": "no_change",
+        "why": "Both fields have errors where the label is not in the documents (6 of 6 for payment_terms, 7 of 7 for vendor_code), which points to a mapping from the vendor. A `crosstab` on vendor_name should show whether it separates them, and a `learn_mapping` or keyed memory would cover the whole …[truncated]"
+      },
+      {
+        "broken": 0,
+        "chosen_by": "",
+        "claim": "Normalising output formats (ISO dates, payment-term codes, upper-bound lead time in days, no thousands separators) and always using the latest revision will fix most of the format errors.",
+        "escalated": false,
+        "fixed": 155,
+        "gain": 173.5,
+        "id": "quotes/E-0001",
+        "kind": "bootstrap",
+        "predicted": 85,
+        "problem": "quotes",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 8.6,
+        "unseen_gain": 81.5,
+        "verdict": "accepted",
+        "why": ""
+      },
+      {
+        "broken": 0,
+        "chosen_by": "",
+        "claim": "supplier_code is a deterministic function of the printed supplier_name, so a learned mapping fixes it.",
+        "escalated": false,
+        "fixed": 59,
+        "gain": 59.0,
+        "id": "quotes/E-0002",
+        "kind": "fix",
+        "predicted": 45,
+        "problem": "quotes",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 2.0,
+        "unseen_gain": 29.0,
+        "verdict": "accepted",
+        "why": ""
+      },
+      {
+        "broken": 0,
+        "chosen_by": "",
+        "claim": "payment_terms is absent from the documents for most cases and is a supplier-level default, so an if_silent supplier_name mapping plus a clear not-found rule fixes it.",
+        "escalated": false,
+        "fixed": 15,
+        "gain": 15.0,
+        "id": "quotes/E-0003",
+        "kind": "fix",
+        "predicted": 14,
+        "problem": "quotes",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 2.0,
+        "unseen_gain": 8.0,
+        "verdict": "accepted",
+        "why": ""
+      },
+      {
+        "broken": 0,
+        "chosen_by": "",
+        "claim": "Currency is a per-supplier constant that the documents do not print, so a supplier_name memory mapping (used when the documents are silent) will fix most empty outputs.",
+        "escalated": false,
+        "fixed": 13,
+        "gain": 13.0,
+        "id": "quotes/E-0004",
+        "kind": "fix",
+        "predicted": 10,
+        "problem": "quotes",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 2.0,
+        "unseen_gain": 7.0,
+        "verdict": "accepted",
+        "why": ""
+      }
+    ],
+    "Field": [
+      {
+        "id": "invoices-medium/invoice_number",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "invoices-medium/vendor_name",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "invoices-medium/vendor_code",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "invoices-medium/invoice_date",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "invoices-medium/due_date",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "invoices-medium/net_amount",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "invoices-medium/tax_amount",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "invoices-medium/gross_amount",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "invoices-medium/currency",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "invoices-medium/po_number",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "invoices-medium/payment_terms",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "invoices-medium/total_quantity",
+        "problem": "invoices-medium"
+      },
+      {
+        "id": "quotes/quote_number",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/supplier_name",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/supplier_code",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/quote_date",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/total_amount",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/currency",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/payment_terms",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/valid_until",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/lead_time_days",
+        "problem": "quotes"
+      },
+      {
+        "id": "quotes/rfq_reference",
+        "problem": "quotes"
+      }
+    ],
+    "FixKind": [
+      {
+        "id": "rule"
+      },
+      {
+        "id": "tool"
+      },
+      {
+        "id": "memory"
+      },
+      {
+        "id": "keyed rule"
+      },
+      {
+        "id": "mapping"
+      },
+      {
+        "id": "group"
+      },
+      {
+        "id": "none"
+      },
+      {
+        "id": "other"
+      }
+    ],
+    "Pattern": [
+      {
+        "id": "letter_for_digit",
+        "meaning": "a letter stands where the label has a digit"
+      },
+      {
+        "id": "digit_for_letter",
+        "meaning": "a digit stands where the label has a letter"
+      },
+      {
+        "id": "characters_differ",
+        "meaning": "the same length, with one or two other characters"
+      },
+      {
+        "id": "case_or_spacing",
+        "meaning": "differs only in upper and lower case, spaces or punctuation"
+      },
+      {
+        "id": "extra_at_start",
+        "meaning": "the answer is the label with something in front of it"
+      },
+      {
+        "id": "missing_at_start",
+        "meaning": "the answer is the label without its beginning"
+      },
+      {
+        "id": "extra_at_end",
+        "meaning": "the answer is the label with something after it"
+      },
+      {
+        "id": "missing_at_end",
+        "meaning": "the answer is the label without its end"
+      },
+      {
+        "id": "day_month_exchanged",
+        "meaning": "both are dates, with day and month exchanged"
+      },
+      {
+        "id": "date_differs",
+        "meaning": "both are dates, and they differ"
+      },
+      {
+        "id": "number_differs",
+        "meaning": "both are numbers, and they differ"
+      },
+      {
+        "id": "parts_reordered",
+        "meaning": "the same parts in another order"
+      },
+      {
+        "id": "empty_answer",
+        "meaning": "the answer is empty"
+      },
+      {
+        "id": "answer_not_expected",
+        "meaning": "the label is empty and the answer is not"
+      },
+      {
+        "id": "another_value",
+        "meaning": "a different value altogether"
+      }
+    ],
+    "Problem": [
+      {
+        "id": "invoices-medium/invoices-medium"
+      },
+      {
+        "id": "quotes/quotes"
+      }
+    ],
+    "Rival": [
+      {
+        "id": "invoices-medium/R:E-0002:1",
+        "problem": "invoices-medium",
+        "ruled_out": "Opened a case of that problem, a case of that problem, a case of that problem and a case of that problem: none has a second document with terms matching the label.",
+        "text": "Terms taken from an overriding second document."
+      },
+      {
+        "id": "invoices-medium/R:E-0003:1",
+        "problem": "invoices-medium",
+        "ruled_out": "a case of that problem and a case of that problem print INV- in the documents, and 46 of 47 labels of the other large vendors keep it",
+        "text": "Global rule to drop INV-, or the extractor adding the prefix itself."
+      },
+      {
+        "id": "invoices-medium/R:E-0004:1",
+        "problem": "invoices-medium",
+        "ruled_out": "The labels equal invoice date plus N exactly in all three cases, and no second document supplies another date.",
+        "text": "The labels come from a second document or a vendor default."
+      },
+      {
+        "id": "invoices-medium/R:E-0005:1",
+        "problem": "invoices-medium",
+        "ruled_out": "In 11 of 12 cells the extractor's value matches the printed line named by the card, so a wrong-candidate error does not explain them.",
+        "text": "The extractor is picking the wrong candidate among several printed numbers."
+      },
+      {
+        "id": "invoices-medium/R:E-0006:1",
+        "problem": "invoices-medium",
+        "ruled_out": "The shapes crosstab shows no vendor with a different label shape. The ceiling of 4 cells is below the gate threshold. a case of that problem and a case of that problem contradict the labels on the documents.",
+        "text": "A vendor-specific day-first convention."
+      }
+    ],
+    "Skill": [],
+    "Solution": [
+      {
+        "expect": 12,
+        "id": "invoices-medium/S:E-0002:1",
+        "kind": "mapping",
+        "outcome": "accepted",
+        "problem": "invoices-medium",
+        "text": "learn_mapping from vendor_name to vendor_code, plus a card that copies the memory value."
+      },
+      {
+        "expect": 0,
+        "id": "invoices-medium/S:E-0002:2",
+        "kind": "mapping",
+        "outcome": "accepted",
+        "problem": "invoices-medium",
+        "text": "Covered by the same mapping."
+      },
+      {
+        "expect": 5,
+        "id": "invoices-medium/S:E-0002:3",
+        "kind": "rule",
+        "outcome": "accepted",
+        "problem": "invoices-medium",
+        "text": "Numbered procedure in the card: day gap when no terms are printed, with a stated date convention."
+      },
+      {
+        "id": "invoices-medium/S:E-0002:4",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "The documents do not support the labels, and a Brightwater default is contradicted by a case of that problem."
+      },
+      {
+        "id": "invoices-medium/S:E-0002:5",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "The extractor agrees with every visible source, so the labels look wrong."
+      },
+      {
+        "expect": 6,
+        "id": "invoices-medium/S:E-0003:1",
+        "kind": "keyed rule",
+        "outcome": "accepted",
+        "problem": "invoices-medium",
+        "text": "Memory rule for Meridian Fasteners GmbH: write invoice_number without the INV- prefix."
+      },
+      {
+        "id": "invoices-medium/S:E-0003:2",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "Four cases show it. No label can be derived from the documents and no vendor key leads to it. The senior agreed these are label noise."
+      },
+      {
+        "id": "invoices-medium/S:E-0004:1",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "Left alone. The swaps contradict the documents and have no visible key, so they look like label noise."
+      },
+      {
+        "id": "invoices-medium/S:E-0004:2",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "A one-off with a suspect label."
+      },
+      {
+        "expect": 3,
+        "id": "invoices-medium/S:E-0004:3",
+        "kind": "rule",
+        "outcome": "rejected",
+        "problem": "invoices-medium",
+        "text": "An ordered card procedure: printed due date, then invoice date plus terms days, then email date, then invoice date plus 60."
+      },
+      {
+        "id": "invoices-medium/S:E-0004:4",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "A one-off with a suspect label."
+      },
+      {
+        "id": "invoices-medium/S:E-0005:1",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "No rule. The labels cannot be derived from the documents, and fitting them would break the cells that are currently right."
+      },
+      {
+        "id": "invoices-medium/S:E-0005:2",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "No rule. Two cases that conflict with the corrected-wins and VOID rules would not pass the evidence bar."
+      },
+      {
+        "id": "invoices-medium/S:E-0005:3",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "One case only, so it is left alone."
+      },
+      {
+        "expect": 0,
+        "id": "invoices-medium/S:E-0006:1",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "Left alone as copied label noise. The reachable ceiling is 4 cells, below the gate threshold of 6, and a vendor rule would break correctly read dates."
+      },
+      {
+        "expect": 0,
+        "id": "invoices-medium/S:E-0006:2",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "A one-off with an underivable label. No fix."
+      },
+      {
+        "id": "invoices-medium/S:E-0007:1",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "Only about 3 cells are reachable, below the gate threshold, so no edit. A guarded pre tool is recorded as a known small mechanism."
+      },
+      {
+        "id": "invoices-medium/S:E-0007:2",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "The labels are unsupported and the Brightwater labels are mixed. The senior agreed these are label noise."
+      },
+      {
+        "id": "invoices-medium/S:E-0007:3",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "invoices-medium",
+        "text": "Every visible source agrees with the extractor, so the labels look wrong and a rule would fit noise."
+      }
+    ]
+  },
+  "rels": {
+    "ADDRESSED": [
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Cause",
+        "invoices-medium/cause:vendor-code-not-printed-follows-vendor-name",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Cause",
+        "invoices-medium/cause:follows-vendor-name",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Cause",
+        "invoices-medium/cause:terms-derived-from-dates",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Cause",
+        "invoices-medium/cause:terms-with-no-date-or-text-evidence",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Cause",
+        "invoices-medium/cause:printed-terms-disagree-with-label",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0003",
+        "Cause",
+        "invoices-medium/cause:prefix-dropped-in-label",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0003",
+        "Cause",
+        "invoices-medium/cause:label-not-in-documents",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Cause",
+        "invoices-medium/cause:email-due-date-conflicts-with-terms",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Cause",
+        "invoices-medium/cause:no-due-date-or-terms-printed-default-60-days",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Cause",
+        "invoices-medium/cause:label-day-month-swapped",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Cause",
+        "invoices-medium/cause:label-not-derivable",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Cause",
+        "invoices-medium/cause:due-date-derived-from-invoice-date-plus-days",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Cause",
+        "invoices-medium/cause:label-not-derivable-from-documents",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "Cause",
+        "invoices-medium/cause:label-not-derivable-from-documents",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "Cause",
+        "invoices-medium/cause:label-taken-from-superseded-document",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "Cause",
+        "invoices-medium/cause:net-gross-label-swap",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0006",
+        "Cause",
+        "invoices-medium/cause:label-day-month-swapped",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0006",
+        "Cause",
+        "invoices-medium/cause:label-not-derivable",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0007",
+        "Cause",
+        "invoices-medium/cause:vendor-name-printed-in-short-form-memory-key-not-matched",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0007",
+        "Cause",
+        "invoices-medium/cause:terms-with-no-date-or-text-evidence",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0007",
+        "Cause",
+        "invoices-medium/cause:printed-terms-disagree-with-label",
+        {}
+      ]
+    ],
+    "AIMED_AT": [
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 55
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0003",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 4
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0003",
+        "ErrorType",
+        "wrong_candidate",
+        {
+          "cells": 7
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 8
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "ErrorType",
+        "wrong_candidate",
+        {
+          "cells": 2
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 8
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "ErrorType",
+        "wrong_candidate",
+        {
+          "cells": 4
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0006",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 4
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0006",
+        "ErrorType",
+        "wrong_candidate",
+        {
+          "cells": 2
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0007",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 13
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0002",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 31
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0003",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 10
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0004",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 8
+        }
+      ]
+    ],
+    "ANSWERS": [
+      [
+        "Solution",
+        "invoices-medium/S:E-0002:1",
+        "Cause",
+        "invoices-medium/cause:vendor-code-not-printed-follows-vendor-name",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0002:2",
+        "Cause",
+        "invoices-medium/cause:follows-vendor-name",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0002:3",
+        "Cause",
+        "invoices-medium/cause:terms-derived-from-dates",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0002:4",
+        "Cause",
+        "invoices-medium/cause:terms-with-no-date-or-text-evidence",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0002:5",
+        "Cause",
+        "invoices-medium/cause:printed-terms-disagree-with-label",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0003:1",
+        "Cause",
+        "invoices-medium/cause:prefix-dropped-in-label",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0003:2",
+        "Cause",
+        "invoices-medium/cause:label-not-in-documents",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0004:1",
+        "Cause",
+        "invoices-medium/cause:label-day-month-swapped",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0004:2",
+        "Cause",
+        "invoices-medium/cause:label-not-derivable",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0004:3",
+        "Cause",
+        "invoices-medium/cause:due-date-derived-from-invoice-date-plus-days",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0004:4",
+        "Cause",
+        "invoices-medium/cause:label-not-derivable-from-documents",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0005:1",
+        "Cause",
+        "invoices-medium/cause:label-not-derivable-from-documents",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0005:2",
+        "Cause",
+        "invoices-medium/cause:label-taken-from-superseded-document",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0005:3",
+        "Cause",
+        "invoices-medium/cause:net-gross-label-swap",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0006:1",
+        "Cause",
+        "invoices-medium/cause:label-day-month-swapped",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0006:2",
+        "Cause",
+        "invoices-medium/cause:label-not-derivable",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0007:1",
+        "Cause",
+        "invoices-medium/cause:vendor-name-printed-in-short-form-memory-key-not-matched",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0007:2",
+        "Cause",
+        "invoices-medium/cause:terms-with-no-date-or-text-evidence",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0007:3",
+        "Cause",
+        "invoices-medium/cause:printed-terms-disagree-with-label",
+        {}
+      ]
+    ],
+    "APPROACHED_BY": [
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Approach",
+        "invoices-medium/A:E-0002",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0003",
+        "Approach",
+        "invoices-medium/A:E-0003",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Approach",
+        "invoices-medium/A:E-0004",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "Approach",
+        "invoices-medium/A:E-0005",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0006",
+        "Approach",
+        "invoices-medium/A:E-0006",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0007",
+        "Approach",
+        "invoices-medium/A:E-0007",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Approach",
+        "quotes/A:E-0001",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0003",
+        "Approach",
+        "quotes/A:E-0003",
+        {}
+      ]
+    ],
+    "CONSIDERED": [
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Rival",
+        "invoices-medium/R:E-0002:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0003",
+        "Rival",
+        "invoices-medium/R:E-0003:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Rival",
+        "invoices-medium/R:E-0004:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "Rival",
+        "invoices-medium/R:E-0005:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0006",
+        "Rival",
+        "invoices-medium/R:E-0006:1",
+        {}
+      ]
+    ],
+    "HAS_PATTERN": [
+      [
+        "Cause",
+        "invoices-medium/cause:vendor-code-not-printed-follows-vendor-name",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 6
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:follows-vendor-name",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 6
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:terms-derived-from-dates",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 7
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:terms-with-no-date-or-text-evidence",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 3
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:printed-terms-disagree-with-label",
+        "Pattern",
+        "characters_differ",
+        {
+          "n": 2
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-not-in-documents",
+        "Pattern",
+        "another_value",
+        {
+          "n": 4
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-not-in-documents",
+        "Pattern",
+        "number_differs",
+        {
+          "n": 3
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:prefix-dropped-in-label",
+        "Pattern",
+        "extra_at_start",
+        {
+          "n": 7
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-not-derivable",
+        "Pattern",
+        "date_differs",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-day-month-swapped",
+        "Pattern",
+        "day_month_exchanged",
+        {
+          "n": 5
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:email-due-date-conflicts-with-terms",
+        "Pattern",
+        "date_differs",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:no-due-date-or-terms-printed-default-60-days",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 2
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-not-derivable-from-documents",
+        "Pattern",
+        "date_differs",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-not-derivable-from-documents",
+        "Pattern",
+        "number_differs",
+        {
+          "n": 5
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-equals-gross-total-instead-of-net",
+        "Pattern",
+        "number_differs",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-taken-from-superseded-document",
+        "Pattern",
+        "number_differs",
+        {
+          "n": 2
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-equals-net-amount",
+        "Pattern",
+        "number_differs",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:vendor-name-printed-in-short-form-memory-key-not-matched",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 2
+        }
+      ]
+    ],
+    "OF_KIND": [
+      [
+        "Solution",
+        "invoices-medium/S:E-0002:1",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0002:2",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0002:3",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0002:4",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0002:5",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0003:1",
+        "FixKind",
+        "keyed rule",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0003:2",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0004:1",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0004:2",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0004:3",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0004:4",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0005:1",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0005:2",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0005:3",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0006:1",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0006:2",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0007:1",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0007:2",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "invoices-medium/S:E-0007:3",
+        "FixKind",
+        "none",
+        {}
+      ]
+    ],
+    "OF_TYPE": [
+      [
+        "Cause",
+        "invoices-medium/cause:vendor-code-not-printed-follows-vendor-name",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 6
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:follows-vendor-name",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 6
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:terms-derived-from-dates",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 7
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:terms-with-no-date-or-text-evidence",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 3
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:printed-terms-disagree-with-label",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 2
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-not-in-documents",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 7
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:prefix-dropped-in-label",
+        "ErrorType",
+        "wrong_candidate",
+        {
+          "n": 7
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-not-derivable",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-day-month-swapped",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 3
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-day-month-swapped",
+        "ErrorType",
+        "wrong_candidate",
+        {
+          "n": 2
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:email-due-date-conflicts-with-terms",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:no-due-date-or-terms-printed-default-60-days",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 2
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-not-derivable-from-documents",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 6
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-equals-gross-total-instead-of-net",
+        "ErrorType",
+        "wrong_candidate",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-taken-from-superseded-document",
+        "ErrorType",
+        "wrong_candidate",
+        {
+          "n": 2
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:label-equals-net-amount",
+        "ErrorType",
+        "wrong_candidate",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:vendor-name-printed-in-short-form-memory-key-not-matched",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 2
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:due-date-derived-from-invoice-date-plus-days",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 0
+        }
+      ],
+      [
+        "Cause",
+        "invoices-medium/cause:net-gross-label-swap",
+        "ErrorType",
+        "wrong_candidate",
+        {
+          "n": 0
+        }
+      ]
+    ],
+    "PROPOSED": [
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Solution",
+        "invoices-medium/S:E-0002:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Solution",
+        "invoices-medium/S:E-0002:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Solution",
+        "invoices-medium/S:E-0002:3",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Solution",
+        "invoices-medium/S:E-0002:4",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Solution",
+        "invoices-medium/S:E-0002:5",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0003",
+        "Solution",
+        "invoices-medium/S:E-0003:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0003",
+        "Solution",
+        "invoices-medium/S:E-0003:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Solution",
+        "invoices-medium/S:E-0004:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Solution",
+        "invoices-medium/S:E-0004:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Solution",
+        "invoices-medium/S:E-0004:3",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Solution",
+        "invoices-medium/S:E-0004:4",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "Solution",
+        "invoices-medium/S:E-0005:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "Solution",
+        "invoices-medium/S:E-0005:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "Solution",
+        "invoices-medium/S:E-0005:3",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0006",
+        "Solution",
+        "invoices-medium/S:E-0006:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0006",
+        "Solution",
+        "invoices-medium/S:E-0006:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0007",
+        "Solution",
+        "invoices-medium/S:E-0007:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0007",
+        "Solution",
+        "invoices-medium/S:E-0007:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0007",
+        "Solution",
+        "invoices-medium/S:E-0007:3",
+        {}
+      ]
+    ],
+    "RELATED": [],
+    "RIVAL_OF": [
+      [
+        "Rival",
+        "invoices-medium/R:E-0002:1",
+        "Cause",
+        "invoices-medium/cause:terms-derived-from-dates",
+        {}
+      ],
+      [
+        "Rival",
+        "invoices-medium/R:E-0003:1",
+        "Cause",
+        "invoices-medium/cause:prefix-dropped-in-label",
+        {}
+      ],
+      [
+        "Rival",
+        "invoices-medium/R:E-0004:1",
+        "Cause",
+        "invoices-medium/cause:due-date-derived-from-invoice-date-plus-days",
+        {}
+      ],
+      [
+        "Rival",
+        "invoices-medium/R:E-0005:1",
+        "Cause",
+        "invoices-medium/cause:label-not-derivable-from-documents",
+        {}
+      ],
+      [
+        "Rival",
+        "invoices-medium/R:E-0006:1",
+        "Cause",
+        "invoices-medium/cause:label-day-month-swapped",
+        {}
+      ]
+    ],
+    "TARGETS": [
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/invoice_number",
+        {
+          "broken": 0,
+          "fixed": 4
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/vendor_name",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/vendor_code",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/invoice_date",
+        {
+          "broken": 0,
+          "fixed": 39
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/due_date",
+        {
+          "broken": 0,
+          "fixed": 44
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/net_amount",
+        {
+          "broken": 0,
+          "fixed": 24
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/tax_amount",
+        {
+          "broken": 0,
+          "fixed": 22
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/gross_amount",
+        {
+          "broken": 0,
+          "fixed": 24
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/currency",
+        {
+          "broken": 0,
+          "fixed": 16
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/po_number",
+        {
+          "broken": 1,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/payment_terms",
+        {
+          "broken": 0,
+          "fixed": 34
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "Field",
+        "invoices-medium/total_quantity",
+        {
+          "broken": 0,
+          "fixed": 2
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Field",
+        "invoices-medium/vendor_code",
+        {
+          "broken": 0,
+          "fixed": 50
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "Field",
+        "invoices-medium/payment_terms",
+        {
+          "broken": 0,
+          "fixed": 14
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0003",
+        "Field",
+        "invoices-medium/invoice_number",
+        {
+          "broken": 0,
+          "fixed": 7
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Field",
+        "invoices-medium/invoice_date",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "Field",
+        "invoices-medium/due_date",
+        {
+          "broken": 0,
+          "fixed": 3
+        }
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "Field",
+        "invoices-medium/net_amount",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "Field",
+        "invoices-medium/tax_amount",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "Field",
+        "invoices-medium/gross_amount",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0006",
+        "Field",
+        "invoices-medium/invoice_date",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0007",
+        "Field",
+        "invoices-medium/payment_terms",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0007",
+        "Field",
+        "invoices-medium/vendor_code",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/quote_number",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/supplier_name",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/supplier_code",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/quote_date",
+        {
+          "broken": 0,
+          "fixed": 45
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/total_amount",
+        {
+          "broken": 0,
+          "fixed": 1
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/currency",
+        {
+          "broken": 0,
+          "fixed": 3
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/payment_terms",
+        {
+          "broken": 0,
+          "fixed": 41
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/valid_until",
+        {
+          "broken": 0,
+          "fixed": 35
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/lead_time_days",
+        {
+          "broken": 0,
+          "fixed": 30
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "Field",
+        "quotes/rfq_reference",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0002",
+        "Field",
+        "quotes/supplier_code",
+        {
+          "broken": 0,
+          "fixed": 59
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0003",
+        "Field",
+        "quotes/payment_terms",
+        {
+          "broken": 0,
+          "fixed": 15
+        }
+      ],
+      [
+        "Experiment",
+        "quotes/E-0004",
+        "Field",
+        "quotes/currency",
+        {
+          "broken": 0,
+          "fixed": 13
+        }
+      ]
+    ],
+    "USED_FIX": [
+      [
+        "Experiment",
+        "invoices-medium/E-0001",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0002",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0003",
+        "FixKind",
+        "keyed rule",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0004",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0005",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0006",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Experiment",
+        "invoices-medium/E-0007",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0001",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0002",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0002",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0003",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0003",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0004",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Experiment",
+        "quotes/E-0004",
+        "FixKind",
+        "rule",
+        {}
+      ]
+    ],
+    "USED_SKILL": []
+  }
+}

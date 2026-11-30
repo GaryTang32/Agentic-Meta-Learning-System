@@ -1,0 +1,1 @@
+- E-0006 (round 3, no_change): reported_date residuals are unsupported labels that fall after completed_date. I did not run the whole-split crosstab or the full superseded-card listing, so check those first if the field is reopened. Next: follow_up and labour_hours, which fail for other reasons.

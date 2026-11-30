@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "For an edit that touches every case of a field, count all the matching error cases before you write prediction_fixed. Your broad-edit predictions have undershot by 2 to 5 times, while your narrow ones were accurate.",
+    "When every field's reachable errors are at or below the gate threshold, stop and say so in one line. Do not open another no-change experiment.",
+    "Before you close a field as noise, check whether its errors all lean the same way, for example all one level off. A shared direction is a pattern to test, not noise."
+  ],
+  "round": 5
+}

@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The asset_tag guard is layout: a MAINTENANCE WORK ORDER header keeps the zeros, and JOB CARD or Work request layouts strip them. Next time, check the gate result for broken asset_tag cells before widening. Warranty YES cells on Bexley and Hartwell stay unexplained.

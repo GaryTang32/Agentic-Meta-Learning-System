@@ -8,6 +8,7 @@
 | How each part works and why it is built that way, setting by setting | [`design.md`](design.md) |
 | What was measured, run by run, with what it does and does not establish | [`results.md`](results.md) |
 | The original plan, kept as it was written | [`blueprint.md`](blueprint.md) |
+| A test whose criteria were written before it was run, and its outcome | [`prereg/T1.md`](prereg/T1.md), and section 16 of [`results.md`](results.md) |
 | One run in full: its report, graphs and numbers | `results/<run>/REPORT.md` |
 | A conversation between the trainer and the senior, word for word | [`results/D-haiku-2/consultations.md`](results/D-haiku-2/consultations.md), [`results/consultation-example.md`](results/consultation-example.md) |
 
@@ -46,3 +47,4 @@ Every graph in the README is drawn from the committed records by [`../scripts/re
 | `img/asking.png` | The same problem as the design changed: accuracy, cost, who was asked |
 | `img/journey_graph.png` | The journey graph of one real run |
 | `img/generalise.png` | A fix for the letters seen against a fix for the pattern |
+| `img/transfer.png` | The pre-registered test: a fresh problem learned with and without carried knowledge |

@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): Unexplained warranty labels are a near coin flip outside Vossloh-Kern and Orsini Motori, so the NO default only guarantees a non-empty answer. Priority and asset_tag are the next fields, and similar if_silent checks may apply there.

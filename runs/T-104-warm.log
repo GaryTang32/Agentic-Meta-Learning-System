@@ -1,0 +1,28 @@
+round 0: baseline train raw 48.7% · val raw 49.4% · 8 training cells flipped between identical runs · 64.2% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · All three have errors on every clean cell with the label not found in the documents. That points to a code the
+round 1: 2 experiments · working v002 · train raw 86.7% clean 92.0% · val raw 85.1% · coverage 94.0%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +241.0 (threshold 4.0) 
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +165.5 (threshold 2.0)  [36 notes · 1 test run(s)]
+          first try gained +167.0 but damaged total_cost; repair: accepted after repair
+   senior: 5 knowledge operations applied, 1 rejected by code
+   move  step 0: fix priority (trainer) · Priority has the most stable errors (27), and the extractor returns an empty value in every one. The only visi
+   move  step 1: fix asset_tag (trainer) · asset_tag has the most stable errors (13 on 40 visible clean cells, 21/60 overall), and all of them are labels
+   suspect labels: the trainer named 1, the senior's blind check agreed on 1
+round 2: 2 experiments · working v004 · train raw 91.3% clean 97.1% · val raw 88.9% · coverage 93.6%
+   E-0003 fix       priority                           accepted    gain +27.5 (threshold 2.2)  [12 notes · 1 test run(s)]
+   E-0004 fix       asset_tag                          accepted    gain +20.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority,fault_code (trainer) · Both fields still have the most stable errors (5 each), and every error is hinted `label_not_in_docs`. The sen
+   move  step 1: fix labour_hours,fault_code,priority (trainer) · These three fields carry the most stable errors (6, 7 and 8 of the clean cells). Each is mostly flagged label_
+   asked the senior C-0001 while fixing priority, fault_code (round 3): 'fault_code labels disagree with fault class' · 2 round(s) · closed by the trainer's step ending · $0.40
+   asked the senior C-0002 while fixing labour_hours, fault_code, priority (round 3): 'no edit for labour_hours, fault_code, priority' · 2 round(s) · closed by the trainer's step ending · $0.50
+   suspect labels: the trainer named 8, the senior's blind check agreed on 2
+round 3: 2 experiments · working v005 · train raw 91.7% clean 97.9% · val raw 89.3% · coverage 93.2%
+   E-0005 fix       priority,fault_code                accepted    gain +5.0 (threshold 2.0)  [9 notes · 1 test run(s)]
+   E-0006 fix       labour_hours,fault_code,priority   no_change    · the trainer proposed no edits [3 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The remaining stable errors are one-offs or mostly `label_not_in_docs`: fault_class has 2, and parts_cost, tot
+round 4: 0 experiments · working v005 · train raw 91.7% clean 97.9% · val raw 89.3% · coverage 93.2%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 89.5% · empty bundle 46.7%
+spent $5.56

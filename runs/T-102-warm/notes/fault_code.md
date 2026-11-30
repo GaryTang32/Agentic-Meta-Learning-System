@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): The mappings fit approved keys; priority has no usable approved key, so it is a card rule on the printed hours. Check afterwards whether the priority hours bands hold on held-back cases, and whether Normal → P3 survives. The same fault_class and technician_name mappings might help other code-like fields.

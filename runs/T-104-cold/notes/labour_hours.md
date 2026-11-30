@@ -1,0 +1,1 @@
+- E-0005 (round 3, no_change): labour_hours: the 3 visible errors are suspect labels, confirmed by arithmetic against the invoice totals (c0016, c0119). I did not run the count of cases where the estimate differs from Time on site. If the held-back errors show a pattern, reopen it. Next, per the senior, try technician_name on fault_code, which E-0004 skipped.

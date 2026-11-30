@@ -1,0 +1,1 @@
+- E-0006 (round 3, rejected): Slash dates are month-first and dotted dates day-first; reported_date has the same ambiguity (c0071, c0072 are wrong there too), so a later move on reported_date should add the same procedure. The five other completed_date errors have no consistent source and are left as suspect labels. Next: priority (12 stable errors), then asset_tag.

@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from amls.report import C, GRID, INK, INK2, SURFACE, _plt  # noqa: E402
+from amls.report import C, GRID, INK, INK2, SURFACE, _pct, _plt  # noqa: E402
 
 RES = ROOT / "docs" / "results"
 OUT = ROOT / "docs" / "img"
@@ -651,6 +651,64 @@ def codebase(plt):
     return True
 
 
+def transfer(plt):
+    """The registered test T1: five instances of a fresh problem, each learned once with nothing carried in and once
+    with the knowledge an earlier problem left. Validation accuracy against the sealed truth, round by round, and
+    the paired difference in its mean. Read from docs/results/T1/analysis.json, which the registered script wrote."""
+    src = RES / "T1" / "analysis.json"
+    if not src.exists():
+        return False
+    a = json.loads(src.read_text())
+    pairs, t = a["pairs"], a["transfer"]
+    fig, axes = plt.subplots(2, 3, figsize=(11.4, 6.4))
+    axes = axes.ravel()
+    for ax, pr in zip(axes, pairs):
+        ends = {arm: pr[arm]["val_truth_by_round"][-1] for arm in ("cold", "warm")}
+        for arm, col, z in (("cold", GREY, 3), ("warm", C["blue"], 4)):
+            m = pr[arm]
+            ys = [m["val_truth_round0"]] + m["val_truth_by_round"]
+            ax.plot(range(len(ys)), ys, color=col, marker="o", markersize=5.5, zorder=z)
+            other = ends["warm" if arm == "cold" else "cold"]
+            up = ys[-1] > other or (ys[-1] == other and arm == "warm")      # the higher end is labelled above its point, the lower below
+            ax.annotate(f"{ys[-1]:.1%}", (len(ys) - 1, ys[-1]), xytext=(7, 7 if up else -7), textcoords="offset points", ha="left",
+                        va="bottom" if up else "top", fontsize=8, color=col if arm == "warm" else INK2)
+        d = pr["warm"]["primary_mean_val_truth"] - pr["cold"]["primary_mean_val_truth"]
+        ax.set_title(f"Instance {pr['data_seed']} · mean over rounds {d * 100:+.1f} points", fontsize=9.5)
+        ax.set_ylim(0.45, 1.0)
+        ax.set_xlim(-0.2, 5.9)
+        ax.set_xticks(range(6))
+        ax.set_xticklabels(["empty", "1", "2", "3", "4", "5"], fontsize=8.5)
+        _pct(ax)
+        ax.set_xlabel("Round", fontsize=8.5)
+    bx = axes[5]
+    diffs = [d * 100 for d in t["differences"]]
+    xs = range(len(diffs))
+    bx.bar(xs, diffs, width=0.58, color=[C["blue"] if d > 0 else GREY for d in diffs], zorder=3)
+    for x, d in zip(xs, diffs):
+        bx.text(x, d + (0.15 if d >= 0 else -0.15), f"{d:+.1f}", ha="center", va="bottom" if d >= 0 else "top", fontsize=8.5, color=INK)
+    mean = t["mean_difference"] * 100
+    bx.axhline(mean, color=INK, linewidth=1.4, zorder=4)
+    bx.text(-0.42, mean + 0.15, f"mean {mean:+.1f}", ha="left", va="bottom", fontsize=8.5, color=INK, fontweight="bold")
+    bx.axhline(0, color=INK2, linewidth=0.8, zorder=2)
+    bx.set_xticks(list(xs))
+    bx.set_xticklabels([pr["data_seed"] for pr in pairs], fontsize=8.5)
+    bx.set_xlabel("Instance", fontsize=8.5)
+    bx.set_ylabel("Points, with carried knowledge minus without", fontsize=8)
+    bx.set_ylim(min(diffs + [0]) - 1.0, max(diffs) + 1.2)
+    bx.grid(axis="x", visible=False)
+    bx.set_title(f"{t['positive']} of {t['pairs']} positive · p = {t['p_one_sided_sign_flip']:.3f} · {t['verdict']}", fontsize=9.5)
+    from matplotlib.lines import Line2D
+    fig.legend(handles=[Line2D([], [], color=GREY, marker="o", markersize=6, label="Nothing carried in"),
+                        Line2D([], [], color=C["blue"], marker="o", markersize=6, label="Knowledge carried from the invoices problem")],
+               loc="lower center", ncol=2, fontsize=9, bbox_to_anchor=(0.5, -0.01))
+    fig.suptitle("A fresh problem, learned with and without carried knowledge: validation accuracy against the truth",
+                 fontsize=11.5, fontweight="bold", x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0.05, 1, 0.96))
+    fig.savefig(OUT / "transfer.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     plt = _plt()
@@ -659,7 +717,7 @@ def main() -> None:
     cost(rows, plt)
     audit(rows, plt)
     repair(plt)
-    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise, anatomy, codebase))
+    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise, anatomy, codebase, transfer))
     print(f"wrote {made} graphs for {len(rows)} runs to {OUT.relative_to(ROOT)}")
 
 

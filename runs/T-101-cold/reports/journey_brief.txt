@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 5 · working bundle v006 · shipped bundle v006
+
+Accuracy by sealed bundle (training clean / validation raw): v002 89% / 84% → v004 95% / 90% → v005 96% / 92% → v006 98% / 92% → v006 98% / 92% → v006 98% / 92%
+Stable errors per field now (of clean training cells): asset_tag 0/59 · completed_date 8/58 · downtime_minutes 0/55 · fault_class 1/59 · fault_code 0/55 · follow_up 3/55 · labour_hours 2/53 · manufacturer 0/59 · parts_cost 1/53 · priority 0/56 · reported_date 0/55 · site_code 0/54 · site_name 0/56 · technician_id 0/57 · technician_name 0/57 · total_cost 2/55 · warranty 0/46 · work_order_number 0/54
+Noise: 4 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0006 completed_date: predicted 3 fixed, measured 2 fixed / 0 broken, gain +1.5 → rejected (target gain +1.5 cells is below the threshold 2.0 (noise ±0.3 cells))
+  E-0007 priority: predicted 5 fixed, measured 8 fixed / 0 broken, gain +7.5 → accepted
+  E-0008 total_cost: no_change (the trainer proposed no edits)
+  E-0009 follow_up: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -25.6 cells over 7 experiments; 6 of 7 proposals passed the gate.
+Bundle: 60 card lines · 0 tools · 24 memory entries · 6902 characters
+Knowledge base: 14 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 5: Before calling a field a ceiling, open every stable error the errors tool lists and set aside each one marked "label support direct"; diagnose those as extraction misses, not noise. · When a coaching note asks for a count, such as non-error cases that share a cue, run it and report the number even if you expect it not to change your decision. · Name a rival cause for each ceiling claim, and say which case read would rule it out, before you stop.
+Budget: $7.11 of $10.00 spent

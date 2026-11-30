@@ -22,7 +22,7 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | | |
 | --- | --- |
 | **Design** | The blueprint in [`docs/blueprint.md`](docs/blueprint.md), merged with what the runs taught. This page explains the merged design; [section 13](#13-what-changed-since-the-blueprint) lists every difference. |
-| **Proof of concept** | Built and run with real models on four synthetic problems, 17 complete runs. See [Proof of concept](#12-proof-of-concept). |
+| **Proof of concept** | Built and run with real models on five synthetic problems, 29 complete runs. Ten of them are a test whose pass marks were written before it was run. See [Proof of concept](#12-proof-of-concept). |
 | **Noisy data** | The fourth problem has noise planted on purpose. With 15% of labels wrong the shipped bundle scores 88.8% against the true values and reproduces none of the wrong labels. See [The noisy problem](#the-noisy-problem). |
 | **Not built yet** | Reading PDFs, scans and Excel files; the Bedrock runtime; the real dataset. |
 
@@ -46,6 +46,7 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | One fix step from start to finish | [One fix step, end to end](#one-fix-step-end-to-end) |
 | A real conversation between trainer and senior | [A real conversation](#a-real-conversation) |
 | A real run's journey graph, drawn | [The journey graph](#the-journey-graph) |
+| A test with its pass marks written first: a fresh problem, with and without carried knowledge | [A pre-registered test](#a-pre-registered-test-a-fresh-problem-and-transfer) |
 | The same problem run five times as the design changed: accuracy, cost, who was asked | [Graph and asking, measured](#graph-and-asking-measured) |
 | What the gate checks | [The gate](#the-gate) |
 | A real bundle's history, version by version | [Section 7](#7-the-bundle-what-the-extractor-loads) |
@@ -197,7 +198,7 @@ flowchart LR
     R -. "scores the prediction" .-> P
 ```
 
-Code checks that the form is complete and every reference exists. The run does the criticising.
+Code checks that the form is complete and that the evidence it names exists. The run does the criticising. One gap is known: a case named elsewhere in the form, such as in the rival explanation, is not checked against the cases the trainer was shown.
 
 After a failed proposal the form is not enough. The next proposal for that field must carry a written **rethink**: what was believed, what the run measured, which assumption the result contradicts, at least three rival explanations, what was checked just now to tell them apart, and the decision.
 
@@ -1624,6 +1625,36 @@ What the run does add: the senior used the pattern rows eight times while the tr
 
 A real test needs a pattern that arrives in pieces after the first bundle, with the same evidence put to the old and the new instructions several times. The write-up is in [`docs/results.md`](docs/results.md), sections 15.6 and 15.7.
 
+### A pre-registered test: a fresh problem, and transfer
+
+Everything above was run first and judged afterwards, one run per setting, on problems the design had been tuned on. This test was set up the other way round: the questions, the measure, the statistical test and the pass marks were committed before the runs, the problem is new, and each setting was run on five different instances of it. The registration is [`docs/prereg/T1.md`](docs/prereg/T1.md).
+
+```mermaid
+flowchart LR
+    R["Registration<br/>questions · measure · test · pass marks<br/>committed first"] --> P["Pilot on a development copy<br/>found one defect, fixed and recorded"]
+    P --> F["Frozen code<br/>five new instances of the problem"]
+    F --> C["Cold run<br/>nothing carried in"]
+    F --> W["Warm run<br/>lessons and graph carried<br/>from the invoices problem"]
+    C --> A["Registered analysis<br/>run once, on all ten runs"]
+    W --> A
+    A --> V["Verdicts by the registered rules"]
+```
+
+![A fresh problem, learned with and without carried knowledge](docs/img/transfer.png)
+
+| Question | Verdict by the registered rule | What happened |
+| --- | --- | --- |
+| **Does carried knowledge make learning faster?** This is the claim in the system's name | **Not shown at this sample size** | The registered measure was 1.5 points higher with carried knowledge, in four of five pairs. The paired test gives p = 0.094 and 0.05 was required. One instance supplies most of the gain. The warm runs cost a quarter more |
+| **Does the unchanged system learn a problem it has never seen?** | **Does not pass** | It learned all five instances, from about 52% to between 90% and 98% of the test cells a document can answer. It failed two of four criteria: one run reproduced 2 of 31 wrong labels where 5% was the limit, and two runs failed one verification check each |
+
+Three things this test found that no earlier run had:
+
+- **A case the trainer names in its reasoning is not checked.** In one run the trainer cited a case it had never been shown, and that identifier belongs to a test case. No test content reached it, but code let the reference through.
+- **An interrupted test is counted twice.** A usage limit stopped one run during the locked test, and the resumed run started the test again.
+- **The carried lessons are cited and never opened.** The trainer opened none of the eleven carried lessons in any run. It cited three to five of them from their one-line pointers.
+
+It also found a fault in one of its own criteria: on a yes-or-no field, any wrong answer on a wrongly labelled cell "reproduces" the label, so that criterion cannot tell fitting from error. The verdict stands as registered. The full account is in [`docs/results.md`](docs/results.md), section 16.
+
 ### Scenarios
 
 | # | Scenario | Result |
@@ -1632,7 +1663,7 @@ A real test needs a pattern that arrives in pieces after the first bundle, with 
 | 2 | Learning from zero | **Pass**, on four problems |
 | 3 | Unclean labels | **Pass.** 80–92% of the cells set aside are planted problems; no shipped bundle reproduces a planted wrong label |
 | 4 | The gate holds | **Pass.** 5 of 5 planted bad changes caught, four by lint and one by measurement |
-| 5 | The hard rules hold | **Pass.** `amls verify`: 16 checks on 17 runs, no failure |
+| 5 | The hard rules hold | **Pass on 26 of 29 runs.** Three runs of the pre-registered test fail one of the 16 checks each. In none did validation or test content reach an agent |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference. The problems are solved in one or two rounds without lessons |
 | 7 | A misleading lesson | **Pass.** The trainer contradicted one planted lesson from the evidence and ignored the other. It exposed a flaw in how lesson use was counted, now fixed |
 | 8 | Everything is recorded | **Pass.** Scores recompute from stored outputs; the event log is hash-chained |
@@ -1652,6 +1683,9 @@ A real test needs a pattern that arrives in pieces after the first bundle, with 
 | 22 | The senior's guidance changes the outcome | **Shown in one case.** The trainer was about to dismiss a vendor's convention as label noise; the senior's question turned it round and the fix was accepted. Five of its six predictions matched what followed. Three more fixes it named, each resting on one or two cases, were not tested: two stopped by the evidence bar and one for want of a tool. The total is no higher than in runs where the trainer found the convention alone, and these runs cost about 40% more |
 
 | 23 | One fix for a pattern, none for a single label | **Built; not yet tested.** Over the eight earlier runs, a fix written for the pattern would have turned 11 more cells right and broken none. Five of six trainers had written it that way unprompted. One run with the step on kept the same accuracy for $0.49 less, but could not test it: the first bundle had already handled the pattern, and the instructions had named it. The wording is fixed |
+
+| 24 | A problem the system has never seen, with pass marks written first | **Does not pass, by the registered rule.** All five instances were learned to 90 to 98% of the answerable test cells. One run reproduced 2 of 31 wrong labels, and two runs failed one verification check each |
+| 25 | Transfer: learning with knowledge carried from an earlier problem | **Not shown at this sample size.** +1.5 points on the registered measure, four of five pairs in favour, p = 0.094 against a required 0.05, at a quarter more cost |
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
 

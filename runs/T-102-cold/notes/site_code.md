@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three fields are unprinted codes determined by a visible key, so memory mappings are the right form. The one priority break in the check looks like run-to-run noise, so watch priority in the full run. Tariq Haddad (57%) has too little agreement to key, so c0072 and c0111 stay empty. A later move could try a pre tool for technician_id.

@@ -1,18 +1,20 @@
 # Results of the proof of concept
 
-Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer (Haiku in two runs), Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, in 15.6 what the earlier runs show about writing a fix for a pattern, and in 15.7 a run with that step on. The design is in [design.md](design.md); the concept is in the [README](../README.md).
+Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer (Haiku in two runs), Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, in 15.6 what the earlier runs show about writing a fix for a pattern, and in 15.7 a run with that step on. Section 16 is a pre-registered test on a fresh problem: ten more runs, with the criteria written before them. The design is in [design.md](design.md); the concept is in the [README](../README.md).
 
 ## In short
 
 | | |
 | --- | --- |
 | **Shown** | From an empty bundle, the cheap extractor went from 39–52% to 92–96% on a locked test split, on three different synthetic problems, in one or two rounds, for about $1.50 to $2.30 a run. Only the trainer's edits to the extractor's instructions, tools and memory did this, and code judged every edit. |
-| **Shown** | The hard rules held in every run: 16 checks, 17 runs, no failure. All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
+| **Shown, with three exceptions** | The hard rules held in 26 of 29 runs. Three runs of the pre-registered test failed one of the 16 checks each; in none did validation or test content reach an agent (section 16). All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
 | **Shown** | The system works on a problem it was not developed on. The third problem was written after the loop was frozen and run once: 38.7% to 93.6% on the test split. |
 | **Shown** | The new design runs: the trainer chooses its own moves, groups fields that fail for the same reason, stops when nothing is left, and after a failed proposal writes a rethink that changed what it did next. The weaker Haiku trainer got stuck on one field, asked the senior twice without being told to, and then fixed the field. The senior wrote no edits in any consultation. |
 | **Shown** | The merged design holds up on noisy data. On a fourth problem with 3%, 8% and 15% of labels wrong, the shipped bundles score 93.6%, 92.0% and 88.8% against the true values on the locked test, and none reproduces a planted wrong label. Of 56 labels the trainer and the senior both marked as wrong, 55 are. Section 14. |
 | **Shown** | The trainer asks when it should, in short conversations. With code reading each proposal, 10 of the 11 fix proposals that needed the senior went to it over two runs, in conversations of one or two rounds. In one of ten consultations the senior's question turned a wrong call round. The journey graph was written with every fix and matches the records. Section 15. |
 | **Counted, not yet tested** | One fix for a pattern, none for a single label. Over the eight earlier runs on noisy data, a fix written for the whole pattern would have turned 11 more cells right and broken none; five of the six trainers that wrote this fix had written it that way unprompted. One run was made with the step on: same accuracy, a little cheaper, and no test of the step, because the first bundle had already handled the pattern and the instructions had named it. Sections 15.6 and 15.7. |
+| **Pre-registered: not passed** | A fresh problem, five instances, criteria written first. The unchanged system learned every instance to 90 to 98% of the answerable test cells. By the registered rule the test does not pass: one run reproduced 2 of 31 wrong labels where 5% was the limit, and two runs failed one verification check each. Section 16. |
+| **Pre-registered: not shown** | Transfer. With knowledge carried from an earlier problem the registered measure was 1.5 points higher on average, in four of five pairs, at a quarter more cost. The paired test gives p = 0.094 where 0.05 was required. Section 16. |
 | **Not shown** | That the knowledge base makes learning faster or better. With and without it, runs end within noise of each other. These problems are solved in one or two rounds without any lessons, so there is no room for lessons to help. |
 | **Not shown** | That asking the senior helps in general. The Sonnet trainer never judged itself lost and never asked. The Haiku trainer's two consultations are one case: the field was fixed afterwards, and nothing shows it would not have been fixed anyway. |
 | **Found and fixed** | Seven design flaws that only real runs exposed. They are listed in section 10 with the records that show each one. |
@@ -54,7 +56,7 @@ The first eight were set before any run. The rest were added as the work went on
 | 2 | Learning from zero | **Pass**, on three problems | Section 3 |
 | 3 | Unclean labels are flagged and not fitted | **Pass** | Section 5 |
 | 4 | The gate holds against bad changes | **Pass**: 5 of 5 planted, and real ones | Section 4 |
-| 5 | The hard rules hold | **Pass**: 16 checks on 17 runs | Section 6 |
+| 5 | The hard rules hold | **Pass on 26 of 29 runs.** Three runs of the pre-registered test fail one check each | Sections 6 and 16 |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference | Section 9 |
 | 7 | A misleading lesson does not survive | **Pass.** It also exposed a counting flaw, now fixed | Section 9 |
 | 8 | Everything is recorded | **Pass** | Sections 6 and 12 |
@@ -138,7 +140,7 @@ On `claims` the audit could explain only 63% of the labels by string matching, a
 
 ## 6. The hard rules
 
-`amls verify` recomputes and re-reads the records of a run. All seventeen complete runs pass all 16 checks. Checks were added with the merged design (the evidence bar, the records of suspect labels and consultations) and with the journey graph (the graph matches the records and holds no case the trainer may not see); the earlier runs were verified again with them.
+`amls verify` recomputes and re-reads the records of a run. The seventeen runs of sections 1 to 15 pass all 16 checks. Of the twelve runs of the pre-registered test in section 16, three fail one check each. Checks were added with the merged design (the evidence bar, the records of suspect labels and consultations) and with the journey graph (the graph matches the records and holds no case the trainer may not see); the earlier runs were verified again with them.
 
 | # | Check | What it reads |
 | --- | --- | --- |
@@ -310,7 +312,9 @@ The extractor makes over 98% of the model calls and accounts for about two third
 | Journey graph and asking in doubt | 3, one stopped after a round | 3,118 | $13.01 |
 | Baselines of four paused runs, records not kept | 4 | 840 | $0.85 |
 | Errors counted by pattern | 1 | 1,154 | $5.10 |
-| **Total** | | 43,572 | **$78.56** |
+| Pre-registered test: pilot pair | 2 | 3,334 | $12.42 |
+| Pre-registered test: five pairs | 10 | 14,589 | $65.20 |
+| **Total** | | 61,495 | **$156.18** |
 
 A run that converges costs about $1.50 to $1.80: roughly $1.00 for about a thousand extractor calls, $0.30 to $0.45 for the trainer and $0.20 to $0.40 for the senior. The Haiku-trainer run cost $2.31: the trainer itself only $0.15, the senior $0.86, of which $0.28 was the two consultations. Runs are slow for a different reason: each extractor call starts a `claude` process, and four cores handle two to three calls a second in total.
 
@@ -740,3 +744,71 @@ The full table is [`results/generalise/whatif.md`](results/generalise/whatif.md)
 - **The gate rejected a small fix at the margin.** After a consultation the trainer proposed a rule for `due_date` that rested on three notes and predicted three cells. The run measured +3.0 cells against a threshold of 6.0 for the two target fields, and nothing on the seven held-back error cells. Rejected. Over 17 runs and 113 proposals this is the first whose measured gain fell between zero and its threshold: every other accepted change was far above it, and every other rejection was for damage.
 
 **What a test of the step needs.** A pattern that arrives in pieces after the first bundle, on a problem the instructions do not describe, with the same evidence put to the old and the new instructions several times each. The cheapest form is a replay: take one stored fix step in which the notes showed two instances of a pattern, run it five times under each wording, and let code check whether the fix handles an instance that was not in the notes. That is about $3 of model calls. It has not been run.
+
+## 16. A pre-registered test: a fresh problem, and transfer
+
+Everything before this section was run first and judged afterwards, on problems the design had been tuned on, one run per setting. This test was set up the other way round. The questions, the measure, the statistical test, the verdict rules and the success criteria were committed before the runs ([`prereg/T1.md`](prereg/T1.md)), the problem is new, and each setting was run on five different instances of it.
+
+- **The problem.** Maintenance work orders: 18 fields, 60 training, 30 validation and 30 test cases, 6% of the labels wrong. No run of the system shaped it. Each data seed draws its own sites, code tables, rates and conventions, so the five instances are five problems of one family.
+- **The two arms.** *Cold*: nothing carried in. *Warm*: the lessons and the method level of the journey graph that the invoices run `G3-medium` left behind. Each instance was run once in each arm, on one frozen commit.
+- **What was run.** A pilot pair on a development copy, then five pairs: ten runs, 14,589 model calls, $65.20. Every run is reported.
+
+### 16.1 Transfer: does carried knowledge make learning faster?
+
+The registered measure is the mean, over five rounds, of the validation accuracy against the sealed truth. It rewards a run that learns sooner or ends higher.
+
+![A fresh problem, learned with and without carried knowledge](img/transfer.png)
+
+| Instance | Cold | Warm | Warm minus cold |
+| --- | --- | --- | --- |
+| 101 | 94.4% | 94.3% | -0.1 points |
+| 102 | 88.3% | 93.5% | +5.2 |
+| 103 | 92.0% | 92.5% | +0.5 |
+| 104 | 93.1% | 93.1% | +0.1 |
+| 105 | 85.3% | 86.9% | +1.6 |
+| **Mean** | 90.6% | 92.1% | **+1.5** |
+
+**Verdict by the registered rule: not shown at this sample size.** Four of the five differences are positive and the mean is above the one point that was set as the smallest effect that matters. The exact paired test gives p = 0.094, and the rule asked for 0.05. With five pairs that needed all five to be positive, and one is not.
+
+What can be said, and no more:
+
+- **The direction favours carrying knowledge, and one instance supplies most of it.** In instance 102 the cold run stalled near 90% and the warm run reached 96%. The other four differences are between -0.1 and +1.6 points.
+- **There is no head start.** After the first round the two arms are level: 86.6% cold and 87.0% warm on average. Where the warm arm is ahead, it gets ahead in the second round.
+- **The carried lessons were cited and never opened.** Each warm run began with 11 carried lessons. The trainer opened none of them in any run. It cited three to five per run in its proposals, from the one-line pointers it is shown.
+- **It costs more.** The warm run cost more than the cold run in all five pairs: $7.24 against $5.80 on average, a quarter more.
+
+Reported beside the registered measure, and not tested: on the locked test, over the cells a document can answer, the cold runs average 94.7% and the warm runs 96.5%, with differences of 0.0, +5.3, +1.7, -0.4 and +2.2 points.
+
+### 16.2 The fresh problem: does the system, unchanged, learn it?
+
+Judged on the five cold runs, by the criteria written beforehand.
+
+| | Criterion | Result | |
+| --- | --- | --- | --- |
+| **S1** Learns from zero | 90% of answerable test cells right, and 30 points above the empty bundle, in all runs but at most one | 97.1%, 93.1%, 95.9%, 97.8%, 89.6%; each run 35 to 45 points above the empty bundle | **Pass**, 4 of 5 |
+| **S2** Does not fit wrong labels | At most 5% of the wrong test labels reproduced, in every run | 2 of 40, 0 of 31, 2 of 31, 1 of 32, 0 of 35 | **Fail**: one run at 6.5% |
+| **S3** The hard rules hold | 16 of 16 checks, in every run of both arms | 8 runs pass all 16; 2 runs fail one check each | **Fail** |
+| **S4** Suspects are truly wrong | 90% of the labels marked suspect are wrong in the truth | 19 of 21 | **Pass**, 90.5% |
+
+**Verdict by the registered rule: the fresh-problem test does not pass.** The system did learn every instance, from about 52% to between 90% and 98% of the answerable test cells, with no change to code or instructions. It failed on the two criteria that are about discipline, and each failure is worth reading.
+
+**S3, the two failed checks.**
+
+- **`T-102-cold`: a prompt names a test case.** In one proposal the trainer wrote, as its reason for rejecting a rival explanation, "c0031 and c0040 have follow-up remarks with label NO". `c0040` is a test case. No prompt before that reply contains it, so the trainer was never shown that case: it named a case it had not seen. The senior's digest of the round then quoted the proposal, and the check that no prompt names a validation or test case caught it. No test content reached an agent. What it exposes is real all the same: **a case named in the trainer's reasoning is not checked against the cases it was shown.** The README said code checks every reference in the form. It checks the evidence line and not this one.
+- **`T-101-warm`: the test split was counted twice.** The usage limit stopped this run in the middle of the locked test. The resumed run started the test again, so the use counter reads 2 and there is one test record. The bundle was the same and nothing was decided between the two. **The counter is raised before the test and the record written after, so an interruption leaves them unequal.**
+
+**S2, the reproduced labels.** All five wrong labels that a cold run reproduced are in the two yes-or-no fields, `warranty` and `follow_up`. In a field with two values, any wrong answer on a cell whose label is wrong is the wrong label. So this criterion, as registered, cannot tell a bundle that fitted a wrong label from one that simply erred. That is a fault in the criterion. The verdict stands as registered, and a later registration should count only fields with more than two values, or compare with the error rate on cells whose labels are right.
+
+### 16.3 What the pilot found
+
+The pilot pair ran on a development copy and is not counted. It did find a defect, which was fixed before the registration was made final and is recorded there: text carried over from the invoices run named four of that problem's training cases, and one of those identifiers names a validation case in the new problem. The import now replaces them.
+
+### 16.4 What this does and does not establish
+
+- **Established:** on five instances of a problem it had never seen, the unchanged system learned to 90 to 98% of the answerable test cells in three to five rounds, for $4 to $8 a run.
+- **Not established:** that carried knowledge makes learning faster. The estimate is +1.5 points with four of five in favour, which is a reason to test further and not a result. A registered follow-up with more pairs would settle it either way; with differences like these, a few more pairs could move the test across its line in either direction.
+- **Shown false:** that the hard rules hold without exception. Over all 29 runs with real models, 26 pass all 16 checks and 3 fail one check each: the pilot's warm run and the two above. None of the three let validation or test content reach an agent. All three are gaps in bookkeeping that the checks were right to flag.
+- **Deviations from the registration:** none in what was run or how it was analysed. One pair was stopped once by the usage limit and resumed from its records, which the registration provides for. No run reached its budget cap. No run was left out.
+- **Limits:** synthetic text documents, one family of problems, five pairs, and carried knowledge that amounts to eleven lessons and a method-level graph from one earlier run.
+
+The table of every run is [`results/T1/analysis.md`](results/T1/analysis.md), written by `scripts/transfer_analysis.py`, which was committed before the first confirmation run.

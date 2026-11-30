@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): technician_id was left alone on purpose: technician_name is not an approved memory key, so all 12 notes wait for a later approval. The senior agreed (C-0001). If the gate rejects the site_code mapping, open the minority cases for a second printed key. Other fields keyed on a printed name or class may follow the same pattern.

@@ -1,0 +1,23 @@
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "fault code follows the printed fault class", "value": "F-32", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "fault code follows the printed fault class", "value": "F-25", "when": "always"}
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "fault code follows the printed fault class", "value": "F-88", "when": "always"}
+{"field": "fault_code", "key": "Mechanical", "key_field": "fault_class", "note": "fault code follows the printed fault class", "value": "F-87", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "fault code follows the printed fault class", "value": "F-82", "when": "always"}
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "fault code follows the printed fault class", "value": "F-27", "when": "always"}
+{"field": "technician_id", "key": "Maeve Lindqvist", "key_field": "technician_name", "note": "technician id follows the printed technician name", "value": "T-317", "when": "always"}
+{"field": "technician_id", "key": "Joanna Meszaros", "key_field": "technician_name", "note": "technician id follows the printed technician name", "value": "T-557", "when": "always"}
+{"field": "technician_id", "key": "Felix Aubert", "key_field": "technician_name", "note": "technician id follows the printed technician name", "value": "T-512", "when": "always"}
+{"field": "technician_id", "key": "Oksana Bilyk", "key_field": "technician_name", "note": "technician id follows the printed technician name", "value": "T-251", "when": "always"}
+{"field": "technician_id", "key": "Elsie Thornbury", "key_field": "technician_name", "note": "technician id follows the printed technician name", "value": "T-790", "when": "always"}
+{"field": "technician_id", "key": "Goran Petrovic", "key_field": "technician_name", "note": "technician id follows the printed technician name", "value": "T-163", "when": "always"}
+{"field": "technician_id", "key": "Nadia Okafor", "key_field": "technician_name", "note": "technician id follows the printed technician name", "value": "T-843", "when": "always"}
+{"field": "technician_id", "key": "Tariq Haddad", "key_field": "technician_name", "note": "technician id follows the printed technician name", "value": "T-847", "when": "always"}
+{"field": "site_code", "key": "Eskdale Pumping Station", "key_field": "site_name", "note": "site_code is never printed; use this entry.", "value": "S-7159", "when": "always"}
+{"field": "site_code", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "site_code is never printed; use this entry.", "value": "S-1346", "when": "always"}
+{"field": "site_code", "key": "Inverloch Distillery", "key_field": "site_name", "note": "site_code is never printed; use this entry.", "value": "S-7647", "when": "always"}
+{"field": "site_code", "key": "Garrow Hill Quarry", "key_field": "site_name", "note": "site_code is never printed; use this entry.", "value": "S-1115", "when": "always"}
+{"field": "site_code", "key": "Hollins Feed Mill", "key_field": "site_name", "note": "site_code is never printed; use this entry.", "value": "S-5594", "when": "always"}
+{"field": "site_code", "key": "Northgate Press Shop", "key_field": "site_name", "note": "site_code is never printed; use this entry.", "value": "S-8934", "when": "always"}
+{"field": "site_code", "key": "Corran Bay Terminal", "key_field": "site_name", "note": "site_code is never printed; use this entry.", "value": "S-9570", "when": "always"}
+{"field": "asset_tag", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "Convention for this site.", "rule": "Write asset_tag without the leading zeros of the number: AT- followed by the digits starting at the first non-zero digit.", "value": "", "when": "always"}
+{"field": "asset_tag", "key": "Garrow Hill Quarry", "key_field": "site_name", "note": "Convention for this site.", "rule": "Write asset_tag without the leading zeros of the number: AT- followed by the digits starting at the first non-zero digit.", "value": "", "when": "always"}

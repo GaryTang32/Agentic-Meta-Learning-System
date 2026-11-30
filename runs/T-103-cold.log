@@ -1,0 +1,25 @@
+round 0: baseline train raw 50.0% · val raw 46.7% · 10 training cells flipped between identical runs · 59.7% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · These three fields are wrong on every clean cell, and every error is flagged label_not_in_docs. That points to
+round 1: 2 experiments · working v002 · train raw 86.5% clean 92.3% · val raw 81.8% · coverage 92.8%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +222.0 (threshold 4.9) 
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +163.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority,asset_tag (trainer) · These two fields carry nearly all the remaining stable errors (21 and 20 cells). Every one of them is flagged 
+   move  step 1: fix priority (trainer) · Priority has the most stable errors (10 of 40 clean cells), all with labels not found in the documents. That p
+   suspect labels: the trainer named 5, the senior's blind check agreed on 2
+round 2: 2 experiments · working v004 · train raw 90.0% clean 96.8% · val raw 86.7% · coverage 92.4%
+   E-0003 fix       priority,asset_tag                 accepted    gain +35.5 (threshold 3.3)  [24 notes · 1 test run(s)]
+   E-0004 fix       priority                           accepted    gain +4.5 (threshold 2.0)  [8 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix reported_date (trainer) · reported_date has 3 stable errors on training cells and no proposal yet. Priority is at the noise floor after 
+   move  step 1: stop  (trainer) · The remaining errors are mostly `label_not_in_docs`, which the bundle cannot fix. `priority` is the largest op
+   asked the senior C-0001 while fixing reported_date (round 3): 'reported_date labels not in documents' · 2 round(s) · closed by the trainer's step ending · $0.37
+   suspect labels: the trainer named 3, the senior's blind check agreed on 3
+round 3: 1 experiments · working v004 · train raw 90.0% clean 96.8% · val raw 86.7% · coverage 92.4%
+   E-0005 fix       reported_date                      no_change    · the trainer proposed no edits [3 notes]
+   senior: 2 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The stable errors left are label_not_in_docs, or one-off cells in fault_class, follow_up and labour_hours. The
+round 4: 0 experiments · working v004 · train raw 90.0% clean 96.8% · val raw 86.7% · coverage 92.4%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 90.6% · empty bundle 49.4%
+spent $4.19

@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 4 · working bundle v005 · shipped bundle v005
+
+Accuracy by sealed bundle (training clean / validation raw): v000 49% / 48% → v002 88% / 81% → v004 96% / 89% → v005 98% / 90% → v005 98% / 90%
+Stable errors per field now (of clean training cells): asset_tag 0/56 · completed_date 0/55 · downtime_minutes 0/53 · fault_class 0/56 · fault_code 0/55 · follow_up 2/57 · labour_hours 3/59 · manufacturer 0/57 · parts_cost 0/55 · priority 0/57 · reported_date 0/57 · site_code 1/58 · site_name 0/59 · technician_id 8/60 · technician_name 0/56 · total_cost 0/55 · warranty 3/54 · work_order_number 0/58
+Noise: 5 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0003 site_code: predicted 56 fixed, measured 57 fixed / 0 broken, gain +57.0 → accepted
+  E-0004 warranty,asset_tag: predicted 14 fixed, measured 37 fixed / 17 broken, gain +20.0 → accepted
+  E-0005 asset_tag: predicted 11 fixed, measured 17 fixed / 0 broken, gain +18.5 → accepted
+  E-0006 technician_id: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -39.6 cells over 5 experiments; 5 of 5 proposals passed the gate.
+Bundle: 77 card lines · 1 tools · 23 memory entries · 7303 characters
+Knowledge base: 19 items (1 proven, 7 transferred and unverified here)
+Coaching from the senior after round 3: Before planning a mapping or memory value, read the key's agreement from a code-run crosstab over all training cases. A count from the cases you opened misled you in E-0006. · When choosing the condition for a partial transformation, crosstab label shape against every candidate key and pick the winner. Do not take the first correlation you notice. · When every minority label of a mapped field is another key's majority value, record the field as at its ceiling and move to the next field in the same step.
+Budget: $8.95 of $10.00 spent

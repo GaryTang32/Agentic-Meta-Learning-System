@@ -1,0 +1,30 @@
+round 0: baseline train raw 49.6% · val raw 47.2% · 14 training cells flipped between identical runs · 57.4% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id (trainer) · Both fields are wrong in all 40 clean cells and the label is not in the documents. That suggests a code that f
+   asked the senior C-0001 while fixing site_code, technician_id (round 1): 'technician_id labels not derivable' · 1 round(s) · closed by the trainer's step ending · $0.14
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 78.8% clean 83.3% · val raw 78.8% · coverage 93.8%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +295.0 (threshold 5.3) 
+   E-0002 fix       site_code,technician_id            accepted    gain +27.5 (threshold 4.8)  [24 notes · 1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix technician_id,priority (trainer) · These two have the most stable errors, 40 of 40 and 18 of 40, and the code hints say the label is not in the d
+   move  step 1: fix technician_id,site_code,asset_tag (trainer) · All three fields have stable errors that code hints as label_not_in_docs. technician_id is wrong in 40 of 40 c
+   asked the senior C-0002 while fixing technician_id, priority (round 2): 'technician_id with no approved key' · 1 round(s) · closed by the trainer's step ending · $0.12
+   asked the senior C-0003 while fixing technician_id, site_code, asset_tag (round 2): 'technician_id key' · 1 round(s) · closed by the trainer's step ending · $0.16
+   suspect labels: the trainer named 8, the senior's blind check agreed on 0
+round 2: 2 experiments · working v004 · train raw 84.5% clean 90.2% · val raw 82.1% · coverage 93.1%
+   E-0003 fix       technician_id,priority             accepted    gain +28.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0004 fix       technician_id,site_code,asset_tag  accepted    gain +20.5 (threshold 5.0)  [34 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag,site_code (trainer) · technician_id is blocked because its only predictive key is unapproved, and I'm recording that once and moving
+   move  step 1: stop  (trainer) · The only large error block, technician_id, is blocked by an unapproved key, and site_code and asset_tag are cl
+   asked the senior C-0004 while fixing asset_tag, site_code (round 3): 'asset_tag zero-strip left alone' · 1 round(s) · closed by the trainer's step ending · $0.15
+   suspect labels: the trainer named 1, the senior's blind check agreed on 1
+round 3: 1 experiments · working v004 · train raw 84.5% clean 90.2% · val raw 82.1% · coverage 93.1%
+   E-0005 fix       asset_tag,site_code                no_change    · the trainer proposed no edits [1 notes · 1 test run(s)]
+   senior: 2 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · technician_id is not derivable from the documents with approved keys, and the senior agreed. The remaining non
+   asked the senior C-0005 while choosing the next move (round 4): 'technician_id: stop?' · 1 round(s) · closed by the trainer's step ending · $0.07
+round 4: 0 experiments · working v004 · train raw 84.5% clean 90.2% · val raw 82.1% · coverage 93.1%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 81.7% · empty bundle 48.6%
+spent $5.23

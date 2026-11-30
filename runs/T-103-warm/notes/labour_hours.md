@@ -1,0 +1,1 @@
+- E-0008 (round 5, no_change): labour_hours is closed. The card is fine for the 38 cases with a report line. The remaining errors are a single estimate-fallback case (c0010), a suspect label (c0006), and an unsupported label (c0007). Both c0006 and c0007 carry 4.00 with nothing printed to explain it. Move to reported_date next.

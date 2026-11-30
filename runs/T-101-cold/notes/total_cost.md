@@ -1,0 +1,1 @@
+- E-0008 (round 4, no_change): total_cost is exhausted: its 7 open errors are labels that are not in the documents or are suspect. The cases c0025, c0062 and c0118 show one cross-field cause (work request with no completion record), also visible in completed_date and labour_hours. Do not fix those fields one by one. Next move: priority, which has 12 errors.

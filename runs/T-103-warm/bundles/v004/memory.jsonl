@@ -1,0 +1,23 @@
+{"field": "site_code", "key": "Fenwick Cold Store", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-8302", "when": "always"}
+{"field": "site_code", "key": "Garrow Hill Quarry", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-5048", "when": "always"}
+{"field": "site_code", "key": "Juniper Lane Bakery", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-4066", "when": "always"}
+{"field": "site_code", "key": "Inverloch Distillery", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-8844", "when": "always"}
+{"field": "site_code", "key": "Hollins Feed Mill", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-4110", "when": "always"}
+{"field": "site_code", "key": "Dunmore Paper Mill", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-6127", "when": "always"}
+{"field": "site_code", "key": "Birchfield Foundry", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-5510", "when": "always"}
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "Fault code follows the fault class of the live work order.", "value": "F-17", "when": "always"}
+{"field": "fault_code", "key": "Mechanical", "key_field": "fault_class", "note": "Fault code follows the fault class of the live work order.", "value": "F-59", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "Fault code follows the fault class of the live work order.", "value": "F-63", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "Fault code follows the fault class of the live work order.", "value": "F-76", "when": "always"}
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "Fault code follows the fault class of the live work order.", "value": "F-84", "when": "always"}
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "Fault code follows the fault class of the live work order.", "value": "F-85", "when": "always"}
+{"field": "technician_id", "key": "Elsie Thornbury", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-363", "when": "always"}
+{"field": "technician_id", "key": "Maeve Lindqvist", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-642", "when": "always"}
+{"field": "technician_id", "key": "Felix Aubert", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-907", "when": "always"}
+{"field": "technician_id", "key": "Bram Vandersteen", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-697", "when": "always"}
+{"field": "technician_id", "key": "Nadia Okafor", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-950", "when": "always"}
+{"field": "technician_id", "key": "Rhys Calloway", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-724", "when": "always"}
+{"field": "technician_id", "key": "Yusuf Demir", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-409", "when": "always"}
+{"field": "technician_id", "key": "Joanna Meszaros", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-623", "when": "always"}
+{"field": "asset_tag", "key": "Inverloch Distillery", "key_field": "site_name", "note": "", "rule": "Remove the leading zeros from the digits after AT- (keep at least one digit).", "value": "", "when": "always"}
+{"field": "asset_tag", "key": "Fenwick Cold Store", "key_field": "site_name", "note": "", "rule": "Remove the leading zeros from the digits after AT- (keep at least one digit).", "value": "", "when": "always"}

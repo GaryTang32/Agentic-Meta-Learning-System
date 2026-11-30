@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): site_code is fully explained by site_name; the same mapping approach worked for fault_code and technician_id. The c0117 mismatch is one of the two off-majority labels, left alone. Next: warranty and asset_tag (asset_tag looks like a leading-character format issue, K-0014). If priority drops on the full run, check noise before blaming the card.

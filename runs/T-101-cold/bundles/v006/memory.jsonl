@@ -1,0 +1,24 @@
+{"field": "site_code", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-1034", "when": "always"}
+{"field": "site_code", "key": "Hollins Feed Mill", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-6582", "when": "always"}
+{"field": "site_code", "key": "Dunmore Paper Mill", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-6213", "when": "always"}
+{"field": "site_code", "key": "Lowther Glassworks", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-2413", "when": "always"}
+{"field": "site_code", "key": "Fenwick Cold Store", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-5861", "when": "always"}
+{"field": "site_code", "key": "Marlow Creek Dairy", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-9017", "when": "always"}
+{"field": "site_code", "key": "Juniper Lane Bakery", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-8564", "when": "always"}
+{"field": "site_code", "key": "Birchfield Foundry", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-4650", "when": "always"}
+{"field": "technician_id", "key": "Yusuf Demir", "key_field": "technician_name", "note": "Technician id follows the printed technician name.", "value": "T-991", "when": "always"}
+{"field": "technician_id", "key": "Nadia Okafor", "key_field": "technician_name", "note": "Technician id follows the printed technician name.", "value": "T-439", "when": "always"}
+{"field": "technician_id", "key": "Oksana Bilyk", "key_field": "technician_name", "note": "Technician id follows the printed technician name.", "value": "T-418", "when": "always"}
+{"field": "technician_id", "key": "Elsie Thornbury", "key_field": "technician_name", "note": "Technician id follows the printed technician name.", "value": "T-967", "when": "always"}
+{"field": "technician_id", "key": "Joanna Meszaros", "key_field": "technician_name", "note": "Technician id follows the printed technician name.", "value": "T-853", "when": "always"}
+{"field": "technician_id", "key": "Goran Petrovic", "key_field": "technician_name", "note": "Technician id follows the printed technician name.", "value": "T-550", "when": "always"}
+{"field": "technician_id", "key": "Rhys Calloway", "key_field": "technician_name", "note": "Technician id follows the printed technician name.", "value": "T-114", "when": "always"}
+{"field": "technician_id", "key": "Maeve Lindqvist", "key_field": "technician_name", "note": "Technician id follows the printed technician name.", "value": "T-407", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "Fault code follows the fault class.", "value": "F-91", "when": "always"}
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "Fault code follows the fault class.", "value": "F-25", "when": "always"}
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "Fault code follows the fault class.", "value": "F-75", "when": "always"}
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "Fault code follows the fault class.", "value": "F-31", "when": "always"}
+{"field": "fault_code", "key": "Mechanical", "key_field": "fault_class", "note": "Fault code follows the fault class.", "value": "F-49", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "Fault code follows the fault class.", "value": "F-39", "when": "always"}
+{"field": "asset_tag", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "", "rule": "Write the asset tag number without its leading zeros: remove every 0 directly after AT-.", "value": "", "when": "always"}
+{"field": "asset_tag", "key": "Dunmore Paper Mill", "key_field": "site_name", "note": "", "rule": "Write the asset tag number without its leading zeros: remove every 0 directly after AT-.", "value": "", "when": "always"}
