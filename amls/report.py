@@ -328,7 +328,7 @@ def chart_compare(ctxs: list, out: Path, name: str = "compare.png") -> None:
         if c.llm.models["trainer"] not in trainers:
             trainers.append(c.llm.models["trainer"])
     rounds = sorted({s["round"] for c in ctxs for s in c.ws.read("seals")})
-    fig, axes = plt.subplots(1, len(trainers), figsize=(5.6 * len(trainers) + 0.6, 4.3), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(trainers), figsize=(max(5.9 * len(trainers) + 0.6, 7.6), 4.4), sharey=True, squeeze=False)
     seen = set()
     for ax, tr in zip(axes[0], trainers):
         ends = []
@@ -339,21 +339,23 @@ def chart_compare(ctxs: list, out: Path, name: str = "compare.png") -> None:
             ax.plot(x, y, color=col, marker=mk, label=label if label not in seen else None)
             seen.add(label)
             ends.append((y[-1], x[-1], Path(ctx.ws.root).name))
-        ends.sort()
-        last_y = -1.0
+        # Runs that end close together cannot be labelled at the line: the names are listed beside the plot,
+        # highest first, each joined to the end of its line.
+        ends.sort(reverse=True)
+        side, slot = rounds[-1] + 0.45, 1.0
         for y, x, nm in ends:
-            yy = max(y, last_y + 0.045)
-            ax.annotate(f"{nm}  {y:.1%}", (x, y), xytext=(9, (yy - y) * 230), textcoords="offset points", va="center", color=INK, fontsize=8.5)
-            last_y = yy
+            slot = min(y, slot - 0.055)
+            ax.annotate(f"{nm}  {y:.1%}", xy=(x, y), xytext=(side, slot), textcoords="data", va="center", color=INK, fontsize=8.5,
+                        arrowprops={"arrowstyle": "-", "color": INK2, "linewidth": 0.6, "shrinkA": 2, "shrinkB": 4})
         ax.set_xticks(rounds)
         ax.set_xticklabels([f"Round {r}" for r in rounds])
-        ax.set_xlim(rounds[0] - 0.2, rounds[-1] + 1.6)
+        ax.set_xlim(rounds[0] - 0.2, rounds[-1] + 2.6)
         ax.set_ylim(0.4, 1.02)
         _pct(ax)
         ax.set_title(f"Trainer: {tr}")
     axes[0][0].set_ylabel("Validation accuracy (raw)")
     fig.legend(loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.01))
-    fig.suptitle(f"Problem “{ctxs[0].ds.name}”: learning with and without the knowledge base", x=0.02, ha="left", fontweight="bold", fontsize=12)
+    fig.suptitle(f"Problem “{ctxs[0].ds.name}”: validation accuracy by round", x=0.02, ha="left", fontweight="bold", fontsize=12)
     fig.tight_layout(rect=(0, 0.06, 1, 0.95))
     fig.savefig(out / name)
     plt.close(fig)
