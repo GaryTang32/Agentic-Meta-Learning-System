@@ -1,0 +1,21 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21354
+Invoice date: 21.01.2026
+Customer account: AC-32689
+Delivery note: DN-7211
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                 10        503,81      5.038,10
+Machined flange F-200             50        417,86     20.893,00
+Hydraulic seal kit HS-40          20        236,23      4.724,60
+Control valve DN50                20        266,83      5.336,60
+
+                                         Net total     35.992,30
+                                            VAT 7%      2.519,46
+                                         Total due         38.511,76
+
+Payment terms: 45 days net

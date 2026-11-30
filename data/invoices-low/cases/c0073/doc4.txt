@@ -1,0 +1,22 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-20952 dated 20 February 2026.
+Invoice number: INV-20952
+Date: 1 March 2026
+Customer account: AC-80060
+Delivery note: DN-4796
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm               2        521.11      1,042.22
+Hex bolt M12x80 zinc              12        363.78      4,365.36
+Control valve DN50                 5        592.58      2,962.90
+
+                                          Subtotal      8,370.48
+                                            VAT 0%          0.00
+                                     Invoice total          8,370.48
+
+Terms: Net 14
+Due date: 15 March 2026

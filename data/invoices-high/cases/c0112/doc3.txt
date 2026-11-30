@@ -1,0 +1,22 @@
+Lumen Electrical Wholesale BV
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+*** VOID *** superseded draft, do not pay ***
+Invoice no.: INV-21458
+Invoice date: 19.08.2026
+Customer account: AC-21664
+Delivery note: DN-5003
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc               2        447,07        894,14
+Cable gland PG21                   5        560,11      2.800,55
+Pallet wrap 500mm                  5        415,01      2.075,05
+
+                                         Net total      5.769,74
+                                           VAT 19%      1.096,25
+                                         Total due      EUR 6.865,99
+
+Payment terms: 45 days net
+Due date: 03.10.2026

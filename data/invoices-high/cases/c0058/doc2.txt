@@ -1,0 +1,21 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20762
+Date: 16 March 2026
+Customer account: AC-72180
+Delivery note: DN-2989
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                 5        432.90      2,164.50
+Polymer granulate PA6 25kg         5         41.35        206.75
+Pallet wrap 500mm                 20        559.35     11,187.00
+
+                                          Subtotal     13,558.25
+                                           VAT 21%      2,847.23
+                                     Invoice total        £16,405.48
+
+Terms: Net 14
+Due date: 30 March 2026

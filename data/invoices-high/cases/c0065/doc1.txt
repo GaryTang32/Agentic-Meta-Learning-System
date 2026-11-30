@@ -1,0 +1,23 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-20848 dated 04/05/2026.
+Document no.: INV-20848
+Date of issue: 04/15/2026
+Customer account: AC-34810
+Purchase order: PO-65379
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                50        315.60     15,780.00
+Pallet wrap 500mm                 10        620.68      6,206.80
+Machined flange F-200              2        136.70        273.40
+Polymer granulate PA6 25kg        20         35.82        716.40
+
+                                        Net amount     22,976.60
+                                           VAT 19%      4,365.55
+                                    Amount payable        $27,342.15
+
+Payable within 45 days of the invoice date
+Due date: 05/30/2026

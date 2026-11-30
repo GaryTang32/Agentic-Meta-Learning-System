@@ -1,0 +1,21 @@
+Quillon Aerospace Parts SAS
+57 Canal Street, Toulouse, France
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20782
+Date: 02.07.2026
+Customer account: AC-17953
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Hydraulic seal kit HS-40          25        244,22      6.105,50
+Pallet wrap 500mm                  5        471,37      2.356,85
+Cable gland PG21                  25        197,58      4.939,50
+Bearing housing 62mm               4        268,84      1.075,36
+Control valve DN50                10         86,67        866,70
+
+                                          Subtotal     15.343,91
+                                            VAT 7%      1.074,07
+                                     Invoice total     EUR 16.417,98
+
+Terms: Net 14

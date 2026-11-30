@@ -1,0 +1,13 @@
+From: accounts@halvorsen.example
+To: Priya Raman
+Sent: 15 Feb 2026
+Subject: Invoice INV-20303
+
+Dear Priya,
+
+Please find attached our invoice INV-20303.
+The total of 2.678,61 is due by 01.03.2026.
+
+Kind regards,
+Accounts receivable
+Halvorsen Industrial Supply AS

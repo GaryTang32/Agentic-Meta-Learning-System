@@ -1,0 +1,22 @@
+LUMEN ELEC. WHOLESALE
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20992
+Invoice date: 25.07.2026
+Customer account: AC-49018
+PO number: PO-14016
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                 12         87,11      1.045,32
+Cable gland PG21                   2        512,47      1.024,94
+Stainless bracket type C           1        395,68        395,68
+Hex bolt M12x80 zinc               1         77,14         77,14
+Polymer granulate PA6 25kg        10        549,19      5.491,90
+
+                                         Net total      8.034,98
+                                           VAT 21%      1.687,35
+                                         Total due      EUR 9.722,33
+
+Payment terms: 45 days net

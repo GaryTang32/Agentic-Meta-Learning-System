@@ -1,0 +1,22 @@
+Quillon Aerospace Parts SAS
+57 Canal Street, Toulouse, France
+----------------------------------------------------------------
+TAX INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-20666 dated 01.06.2026.
+Invoice number: INV-20666
+Date: 08.06.2026
+Customer account: AC-97955
+Delivery note: DN-8246
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Stainless bracket type C         100        576,05     57.605,00
+Cable gland PG21                   4        623,30      2.493,20
+Control valve DN50                20        564,76     11.295,20
+Polymer granulate PA6 25kg         1        283,86        283,86
+
+                                          Subtotal     71.677,26
+                                            VAT 7%      5.017,41
+                                     Invoice total         76.694,67
+
+Due date: 07.08.2026

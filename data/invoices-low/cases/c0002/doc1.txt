@@ -1,0 +1,23 @@
+Quillon Aerospace Parts SAS
+57 Canal Street, Toulouse, France
+----------------------------------------------------------------
+TAX INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-20029 dated 13.04.2026.
+Invoice number: INV-20029
+Date: 18.04.2026
+Customer account: AC-33510
+Your order: PO-94905
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm              50         30,85      1.542,50
+Machined flange F-200             12        134,97      1.619,64
+Cable gland PG21                  12        178,25      2.139,00
+Polymer granulate PA6 25kg         1         12,40         12,40
+
+                                          Subtotal      5.313,54
+                                            VAT 7%        371,95
+                                     Invoice total          5.685,49
+
+Terms: Net 60
+Due date: 17.06.2026

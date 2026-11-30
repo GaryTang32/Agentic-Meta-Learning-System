@@ -1,0 +1,20 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21550
+Invoice date: 07.02.2026
+Customer account: AC-58118
+PO number: PO-29890
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                   5         68,58        342,90
+Gasket set G-7                     2        416,85        833,70
+Machined flange F-200             10        448,02      4.480,20
+
+                                         Net total      5.656,80
+                                           VAT 21%      1.187,93
+                                         Total due      EUR 6.844,73
+
+Payment terms: 45 days net

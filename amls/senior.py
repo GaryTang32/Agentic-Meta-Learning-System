@@ -12,13 +12,14 @@ knowledge-base operation, and code validates each one:
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 
 from . import audit, brief, kb as kbmod
-from .protocol import parse_ops, run_agent
+from .protocol import attrs, parse_ops, run_agent, tag
 from . import flow as flowmod
 from .consult import experiment_tool
-from .trainer import TrainerTools, error_rows
+from .trainer import TrainerTools, error_rows, fmt_case
 from .util import clip
 
 MAX_OPS = 6
@@ -109,7 +110,20 @@ def digest(ctx, round_no: int) -> str:
     never = [i["id"] for i in items if not opened[i["id"]] and not used[i["id"]] and i.get("created_round", 0) < round_no]
     if never:
         out += ["", "Items the trainer has never opened or used: " + ", ".join(never)]
-    out += ["", f"# Your task\nDistil round {round_no} into knowledge base operations. Use the tools to look at anything you need first."]
+    mine = [i for i in items if i.get("author") == "trainer" and i.get("created_round") == round_no]
+    if mine:
+        out += ["", "## Lessons the trainer wrote this round (review each general form for over-reach: revise it, or retire it)"]
+        out += [f"- {i['id']} [{i['status']}] scenario: {clip(i.get('applies_when', ''), 140)} · action: {clip(i['statement'], 200)} · "
+                f"general: {clip(i.get('general', ''), 200) or '-'}" for i in mine]
+    notes = [n for n in ws.read("notes") if n["round"] == round_no]
+    if notes:
+        sample = notes[:: max(1, len(notes) // 6)][:6]
+        out += ["", f"## A sample of the trainer's {len(notes)} error notes this round (audit them: is the cause named, is a case's evidence given?)"]
+        out += [f"- {n['id']} {n['field']} {n['case']}: cause \"{n['cause']}\" · fix {n['fix']} · {clip(n['text'], 220)}" for n in sample]
+    out += ["", f"# Your task\nDistil round {round_no} into knowledge base operations. Use the tools to look at anything you need first.",
+            "After `<kb_ops>` you may add up to three coaching notes. They are put in front of the trainer at every step of the next "
+            "round, so each must be one line it can act on, about how it works and not about this problem's content:",
+            "<coaching>", "- one line", "</coaching>"]
     return "\n".join(out)
 
 
@@ -233,8 +247,67 @@ def distil(ctx, round_no: int, runs: list[dict]) -> dict:
                                 "kb": ctx.kb.items()})
     ops = parse_ops(agent["text"])
     results = apply_ops(ctx, ops, round_no)
+    coaching = [ln.strip(" -\t") for ln in (tag(agent["text"], "coaching") or "").splitlines() if ln.strip(" -\t")][:3]
+    if coaching:
+        ctx.ws.save_state("coaching", {"round": round_no, "lines": [clip(c, 240) for c in coaching]})
+        ctx.ws.event("coaching", round=round_no, lines=coaching)
     ok = [r for r in results if r["ok"]]
     ctx.ws.event("senior_distilled", round=round_no, proposed=len(ops), applied=len(ok),
                  rejected=[{"type": r["type"], "reason": r["reason"]} for r in results if not r["ok"]],
                  items=[r["id"] for r in ok], turns=agent["turns"], cost=agent["cost"], call_ids=agent["call_ids"])
     return {"ops": results, "turns": agent["turns"], "cost": agent["cost"]}
+
+
+# ---- suspect labels: the trainer names them, the senior looks without the trainer's reasons -------------------------
+
+_VERDICT = re.compile(r"<v\b((?:[^>\"]|\"[^\"]*\")*?)>(.*?)</v>", re.S)
+
+
+def check_suspects(ctx, round_no: int, runs: list[dict]) -> list[dict]:
+    """A note with fix="none" says: this label looks wrong. The trainer cannot mark its own exam, so the senior is shown
+    the same cells with no word of the trainer's reasoning. A cell is recorded as suspect only if both say the label is wrong.
+
+    A suspect mark is a judgement by two models and nothing more. It changes no score. It keeps the trainer from writing
+    rules for the cell, and it is reported beside the scores."""
+    cfg = ctx.flow["audit"]
+    if not cfg["suspects"]:
+        return []
+    ledger = ctx.ledger
+    named = [n for n in ctx.ws.read("notes") if n["round"] == round_no and n["fix"] == "none"
+             and not ledger["cells"][f"{n['case']}|{n['field']}"].get("suspect_checked")]
+    named = named[:cfg["max_suspects_per_round"]]
+    if not named:
+        return []
+    values = ctx.runner.values(runs)
+    parts = ["# Blind check of labels", "For each cell below decide from the documents alone whether the label can be right. You are "
+             "not told why the cell was picked.", "- `label_wrong`: the documents clearly give a different value, and no reading of them gives the label.",
+             "- `label_plausible`: some reading of the documents, a convention or a derivation could give the label.",
+             "- `cannot_tell`.", "Name the document line that decides it.", ""]
+    for n in named:
+        parts += [f"## cell {n['case']} · field {n['field']}", fmt_case(ctx, n["case"], values, [n["field"]]), ""]
+    parts += ["End with:", "<verdicts>", '<v case="c0000" field="FIELD" verdict="label_wrong">the line that decides it</v>', "</verdicts>"]
+    base = TrainerTools(ctx, runs, set(), f"senior-suspects-r{round_no}")
+    tools = {"card": base.card, "label_profile": base.label_profile, "crosstab": base.crosstab, "doc_search": base.doc_search}
+    agent = run_agent(ctx.llm, "senior", system_prompt(ctx), "\n".join(parts), tools, "verdicts",
+                      purpose=f"senior suspects r{round_no}", max_turns=2,
+                      sim_meta={"step": "suspects", "cells": [(n["case"], n["field"]) for n in named], "problem_root": str(ctx.ds.root)})
+    said = {}
+    for at, body in _VERDICT.findall(tag(agent["text"], "verdicts") or ""):
+        a = attrs(at)
+        said[(a.get("case", "").strip(), a.get("field", "").strip())] = (a.get("verdict", "").strip(), body.strip())
+    out = []
+    for n in named:
+        key = f"{n['case']}|{n['field']}"
+        verdict, why = said.get((n["case"], n["field"]), ("cannot_tell", ""))
+        cell = ledger["cells"][key]
+        cell["suspect_checked"] = round_no
+        if verdict == "label_wrong":
+            cell["suspect"] = {"round": round_no, "note": n["id"], "trainer": clip(n["text"], 240), "senior": clip(why, 240)}
+        rec = {"cell": key, "split": "train", "kind": "suspect_check", "round": round_no, "note": n["id"], "senior_verdict": verdict,
+               "marked": verdict == "label_wrong", "senior_evidence": clip(why, 240), "calls": agent["call_ids"]}
+        ctx.ws.append("ledger_changes", {**rec, "from": cell["status"], "to": cell["status"], "reason": "suspect check: no status change",
+                                         "bundle": ctx.working().version, "ledger_version": ledger["version"]})
+        out.append(rec)
+    ctx.ws.save_state("ledger", ledger)
+    ctx.ws.event("suspects_checked", round=round_no, named=len(named), marked=sum(1 for r in out if r["marked"]), cost=agent["cost"])
+    return out

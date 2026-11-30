@@ -1,0 +1,13 @@
+From: accounts@ironbridge.example
+To: Marcus Oyelaran
+Sent: 13 May 2026
+Subject: Invoice INV-20900
+
+Dear Marcus,
+
+Please find attached our invoice INV-20900.
+The total of 38,941.27 is due by 11 June 2026.
+
+Kind regards,
+Accounts receivable
+Ironbridge Castings plc

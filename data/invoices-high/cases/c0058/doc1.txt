@@ -1,0 +1,13 @@
+From: accounts@orchard.example
+To: Kenji Morita
+Sent: 16 Mar 2026
+Subject: Invoice INV-20762
+
+Dear Kenji,
+
+Please find attached our invoice INV-20762.
+The total of 16,405.48 is due by 30 March 2026.
+
+Kind regards,
+Accounts receivable
+Orchard Valley Packaging Ltd

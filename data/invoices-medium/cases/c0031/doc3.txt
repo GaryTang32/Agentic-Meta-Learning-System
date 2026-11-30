@@ -1,0 +1,21 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-2041l
+Date of issue: 07/19/2026
+Customer account: AC-71029
+Purchase order: PO-90383
+Delivery note: DN-3707
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm               1        219.77        219.77
+Stainless bracket type C          25        185.14      4,628.50
+
+                                        Net amount      4,848.27
+                                           VAT 20%        969.65
+                                    Amount payable          5,817.92
+
+Payable within 30 days of the invoice date
+Due date: 08/18/2026

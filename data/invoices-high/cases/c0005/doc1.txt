@@ -1,0 +1,13 @@
+From: accounts@ironbridge.example
+To: Ingrid Solberg
+Sent: 9 Jul 2026
+Subject: Invoice INV-20066
+
+Dear Ingrid,
+
+Please find attached our invoice INV-20066.
+The total of 9,065.16 is due by 8 August 2026.
+
+Kind regards,
+Accounts receivable
+Ironbridge Castings plc

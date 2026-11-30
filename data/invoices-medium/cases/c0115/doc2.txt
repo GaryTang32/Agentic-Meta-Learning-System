@@ -1,0 +1,19 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-21495
+Date of issue: 05/09/2026
+Customer account: AC-56830
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                20         61.09      1,221.80
+Hex bolt M12x80 zinc              25         96.65      2,416.25
+Polymer granulate PA6 25kg         2        213.10        426.20
+
+                                        Net amount      4,064.25
+                                           VAT 21%        853.49
+                                    Amount payable          4,917.74
+
+Due date: 06/23/2026

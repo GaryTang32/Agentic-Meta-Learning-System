@@ -1,0 +1,14 @@
+From: accounts@saffron.example
+To: Kenji Morita
+Sent: 13 Jan 2026
+Subject: Invoice INV-21121
+
+Dear Kenji,
+
+Please find attached our invoice INV-21121.
+The total of 48.469,98 is due by 14.03.2026.
+Your purchase order: PO-12201
+
+Kind regards,
+Accounts receivable
+Saffron Hill Chemicals NV

@@ -1,0 +1,24 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21439
+Invoice date: 24.01.2026
+Customer account: AC-99916
+PO number: PO-11465
+Delivery note: DN-8789
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                20        474,47      9.489,40
+Pallet wrap 500mm                  5        484,98      2.424,90
+Bearing housing 62mm               2        505,03      1.010,06
+Gasket set G-7                    20         68,95      1.379,00
+Hex bolt M12x80 zinc              25        402,04     10.051,00
+
+                                         Net total     24.354,36
+                                           VAT 21%      5.114,42
+                                         Total due        €29.468,78
+
+Payment terms: 14 days net
+Due date: 07.02.2026

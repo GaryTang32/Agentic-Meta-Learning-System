@@ -1,0 +1,22 @@
+Kestrel Hydraulics
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-21568 dated 03/25/2026.
+Document no.: INV-21568
+Date of issue: 04/05/2026
+Customer account: AC-60194
+Delivery note: DN-2813
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                 20        593.79     11,875.80
+Polymer granulate PA6 25kg         4         76.67        306.68
+Control valve DN50                10         29.96        299.60
+
+                                        Net amount     12,482.08
+                                           VAT 20%      2,496.42
+                                    Amount payable     USD 14,978.50
+
+Payable within 60 days of the invoice date
+Due date: 06/04/2026

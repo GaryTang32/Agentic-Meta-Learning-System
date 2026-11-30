@@ -1,0 +1,13 @@
+From: accounts@saffron.example
+To: Samuel Achterberg
+Sent: 24 Mar 2026
+Subject: Invoice INV-21160
+
+Dear Samuel,
+
+Please find attached our invoice INV-21160.
+The total of 244,76 is due by 23.03.2026.
+
+Kind regards,
+Accounts receivable
+Saffron Hill Chemicals NV

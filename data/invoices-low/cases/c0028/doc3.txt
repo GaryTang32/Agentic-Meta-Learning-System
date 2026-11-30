@@ -1,0 +1,18 @@
+Ironbridge Castings plc
+49 Canal Street, Telford, United Kingdom
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20370
+Date of issue: 21 January 2026
+Customer account: AC-41061
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                 5        314.11      1,570.55
+Hex bolt M12x80 zinc               5        581.24      2,906.20
+
+                                        Net amount      4,476.75
+                                            VAT 0%          0.00
+                                    Amount payable          4,476.75
+
+Payable within 45 days of the invoice date

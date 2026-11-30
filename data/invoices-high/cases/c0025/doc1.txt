@@ -1,0 +1,13 @@
+From: accounts@lumen.example
+To: Dmitri Volkov
+Sent: 18 Mar 2026
+Subject: Invoice INV-20327
+
+Dear Dmitri,
+
+Please find attached our invoice INV-20327.
+The total of 2.268,23 is due by 10.04.2026.
+
+Kind regards,
+Accounts receivable
+Lumen Electrical Wholesale BV

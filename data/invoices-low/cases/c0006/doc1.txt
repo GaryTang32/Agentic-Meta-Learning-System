@@ -1,0 +1,20 @@
+Ironbridge Castings plc
+49 Canal Street, Telford, United Kingdom
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20078
+Date of issue: 10 July 2026
+Customer account: AC-28613
+Purchase order: PO-39928
+Delivery note: DN-7003
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                  25        617.20     15,430.00
+Hex bolt M12x80 zinc              25        591.09     14,777.25
+Gasket set G-7                     4        615.59      2,462.36
+
+                                        Net amount     32,669.61
+                                           VAT 19%      6,207.23
+                                    Amount payable     GBP 38,876.84
+

@@ -1,0 +1,21 @@
+Quillon Aerospace Parts SAS
+57 Canal Street, Toulouse, France
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20979
+Date: 22.08.2026
+Customer account: AC-89469
+Your order: PO-77263
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg        10        239,22      2.392,20
+Machined flange F-200              4        539,10      2.156,40
+Cable gland PG21                   5        140,11        700,55
+Control valve DN50               100        423,98     42.398,00
+
+                                          Subtotal     47.647,15
+                                           VAT 19%      9.052,96
+                                     Invoice total     EUR 56.700,11
+
+Due date: 21.10.2026

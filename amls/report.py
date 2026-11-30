@@ -57,7 +57,13 @@ def truth_audit(ctx) -> dict:
     by_kind = Counter(planted[k] for k in bad)
     caught = Counter(planted[k] for k in flagged if k in bad)
     champ = ctx.champion()
+    suspects = [k for k, v in ledger["cells"].items() if v.get("suspect")]
+    all_truth = {f"{c}|{f}": truth[c][f] for c in truth for f in ds.fields}
     out = {"cells": len(planted), "planted": dict(by_kind), "flagged": len(flagged),
+           "suspects": {"marked": len(suspects), "truly_wrong": sum(1 for k in suspects if all_truth[k]["label"] != all_truth[k]["truth"]),
+                        "checked": sum(1 for v in ledger["cells"].values() if v.get("suspect_checked"))},
+           "label_error_rate": round(sum(1 for c in truth for f in ds.fields if truth[c][f]["label"] != truth[c][f]["truth"])
+                                     / (len(truth) * len(ds.fields)), 4),
            "flagged_planted": len(flagged & bad), "caught_by_kind": dict(caught),
            "flag_precision": round(len(flagged & bad) / len(flagged), 3) if flagged else 1.0,
            "flag_recall": round(len(flagged & bad) / len(bad), 3) if bad else 1.0,
@@ -79,11 +85,27 @@ def truth_audit(ctx) -> dict:
                       "reachable_share": round(len(reachable) / (len(ids) * len(ds.fields)), 4),
                       "on_reachable_cells": round(on_reach, 4)}
         if split == "train":
-            corrupt = [(c, f) for c in ids for f in ds.fields if truth[c][f]["planted"] == "corrupt"]
+            corrupt = [(c, f) for c in ids for f in ds.fields if truth[c][f]["planted"] in ("corrupt", "systematic")]
             out["corrupt_cells"] = len(corrupt)
             out["corrupt_reproduced"] = sum(1 for c, f in corrupt if all(is_correct(v[c].get(f, ""), ds.labels(c).get(f, "")) for v in vals))
             out["corrupt_answered_with_truth"] = sum(1 for c, f in corrupt if all(is_correct(v[c].get(f, ""), truth[c][f]["truth"]) for v in vals))
         if split in ("val", "test"):
+            by_tag: dict[str, list[bool]] = defaultdict(list)
+            for v in vals:
+                for c in ids:
+                    for f in ds.fields:
+                        cell = truth[c][f]
+                        if cell["planted"] in ("unsupported", "unseen_key", "missing_doc"):
+                            continue                      # no document could give these
+                        right = is_correct(v[c].get(f, ""), cell["truth"])
+                        for tag_ in cell.get("scenario", []):
+                            by_tag[tag_].append(right)
+                        if cell["planted"] in ("corrupt", "systematic"):
+                            by_tag[f"label {cell['planted']}"].append(right)
+            out[split]["by_scenario"] = {k: {"cells": len(x) // reps, "vs_truth": round(sum(x) / len(x), 4)} for k, x in sorted(by_tag.items())}
+            wrong = [(c, f) for c in ids for f in ds.fields if truth[c][f]["planted"] in ("corrupt", "systematic")]
+            out[split]["wrong_labels"] = len(wrong)
+            out[split]["wrong_labels_reproduced"] = sum(1 for c, f in wrong if all(is_correct(v[c].get(f, ""), ds.labels(c).get(f, "")) for v in vals))
             code = next(f for f in ds.fields if f.endswith("_code"))
             seen = [c for c in ids if truth[c][code]["planted"] != "unseen_key"]
             unseen = [c for c in ids if truth[c][code]["planted"] == "unseen_key"]
@@ -91,6 +113,31 @@ def truth_audit(ctx) -> dict:
             out[split]["mapped_code_seen_keys"] = acc(seen)
             out[split]["mapped_code_unseen_keys"] = acc(unseen)
     return out
+
+
+def _method_stats(ctx, exps: list[dict]) -> dict:
+    """What the learning method did: notes, the evidence bar, test runs, extraction groups, lessons by author, the senior's record."""
+    ws = ctx.ws
+    notes, status = ws.read("notes"), ws.state("note_status", {})
+    consults = ws.read("consults")
+    items = ctx.kb.items(include_retired=True)
+    followed = []
+    for c in consults:
+        e = next((x for x in exps if c["id"] in x.get("consults", [])), None)
+        if c.get("direction") and e:
+            followed.append({"consult": c["id"], "prediction": c.get("prediction", "")[:120], "experiment": e["id"], "verdict": e["verdict"],
+                             "gain": (e.get("result") or {}).get("target_gain")})
+    return {"notes": len(notes), "notes_by_fix": dict(Counter(n["fix"] for n in notes)),
+            "notes_by_status": dict(Counter(status.get(n["id"], "open") for n in notes)),
+            "edits_dropped_below_the_bar": sum(1 for e in exps for d in e.get("dropped_edits", []) if "evidence bar" in d),
+            "test_runs": len(ws.read("trials")), "groups_in_shipped_bundle": len(ctx.champion().groups),
+            "plan": [", ".join(g) for g in ctx.champion().groups] if len(ctx.champion().groups) > 1 else [],
+            "regroupings": sum(1 for e in exps if (e.get("repair") or {}).get("regrouped") and e["verdict"] == "accepted"),
+            "lessons_by_author": dict(Counter(f"{i.get('author') or 'senior'}: {i['status']}" for i in items if not i.get("origin"))),
+            "consults_opened_by": dict(Counter(c.get("opened_by", "the trainer") for c in consults)),
+            "blind_opinions": sum(1 for c in consults if c.get("blind_opinion")),
+            "directions": sum(1 for c in consults if c.get("direction")), "directions_followed": followed,
+            "escalations": sum(1 for e in exps if e.get("escalated")), "coaching": ws.state("coaching", {}).get("lines", [])}
 
 
 def summary(ctx) -> dict:
@@ -130,6 +177,7 @@ def summary(ctx) -> dict:
                      "edits_removed": sum(c["edits_removed"] for c in ws.read("consults")),
                      "experiments_after_a_consult": sum(1 for e in exps if e.get("consults")),
                      "accepted_after_a_consult": sum(1 for e in exps if e.get("consults") and e["verdict"] == "accepted")},
+        "method": _method_stats(ctx, exps),
         "rethinks": {"required": sum(1 for e in exps if e.get("rethink_required")),
                      "written": sum(1 for e in exps if e.get("rethink")),
                      "accepted_after_a_rethink": sum(1 for e in exps if e.get("rethink") and e["verdict"] == "accepted")},
@@ -447,6 +495,23 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
         state = ws.state("tutor", {}).get("state")
         if state:
             out += ["The senior's skill map of the trainer after the last consultation:", "", "```", state, "```", ""]
+    m = s["method"]
+    if m["notes"] or m["test_runs"] or m["groups_in_shipped_bundle"] > 1:
+        out += ["## The learning method", "",
+                f"- **Notes.** {m['notes']} notes, one per error cell: by suggested fix {m['notes_by_fix']}; now {m['notes_by_status']}. "
+                f"Code dropped {m['edits_dropped_below_the_bar']} edit(s) whose notes came from too few cases.",
+                f"- **Test runs.** The trainer ran {m['test_runs']} small-sample test(s) before proposing.",
+                f"- **Extraction plan.** The shipped bundle fills the fields in {m['groups_in_shipped_bundle']} model call(s) per case"
+                + (": " + " | ".join(m["plan"]) + f". {m['regroupings']} accepted proposal(s) separated fields after one disturbed another." if m["plan"] else "."),
+                f"- **Lessons.** By author and status: {m['lessons_by_author'] or 'none'}.",
+                f"- **The senior.** Consultations opened by {m['consults_opened_by'] or 'nobody'}; {m['blind_opinions']} began with its own blind diagnosis; "
+                f"{m['directions']} ended with a direction; code escalated {m['escalations']} time(s)."]
+        if m["directions_followed"]:
+            out += ["", _table(["Consultation", "The senior's prediction", "Experiment that followed", "Verdict", "Gain"],
+                               [[d["consult"], d["prediction"].replace("|", "/").replace("\n", " "), d["experiment"], d["verdict"], d["gain"]] for d in m["directions_followed"]])]
+        if m["coaching"]:
+            out += ["", "Coaching notes now in the trainer's brief: " + " · ".join(m["coaching"])]
+        out.append("")
     out += ["## Knowledge base", "",
             f"{s['kb']['items']} items · by kind {s['kb']['by_kind']} · by status {s['kb']['by_status']} · senior operations {s['kb']['ops']}.",
             f"{s['kb']['ever_opened']} items were opened by the trainer at least once; {s['kb']['ever_cited_by_trainer']} were cited as used in a proposal; "
@@ -473,7 +538,17 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
                 v = t[split]
                 out.append(f"- {split}: {v['vs_labels']:.1%} against the labels, {v['vs_truth']:.1%} against the truth; "
                            f"{v['reachable_share']:.1%} of cells are reachable, and on those the bundle scores {v['on_reachable_cells']:.1%}. "
-                           f"Mapped code: {v['mapped_code_seen_keys']} on seen keys, {v['mapped_code_unseen_keys']} on unseen keys.")
+                           f"Mapped code: {v['mapped_code_seen_keys']} on seen keys, {v['mapped_code_unseen_keys']} on unseen keys. "
+                           f"Wrong labels in this split: {v.get('wrong_labels', 0)}, reproduced by the bundle: {v.get('wrong_labels_reproduced', 0)}.")
+        sus = t.get("suspects", {})
+        if sus.get("checked"):
+            out.append(f"- Suspect labels: the senior checked {sus['checked']} cells blind and {sus['marked']} were marked; "
+                       f"{sus['truly_wrong']} of those are truly wrong labels.")
+        out.append(f"- Share of all labels that differ from the truth: {t.get('label_error_rate', 0):.1%}.")
+        scen = (t.get("test") or {}).get("by_scenario")
+        if scen:
+            out += ["", "Accuracy against the truth on the test split, by planted scenario (cells that some document can answer):", "",
+                    _table(["Scenario", "Test cells", "Right"], [[k, v["cells"], f"{v['vs_truth']:.1%}"] for k, v in scen.items()])]
         out.append("")
     return "\n".join(out)
 

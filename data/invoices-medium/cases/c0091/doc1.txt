@@ -1,0 +1,22 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+*** VOID *** superseded draft, do not pay ***
+Invoice number: INV-21192
+Date: 4 January 2026
+Customer account: AC-77539
+Delivery note: DN-3999
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                  12        165.32      1,983.84
+Stainless bracket type C           4        247.20        988.80
+Control valve DN50                 1        120.16        120.16
+Pallet wrap 500mm                  1         36.56         36.56
+Gasket set G-7                    10         37.12        371.20
+
+                                          Subtotal      3,500.56
+                                           VAT 21%        735.12
+                                     Invoice total          4,235.68
+

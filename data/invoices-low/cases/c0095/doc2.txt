@@ -1,0 +1,23 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21239
+Invoice date: 10.06.2026
+Customer account: AC-46603
+PO number: PO-25882
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                  5        111,92        559,60
+Hex bolt M12x80 zinc               5        410,68      2.053,40
+Polymer granulate PA6 25kg         4        497,68      1.990,72
+Machined flange F-200             10        475,14      4.751,40
+Stainless bracket type C          10        355,90      3.559,00
+
+                                         Net total     12.914,12
+                                           VAT 21%      2.711,97
+                                         Total due         15.626,09
+
+Payment terms: 45 days net
+Due date: 25.07.2026

@@ -1,0 +1,21 @@
+Saffron Hill Chemicals NV
+53 Industrial Park, Antwerp, Belgium
+----------------------------------------------------------------
+Invoice / Rechnung
+*** VOID *** superseded draft, do not pay ***
+Document no.: INV-20242
+Date of issue: 19.07.2026
+Customer account: AC-47039
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                   100        362,62     36.262,00
+Hydraulic seal kit HS-40          12        624,22      7.490,64
+Machined flange F-200              4        208,65        834,60
+Control valve DN50               100        442,39     44.239,00
+
+                                        Net amount     88.826,24
+                                           VAT 20%     17.765,25
+                                    Amount payable        106.591,49
+
+Payable within 60 days of the invoice date

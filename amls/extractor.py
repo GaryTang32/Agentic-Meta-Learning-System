@@ -1,7 +1,8 @@
 """The inner loop. This is the only place a field value is ever produced.
 
-One call per case: the sealed bundle plus the case's documents go in, a
-value per field comes out. Around the model call, code runs the bundle's
+One call per extraction group of the bundle's plan (by default one call
+per case): the group's cards plus the case's documents go in, a value per
+field comes out. Around the model call, code runs the bundle's
 own mechanisms: memory entries are loaded when their key is visible in
 the documents, `pre` tools add notes before the call, and `post` tools
 normalise the model's value for their field afterwards.
@@ -16,13 +17,11 @@ import re
 from . import sandbox
 from .audit import docs_text
 from .bundle import LIMITS, Bundle
-from .util import clip
+from .util import clip, norm
 
 
-def build_prompts(bundle: Bundle, docs: list[dict]) -> tuple[str, str, list[dict], str]:
-    """Returns (system, user, memory entries loaded, tool notes)."""
-    text = docs_text(docs)
-    memory = bundle.match_memory(text)
+def tool_notes(bundle: Bundle, docs: list[dict]) -> str:
+    """Run the bundle's `pre` tools on the documents. Deterministic code, so its output counts as read from the documents."""
     notes = []
     pre = {n: t["code"] for n, t in bundle.d["tools"].items() if t["kind"] == "pre"}
     if pre:
@@ -30,7 +29,15 @@ def build_prompts(bundle: Bundle, docs: list[dict]) -> tuple[str, str, list[dict
         for n, r in zip(pre, results):
             if r["ok"] and str(r["value"]).strip():
                 notes.append(f"- {n}: {clip(str(r['value']).strip(), 300)}")
-    tool_notes = clip("\n".join(notes), LIMITS["tool_notes_chars"])
+    return clip("\n".join(notes), LIMITS["tool_notes_chars"])
+
+
+def build_prompts(bundle: Bundle, docs: list[dict], fields: list[str] | None = None, notes: str | None = None) -> tuple[str, str, list[dict], str]:
+    """One model call: (system, user, memory entries loaded, tool notes). `fields` is the extraction group it fills."""
+    fields = list(fields) if fields is not None else list(bundle.fields)
+    notes = tool_notes(bundle, docs) if notes is None else notes
+    # A memory key is visible if it is printed in the documents or written out by a tool that read them.
+    memory = [m for m in bundle.match_memory(docs_text(docs) + "\n" + norm(notes)) if m["field"] in fields]
     parts = []
     if memory:
         parts.append("# Known facts for this case (from memory, matched on a name visible in the documents)")
@@ -39,13 +46,13 @@ def build_prompts(bundle: Bundle, docs: list[dict]) -> tuple[str, str, list[dict
             note = f" ({m['note']})" if m.get("note") else ""
             parts.append(f"- {m['field']} = {m['value']}   [{m['key_field']} is \"{m['key']}\"; {cond}]{note}")
         parts.append("")
-    if tool_notes:
-        parts += ["# Tool notes (computed from the documents by the bundle's tools)", tool_notes, ""]
+    if notes:
+        parts += ["# Tool notes (computed from the documents by the bundle's tools)", notes, ""]
     parts.append("# Documents")
     for d in docs:
         parts += [f"=== {d['name']} ===", d["text"].rstrip(), ""]
     parts.append("Return the JSON object now.")
-    return bundle.render_system(), "\n".join(parts), memory, tool_notes
+    return bundle.render_system(fields), "\n".join(parts), memory, notes
 
 
 def parse_reply(text: str, fields: list[str]) -> tuple[dict, bool]:
@@ -74,12 +81,22 @@ def parse_reply(text: str, fields: list[str]) -> tuple[dict, bool]:
 
 def extract_case(llm, bundle: Bundle, case_id: str, docs: list[dict], repeat: int, role: str = "extractor",
                  model: str | None = None, problem_root: str = "") -> dict:
-    system, user, memory, tool_notes = build_prompts(bundle, docs)
-    sim_meta = {"case_id": case_id, "repeat": repeat, "bundle": bundle.d, "problem_root": problem_root,
-                "memory": memory, "fields": bundle.fields}
-    res = llm.complete(role, system, user, purpose=f"extract {case_id} r{repeat} {bundle.version}",
-                       sim_meta=sim_meta, model=model)
-    raw, ok = parse_reply(res.text, bundle.fields)
+    """Fill every field of one case: one model call per extraction group of the bundle's plan."""
+    notes = tool_notes(bundle, docs)
+    raw, memory, call_ids, ok, served = {}, [], [], True, ""
+    groups = bundle.groups
+    for gi, fields in enumerate(groups):
+        system, user, mem, _ = build_prompts(bundle, docs, fields, notes)
+        sim_meta = {"case_id": case_id, "repeat": repeat, "bundle": bundle.d, "problem_root": problem_root,
+                    "memory": mem, "fields": fields}
+        part = f" g{gi + 1}of{len(groups)}" if len(groups) > 1 else ""
+        res = llm.complete(role, system, user, purpose=f"extract {case_id} r{repeat} {bundle.version}{part}",
+                           sim_meta=sim_meta, model=model)
+        r, good = parse_reply(res.text, fields)
+        raw.update(r)
+        memory += mem
+        call_ids.append(res.call_id)
+        ok, served = ok and good, res.model
     values = {f: raw[f]["value"].strip() for f in bundle.fields}
     trace = {}
     post = [(n, t) for n, t in bundle.d["tools"].items() if t["kind"] == "post"]
@@ -98,5 +115,5 @@ def extract_case(llm, bundle: Bundle, case_id: str, docs: list[dict], repeat: in
                     step["error"] = r.get("error", "returned nothing")
                 trace.setdefault(f, []).append(step)
     return {"case_id": case_id, "repeat": repeat, "bundle": bundle.version, "bundle_hash": bundle.content_hash(),
-            "model": res.model, "values": values, "raw": raw, "memory": [f"{m['field']}={m['value']}" for m in memory],
-            "tool_notes": tool_notes, "tool_trace": trace, "parse_ok": ok, "call_id": res.call_id}
+            "model": served, "values": values, "raw": raw, "memory": [f"{m['field']}={m['value']}" for m in memory],
+            "tool_notes": notes, "tool_trace": trace, "parse_ok": ok, "call_id": call_ids[0], "call_ids": call_ids}

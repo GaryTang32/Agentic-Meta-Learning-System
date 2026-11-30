@@ -1,0 +1,19 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20291
+Date: 27.05.2026
+Customer account: AC-52069
+Your order: PO-80501
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                  50         70,06      3.503,00
+Machined flange F-200             12        369,56      4.434,72
+
+                                          Subtotal      7.937,72
+                                            VAT 7%        555,64
+                                     Invoice total      EUR 8.493,36
+
+Terms: Net 45

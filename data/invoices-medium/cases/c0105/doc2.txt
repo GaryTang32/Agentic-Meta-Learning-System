@@ -1,0 +1,13 @@
+From: accounts@kestrel.example
+To: Aoife Brennan
+Sent: 24 Aug 2026
+Subject: Invoice INV-21365
+
+Dear Aoife,
+
+Please find attached our invoice INV-21365.
+The total of 65,863.00 is due by 10/07/2026.
+
+Kind regards,
+Accounts receivable
+Kestrel Hydraulics Inc

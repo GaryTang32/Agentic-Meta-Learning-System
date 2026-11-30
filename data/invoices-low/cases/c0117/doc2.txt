@@ -1,0 +1,21 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21526
+Invoice date: 29.04.2026
+Customer account: AC-41790
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                 50        302,24     15.112,00
+Hydraulic seal kit HS-40         100          5,69        569,00
+Bearing housing 62mm             100        517,49     51.749,00
+Cable gland PG21                  12        210,19      2.522,28
+
+                                         Net total     69.952,28
+                                            VAT 7%      4.896,66
+                                         Total due     EUR 74.848,94
+
+Payment terms: 14 days net
+Due date: 13.05.2026

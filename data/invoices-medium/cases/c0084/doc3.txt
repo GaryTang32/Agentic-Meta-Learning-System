@@ -1,0 +1,19 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-21096
+Date: 7 April 2026
+Customer account: AC-33829
+Delivery note: DN-8192
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                    12        113.54      1,362.48
+Hex bolt M12x80 zinc               2        392.29        784.58
+
+                                          Subtotal      2,147.06
+                                            VAT 7%        150.29
+                                     Invoice total         £2,297.35
+
+Due date: 21 April 2026

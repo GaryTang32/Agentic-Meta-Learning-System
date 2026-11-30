@@ -1,0 +1,21 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+*** VOID *** superseded draft, do not pay ***
+Invoice number: INV-20968
+Date: 04.02.2026
+Customer account: AC-73557
+Delivery note: DN-4024
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm               4         49,22        196,88
+Hydraulic seal kit HS-40           5        548,96      2.744,80
+
+                                          Subtotal      2.941,68
+                                           VAT 19%        558,92
+                                     Invoice total          3.500,60
+
+Terms: Net 60
+Due date: 05.04.2026

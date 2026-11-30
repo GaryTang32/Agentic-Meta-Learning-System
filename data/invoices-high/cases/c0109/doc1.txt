@@ -1,0 +1,20 @@
+BRIGHTWATER POLY.
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-2l419
+Invoice date: 02/25/2026
+Customer account: AC-92285
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                   4        551.22      2,204.88
+Machined flange F-200              4        225.23        900.92
+Control valve DN50                 4         50.69        202.76
+Polymer granulate PA6 25kg        50        507.18     25,359.00
+
+                                         Net total     28,667.56
+                                           VAT 20%      5,733.51
+                                         Total due         34,401.07
+
+Payment terms: 60 days net

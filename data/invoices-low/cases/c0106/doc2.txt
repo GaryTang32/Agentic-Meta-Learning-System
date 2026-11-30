@@ -1,0 +1,14 @@
+From: accounts@brightwater.example
+To: Samuel Achterberg
+Sent: 28 Jun 2026
+Subject: Invoice INV-21387
+
+Dear Samuel,
+
+Please find attached our invoice INV-21387.
+The total of 3,103.94 is due by 08/26/2026.
+Your purchase order: PO-27307
+
+Kind regards,
+Accounts receivable
+Brightwater Polymers LLC

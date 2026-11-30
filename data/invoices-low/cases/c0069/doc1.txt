@@ -1,0 +1,23 @@
+Ironbridge Castings plc
+49 Canal Street, Telford, United Kingdom
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20900
+Date of issue: 12 May 2026
+Customer account: AC-93590
+Purchase order: PO-78106
+Delivery note: DN-7834
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Hydraulic seal kit HS-40           1        502.80        502.80
+Bearing housing 62mm              12        275.20      3,302.40
+Machined flange F-200             50        493.40     24,670.00
+Pallet wrap 500mm                  1        291.66        291.66
+Polymer granulate PA6 25kg        10        395.69      3,956.90
+
+                                        Net amount     32,723.76
+                                           VAT 19%      6,217.51
+                                    Amount payable        £38,941.27
+
+Payable within 30 days of the invoice date

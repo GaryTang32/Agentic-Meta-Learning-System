@@ -1,0 +1,20 @@
+Ironbridge Castings plc
+49 Canal Street, Telford, United Kingdom
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20391
+Date of issue: 8 June 2026
+Customer account: AC-72502
+Delivery note: DN-2577
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                    50        230.22     11,511.00
+Control valve DN50                 1        356.04        356.04
+Hydraulic seal kit HS-40           4        167.07        668.28
+Stainless bracket type C           1        619.68        619.68
+
+                                        Net amount     13,155.00
+                                           VAT 21%      2,762.55
+                                    Amount payable        £15,917.55
+

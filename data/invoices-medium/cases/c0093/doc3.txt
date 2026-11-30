@@ -1,0 +1,20 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21212
+Invoice date: 17.06.2026
+Customer account: AC-36346
+Delivery note: DN-8999
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm              25        410,68     10.267,00
+Machined flange F-200             12        263,54      3.162,48
+
+                                         Net total     13.429,48
+                                           VAT 21%      2.820,19
+                                         Total due     EUR 16.249,67
+
+Payment terms: 14 days net
+Due date: 01.07.2026

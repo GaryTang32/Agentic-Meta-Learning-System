@@ -1,0 +1,22 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-21084
+Date: 15.01.2026
+Customer account: AC-94529
+Your order: PO-63422
+Delivery note: DN-4057
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Stainless bracket type C           2        398,60        797,20
+Pallet wrap 500mm                 50        416,07     20.803,50
+Hex bolt M12x80 zinc               2         94,78        189,56
+
+                                          Subtotal     21.790,26
+                                           VAT 21%      4.575,95
+                                     Invoice total        €26.366,21
+
+Terms: Net 30
+Due date: 14.02.2026

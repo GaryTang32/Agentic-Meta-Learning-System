@@ -1,0 +1,22 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-203S3
+Invoice date: 22.07.2026
+Customer account: AC-86641
+PO number: PO-60885
+Delivery note: DN-4679
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                100        149,32     14.932,00
+Machined flange F-200             25        230,17      5.754,25
+Polymer granulate PA6 25kg        50         67,87      3.393,50
+Hydraulic seal kit HS-40          50        401,73     20.086,50
+
+                                         Net total     44.166,25
+                                           VAT 19%      8.391,59
+                                         Total due     EUR 52.557,84
+
+Payment terms: 14 days net

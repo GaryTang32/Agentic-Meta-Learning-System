@@ -1,0 +1,20 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-21365 dated 08/13/2026.
+Document no.: INV-21365
+Date of issue: 08/23/2026
+Customer account: AC-20174
+Purchase order: PO-30637
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                 5        392.12      1,960.60
+Hex bolt M12x80 zinc             100        614.66     61,466.00
+Cable gland PG21                  20        121.82      2,436.40
+
+                                        Net amount     65,863.00
+                                            VAT 0%          0.00
+                                    Amount payable     USD 65,863.00
+

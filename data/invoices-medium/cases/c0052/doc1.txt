@@ -1,0 +1,24 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20677
+Date: 10 May 2026
+Customer account: AC-47166
+Your order: PO-30216
+Delivery note: DN-3491
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200             10        111.84      1,118.40
+Cable gland PG21                   1        539.34        539.34
+Hydraulic seal kit HS-40          20        551.61     11,032.20
+Hex bolt M12x80 zinc               1         57.91         57.91
+Gasket set G-7                     5        336.52      1,682.60
+
+                                          Subtotal     14,430.45
+                                           VAT 20%      2,886.09
+                                     Invoice total     GBP 17,316.54
+
+Terms: Net 14
+Due date: 24 May 2026

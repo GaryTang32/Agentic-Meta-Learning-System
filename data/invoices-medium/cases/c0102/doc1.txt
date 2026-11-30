@@ -1,0 +1,21 @@
+Lumen Electrical
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21326
+Invoice date: 01.06.2026
+Customer account: AC-70185
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                  10        469,51      4.695,10
+Polymer granulate PA6 25kg         2        413,46        826,92
+Pallet wrap 500mm                  1         53,24         53,24
+Gasket set G-7                    12        496,62      5.959,44
+Control valve DN50                12        139,90      1.678,80
+
+                                         Net total     13.213,50
+                                           VAT 21%      2.774,84
+                                         Total due     EUR 15.988,34
+
+Due date: 16.07.2026

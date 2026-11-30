@@ -1,0 +1,20 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20191
+Date: 18.07.2026
+Customer account: AC-15055
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc              50        611,66     30.583,00
+Polymer granulate PA6 25kg        50        333,12     16.656,00
+Control valve DN50                 4         64,87        259,48
+
+                                          Subtotal     47.498,48
+                                           VAT 19%      9.024,71
+                                     Invoice total     EUR 56.523,19
+
+Terms: Net 30
+Due date: 17.08.2026

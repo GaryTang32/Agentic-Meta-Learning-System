@@ -1,0 +1,21 @@
+BRIGHTWATER POLY.
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20892
+Invoice date: 03/22/2026
+Customer account: AC-38310
+PO number: PO-75620
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc               4        542.09      2,168.36
+Hydraulic seal kit HS-40          25        180.97      4,524.25
+Polymer granulate PA6 25kg         1        357.22        357.22
+Bearing housing 62mm              20        143.47      2,869.40
+
+                                         Net total      9,919.23
+                                            VAT 0%          0.00
+                                         Total due          9,919.23
+
+Due date: 05/21/2026

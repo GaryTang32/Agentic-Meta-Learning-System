@@ -1,0 +1,13 @@
+From: accounts@quillon.example
+To: Tomasz Wieczorek
+Sent: 18 Apr 2026
+Subject: Invoice INV-20029
+
+Dear Tomasz,
+
+Please find attached our invoice INV-20029.
+The total of 5.685,49 is due by 17.06.2026.
+
+Kind regards,
+Accounts receivable
+Quillon Aerospace Parts SAS

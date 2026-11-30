@@ -1,0 +1,14 @@
+From: accounts@halvorsen.example
+To: Kenji Morita
+Sent: 1 May 2026
+Subject: Invoice INV-21526
+
+Dear Kenji,
+
+Please find attached our invoice INV-21526.
+The total of 74.848,94 is due by 13.05.2026.
+Your purchase order: PO-60347
+
+Kind regards,
+Accounts receivable
+Halvorsen Industrial Supply AS

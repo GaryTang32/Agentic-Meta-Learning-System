@@ -1,0 +1,20 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-21540
+Date: 07.06.2026
+Customer account: AC-53055
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc              12        583,85      7.006,20
+Cable gland PG21                  50        325,98     16.299,00
+Bearing housing 62mm               5        459,67      2.298,35
+
+                                          Subtotal     25.603,55
+                                            VAT 7%      1.792,25
+                                     Invoice total     EUR 27.395,80
+
+Terms: Net 30
+Due date: 07.07.2026

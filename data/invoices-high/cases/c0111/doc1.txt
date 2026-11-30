@@ -1,0 +1,19 @@
+Ironbridge Castings plc
+49 Canal Street, Telford, United Kingdom
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-2145O
+Date of issue: 6 May 2026
+Customer account: AC-96272
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                    50        110.99      5,549.50
+Control valve DN50                 4        597.39      2,389.56
+
+                                        Net amount      7,939.06
+                                           VAT 19%      1,508.42
+                                    Amount payable         £9,447.48
+
+Payable within 30 days of the invoice date
+Due date: 5 June 2026

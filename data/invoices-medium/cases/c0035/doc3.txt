@@ -1,0 +1,13 @@
+From: accounts@kestrel.example
+To: Priya Raman
+Sent: 18 May 2026
+Subject: Invoice INV-20460
+
+Dear Priya,
+
+Please find attached our invoice INV-20460.
+The total of 34,580.74 is due by 07/02/2026.
+
+Kind regards,
+Accounts receivable
+Kestrel Hydraulics Inc

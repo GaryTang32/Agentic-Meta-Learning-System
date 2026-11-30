@@ -1,0 +1,23 @@
+ORCHARD VALLEY PACKAGING
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-21306 dated 30 May 2026.
+Invoice number: INV-21306
+Date: 9 June 2026
+Customer account: AC-48540
+Your order: PO-39761
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc              10        217.42      2,174.20
+Control valve DN50                 1         21.61         21.61
+Machined flange F-200              4        254.99      1,019.96
+Gasket set G-7                     4         16.00         64.00
+Polymer granulate PA6 25kg        50        503.03     25,151.50
+
+                                          Subtotal     28,431.27
+                                           VAT 19%      5,401.94
+                                     Invoice total         33,833.21
+
+Terms: Net 14

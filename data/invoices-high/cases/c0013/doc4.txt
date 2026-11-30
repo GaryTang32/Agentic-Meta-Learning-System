@@ -1,0 +1,22 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+*** VOID *** superseded draft, do not pay ***
+Invoice number: INV-20177
+Date: 05.06.2026
+Customer account: AC-51736
+Delivery note: DN-6593
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                 50        538,74     26.937,00
+Stainless bracket type C           5        616,15      3.080,75
+Bearing housing 62mm               1        458,73        458,73
+
+                                          Subtotal     30.476,48
+                                           VAT 20%      6.095,30
+                                     Invoice total         36.571,78
+
+Terms: Net 30
+Due date: 05.07.2026

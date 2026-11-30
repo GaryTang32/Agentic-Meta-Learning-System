@@ -1,0 +1,22 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-21006 dated 07/26/2026.
+Invoice no.: INV-21O06
+Invoice date: 07/29/2026
+Customer account: AC-20702
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                25        453.87     11,346.75
+Gasket set G-7                     5         14.18         70.90
+Machined flange F-200             20         82.31      1,646.20
+Pallet wrap 500mm                 20        229.42      4,588.40
+
+                                         Net total     17,652.25
+                                            VAT 7%      1,235.66
+                                         Total due     USD 18,887.91
+
+Payment terms: 30 days net
+Due date: 08/28/2026

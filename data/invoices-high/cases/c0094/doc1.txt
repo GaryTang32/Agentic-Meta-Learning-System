@@ -1,0 +1,13 @@
+From: accounts@ironbridge.example
+To: Lucia Ferrante
+Sent: 18 Jun 2026
+Subject: Invoice INV-21230
+
+Dear Lucia,
+
+Please find attached our invoice INV-21230.
+The total of 2,869.54 is due by 16 July 2026.
+
+Kind regards,
+Accounts receivable
+Ironbridge Castings plc

@@ -1,0 +1,13 @@
+From: accounts@halvorsen.example
+To: Marcus Oyelaran
+Sent: 19 Jun 2026
+Subject: Invoice INV-21212
+
+Dear Marcus,
+
+Please find attached our invoice INV-21212.
+The total of 16.249,67 is due by 01.07.2026.
+
+Kind regards,
+Accounts receivable
+Halvorsen Industrial Supply AS

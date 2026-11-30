@@ -1,0 +1,13 @@
+From: accounts@halvorsen.example
+To: Ingrid Solberg
+Sent: 10 Jun 2026
+Subject: Invoice INV-21239
+
+Dear Ingrid,
+
+Please find attached our invoice INV-21239.
+The total of 15.626,09 is due by 25.07.2026.
+
+Kind regards,
+Accounts receivable
+Halvorsen Industrial Supply AS

@@ -1,0 +1,23 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-20799 dated 02/15/2026.
+Document no.: INV-20799
+Date of issue: 02/23/2026
+Customer account: AC-98563
+Purchase order: PO-62523
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc              20        534.61     10,692.20
+Stainless bracket type C           2        624.42      1,248.84
+Cable gland PG21                   2        266.89        533.78
+Pallet wrap 500mm                 12        566.94      6,803.28
+Gasket set G-7                     4         85.91        343.64
+
+                                        Net amount     19,621.74
+                                            VAT 0%          0.00
+                                    Amount payable     USD 19,621.74
+
+Payable within 45 days of the invoice date

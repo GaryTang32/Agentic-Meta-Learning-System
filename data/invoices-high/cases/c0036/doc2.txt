@@ -1,0 +1,17 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-2047S
+Date of issue: 06/20/2026
+Customer account: AC-52743
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200              2        125.30        250.60
+Pallet wrap 500mm                 25        597.23     14,930.75
+
+                                        Net amount     15,181.35
+                                            VAT 7%      1,062.69
+                                    Amount payable     USD 16,244.04
+

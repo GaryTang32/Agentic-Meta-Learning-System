@@ -1,0 +1,22 @@
+Ironbridge Castings plc
+49 Canal Street, Telford, United Kingdom
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-20370 dated 21 January 2026.
+Document no.: INV-20370
+Date of issue: 31 January 2026
+Customer account: AC-41061
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                     1        577.17        577.17
+Polymer granulate PA6 25kg       100        567.33     56,733.00
+Pallet wrap 500mm                  2        248.82        497.64
+Hex bolt M12x80 zinc               1        233.21        233.21
+Control valve DN50                 4         74.77        299.08
+
+                                        Net amount     58,340.10
+                                            VAT 7%      4,083.81
+                                    Amount payable         62,423.91
+
+Payable within 45 days of the invoice date

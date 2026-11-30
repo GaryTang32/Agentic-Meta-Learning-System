@@ -1,0 +1,20 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20587
+Invoice date: 08.03.2026
+Customer account: AC-38588
+Delivery note: DN-8028
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Hydraulic seal kit HS-40           5         99,13        495,65
+Gasket set G-7                   100        469,78     46.978,00
+Cable gland PG21                 100        574,04     57.404,00
+
+                                         Net total    104.877,65
+                                            VAT 7%      7.341,44
+                                         Total due        112.219,09
+
+Due date: 22.03.2026

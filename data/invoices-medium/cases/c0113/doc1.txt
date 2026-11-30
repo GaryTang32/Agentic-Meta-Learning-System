@@ -1,0 +1,24 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-21475 dated 02/21/2026.
+Document no.: INV-21475
+Date of issue: 02/28/2026
+Customer account: AC-23551
+Purchase order: PO-10813
+Delivery note: DN-2714
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200             25        235.43      5,885.75
+Hydraulic seal kit HS-40         100        605.98     60,598.00
+Gasket set G-7                    12        468.73      5,624.76
+Cable gland PG21                   1         39.67         39.67
+
+                                        Net amount     72,148.18
+                                           VAT 20%     14,429.64
+                                    Amount payable         86,577.82
+
+Payable within 45 days of the invoice date
+Due date: 04/14/2026

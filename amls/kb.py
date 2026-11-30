@@ -25,7 +25,7 @@ from .util import clip, tokens
 
 KINDS = ["data", "extractor", "fixing", "generalising", "behaviour"]
 SCOPES = ["problem", "domain", "universal"]
-FRONT = ["id", "kind", "scope", "status", "tried", "worked", "worked_fields", "contradicted", "contradicted_in", "created_round", "verified_on",
+FRONT = ["id", "kind", "scope", "status", "author", "tried", "worked", "worked_fields", "contradicted", "contradicted_in", "created_round", "verified_on",
          "origin", "evidence", "supersedes", "check", "check_result", "retired_reason"]
 
 
@@ -119,7 +119,9 @@ class KB:
     # ---- retrieval: push pointers, pull content -----------------------------
     @staticmethod
     def index_line(it: dict) -> str:
-        tag = f"{it['kind']} · {it['status']} · used {it.get('tried', 0)}, passed the gate {it.get('worked', 0)}"
+        tag = f"{it['kind']} · {'FAILED when tried' if it['status'] == 'failed' else it['status']} · used {it.get('tried', 0)}, passed the gate {it.get('worked', 0)}"
+        if it.get("author") == "trainer":
+            tag += " · your own lesson"
         if it.get("contradicted"):
             tag += f", found false here {it['contradicted']} time(s)"
         body = it["general"] if (it.get("origin") and it.get("general")) else it["statement"]
@@ -139,7 +141,7 @@ class KB:
         for i in items:
             d = docs[i["id"]]
             s = sum(math.log(1 + len(items) / df[t]) * (1 + math.log(d[t])) for t in q if t in d)
-            s *= {"proven": 1.25, "candidate": 1.0, "unverified": 0.95, "note": 0.7, "disputed": 0.8}.get(i["status"], 1.0)
+            s *= {"proven": 1.25, "candidate": 1.0, "unverified": 0.95, "note": 0.7, "disputed": 0.8, "failed": 0.7}.get(i["status"], 1.0)
             if s > 0:
                 scored.append((s, i))
         scored.sort(key=lambda x: (-x[0], x[1]["id"]))
@@ -189,7 +191,7 @@ class KB:
         for p in sorted((src_root / "kb" / "items").glob("K-*.md")):
             it = md_to_item(p.read_text(encoding="utf-8"))
             general = it.get("general", "").strip()
-            if it["status"] in ("retired", "note") or not general:
+            if it["status"] in ("retired", "note", "failed") or not general:
                 continue
             if it["scope"] not in scopes and general_form_problems(general, src_train, src_keys):
                 continue

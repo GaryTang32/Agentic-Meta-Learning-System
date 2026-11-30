@@ -1,0 +1,20 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20874
+Date: 19.07.2026
+Customer account: AC-10465
+Delivery note: DN-7807
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm              20        567,01     11.340,20
+Gasket set G-7                     4        277,00      1.108,00
+
+                                          Subtotal     12.448,20
+                                           VAT 19%      2.365,16
+                                     Invoice total     EUR 14.813,36
+
+Terms: Net 14
+Due date: 02.08.2026

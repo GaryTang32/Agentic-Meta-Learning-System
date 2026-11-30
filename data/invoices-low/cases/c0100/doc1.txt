@@ -1,0 +1,13 @@
+From: accounts@orchard.example
+To: Samuel Achterberg
+Sent: 11 Jun 2026
+Subject: Invoice INV-21306
+
+Dear Samuel,
+
+Please find attached our invoice INV-21306.
+The total of 33,833.21 is due by 23 June 2026.
+
+Kind regards,
+Accounts receivable
+Orchard Valley Packaging Ltd

@@ -1,0 +1,25 @@
+{
+  "description": "Each case is the paperwork for one supplier invoice.",
+  "fields": [
+    "invoice_number",
+    "vendor_name",
+    "vendor_code",
+    "invoice_date",
+    "due_date",
+    "net_amount",
+    "tax_amount",
+    "gross_amount",
+    "currency",
+    "po_number",
+    "payment_terms",
+    "total_quantity"
+  ],
+  "name": "invoices-low",
+  "noise": "low",
+  "seed": 7,
+  "sizes": {
+    "test": 30,
+    "train": 60,
+    "val": 30
+  }
+}

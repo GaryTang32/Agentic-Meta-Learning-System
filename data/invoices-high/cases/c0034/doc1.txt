@@ -1,0 +1,22 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-2O448
+Date: 21 February 2026
+Customer account: AC-42232
+Delivery note: DN-8376
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm              25          7.91        197.75
+Pallet wrap 500mm                  2        491.54        983.08
+Polymer granulate PA6 25kg       100        105.60     10,560.00
+Cable gland PG21                 100        211.91     21,191.00
+Hydraulic seal kit HS-40          10        109.58      1,095.80
+
+                                          Subtotal     34,027.63
+                                            VAT 0%          0.00
+                                     Invoice total     GBP 34,027.63
+
+Terms: Net 60

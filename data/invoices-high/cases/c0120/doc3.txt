@@ -1,0 +1,23 @@
+Kestrel Hydraulics
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-21568
+Date of issue: 03/25/2026
+Customer account: AC-60194
+Delivery note: DN-2813
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Stainless bracket type C          12        283.77      3,405.24
+Hydraulic seal kit HS-40           2        190.27        380.54
+Hex bolt M12x80 zinc               2        498.58        997.16
+Bearing housing 62mm               5        247.37      1,236.85
+Pallet wrap 500mm                 25        425.12     10,628.00
+
+                                        Net amount     16,647.79
+                                            VAT 7%      1,165.35
+                                    Amount payable     USD 17,813.14
+
+Payable within 60 days of the invoice date
+Due date: 05/24/2026

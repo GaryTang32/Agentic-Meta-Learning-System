@@ -1,0 +1,13 @@
+From: accounts@saffron.example
+To: Ingrid Solberg
+Sent: 29 Jul 2026
+Subject: Invoice INV-20242
+
+Dear Ingrid,
+
+Please find attached our invoice INV-20242.
+The total of 106.591,49 is due by 18.09.2026.
+
+Kind regards,
+Accounts receivable
+Saffron Hill Chemicals NV

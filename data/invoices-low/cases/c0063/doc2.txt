@@ -1,0 +1,20 @@
+BRIGHTWATER POLY.
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20823
+Invoice date: 06/04/2026
+Customer account: AC-84556
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                    20        174.61      3,492.20
+Cable gland PG21                  50        228.02     11,401.00
+Hydraulic seal kit HS-40          10        152.08      1,520.80
+Polymer granulate PA6 25kg        20        132.53      2,650.60
+
+                                         Net total     19,064.60
+                                           VAT 19%      3,622.27
+                                         Total due         22,686.87
+
+Payment terms: 60 days net

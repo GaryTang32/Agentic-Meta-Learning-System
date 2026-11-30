@@ -1,0 +1,21 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-20164 dated 01/05/2026.
+Invoice no.: INV-20164
+Invoice date: 01/10/2026
+Customer account: AC-23903
+PO number: PO-93427
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Stainless bracket type C          20         86.62      1,732.40
+Polymer granulate PA6 25kg        25        165.77      4,144.25
+Pallet wrap 500mm                 10        414.97      4,149.70
+
+                                         Net total     10,026.35
+                                            VAT 0%          0.00
+                                         Total due     USD 10,026.35
+
+Due date: 03/11/2026

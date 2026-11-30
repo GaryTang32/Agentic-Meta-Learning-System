@@ -1,0 +1,14 @@
+From: accounts@lumen.example
+To: Ingrid Solberg
+Sent: 24 Aug 2026
+Subject: Invoice INV-21458
+
+Dear Ingrid,
+
+Please find attached our invoice INV-21458.
+The total of 21.742,75 is due by 07.10.2026.
+Your purchase order: PO-94716
+
+Kind regards,
+Accounts receivable
+Lumen Electrical Wholesale BV

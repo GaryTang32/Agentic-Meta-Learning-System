@@ -1,0 +1,24 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-20522 dated 14.02.2026.
+Invoice number: INV-20522
+Date: 24.02.2026
+Customer account: AC-88340
+Your order: PO-82157
+Delivery note: DN-2177
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200             20        220,66      4.413,20
+Pallet wrap 500mm                  2         42,37         84,74
+Stainless bracket type C           4        557,46      2.229,84
+Polymer granulate PA6 25kg       100        379,06     37.906,00
+
+                                          Subtotal     44.633,78
+                                           VAT 20%      8.926,76
+                                     Invoice total     EUR 53.560,54
+
+Terms: Net 14
+Due date: 10.03.2026

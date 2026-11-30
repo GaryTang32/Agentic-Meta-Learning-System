@@ -1,0 +1,13 @@
+From: accounts@brightwater.example
+To: Kenji Morita
+Sent: 6 Jun 2026
+Subject: Invoice INV-20823
+
+Dear Kenji,
+
+Please find attached our invoice INV-20823.
+The total of 22,686.87 is due by 08/03/2026.
+
+Kind regards,
+Accounts receivable
+Brightwater Polymers LLC

@@ -1,0 +1,22 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20522
+Date: 14.02.2026
+Customer account: AC-88340
+Your order: PO-82157
+Delivery note: DN-2177
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                     5         55,09        275,45
+Polymer granulate PA6 25kg         1        480,00        480,00
+Machined flange F-200             25        549,60     13.740,00
+
+                                          Subtotal     14.495,45
+                                           VAT 19%      2.754,14
+                                     Invoice total     EUR 17.249,59
+
+Terms: Net 14
+Due date: 28.02.2026

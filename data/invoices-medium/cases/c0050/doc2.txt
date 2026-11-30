@@ -1,0 +1,21 @@
+Orchard Valley Pkg
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+*** VOID *** superseded draft, do not pay ***
+Invoice number: INV-20653
+Date: 16 August 2026
+Customer account: AC-42047
+Your order: PO-24901
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                    20         54.19      1,083.80
+Polymer granulate PA6 25kg        25        479.76     11,994.00
+Control valve DN50                50        159.94      7,997.00
+
+                                          Subtotal     21,074.80
+                                            VAT 7%      1,475.24
+                                     Invoice total     GBP 22,550.04
+
+Terms: Net 14

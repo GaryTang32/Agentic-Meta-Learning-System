@@ -1,0 +1,21 @@
+Saffron Hill Chemicals NV
+53 Industrial Park, Antwerp, Belgium
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20104
+Date of issue: 14.06.2026
+Customer account: AC-57199
+Purchase order: PO-87389
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                    25        565,23     14.130,75
+Stainless bracket type C           2        348,81        697,62
+Polymer granulate PA6 25kg         4        559,87      2.239,48
+Control valve DN50                10        424,86      4.248,60
+Hex bolt M12x80 zinc               2        407,11        814,22
+
+                                        Net amount     22.130,67
+                                           VAT 19%      4.204,83
+                                    Amount payable        €26.335,50
+

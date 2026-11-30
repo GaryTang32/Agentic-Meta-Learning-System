@@ -1,0 +1,20 @@
+Meridian Fasteners
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-21049
+Date: 14.03.2026
+Customer account: AC-16487
+Delivery note: DN-2893
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                 4        169,30        677,20
+Gasket set G-7                    50        395,62     19.781,00
+
+                                          Subtotal     20.458,20
+                                           VAT 20%      4.091,64
+                                     Invoice total         24.549,84
+
+Terms: Net 14
+Due date: 28.03.2026

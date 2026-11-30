@@ -1,0 +1,22 @@
+Lumen Electrical Wholesale BV
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-214S8
+Invoice date: 23.08.2026
+Customer account: AC-21664
+Delivery note: DN-5003
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Hydraulic seal kit HS-40          50        296,92     14.846,00
+Pallet wrap 500mm                  5        402,96      2.014,80
+Hex bolt M12x80 zinc               2        584,48      1.168,96
+Gasket set G-7                     2        120,73        241,46
+
+                                         Net total     18.271,22
+                                           VAT 19%      3.471,53
+                                         Total due     EUR 21.742,75
+
+Payment terms: 45 days net
+Due date: 07.10.2026

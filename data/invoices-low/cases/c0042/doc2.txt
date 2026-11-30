@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-20555 dated 22.07.2026.
+Invoice number: INV-20555
+Date: 28.07.2026
+Customer account: AC-20295
+Delivery note: DN-2098
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                   5        301,64      1.508,20
+Gasket set G-7                     5        120,16        600,80
+Control valve DN50               100         98,08      9.808,00
+Bearing housing 62mm              12        375,08      4.500,96
+Hex bolt M12x80 zinc              12        203,83      2.445,96
+
+                                          Subtotal     18.863,92
+                                           VAT 20%      3.772,78
+                                     Invoice total     EUR 22.636,70
+
+Terms: Net 30

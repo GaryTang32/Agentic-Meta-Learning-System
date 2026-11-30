@@ -1,0 +1,22 @@
+Quillon Aerospace Parts SAS
+57 Canal Street, Toulouse, France
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20717
+Date: 25.06.2026
+Customer account: AC-53167
+Your order: PO-82758
+Delivery note: DN-8801
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                   5        518,16      2.590,80
+Bearing housing 62mm              10        440,89      4.408,90
+Polymer granulate PA6 25kg        20        277,51      5.550,20
+Pallet wrap 500mm                  2        402,82        805,64
+Hex bolt M12x80 zinc             100        267,95     26.795,00
+
+                                          Subtotal     40.150,54
+                                           VAT 21%      8.431,61
+                                     Invoice total     EUR 48.582,15
+

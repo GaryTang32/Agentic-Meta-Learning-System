@@ -1,0 +1,13 @@
+From: accounts@kestrel.example
+To: Dmitri Volkov
+Sent: 15 Apr 2026
+Subject: Invoice INV-20848
+
+Dear Dmitri,
+
+Please find attached our invoice INV-20848.
+The total of 44,069.96 is due by 05/23/2026.
+
+Kind regards,
+Accounts receivable
+Kestrel Hydraulics Inc

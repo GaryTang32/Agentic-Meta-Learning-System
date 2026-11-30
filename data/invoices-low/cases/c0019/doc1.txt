@@ -1,0 +1,21 @@
+HALVORSEN INDUSTRIAL
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20248
+Invoice date: 14.05.2026
+Customer account: AC-12336
+Delivery note: DN-3415
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc               2        341,57        683,14
+Machined flange F-200             50         68,97      3.448,50
+Hydraulic seal kit HS-40           4        249,45        997,80
+Bearing housing 62mm               4        229,40        917,60
+Control valve DN50                 5        181,68        908,40
+
+                                         Net total      6.955,44
+                                            VAT 0%          0,00
+                                         Total due      EUR 6.955,44
+

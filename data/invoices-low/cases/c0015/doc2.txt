@@ -1,0 +1,23 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20196
+Date of issue: 07/11/2026
+Customer account: AC-76359
+Purchase order: PO-74280
+Delivery note: DN-9764
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                  4        347.96      1,391.84
+Hex bolt M12x80 zinc              12        218.77      2,625.24
+Stainless bracket type C           4        155.69        622.76
+Control valve DN50                12        339.27      4,071.24
+Machined flange F-200             10        384.34      3,843.40
+
+                                        Net amount     12,554.48
+                                            VAT 7%        878.81
+                                    Amount payable        $13,433.29
+
+Payable within 60 days of the invoice date

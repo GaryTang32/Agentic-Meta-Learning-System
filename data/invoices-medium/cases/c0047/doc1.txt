@@ -1,0 +1,23 @@
+Ironbridge Castings plc
+49 Canal Street, Telford, United Kingdom
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-2O617
+Date of issue: 3 April 2026
+Customer account: AC-62983
+Purchase order: PO-21548
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc               2        617.30      1,234.60
+Cable gland PG21                   4        153.68        614.72
+Control valve DN50                25        582.33     14,558.25
+Hydraulic seal kit HS-40          50         38.40      1,920.00
+Pallet wrap 500mm                  1         73.18         73.18
+
+                                        Net amount     18,400.75
+                                           VAT 21%      3,864.16
+                                    Amount payable     GBP 22,264.91
+
+Payable within 30 days of the invoice date
+Due date: 3 May 2026

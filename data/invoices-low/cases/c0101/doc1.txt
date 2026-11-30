@@ -1,0 +1,21 @@
+Quillon Aerospace Parts SAS
+57 Canal Street, Toulouse, France
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-21322
+Date: 08.07.2026
+Customer account: AC-48707
+Delivery note: DN-7013
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg        12        329,09      3.949,08
+Stainless bracket type C          50         84,32      4.216,00
+Hex bolt M12x80 zinc               5        580,15      2.900,75
+Hydraulic seal kit HS-40           2        340,29        680,58
+
+                                          Subtotal     11.746,41
+                                           VAT 20%      2.349,28
+                                     Invoice total        €14.095,69
+
+Terms: Net 60

@@ -44,7 +44,29 @@ max_per_round = 0
 max_rounds = 3
 senior_turns = 3
 suggest_after_rejections = 1
+blind_opinion = false
+direction = false
+escalate_after_rejections = 0
 when = ""
+
+[method]
+notes = false                  # no note per error cell: the trainer proposes edits straight from the error list
+notes_batch = 6
+notes_max_per_field = 18
+evidence_min_cases = 3
+heuristics = false             # the trainer writes no lessons; only the senior does
+
+[trial]
+enabled = false                # no small-sample test runs
+sample = 8
+max_per_step = 0
+
+[plan]
+max_groups = 1                 # always one model call per case
+
+[audit]
+suspects = false
+max_suspects_per_round = 8
 
 [skills]
 trainer = []                   # no skills to load

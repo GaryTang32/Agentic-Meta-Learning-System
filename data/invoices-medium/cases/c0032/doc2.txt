@@ -1,0 +1,19 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20423
+Invoice date: 01/09/2026
+Customer account: AC-77041
+Delivery note: DN-9416
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg        12        307.97      3,695.64
+Hex bolt M12x80 zinc              20        174.66      3,493.20
+Hydraulic seal kit HS-40           5         15.24         76.20
+
+                                         Net total      7,265.04
+                                            VAT 7%        508.55
+                                         Total due          7,773.59
+

@@ -1,0 +1,23 @@
+KESTREL HYDR. INC.
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-2069O
+Date of issue: 01/18/2026
+Customer account: AC-90741
+Purchase order: PO-10127
+Delivery note: DN-1240
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                  50        410.43     20,521.50
+Control valve DN50                 4         72.58        290.32
+Hydraulic seal kit HS-40          50        562.24     28,112.00
+Stainless bracket type C          10        445.06      4,450.60
+Pallet wrap 500mm                  2         50.45        100.90
+
+                                        Net amount     53,475.32
+                                           VAT 19%     10,160.31
+                                    Amount payable     USD 63,635.63
+
+Due date: 03/04/2026

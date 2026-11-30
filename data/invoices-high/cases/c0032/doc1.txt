@@ -1,0 +1,19 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-20423 dated 01/09/2026.
+Invoice no.: INV-20423
+Invoice date: 01/21/2026
+Customer account: AC-77041
+Delivery note: DN-9416
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm              25        604.82     15,120.50
+Gasket set G-7                    20         96.61      1,932.20
+
+                                         Net total     17,052.70
+                                           VAT 21%      3,581.07
+                                         Total due         20,633.77
+

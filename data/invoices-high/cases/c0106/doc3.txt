@@ -1,0 +1,19 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21387
+Invoice date: 06/27/2026
+Customer account: AC-97458
+Delivery note: DN-2921
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                  5        165.77        828.85
+Bearing housing 62mm              10        177.95      1,779.50
+
+                                         Net total      2,608.35
+                                           VAT 19%        495.59
+                                         Total due      USD 3,103.94
+
+Due date: 08/26/2026

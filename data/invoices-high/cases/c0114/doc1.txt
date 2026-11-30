@@ -1,0 +1,14 @@
+From: accounts@tidewater.example
+To: Kenji Morita
+Sent: 14 Jul 2026
+Subject: Invoice INV-21488
+
+Dear Kenji,
+
+Please find attached our invoice INV-21488.
+The total of 21,747.20 is due by 08/11/2026.
+Your purchase order: PO-23445
+
+Kind regards,
+Accounts receivable
+Tidewater Tooling Corp

@@ -1,0 +1,21 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20773
+Date of issue: 05/30/2026
+Customer account: AC-15340
+Purchase order: PO-37846
+Delivery note: DN-5141
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc              12        411.43      4,937.16
+Cable gland PG21                  25        421.47     10,536.75
+Control valve DN50                50        227.94     11,397.00
+
+                                        Net amount     26,870.91
+                                            VAT 7%      1,880.96
+                                    Amount payable     USD 28,751.87
+
+Payable within 45 days of the invoice date

@@ -1,0 +1,18 @@
+Lumen Electrical Wholesale BV
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-2O274
+Invoice date: 20.07.2026
+Customer account: AC-58082
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg         1        571,34        571,34
+Pallet wrap 500mm                 20        303,18      6.063,60
+
+                                         Net total      6.634,94
+                                            VAT 7%        464,45
+                                         Total due      EUR 7.099,39
+
+Payment terms: 30 days net

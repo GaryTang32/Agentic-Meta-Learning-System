@@ -1,0 +1,23 @@
+Kestrel Hydraulics
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-20773 dated 05/30/2026.
+Document no.: INV-2O773
+Date of issue: 06/13/2026
+Customer account: AC-15340
+Purchase order: PO-37846
+Delivery note: DN-5141
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Stainless bracket type C           5        174.24        871.20
+Hex bolt M12x80 zinc               5        405.05      2,025.25
+Gasket set G-7                     1        192.40        192.40
+Machined flange F-200              4        416.23      1,664.92
+
+                                        Net amount      4,753.77
+                                            VAT 0%          0.00
+                                    Amount payable      USD 4,753.77
+
+Payable within 45 days of the invoice date

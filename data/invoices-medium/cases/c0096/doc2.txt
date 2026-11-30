@@ -1,0 +1,20 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21253
+Invoice date: 09/02/2026
+Customer account: AC-48485
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm              10        477.56      4,775.60
+Machined flange F-200             25          7.92        198.00
+Hex bolt M12x80 zinc              25        162.43      4,060.75
+Gasket set G-7                     5        116.82        584.10
+
+                                         Net total      9,618.45
+                                           VAT 20%      1,923.69
+                                         Total due     USD 11,542.14
+
+Due date: 11/01/2026

@@ -1,0 +1,19 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20799
+Date of issue: 02/15/2026
+Customer account: AC-98563
+Purchase order: PO-62523
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                 20        567.05     11,341.00
+Hydraulic seal kit HS-40          12        476.15      5,713.80
+
+                                        Net amount     17,054.80
+                                           VAT 20%      3,410.96
+                                    Amount payable     USD 20,465.76
+
+Payable within 45 days of the invoice date

@@ -1,0 +1,21 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-2136S
+Date of issue: 08/13/2026
+Customer account: AC-20174
+Purchase order: PO-30637
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                  10          5.32         53.20
+Stainless bracket type C           5        178.40        892.00
+Polymer granulate PA6 25kg       100        463.56     46,356.00
+Pallet wrap 500mm                  5        467.90      2,339.50
+Hex bolt M12x80 zinc               1        194.03        194.03
+
+                                        Net amount     49,834.73
+                                            VAT 7%      3,488.43
+                                    Amount payable     USD 53,323.16
+

@@ -1,0 +1,19 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20728
+Invoice date: 25.08.2026
+Customer account: AC-68117
+PO number: PO-80477
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200             20         80,77      1.615,40
+Hex bolt M12x80 zinc               2        255,00        510,00
+
+                                         Net total      2.125,40
+                                            VAT 7%        148,78
+                                         Total due      EUR 2.274,18
+
+Due date: 08.09.2026

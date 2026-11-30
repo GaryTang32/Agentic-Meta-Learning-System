@@ -1,0 +1,21 @@
+Orchard Valley Pkg
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20653
+Date: 28 August 2026
+Customer account: AC-42047
+Your order: PO-24901
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                  25        280.41      7,010.25
+Control valve DN50               100        317.45     31,745.00
+Hex bolt M12x80 zinc               4        231.21        924.84
+Stainless bracket type C          20        524.57     10,491.40
+
+                                          Subtotal     50,171.49
+                                           VAT 21%     10,536.01
+                                     Invoice total     GBP 60,707.50
+
+Terms: Net 14

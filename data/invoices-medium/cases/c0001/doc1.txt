@@ -1,0 +1,20 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20022
+Invoice date: 15.02.2026
+Customer account: AC-82938
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                   1        391,42        391,42
+Hex bolt M12x80 zinc               2        223,12        446,24
+Hydraulic seal kit HS-40           4        551,52      2.206,08
+Bearing housing 62mm              12        521,54      6.258,48
+Machined flange F-200            100         64,02      6.402,00
+
+                                         Net total     15.704,22
+                                           VAT 20%      3.140,84
+                                         Total due        €18.845,06
+

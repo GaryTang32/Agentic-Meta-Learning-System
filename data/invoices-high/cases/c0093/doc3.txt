@@ -1,0 +1,24 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+*** VOID *** superseded draft, do not pay ***
+Invoice no.: INV-21212
+Invoice date: 12.06.2026
+Customer account: AC-36346
+Delivery note: DN-8999
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Hydraulic seal kit HS-40          25        194,83      4.870,75
+Machined flange F-200            100        275,49     27.549,00
+Hex bolt M12x80 zinc              20        102,45      2.049,00
+Gasket set G-7                    20        266,76      5.335,20
+Bearing housing 62mm              12        569,87      6.838,44
+
+                                         Net total     46.642,39
+                                           VAT 19%      8.862,05
+                                         Total due     EUR 55.504,44
+
+Payment terms: 14 days net
+Due date: 26.06.2026

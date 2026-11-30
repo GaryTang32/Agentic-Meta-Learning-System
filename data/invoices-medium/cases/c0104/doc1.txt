@@ -1,0 +1,13 @@
+From: accounts@halvorsen.example
+To: Helena Duarte
+Sent: 23 Jan 2026
+Subject: Invoice INV-21354
+
+Dear Helena,
+
+Please find attached our invoice INV-21354.
+The total of 38.511,76 is due by 07.03.2026.
+
+Kind regards,
+Accounts receivable
+Halvorsen Industrial Supply AS

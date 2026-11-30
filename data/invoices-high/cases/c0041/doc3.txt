@@ -1,0 +1,13 @@
+From: accounts@kestrel.example
+To: Lucia Ferrante
+Sent: 7 Mar 2026
+Subject: Invoice INV-20534
+
+Dear Lucia,
+
+Please find attached our invoice INV-20534.
+The total of 70,511.54 is due by 04/20/2026.
+
+Kind regards,
+Accounts receivable
+Kestrel Hydraulics Inc

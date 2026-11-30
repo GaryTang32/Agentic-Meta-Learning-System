@@ -1,0 +1,22 @@
+Quillon Aerospace Parts SAS
+57 Canal Street, Toulouse, France
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20943
+Date: 06.08.2026
+Customer account: AC-34472
+Your order: PO-92246
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc               4        268,98      1.075,92
+Gasket set G-7                     5        271,65      1.358,25
+Cable gland PG21                  20        461,02      9.220,40
+Machined flange F-200             50         67,67      3.383,50
+Bearing housing 62mm              12        367,63      4.411,56
+
+                                          Subtotal     19.449,63
+                                           VAT 21%      4.084,42
+                                     Invoice total     EUR 23.534,05
+
+Due date: 05.10.2026

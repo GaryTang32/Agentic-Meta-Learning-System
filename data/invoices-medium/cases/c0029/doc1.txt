@@ -1,0 +1,21 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20379
+Date: 21.04.2026
+Customer account: AC-60839
+Your order: PO-66169
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                  10         29,02        290,20
+Hydraulic seal kit HS-40          10         20,01        200,10
+Pallet wrap 500mm                 12         88,80      1.065,60
+
+                                          Subtotal      1.555,90
+                                           VAT 21%        326,74
+                                     Invoice total         €1.882,64
+
+Terms: Net 14
+Due date: 05.05.2026

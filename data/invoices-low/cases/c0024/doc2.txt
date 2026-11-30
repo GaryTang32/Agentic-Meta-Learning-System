@@ -1,0 +1,18 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20321
+Date of issue: 02/27/2026
+Customer account: AC-43120
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                 1        637.74        637.74
+Cable gland PG21                   1          9.16          9.16
+
+                                        Net amount        646.90
+                                           VAT 21%        135.85
+                                    Amount payable           $782.75
+
+Due date: 04/13/2026

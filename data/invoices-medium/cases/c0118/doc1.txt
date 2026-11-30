@@ -1,0 +1,13 @@
+From: accounts@meridian.example
+To: Lucia Ferrante
+Sent: 9 Jun 2026
+Subject: Invoice INV-21540
+
+Dear Lucia,
+
+Please find attached our invoice INV-21540.
+The total of 27.395,80 is due by 07.07.2026.
+
+Kind regards,
+Accounts receivable
+Meridian Fasteners GmbH

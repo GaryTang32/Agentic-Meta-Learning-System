@@ -104,7 +104,7 @@ def run(ctx) -> list[tuple[str, bool, str]]:
         e = accepted.get(b.version)
         if not e or e["base"] != b.d["parent"] or not e.get("result"):
             problems.append(f"{b.version}: no accepted experiment with a measured result")
-        v = lint(b, ctx.train, ctx.ledger, ctx.approved_keys, run_tool_tests=False)
+        v = lint(b, ctx.train, ctx.ledger, ctx.approved_keys, run_tool_tests=False, max_groups=5)
         v = [x for x in v if "evidence bar" not in x and "agree" not in x]
         if v:
             problems.append(f"{b.version}: lint {v[0]}")
@@ -131,6 +131,37 @@ def run(ctx) -> list[tuple[str, bool, str]]:
     add("A repair turn was given only for measured collateral damage and edited only the target and damaged fields", not wrong,
         f"{len(repaired)} repair turns, {sum(1 for e in repaired if e['verdict'] == 'accepted')} accepted after repair"
         + (": " + "; ".join(wrong[:3]) if wrong else ""))
+
+    # 6b2. The learning method: every rule rests on notes from enough cases, and those notes exist.
+    notes = {n["id"]: n for n in ws.read("notes")}
+    thin = []
+    for e in exps:
+        need = e.get("evidence_min_cases")
+        for item in e.get("edit_notes") or []:
+            cases = {notes[i]["case"] for i in item["notes"] if i in notes and notes[i]["field"] in e["targets"]}
+            if need and len(cases) < need:
+                thin.append(f"{e['id']} {item['edit']}: notes from {len(cases)} cases, {need} needed")
+            if any(i not in notes for i in item["notes"]):
+                thin.append(f"{e['id']} {item['edit']}: names a note that is not on record")
+    ruled = sum(len(e.get("edit_notes") or []) for e in exps)
+    add("Every rule written under the learning method rests on notes from enough different cases", not thin,
+        f"{len(notes)} notes, {ruled} edits that name their notes" + (": " + "; ".join(thin[:3]) if thin else ""))
+
+    # 6b3. A suspect mark needs the trainer's note and the senior's blind verdict, and changes no status.
+    bad_suspect = []
+    checks = {c["cell"]: c for c in ws.read("ledger_changes") if c.get("kind") == "suspect_check"}
+    for key, cell in ctx.ledger["cells"].items():
+        sus = cell.get("suspect")
+        if not sus:
+            continue
+        chk = checks.get(key)
+        if not chk or chk["senior_verdict"] != "label_wrong" or notes.get(sus["note"], {}).get("fix") != "none":
+            bad_suspect.append(f"{key}: marked without both the trainer's note and the senior's verdict")
+        elif chk["from"] != chk["to"]:
+            bad_suspect.append(f"{key}: the mark changed a status")
+    add("A label is marked suspect only when the trainer's note and the senior's blind check agree, and no score changes", not bad_suspect,
+        f"{len(checks)} cells checked blind, {sum(1 for c in ctx.ledger['cells'].values() if c.get('suspect'))} marked suspect"
+        + (": " + "; ".join(bad_suspect[:3]) if bad_suspect else ""))
 
     # 6c. Asking the senior: within the flow's limits, word for word on record, and no edit reached the trainer.
     consults = ws.read("consults")

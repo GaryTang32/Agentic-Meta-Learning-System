@@ -9,6 +9,15 @@ interviewer, following two published skills (see skills/vendor/NOTICE.md):
   socratic-tutor   teach by asking one question at a time; keep a
                    skill map; do not hand over the answer
 
+Three things from the blueprint are added when the flow turns them on:
+
+  blind opinion    before it reads what the trainer thinks, the senior
+                   forms its own diagnosis from the evidence
+  direction        the senior may end with the smallest next experiment
+                   and its own prediction, which the next run scores
+  escalation       after repeated failures on a field, code opens the
+                   consultation itself
+
 What does not change: the senior never writes the bundle (code removes
 any edit block from what it says), it sees only what the trainer may
 see, and the trainer's proposal is still judged by the run alone. Every
@@ -75,12 +84,52 @@ class Consult:
         if self.session is None:
             if self.left() <= 0:
                 raise PermissionError(f"no consultations left this round (the flow allows {self.cfg['max_per_round']})")
-            self.session = {"id": self.ctx.ws.next_id("C"), "topic": clip(a.get("topic", "").strip() or body.splitlines()[0], 120),
-                            "messages": [], "rounds": 0, "cost": 0.0, "calls": [], "edits_removed": 0,
-                            "state_before": self.ctx.ws.state("tutor", {}).get("state", "")}
-            self.ids.append(self.session["id"])
+            self._open(clip(a.get("topic", "").strip() or body.splitlines()[0], 120), "the trainer")
         s = self.session
         s["messages"].append({"who": "trainer", "round": s["rounds"] + 1, "text": body})
+        return self._senior_turn()
+
+    def _open(self, topic: str, opened_by: str) -> None:
+        earlier = [c for c in self.ctx.ws.read("consults") if set(c["targets"]) & set(self.targets) and len(self.targets) <= 3]
+        self.session = {"id": self.ctx.ws.next_id("C"), "topic": topic, "messages": [], "rounds": 0, "cost": 0.0, "calls": [],
+                        "edits_removed": 0, "state_before": self.ctx.ws.state("tutor", {}).get("state", ""),
+                        "opened_by": opened_by, "blind_opinion": "", "direction": "", "prediction": "",
+                        "earlier": [{"id": c["id"], "settled": clip(c.get("settled", ""), 300), "direction": clip(c.get("direction", ""), 300)}
+                                    for c in earlier[-3:]]}
+        self.ids.append(self.session["id"])
+        if self.cfg["blind_opinion"] and 0 < len(self.targets) <= 3:
+            self._blind_opinion()
+
+    def _blind_opinion(self) -> None:
+        """The senior's own diagnosis, formed from the evidence before it has read a word of the trainer's."""
+        s, ctx = self.session, self.ctx
+        rows = []
+        for f in self.targets:
+            rows += [f"### {f}", self.tools.errors({"field": f}, ""), self.tools.card({"field": f}, ""), self.tools.history({"field": f}, "")]
+        prompt = "\n".join([f"# Consultation {s['id']} · your own diagnosis first", "", brief.build(ctx), "",
+                            "## The step the trainer is in", self.step, self.situation, "",
+                            "The trainer has asked for you" + (" (code escalated after repeated failures)" if s["opened_by"] == "code" else "")
+                            + ". Before you read what it thinks, form your own view from the evidence below and your tools. "
+                            "A second opinion is only worth having if it is not an echo.", "", *rows, "",
+                            "End with:", "<opinion>", "The cause as you see it, the cases that show it, and the one check you would make first. "
+                            "Name cases. Say what you are unsure of.", "</opinion>"])
+        agent = run_agent(ctx.llm, "senior", flowmod.prompt(self.flow, "senior_consult", ctx.ws.root), prompt, self._senior_tools(),
+                          "opinion", purpose=f"senior consult {s['id']} blind opinion", max_turns=self.cfg["senior_turns"],
+                          sim_meta={"step": "opinion", "topic": s["topic"], "targets": self.targets})
+        s["blind_opinion"], n = strip_edits((tag(agent["text"], "opinion") or agent["text"]).strip())
+        s["edits_removed"] += n
+        s["cost"] = round(s["cost"] + agent["cost"], 4)
+        s["calls"] += agent["call_ids"]
+
+    def escalate(self, reason: str) -> str:
+        """Code opens the consultation: the trainer did not ask, but its proposals for this field keep failing."""
+        if self.session is None:
+            if self.left() <= 0:
+                return ""
+            self._open(clip(f"escalated by code: {reason}", 120), "code")
+        self.session["messages"].append({"who": "code", "round": self.session["rounds"] + 1, "text":
+                                         f"Code escalation. {reason} The trainer has not asked a question. Tell it what you see "
+                                         "and give it a direction: the smallest next experiment."})
         return self._senior_turn()
 
     def _prompt(self) -> str:
@@ -91,9 +140,19 @@ class Consult:
                "## Your skill map of this trainer"]
         out.append(("resume from:\n" + s["state_before"]) if s["state_before"]
                    else "This is the first consultation of the run. There is no saved state yet.")
+        if s["earlier"]:
+            out += ["", "## Earlier consultations about the same field(s)"]
+            out += [f"- {e['id']}: settled: {e['settled'] or '-'} · your direction then: {e['direction'] or '-'}" for e in s["earlier"]]
+            out.append("The trainer is back on the same ground. Do not repeat the earlier answer: it was evidently not usable. "
+                       "Ask what blocked it, or change the form of your direction (a checklist, a single check to run).")
+        if s["blind_opinion"]:
+            out += ["", "## Your own diagnosis, formed before you read the trainer's", s["blind_opinion"]]
         out += ["", f"## The conversation so far · topic: {s['topic']}"]
+        who = {"trainer": "The trainer", "senior": "You", "code": "Code"}
         for msg in s["messages"]:
-            out += [f"### {'The trainer' if msg['who'] == 'trainer' else 'You'} · round {msg['round']}", msg["text"], ""]
+            out += [f"### {who[msg['who']]} · round {msg['round']}", msg["text"], ""]
+        out.append("[Directions are allowed in this run: you may add <direction> and <prediction> to your answer.]" if self.cfg["direction"]
+                   else "[Directions are not allowed in this run: questions only.]")
         out.append(f"[After this round, {m - r} round(s) remain.]" if r < m
                    else "[This is the last round. Close the session now with a <close> block.]")
         return "\n".join(out)
@@ -110,19 +169,30 @@ class Consult:
         agent = run_agent(ctx.llm, "senior", flowmod.prompt(self.flow, "senior_consult", ctx.ws.root), self._prompt(),
                           self._senior_tools(), ("ask", "close"), purpose=f"senior consult {s['id']} round {r}",
                           max_turns=self.cfg["senior_turns"],
-                          sim_meta={"step": "consult", "consult_round": r, "max_rounds": m, "topic": s["topic"], "targets": self.targets})
+                          sim_meta={"step": "consult", "consult_round": r, "max_rounds": m, "topic": s["topic"], "targets": self.targets,
+                                    "direction": self.cfg["direction"], "opened_by": s["opened_by"]})
         s["rounds"], s["cost"] = r, round(s["cost"] + agent["cost"], 4)
         s["calls"] += agent["call_ids"]
         text = agent["text"]
+        if self.cfg["direction"]:
+            for key in ("direction", "prediction"):
+                got, n = strip_edits((tag(text, key) or "").strip())
+                s["edits_removed"] += n
+                if got:
+                    s[key] = got
         close = tag(text, "close")
         if close is not None:
             settled, n1 = strip_edits((tag(close, "settled") or "").strip())
             state, n2 = strip_edits((tag(close, "state") or "").strip())
             s["edits_removed"] += n1 + n2
-            s["messages"].append({"who": "senior", "round": r, "text": f"(closed)\nSettled:\n{settled}\n\nState:\n{state}"})
+            s["messages"].append({"who": "senior", "round": r, "text": f"(closed)\nSettled:\n{settled}\n\nState:\n{state}"
+                                  + (f"\n\nDirection:\n{s['direction']}" if s["direction"] else "")})
             return self._close("the senior", settled, state)
         said, n = strip_edits((tag(text, "ask") if tag(text, "ask") is not None else text).strip())
         s["edits_removed"] += n
+        if s["direction"] and s["direction"] not in said:
+            said += "\n\nDirection, the smallest next experiment:\n" + s["direction"] + (
+                "\nThe senior's own prediction: " + s["prediction"] if s["prediction"] else "")
         s["messages"].append({"who": "senior", "round": r, "text": said})
         if r >= m:
             return said + "\n\n" + self._close("the round limit", "", "")
@@ -139,6 +209,8 @@ class Consult:
                "rounds": s["rounds"], "closed_by": by, "settled": settled, "state": state, "state_before": s["state_before"],
                "messages": s["messages"], "senior_calls": s["calls"], "cost": s["cost"], "edits_removed": s["edits_removed"],
                "limits": {"max_rounds": self.cfg["max_rounds"], "max_per_round": self.cfg["max_per_round"]},
+               "opened_by": s["opened_by"], "blind_opinion": s["blind_opinion"], "direction": s["direction"],
+               "prediction": s["prediction"],
                "flow": self.flow.get("_hash")}
         ws.append("consults", rec)
         ws.event("consult", id=s["id"], round=self.round_no, step=self.step, topic=s["topic"], rounds=s["rounds"],
@@ -148,6 +220,7 @@ class Consult:
             return ""
         head = f"The senior closed consultation {rec['id']}." if by == "the senior" else f"Consultation {rec['id']} is closed: the rounds are used up."
         return (head + ("\n\nWhat you settled:\n" + settled if settled else "")
+                + ("\n\nThe senior's direction, the smallest next experiment:\n" + s["direction"] if s["direction"] else "")
                 + ("\n\nYour skill map as the senior sees it:\n" + state if state else "")
                 + "\n\nCarry on with your step now. Your proposal is still judged by the run, not by this conversation.")
 

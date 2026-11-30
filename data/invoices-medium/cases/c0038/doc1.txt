@@ -1,0 +1,19 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-2O497
+Date of issue: 07/06/2026
+Customer account: AC-75781
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                25        157.24      3,931.00
+Bearing housing 62mm               5        636.08      3,180.40
+Polymer granulate PA6 25kg        12        454.78      5,457.36
+
+                                        Net amount     12,568.76
+                                            VAT 7%        879.81
+                                    Amount payable     USD 13,448.57
+
+Due date: 08/20/2026

@@ -1,0 +1,14 @@
+From: accounts@ironbridge.example
+To: Marcus Oyelaran
+Sent: 2 Feb 2026
+Subject: Invoice INV-20370
+
+Dear Marcus,
+
+Please find attached our invoice INV-20370.
+The total of 62,423.91 is due by 17 March 2026.
+Your purchase order: PO-45360
+
+Kind regards,
+Accounts receivable
+Ironbridge Castings plc

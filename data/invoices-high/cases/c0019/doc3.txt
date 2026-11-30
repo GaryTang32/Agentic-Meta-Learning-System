@@ -1,0 +1,21 @@
+HALVORSEN INDUSTRIAL
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+*** VOID *** superseded draft, do not pay ***
+Invoice no.: INV-20248
+Invoice date: 03.05.2026
+Customer account: AC-12336
+Delivery note: DN-3415
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm               1        282,12        282,12
+Stainless bracket type C           1        505,80        505,80
+Gasket set G-7                    20        636,75     12.735,00
+Machined flange F-200              2        478,59        957,18
+
+                                         Net total     14.480,10
+                                           VAT 19%      2.751,22
+                                         Total due     EUR 17.231,32
+

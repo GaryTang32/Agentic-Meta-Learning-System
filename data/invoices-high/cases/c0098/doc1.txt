@@ -1,0 +1,13 @@
+From: accounts@brightwater.example
+To: Ingrid Solberg
+Sent: 25 Apr 2026
+Subject: Invoice INV-21276
+
+Dear Ingrid,
+
+Please find attached our invoice INV-21276.
+The total of 57,980.49 is due by 06/24/2026.
+
+Kind regards,
+Accounts receivable
+Brightwater Polymers LLC

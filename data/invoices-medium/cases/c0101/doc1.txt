@@ -1,0 +1,22 @@
+Quillon Aerospace Parts SAS
+57 Canal Street, Toulouse, France
+----------------------------------------------------------------
+TAX INVOICE
+*** VOID *** superseded draft, do not pay ***
+Invoice number: INV-21322
+Date: 28.06.2026
+Customer account: AC-48707
+Delivery note: DN-7013
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm               4        179,77        719,08
+Hex bolt M12x80 zinc               4        202,18        808,72
+Stainless bracket type C          25        397,34      9.933,50
+Control valve DN50                 5        238,29      1.191,45
+
+                                          Subtotal     12.652,75
+                                           VAT 20%      2.530,55
+                                     Invoice total        €15.183,30
+
+Terms: Net 60

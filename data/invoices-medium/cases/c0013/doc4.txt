@@ -1,0 +1,13 @@
+From: accounts@meridian.example
+To: Kenji Morita
+Sent: 16 Jun 2026
+Subject: Invoice INV-20177
+
+Dear Kenji,
+
+Please find attached our invoice INV-20177.
+The total of 36.571,78 is due by 30.06.2026.
+
+Kind regards,
+Accounts receivable
+Meridian Fasteners GmbH

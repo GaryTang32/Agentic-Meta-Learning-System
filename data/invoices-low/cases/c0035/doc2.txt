@@ -1,0 +1,22 @@
+Kestrel Hydraulics
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-20460 dated 05/05/2026.
+Document no.: INV-2O460
+Date of issue: 05/18/2026
+Customer account: AC-83313
+Purchase order: PO-23283
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200            100        242.04     24,204.00
+Cable gland PG21                  12        248.57      2,982.84
+Gasket set G-7                     4        584.25      2,337.00
+Control valve DN50                10        372.47      3,724.70
+Pallet wrap 500mm                  4        333.05      1,332.20
+
+                                        Net amount     34,580.74
+                                            VAT 0%          0.00
+                                    Amount payable         34,580.74
+

@@ -17,7 +17,7 @@ DEFAULTS = {
     "kb": "on", "senior": True, "kb_from": None,
     "repeats_train": 2, "repeats_val": 3, "steps_per_round": 3,
     "min_gain": 2.0, "noise_mult": 2.0, "trainer_turns": 5, "senior_turns": 4, "seed": 0,
-    "shown_cases": 3, "repair": True, "flow": "dynamic",
+    "shown_cases": 3, "repair": True, "flow": "full", "approve_keys": [],
 }
 
 

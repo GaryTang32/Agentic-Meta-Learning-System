@@ -1,0 +1,13 @@
+From: accounts@halvorsen.example
+To: Samuel Achterberg
+Sent: 12 Feb 2026
+Subject: Invoice INV-20126
+
+Dear Samuel,
+
+Please find attached our invoice INV-20126.
+The total of 138.121,06 is due by 24.02.2026.
+
+Kind regards,
+Accounts receivable
+Halvorsen Industrial Supply AS

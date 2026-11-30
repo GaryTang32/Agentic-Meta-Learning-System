@@ -1,0 +1,13 @@
+From: accounts@kestrel.example
+To: Marcus Oyelaran
+Sent: 25 Feb 2026
+Subject: Invoice INV-20799
+
+Dear Marcus,
+
+Please find attached our invoice INV-20799.
+The total of 20,465.76 is due by 03/26/2026.
+
+Kind regards,
+Accounts receivable
+Kestrel Hydraulics Inc

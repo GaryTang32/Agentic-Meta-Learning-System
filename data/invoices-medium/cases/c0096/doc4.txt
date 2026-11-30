@@ -1,0 +1,13 @@
+From: accounts@brightwater.example
+To: Priya Raman
+Sent: 4 Sep 2026
+Subject: Invoice INV-21253
+
+Dear Priya,
+
+Please find attached our invoice INV-21253.
+The total of 11,542.14 is due by 11/01/2026.
+
+Kind regards,
+Accounts receivable
+Brightwater Polymers LLC

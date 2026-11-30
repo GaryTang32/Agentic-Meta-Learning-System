@@ -1,0 +1,22 @@
+Lumen Electrical Wholesale BV
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21346
+Invoice date: 17.03.2026
+Customer account: AC-57809
+PO number: PO-69331
+Delivery note: DN-9338
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm               4        374,85      1.499,40
+Stainless bracket type C          50        509,84     25.492,00
+Hex bolt M12x80 zinc              10        157,26      1.572,60
+Machined flange F-200             20        484,79      9.695,80
+
+                                         Net total     38.259,80
+                                           VAT 19%      7.269,36
+                                         Total due         45.529,16
+
+Payment terms: 45 days net

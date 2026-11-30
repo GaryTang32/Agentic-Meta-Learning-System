@@ -1,0 +1,20 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20057
+Invoice date: 05/04/2026
+Customer account: AC-81059
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                   4        239.21        956.84
+Stainless bracket type C          10        104.04      1,040.40
+Gasket set G-7                    12        302.24      3,626.88
+Control valve DN50                 5        378.40      1,892.00
+Hydraulic seal kit HS-40          50        233.51     11,675.50
+
+                                         Net total     19,191.62
+                                            VAT 0%          0.00
+                                         Total due     USD 19,191.62
+

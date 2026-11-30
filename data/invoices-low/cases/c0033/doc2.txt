@@ -1,0 +1,21 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20438
+Date: 6 July 2026
+Customer account: AC-55643
+Your order: PO-67128
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200            100        524.01     52,401.00
+Pallet wrap 500mm                 10        394.10      3,941.00
+Control valve DN50                25        352.81      8,820.25
+Hex bolt M12x80 zinc              20        596.74     11,934.80
+Polymer granulate PA6 25kg        10        416.25      4,162.50
+
+                                          Subtotal     81,259.55
+                                            VAT 7%      5,688.17
+                                     Invoice total     GBP 86,947.72
+

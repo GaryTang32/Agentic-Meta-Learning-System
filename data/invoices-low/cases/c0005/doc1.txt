@@ -1,0 +1,19 @@
+Ironbridge Castings plc
+49 Canal Street, Telford, United Kingdom
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20066
+Date of issue: 9 July 2026
+Customer account: AC-48119
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg         2        553.99      1,107.98
+Stainless bracket type C          20        325.49      6,509.80
+
+                                        Net amount      7,617.78
+                                           VAT 19%      1,447.38
+                                    Amount payable          9,065.16
+
+Payable within 30 days of the invoice date
+Due date: 8 August 2026

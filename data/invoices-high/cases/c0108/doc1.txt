@@ -1,0 +1,18 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-21407
+Date: 04.03.2026
+Customer account: AC-15432
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                12        492,36      5.908,32
+Pallet wrap 500mm                 25         43,72      1.093,00
+Stainless bracket type C           2        474,55        949,10
+
+                                          Subtotal      7.950,42
+                                           VAT 19%      1.510,58
+                                     Invoice total      EUR 9.461,00
+

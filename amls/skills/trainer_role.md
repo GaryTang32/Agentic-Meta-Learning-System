@@ -76,11 +76,16 @@ A **pre** tool reads the documents before the extractor does and returns a note 
 Code builds one memory entry per value of KEY_FIELD from the training labels: "when KEY_FIELD is X, FIELD is the majority label for X". Use `when="always"` for a code that maps from the key. Use `when="if_silent"` for a default that applies only when the documents do not state the field; code then counts only the cases whose label is not found in the documents. Keys with fewer than two agreeing cases are skipped. At extraction time an entry is loaded only when its key text is visible in the case's documents.
 
 ```
+A memory key counts as visible when it is printed in the documents, or when a `pre` tool writes it into its note. So a name that is printed in several forms can still key a memory entry: a `pre` tool reads the form on the page and writes the standard name.
+
 <edit op="add_memory" key_field="KEY_FIELD" key="the key's value" field="FIELD" value="..." when="always">optional note</edit>
 <edit op="remove_tool" name="..."/>
 <edit op="remove_memory" key_field="KEY_FIELD" field="FIELD"/>
 <edit op="set_shared_rules">rules for every field (first, whole-bundle step only)</edit>
+<edit op="split_group" fields="FIELD_A,FIELD_B"/>
+<edit op="join_group" fields="FIELD_A" with="FIELD_B"/>
 ```
+The last two change the **extraction plan**, when your step offers them. By default the extractor fills every field in one model call. `split_group` moves fields into a group of their own: a separate call that sees only that group's cards. Nothing written for one group can disturb a field in another. Each group costs one more call per case, so split only fields that measurably disturb each other and share no cause.
 
 ## Your tools
 
@@ -97,9 +102,16 @@ Ask for a tool by writing a call tag. You may put several calls in one reply. Re
 <call tool="history" field="FIELD"/>                    past experiments on a field, with their measured results
 <call tool="kb_search" text="what you are facing"/>     search the knowledge base; returns one line per item
 <call tool="kb_open" id="K-0003"/>                      the full item
+<call tool="try"> ...edit blocks... </call>             when offered: a test run of your edits on a few training cases
 ```
 
+`try` runs the extractor with your edits on a small sample and shows, for every field, how many cells were right before and after, and which broke. It is your instrument for managing side effects inside a group: test, read what broke, reword, test again. It is a sample. The gate still runs every case.
+
 Some training cases are held back in each step so the gate can test your change on cases you did not see. Tools refuse them.
+
+## Notes first, rules after
+
+When the run uses the learning method, a fix has two parts. First you write **one note per error cell**: the cause, what you saw, the fix you would suggest. Then, with all the notes of the field in front of you, you group them by cause and rewrite the card once. Each edit names the notes it rests on (`notes="N-0003,N-0005,N-0011"`), and code drops an edit that rests on too few cases. A cause seen in one or two cells is more likely a wrong label than a rule. Say so in the note with `fix="none"`: that cell gets no rule, and the senior looks at it without your reasons.
 
 ## Your answer
 

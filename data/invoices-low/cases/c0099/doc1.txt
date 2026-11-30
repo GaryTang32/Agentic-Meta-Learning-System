@@ -1,0 +1,17 @@
+Lumen Electrical Wholesale BV
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21292
+Invoice date: 05.05.2026
+Customer account: AC-94672
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                    50        343,66     17.183,00
+Hydraulic seal kit HS-40           2         90,70        181,40
+
+                                         Net total     17.364,40
+                                           VAT 21%      3.646,52
+                                         Total due         21.010,92
+

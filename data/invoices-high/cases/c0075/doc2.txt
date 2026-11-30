@@ -1,0 +1,21 @@
+Quillon Aerospace Parts SAS
+57 Canal Street, Toulouse, France
+----------------------------------------------------------------
+TAX INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-20979 dated 22.08.2026.
+Invoice number: INV-20979
+Date: 25.08.2026
+Customer account: AC-89469
+Your order: PO-77263
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg         2        125,87        251,74
+Gasket set G-7                    25        464,41     11.610,25
+Pallet wrap 500mm                  1        215,27        215,27
+
+                                          Subtotal     12.077,26
+                                           VAT 19%      2.294,68
+                                     Invoice total     EUR 14.371,94
+
+Due date: 24.10.2026

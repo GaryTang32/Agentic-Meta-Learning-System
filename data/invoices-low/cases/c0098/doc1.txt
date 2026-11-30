@@ -1,0 +1,19 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21276
+Invoice date: 04/25/2026
+Customer account: AC-55522
+Delivery note: DN-4799
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                 100        438.74     43,874.00
+Gasket set G-7                     4        623.64      2,494.56
+Hydraulic seal kit HS-40          20         77.46      1,549.20
+
+                                         Net total     47,917.76
+                                           VAT 21%     10,062.73
+                                         Total due        $57,980.49
+

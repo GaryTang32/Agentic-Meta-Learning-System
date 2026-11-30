@@ -1,0 +1,21 @@
+Kestrel Hydraulics
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-20932 dated 05/06/2026.
+Document no.: INV-20932
+Date of issue: 05/15/2026
+Customer account: AC-96491
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Hydraulic seal kit HS-40         100        610.29     61,029.00
+Stainless bracket type C         100        327.24     32,724.00
+Machined flange F-200             12        427.06      5,124.72
+
+                                        Net amount     98,877.72
+                                           VAT 20%     19,775.54
+                                    Amount payable        118,653.26
+
+Payable within 45 days of the invoice date
+Due date: 06/29/2026

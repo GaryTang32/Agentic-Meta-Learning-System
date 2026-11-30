@@ -1,0 +1,20 @@
+Kestrel Hydraulics
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20932
+Date of issue: 05/06/2026
+Customer account: AC-96491
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200             25         25.13        628.25
+Control valve DN50                 1        153.54        153.54
+Gasket set G-7                    12        465.52      5,586.24
+
+                                        Net amount      6,368.03
+                                            VAT 7%        445.76
+                                    Amount payable          6,813.79
+
+Payable within 45 days of the invoice date
+Due date: 06/20/2026

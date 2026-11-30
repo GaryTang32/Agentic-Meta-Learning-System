@@ -1,0 +1,21 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20164
+Invoice date: 01/05/2026
+Customer account: AC-23903
+PO number: PO-93427
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Control valve DN50               100         31.65      3,165.00
+Hydraulic seal kit HS-40           4        393.52      1,574.08
+Bearing housing 62mm              20        606.10     12,122.00
+Gasket set G-7                   100         79.71      7,971.00
+
+                                         Net total     24,832.08
+                                            VAT 7%      1,738.25
+                                         Total due     USD 26,570.33
+
+Due date: 03/06/2026

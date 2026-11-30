@@ -1,0 +1,13 @@
+From: accounts@quillon.example
+To: Marcus Oyelaran
+Sent: 4 Jul 2026
+Subject: Invoice INV-20782
+
+Dear Marcus,
+
+Please find attached our invoice INV-20782.
+The total of 16.417,98 is due by 16.07.2026.
+
+Kind regards,
+Accounts receivable
+Quillon Aerospace Parts SAS

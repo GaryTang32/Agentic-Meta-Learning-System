@@ -1,0 +1,14 @@
+From: accounts@brightwater.example
+To: Ingrid Solberg
+Sent: 24 May 2026
+Subject: Invoice INV-20508
+
+Dear Ingrid,
+
+Please find attached our invoice INV-20508.
+The total of 79,571.99 is due by 07/23/2026.
+Your purchase order: PO-10079
+
+Kind regards,
+Accounts receivable
+Brightwater Polymers LLC

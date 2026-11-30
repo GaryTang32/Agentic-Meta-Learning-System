@@ -1,0 +1,14 @@
+From: accounts@brightwater.example
+To: Helena Duarte
+Sent: 25 Jan 2026
+Subject: Invoice INV-20135
+
+Dear Helena,
+
+Please find attached our invoice INV-20135.
+The total of 51,143.94 is due by 03/24/2026.
+Your purchase order: PO-63280
+
+Kind regards,
+Accounts receivable
+Brightwater Polymers LLC

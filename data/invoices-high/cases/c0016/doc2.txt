@@ -1,0 +1,20 @@
+Ironbridge Castings
+49 Canal Street, Telford, United Kingdom
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20211
+Date of issue: 13 March 2026
+Customer account: AC-99447
+Purchase order: PO-88442
+Delivery note: DN-2548
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg       100         53.52      5,352.00
+Bearing housing 62mm              12        279.54      3,354.48
+
+                                        Net amount      8,706.48
+                                            VAT 0%          0.00
+                                    Amount payable      GBP 8,706.48
+
+Payable within 30 days of the invoice date

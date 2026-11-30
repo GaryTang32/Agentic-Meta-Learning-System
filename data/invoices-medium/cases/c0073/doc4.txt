@@ -1,0 +1,23 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-2O952
+Date: 20 February 2026
+Customer account: AC-80060
+Delivery note: DN-4796
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc             100        496.27     49,627.00
+Hydraulic seal kit HS-40          50        340.15     17,007.50
+Bearing housing 62mm              12        495.50      5,946.00
+Pallet wrap 500mm                 10        558.07      5,580.70
+Polymer granulate PA6 25kg        25        605.58     15,139.50
+
+                                          Subtotal     93,300.70
+                                            VAT 0%          0.00
+                                     Invoice total         93,300.70
+
+Terms: Net 14
+Due date: 6 March 2026

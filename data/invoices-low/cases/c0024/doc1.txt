@@ -1,0 +1,22 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-20321 dated 02/27/2026.
+Document no.: INV-20321
+Date of issue: 03/12/2026
+Customer account: AC-43120
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                     5         93.66        468.30
+Polymer granulate PA6 25kg        12          7.02         84.24
+Hex bolt M12x80 zinc              10         10.62        106.20
+Control valve DN50               100         78.53      7,853.00
+Machined flange F-200              5        239.05      1,195.25
+
+                                        Net amount      9,706.99
+                                           VAT 20%      1,941.40
+                                    Amount payable        $11,648.39
+
+Due date: 04/26/2026

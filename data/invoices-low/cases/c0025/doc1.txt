@@ -1,0 +1,20 @@
+Lumen Electrical Wholesale BV
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20327
+Invoice date: 11.03.2026
+Customer account: AC-37721
+PO number: PO-12886
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Stainless bracket type C          20         15,42        308,40
+Control valve DN50                 4        452,86      1.811,44
+
+                                         Net total      2.119,84
+                                            VAT 7%        148,39
+                                         Total due      EUR 2.268,23
+
+Payment terms: 30 days net
+Due date: 10.04.2026

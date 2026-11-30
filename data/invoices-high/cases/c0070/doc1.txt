@@ -1,0 +1,20 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-20915 dated 04.02.2026.
+Invoice number: INV-2091S
+Date: 09.02.2026
+Customer account: AC-14564
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Hydraulic seal kit HS-40           5        621,67      3.108,35
+Gasket set G-7                    20        321,40      6.428,00
+Machined flange F-200             50        385,89     19.294,50
+
+                                          Subtotal     28.830,85
+                                           VAT 20%      5.766,17
+                                     Invoice total     EUR 34.597,02
+
+Terms: Net 30

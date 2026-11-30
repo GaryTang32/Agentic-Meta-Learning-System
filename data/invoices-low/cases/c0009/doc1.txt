@@ -1,0 +1,24 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20126
+Invoice date: 10.02.2026
+Customer account: AC-62042
+PO number: PO-80223
+Delivery note: DN-3788
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                  50        243,38     12.169,00
+Stainless bracket type C         100        564,33     56.433,00
+Pallet wrap 500mm                 12        550,74      6.608,88
+Hex bolt M12x80 zinc              50        487,16     24.358,00
+Polymer granulate PA6 25kg        25        621,28     15.532,00
+
+                                         Net total    115.100,88
+                                           VAT 20%     23.020,18
+                                         Total due        138.121,06
+
+Payment terms: 14 days net
+Due date: 24.02.2026

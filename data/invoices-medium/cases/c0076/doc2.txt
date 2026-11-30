@@ -1,0 +1,13 @@
+From: accounts@lumen.example
+To: Priya Raman
+Sent: 27 Jul 2026
+Subject: Invoice INV-20992
+
+Dear Priya,
+
+Please find attached our invoice INV-20992.
+The total of 9.722,33 is due by 08.09.2026.
+
+Kind regards,
+Accounts receivable
+Lumen Electrical Wholesale BV

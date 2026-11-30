@@ -1,0 +1,19 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20839
+Invoice date: 21.07.2026
+Customer account: AC-76322
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                     1        487,03        487,03
+Hex bolt M12x80 zinc              20        366,76      7.335,20
+Bearing housing 62mm              50         69,07      3.453,50
+
+                                         Net total     11.275,73
+                                           VAT 21%      2.367,90
+                                         Total due        €13.643,63
+
+Payment terms: 60 days net

@@ -1,0 +1,20 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20044
+Invoice date: 21.02.2026
+Customer account: AC-57888
+PO number: PO-77009
+Delivery note: DN-6934
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                   5        163,08        815,40
+Hydraulic seal kit HS-40          25        551,98     13.799,50
+
+                                         Net total     14.614,90
+                                           VAT 20%      2.922,98
+                                         Total due        €17.537,88
+
+Payment terms: 30 days net

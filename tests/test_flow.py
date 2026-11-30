@@ -230,7 +230,7 @@ def test_turns_spent_talking_to_the_senior_do_not_use_up_the_trainers_turns():
 
 def test_a_dynamic_run_passes_every_verification_check(dyn):
     results = verify.run(dyn)
-    assert len(results) == 13 and all(ok for _, ok, _ in results), [n for n, ok, _ in results if not ok]
+    assert len(results) == 15 and all(ok for _, ok, _ in results), [n for n, ok, _ in results if not ok]
 
 
 # ---- skills the trainer uses itself, and the rethink ---------------------------------------------------------

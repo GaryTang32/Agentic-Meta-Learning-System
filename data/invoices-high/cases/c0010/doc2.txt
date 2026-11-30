@@ -1,0 +1,22 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20135
+Invoice date: 01/23/2026
+Customer account: AC-51988
+Delivery note: DN-3932
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm              50        506.59     25,329.50
+Pallet wrap 500mm                 12        424.39      5,092.68
+Hydraulic seal kit HS-40          50        245.53     12,276.50
+Polymer granulate PA6 25kg         2        139.71        279.42
+
+                                         Net total     42,978.10
+                                           VAT 19%      8,165.84
+                                         Total due         51,143.94
+
+Payment terms: 60 days net
+Due date: 03/24/2026

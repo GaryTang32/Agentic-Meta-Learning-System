@@ -1,0 +1,14 @@
+From: accounts@orchard.example
+To: Priya Raman
+Sent: 1 Jul 2026
+Subject: Invoice INV-20344
+
+Dear Priya,
+
+Please find attached our invoice INV-20344.
+The total of 4,734.59 is due by 13 July 2026.
+Your purchase order: PO-69425
+
+Kind regards,
+Accounts receivable
+Orchard Valley Packaging Ltd

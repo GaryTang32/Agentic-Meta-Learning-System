@@ -1,0 +1,21 @@
+Saffron Hill Chemicals NV
+53 Industrial Park, Antwerp, Belgium
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-2O242
+Date of issue: 27.07.2026
+Customer account: AC-47039
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg        10        496,78      4.967,80
+Gasket set G-7                    50        349,27     17.463,50
+Pallet wrap 500mm                 25        174,66      4.366,50
+Stainless bracket type C           5        459,96      2.299,80
+Hex bolt M12x80 zinc               1         89,67         89,67
+
+                                        Net amount     29.187,27
+                                           VAT 19%      5.545,58
+                                    Amount payable         34.732,85
+
+Payable within 60 days of the invoice date

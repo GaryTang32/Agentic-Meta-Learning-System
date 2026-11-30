@@ -1,0 +1,19 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-21l92
+Date: 17 January 2026
+Customer account: AC-77539
+Delivery note: DN-3999
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                   100        627.41     62,741.00
+Pallet wrap 500mm                  4        330.66      1,322.64
+Bearing housing 62mm               2        468.78        937.56
+
+                                          Subtotal     65,001.20
+                                           VAT 21%     13,650.25
+                                     Invoice total         78,651.45
+

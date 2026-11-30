@@ -1,0 +1,20 @@
+Saffron Hill Chemicals NV
+53 Industrial Park, Antwerp, Belgium
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-2l139
+Date of issue: 14.05.2026
+Customer account: AC-14859
+Purchase order: PO-75576
+Delivery note: DN-4842
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc               5        387,60      1.938,00
+Hydraulic seal kit HS-40           2        366,74        733,48
+
+                                        Net amount      2.671,48
+                                            VAT 0%          0,00
+                                    Amount payable         €2.671,48
+
+Payable within 30 days of the invoice date

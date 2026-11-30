@@ -1,0 +1,21 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-210O6
+Invoice date: 07/26/2026
+Customer account: AC-20702
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Hydraulic seal kit HS-40           2        405.35        810.70
+Machined flange F-200              4        121.26        485.04
+Control valve DN50               100        434.33     43,433.00
+Hex bolt M12x80 zinc               1        459.87        459.87
+
+                                         Net total     45,188.61
+                                            VAT 0%          0.00
+                                         Total due     USD 45,188.61
+
+Payment terms: 30 days net
+Due date: 08/25/2026

@@ -1,0 +1,21 @@
+BRIGHTWATER POLY.
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20508
+Invoice date: 05/24/2026
+Customer account: AC-53670
+Delivery note: DN-2640
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                100        587.88     58,788.00
+Bearing housing 62mm               1         81.74         81.74
+Gasket set G-7                    25        297.61      7,440.25
+
+                                         Net total     66,309.99
+                                           VAT 20%     13,262.00
+                                         Total due     USD 79,571.99
+
+Payment terms: 60 days net
+Due date: 07/23/2026

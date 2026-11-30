@@ -1,0 +1,23 @@
+Tidewater Tooling Corp
+47 Mill Lane, Halifax, NS, Canada
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21488
+Invoice date: 07/12/2026
+Customer account: AC-36973
+Delivery note: DN-2809
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                 1        485.71        485.71
+Gasket set G-7                    50        319.85     15,992.50
+Hex bolt M12x80 zinc              20         33.84        676.80
+Polymer granulate PA6 25kg         1        244.77        244.77
+Bearing housing 62mm               1        573.11        573.11
+
+                                         Net total     17,972.89
+                                           VAT 21%      3,774.31
+                                         Total due        $21,747.20
+
+Payment terms: 30 days net
+Due date: 08/11/2026

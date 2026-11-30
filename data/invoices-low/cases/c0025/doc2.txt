@@ -1,0 +1,23 @@
+Lumen Electrical Wholesale BV
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-20327 dated 11.03.2026.
+Invoice no.: INV-20327
+Invoice date: 18.03.2026
+Customer account: AC-37721
+PO number: PO-12886
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg        20        205,53      4.110,60
+Bearing housing 62mm              50        594,12     29.706,00
+Pallet wrap 500mm                 12        620,95      7.451,40
+Hydraulic seal kit HS-40          20        341,96      6.839,20
+
+                                         Net total     48.107,20
+                                           VAT 19%      9.140,37
+                                         Total due     EUR 57.247,57
+
+Payment terms: 30 days net
+Due date: 17.04.2026

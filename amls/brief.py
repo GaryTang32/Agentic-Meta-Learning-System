@@ -47,5 +47,8 @@ def build(ctx, kb_on: bool | None = None) -> str:
                      f"{sum(1 for i in items if i['status'] == 'unverified')} transferred and unverified here)")
     else:
         lines.append("Knowledge base: off for this " + ("step" if ctx.kb.enabled else "run"))
+    coach = ws.state("coaching", {})
+    if coach.get("lines"):
+        lines.append(f"Coaching from the senior after round {coach['round']}: " + " · ".join(coach["lines"]))
     lines.append(f"Budget: ${ctx.llm.spent:.2f} of ${ctx.cfg['budget_usd']:.2f} spent")
     return "\n".join(lines)

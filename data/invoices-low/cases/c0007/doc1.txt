@@ -1,0 +1,13 @@
+From: accounts@brightwater.example
+To: Dmitri Volkov
+Sent: 12 May 2026
+Subject: Invoice INV-20095
+
+Dear Dmitri,
+
+Please find attached our invoice INV-20095.
+The total of 23,398.95 is due by 07/11/2026.
+
+Kind regards,
+Accounts receivable
+Brightwater Polymers LLC

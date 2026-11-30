@@ -1,0 +1,18 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-21027 dated 12.07.2026.
+Invoice no.: INV-21027
+Invoice date: 20.07.2026
+Customer account: AC-86125
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                 2        440,70        881,40
+Pallet wrap 500mm                 12        282,65      3.391,80
+
+                                         Net total      4.273,20
+                                            VAT 7%        299,12
+                                         Total due         €4.572,32
+

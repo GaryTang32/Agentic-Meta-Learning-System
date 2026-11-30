@@ -1,0 +1,20 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20303
+Invoice date: 15.02.2026
+Customer account: AC-79058
+PO number: PO-88207
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200              1        417,09        417,09
+Hex bolt M12x80 zinc               4        521,57      2.086,28
+
+                                         Net total      2.503,37
+                                            VAT 7%        175,24
+                                         Total due      EUR 2.678,61
+
+Payment terms: 14 days net
+Due date: 01.03.2026

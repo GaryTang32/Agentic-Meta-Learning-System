@@ -1,0 +1,20 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-21150
+Date: 27 August 2026
+Customer account: AC-51087
+Your order: PO-84982
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg         5        423.30      2,116.50
+Hex bolt M12x80 zinc              50        380.36     19,018.00
+Bearing housing 62mm              12        146.10      1,753.20
+Gasket set G-7                    10        444.80      4,448.00
+
+                                          Subtotal     27,335.70
+                                           VAT 21%      5,740.50
+                                     Invoice total     GBP 33,076.20
+

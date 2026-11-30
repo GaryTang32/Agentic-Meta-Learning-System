@@ -277,10 +277,34 @@ def apply_mappings(ds, ledger: dict, keys: list[str], min_cases: int = 3, min_co
     return ledger
 
 
-def update_statuses(ds, ledger: dict, runs_by_split: dict, min_field_acc: float = 0.9, max_share: float = 0.12) -> tuple[dict, list[dict]]:
+def explain_with_bundle(cell: dict, label: str, rec: dict, field: str, text: str, notes: str) -> None:
+    """A label that string search could not explain is explained once the bundle's own deterministic parts reproduce it:
+    a memory entry keyed on something visible (mapped), a tool that computes it from the documents (derived), or a tool
+    that rewrites a printed value into the label's form (pattern). These are the trainer's explanations, verified by code."""
+    base = cell.get("support0", cell["support"])
+    if base != "unexplained":
+        return
+    cell["support0"] = "unexplained"
+    how = "unexplained"
+    lab = clean_value(label)
+    if lab:
+        if any(clean_value(m.split("=", 1)[-1]) == lab and m.split("=", 1)[0] == field for m in rec.get("memory", [])):
+            how = "mapped"
+        elif notes and supported(lab, notes):
+            how = "derived"
+        elif rec.get("tool_trace", {}).get(field) and clean_value(rec["values"].get(field, "")) == lab \
+                and supported(rec.get("raw", {}).get(field, {}).get("value", ""), text):
+            how = "pattern"
+    cell["support"] = how
+
+
+def update_statuses(ds, ledger: dict, runs_by_split: dict, min_field_acc: float = 0.9, max_share: float = 0.12,
+                    records_by_split: dict | None = None, max_share_conflicting: float = 0.25) -> tuple[dict, list[dict]]:
     """Recompute statuses from the latest sealed bundle's runs.
 
     runs_by_split: split -> list of repeats, each case -> field -> value.
+    records_by_split: the same runs as full records. With them, what the bundle's tools computed from the documents
+    counts as evidence beside the documents themselves.
     Returns the new ledger and the list of changes.
     """
     changes = []
@@ -289,33 +313,48 @@ def update_statuses(ds, ledger: dict, runs_by_split: dict, min_field_acc: float 
         if not repeats:
             continue
         cases = [c for c in ds.splits[split] if all(c in r for r in repeats)]
+        # How good the bundle is at a field is judged on the cells whose label has support. A label with no support
+        # may be wrong, and a field with many wrong labels would otherwise never count as learned.
         field_acc = {}
         for f in ds.fields:
-            tot = [is_correct(r[c].get(f, ""), ds.labels(c).get(f, "")) for r in repeats for c in cases]
+            known = [c for c in cases if ledger["cells"][f"{c}|{f}"].get("support0", ledger["cells"][f"{c}|{f}"]["support"]) != "unexplained"] or cases
+            tot = [is_correct(r[c].get(f, ""), ds.labels(c).get(f, "")) for r in repeats for c in known]
             field_acc[f] = sum(tot) / len(tot) if tot else 0.0
         proposed: dict[str, dict[str, tuple[str, str]]] = {f: {} for f in ds.fields}
+        recs = (records_by_split or {}).get(split)
         for c in cases:
             text = docs_text(ds.docs(c))
+            notes = norm(recs[0][c].get("tool_notes", "")) if recs else ""
+            loaded = norm("\n".join(recs[0][c].get("memory", []))) if recs else ""   # facts a visible key brought in
+            evidence = text + "\n" + notes + "\n" + loaded
             for f in ds.fields:
                 key = f"{c}|{f}"
                 cell = ledger["cells"][key]
+                if recs:
+                    explain_with_bundle(cell, ds.labels(c).get(f, ""), recs[0][c], f, text, notes)
                 if key in mapped_conflicts:
                     continue
                 label = ds.labels(c).get(f, "")
                 outs = [clean_value(r[c].get(f, "")) for r in repeats]
                 any_right = any(is_correct(o, label) for o in outs)
                 stable = len(set(outs)) == 1
-                label_printed = cell["support"] in ("direct", "normalised", "mapped")
+                label_printed = cell["support"] != "unexplained"       # found, or reproduced by the bundle
                 if any_right or field_acc[f] < min_field_acc or not clean_value(label) or label_printed:
                     continue
-                if stable and outs[0] and supported(outs[0], text):
+                if stable and outs[0] and supported(outs[0], evidence):
                     proposed[f][key] = ("conflicting", "the label has no support in the documents, and the extractor gives "
                                                        "the same document-backed answer in every repeat")
                 else:
                     proposed[f][key] = ("unsupported", "no path from the documents to the label, and the bundle cannot reproduce it")
         cap = max(2, round(max_share * len(cases)))
+        cap_c = max(2, round(max_share_conflicting * len(cases)))
         for f in ds.fields:
-            keep = proposed[f] if len(proposed[f]) <= cap else {}   # many exceptions are a pattern, not noise
+            # Many cells the bundle cannot answer are a pattern still to be learned, not noise: none is set aside.
+            # Cells where the bundle has a stable answer backed by the documents get a wider allowance, because
+            # there the evidence points at the label.
+            silent = {k: v for k, v in proposed[f].items() if v[0] == "unsupported"}
+            backed = {k: v for k, v in proposed[f].items() if v[0] == "conflicting"}
+            keep = {**(silent if len(silent) <= cap else {}), **(backed if len(backed) <= cap_c else {})}
             for c in cases:
                 key = f"{c}|{f}"
                 if key in mapped_conflicts:

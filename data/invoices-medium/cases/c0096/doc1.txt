@@ -1,0 +1,19 @@
+Brightwater Polymers LLC
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+*** VOID *** superseded draft, do not pay ***
+Invoice no.: INV-21253
+Invoice date: 08/23/2026
+Customer account: AC-48485
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                  25        164.81      4,120.25
+Gasket set G-7                    10        465.04      4,650.40
+
+                                         Net total      8,770.65
+                                           VAT 19%      1,666.42
+                                         Total due     USD 10,437.07
+
+Due date: 10/22/2026

@@ -1,0 +1,21 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20555
+Date: 22.07.2026
+Customer account: AC-20295
+Delivery note: DN-2098
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                   5        143,30        716,50
+Bearing housing 62mm              50        144,14      7.207,00
+Pallet wrap 500mm                100         17,22      1.722,00
+Stainless bracket type C          12          5,91         70,92
+
+                                          Subtotal      9.716,42
+                                            VAT 7%        680,15
+                                     Invoice total     EUR 10.396,57
+
+Terms: Net 30

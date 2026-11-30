@@ -1,0 +1,23 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20848
+Date of issue: 04/05/2026
+Customer account: AC-34810
+Purchase order: PO-65379
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg       100        288.60     28,860.00
+Stainless bracket type C           1        201.04        201.04
+Control valve DN50                12         26.51        318.12
+Machined flange F-200            100        112.35     11,235.00
+Hex bolt M12x80 zinc               1        572.72        572.72
+
+                                        Net amount     41,186.88
+                                            VAT 7%      2,883.08
+                                    Amount payable        $44,069.96
+
+Payable within 45 days of the invoice date
+Due date: 05/20/2026

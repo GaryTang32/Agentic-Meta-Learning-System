@@ -1,0 +1,13 @@
+From: accounts@ironbridge.example
+To: Kenji Morita
+Sent: 11 Jul 2026
+Subject: Invoice INV-20078
+
+Dear Kenji,
+
+Please find attached our invoice INV-20078.
+The total of 38,876.84 is due by 9 August 2026.
+
+Kind regards,
+Accounts receivable
+Ironbridge Castings plc

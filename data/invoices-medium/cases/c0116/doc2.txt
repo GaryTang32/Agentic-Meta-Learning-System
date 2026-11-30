@@ -1,0 +1,22 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-21516 dated 27.07.2026.
+Invoice no.: INV-21516
+Invoice date: 08.08.2026
+Customer account: AC-43180
+PO number: PO-89765
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                  4        557,25      2.229,00
+Gasket set G-7                    10        495,50      4.955,00
+Control valve DN50                10        105,10      1.051,00
+Bearing housing 62mm              25        222,86      5.571,50
+
+                                         Net total     13.806,50
+                                           VAT 20%      2.761,30
+                                         Total due         16.567,80
+
+Payment terms: 14 days net

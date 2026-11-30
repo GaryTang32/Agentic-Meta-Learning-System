@@ -1,6 +1,8 @@
 """The bundle: everything the extractor is given, and nothing else.
 
   sop      the task procedure (goal and shared rules)
+  plan     how the fields are divided into extraction groups: one model
+           call per group, each seeing only that group's cards
   cards    one output card per field, in eight fixed sections
   tools    small Python functions with their own tests
   memory   facts keyed on something visible in the documents
@@ -59,11 +61,27 @@ class Bundle:
     def version(self) -> str:
         return self.d["version"]
 
+    @property
+    def groups(self) -> list[list[str]]:
+        """The extraction plan: each group of fields is filled by its own model call. Default: one call for all."""
+        g = (self.d.get("plan") or {}).get("groups")
+        return [list(x) for x in g] if g else [list(self.fields)]
+
+    def group_of(self, field: str) -> int:
+        return next(i for i, g in enumerate(self.groups) if field in g)
+
+    def set_groups(self, groups: list[list[str]]) -> None:
+        groups = [[f for f in self.fields if f in g] for g in groups]       # keep the fields' own order inside a group
+        self.d["plan"] = {"groups": [g for g in groups if g]}
+
     def copy(self) -> "Bundle":
         return Bundle(copy.deepcopy(self.d))
 
     def content(self) -> dict:
-        return {k: self.d[k] for k in ("problem", "fields", "sop", "cards", "tools", "memory")}
+        c = {k: self.d[k] for k in ("problem", "fields", "sop", "cards", "tools", "memory")}
+        if len(self.groups) > 1:            # a one-call plan is the default and adds nothing to the content
+            c["plan"] = {"groups": self.groups}
+        return c
 
     def content_hash(self) -> str:
         return sha(canonical(self.content()))[:16]
@@ -71,7 +89,7 @@ class Bundle:
     def counts(self) -> dict:
         lines = sum(len([ln for ln in sec.splitlines() if ln.strip()]) for card in self.d["cards"].values() for sec in card.values())
         return {"card_lines": lines, "tools": len(self.d["tools"]), "memory": len(self.d["memory"]),
-                "chars": len(self.render_system())}
+                "chars": sum(len(self.render_system(g)) for g in self.groups), "groups": len(self.groups)}
 
     # ---- rendering for the extractor ----------------------------------
     def render_card(self, field: str) -> str:
@@ -83,13 +101,15 @@ class Bundle:
                          + " after you answer.")
         return f"## {field}\n" + ("\n".join(parts) if parts else "(no description yet)")
 
-    def render_system(self) -> str:
+    def render_system(self, fields: list[str] | None = None) -> str:
+        """The system prompt of one model call: the task, the shared rules and the cards of the fields it fills."""
         sop = self.d["sop"]
+        fields = list(fields) if fields is not None else list(self.fields)
         out = ["You extract structured fields from the documents of one case. Follow the procedure exactly.",
                "", "# Task", sop.get("goal", "").strip() or "(no description yet)"]
         if sop.get("shared_rules", "").strip():
             out += ["", "# Rules for every field", sop["shared_rules"].strip()]
-        out += ["", "# Fields"] + [self.render_card(f) for f in self.fields]
+        out += ["", "# Fields"] + [self.render_card(f) for f in fields]
         out += ["", "# Output contract", OUTPUT_CONTRACT]
         return "\n".join(out)
 
@@ -180,6 +200,26 @@ def apply_edits(bundle: Bundle, edits: list[dict], exp_id: str, train_view, ledg
                 b.d["memory"] = [x for x in b.d["memory"] if not (x["key_field"] == e["key_field"] and x["field"] == e["field"]
                                                                   and (not e.get("key") or x["key"] == e["key"]))]
                 applied.append(f"removed {before - len(b.d['memory'])} memory entries for {e['field']}")
+            elif op == "split_group":
+                moved = [f.strip() for f in e.get("fields", "").replace(";", ",").split(",") if f.strip()]
+                if not moved or any(f not in b.fields for f in moved):
+                    raise ValueError("split_group needs known field names in `fields`")
+                rest = [[f for f in g if f not in moved] for g in b.groups]
+                if not any(rest):
+                    raise ValueError("split_group would leave no field in the other groups")
+                b.set_groups(rest + [moved])
+                b.d["provenance"][f"plan:{'+'.join(moved)}"] = exp_id
+                applied.append(f"plan: {', '.join(moved)} moved to their own extraction group ({len(b.groups)} groups)")
+            elif op == "join_group":
+                moved = [f.strip() for f in e.get("fields", "").replace(";", ",").split(",") if f.strip()]
+                target = e.get("with", "").strip()
+                if not moved or any(f not in b.fields for f in moved) or target not in b.fields or target in moved:
+                    raise ValueError("join_group needs known field names in `fields` and a different known field in `with`")
+                groups = [[f for f in g if f not in moved] for g in b.groups]
+                groups[next(i for i, g in enumerate(groups) if target in g)] += moved
+                b.set_groups(groups)
+                b.d["provenance"][f"plan:{'+'.join(moved)}"] = exp_id
+                applied.append(f"plan: {', '.join(moved)} joined the group of {target} ({len(b.groups)} groups)")
             elif op == "learn_mapping":
                 added, skipped = _learn_mapping(b, e, exp_id, train_view, ledger)
                 applied.append(f"mapping {e['key_field']} -> {e['field']} ({e.get('when', 'always')}): "
@@ -230,9 +270,15 @@ def unique_label_values(train_view) -> set[str]:
     return {v for v, n in cnt.items() if n == 1}
 
 
-def lint(bundle: Bundle, train_view, ledger: dict, approved_keys: list[str], run_tool_tests: bool = True) -> list[str]:
+def lint(bundle: Bundle, train_view, ledger: dict, approved_keys: list[str], run_tool_tests: bool = True,
+         max_groups: int | None = None) -> list[str]:
     """Return every violation of the hard rules. An empty list means the bundle may be tested."""
     v = []
+    placed = [f for g in bundle.groups for f in g]
+    if sorted(placed) != sorted(bundle.fields):
+        v.append("plan: every field must be in exactly one extraction group")
+    if max_groups is not None and len(bundle.groups) > max_groups:
+        v.append(f"plan: {len(bundle.groups)} extraction groups; the flow allows {max_groups}. Each group is one more model call per case")
     uniq = unique_label_values(train_view)
     texts = {"shared rules": bundle.d["sop"].get("shared_rules", ""), "goal": bundle.d["sop"].get("goal", "")}
     for f in bundle.fields:
@@ -259,7 +305,7 @@ def lint(bundle: Bundle, train_view, ledger: dict, approved_keys: list[str], run
             v.append(f"card {f}: {n} characters, over the budget of {LIMITS['card_chars']}")
     if len(bundle.d["sop"].get("shared_rules", "")) > LIMITS["shared_rules_chars"]:
         v.append(f"shared rules: over the budget of {LIMITS['shared_rules_chars']} characters")
-    if len(bundle.render_system()) > LIMITS["system_chars"]:
+    if max(len(bundle.render_system(g)) for g in bundle.groups) > LIMITS["system_chars"]:
         v.append(f"the whole procedure is over the budget of {LIMITS['system_chars']} characters")
 
     for m in bundle.d["memory"]:

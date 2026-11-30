@@ -1,0 +1,19 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21516
+Invoice date: 27.07.2026
+Customer account: AC-43180
+PO number: PO-89765
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200              5         71,85        359,25
+Hex bolt M12x80 zinc             100        326,21     32.621,00
+
+                                         Net total     32.980,25
+                                            VAT 0%          0,00
+                                         Total due         32.980,25
+
+Payment terms: 14 days net

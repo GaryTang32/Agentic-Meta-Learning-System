@@ -1,0 +1,22 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-20859 dated 07/27/2026.
+Document no.: INV-20859
+Date of issue: 08/07/2026
+Customer account: AC-38569
+Purchase order: PO-52306
+Delivery note: DN-6395
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Gasket set G-7                    12        619.37      7,432.44
+Polymer granulate PA6 25kg       100        425.89     42,589.00
+
+                                        Net amount     50,021.44
+                                            VAT 7%      3,501.50
+                                    Amount payable     USD 53,522.94
+
+Payable within 45 days of the invoice date
+Due date: 09/21/2026

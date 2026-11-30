@@ -1,0 +1,19 @@
+Lumen Electrical
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-21326 dated 01.06.2026.
+Invoice no.: INV-21326
+Invoice date: 12.06.2026
+Customer account: AC-70185
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc              25        468,94     11.723,50
+Machined flange F-200             50        144,39      7.219,50
+
+                                         Net total     18.943,00
+                                            VAT 0%          0,00
+                                         Total due     EUR 18.943,00
+
+Due date: 27.07.2026

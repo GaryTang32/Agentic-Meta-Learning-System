@@ -1,0 +1,13 @@
+From: accounts@orchard.example
+To: Aoife Brennan
+Sent: 19 Jan 2026
+Subject: Invoice INV-21192
+
+Dear Aoife,
+
+Please find attached our invoice INV-21192.
+The total of 78,651.45 is due by 31 January 2026.
+
+Kind regards,
+Accounts receivable
+Orchard Valley Packaging Ltd

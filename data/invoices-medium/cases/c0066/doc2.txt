@@ -1,0 +1,24 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20B59
+Date of issue: 07/27/2026
+Customer account: AC-38569
+Purchase order: PO-52306
+Delivery note: DN-6395
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm               4         38.63        154.52
+Machined flange F-200             50         43.26      2,163.00
+Gasket set G-7                   100        328.93     32,893.00
+Polymer granulate PA6 25kg        50         46.03      2,301.50
+Cable gland PG21                   4        498.72      1,994.88
+
+                                        Net amount     39,506.90
+                                            VAT 7%      2,765.48
+                                    Amount payable     USD 42,272.38
+
+Payable within 45 days of the invoice date
+Due date: 09/10/2026

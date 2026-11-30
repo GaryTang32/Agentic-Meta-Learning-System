@@ -21,7 +21,7 @@ from pathlib import Path
 
 from .util import sha
 
-PRESETS = ("dynamic", "classic")
+PRESETS = ("full", "dynamic", "classic")
 MOVES = ("bootstrap", "fix", "survey", "stop")
 PROMPTS = ("trainer", "trainer_planner", "trainer_consult", "senior_distil", "senior_consult")
 
@@ -54,6 +54,20 @@ _SCHEMA = {
     "consult.senior_turns": (int, lambda v: 1 <= v <= 6, "between 1 and 6"),
     "consult.suggest_after_rejections": (int, lambda v: 0 <= v <= 6, "between 0 and 6"),
     "consult.when": (str, None, "text"),
+    "method.notes": (bool, None, "true or false"),
+    "method.notes_batch": (int, lambda v: 2 <= v <= 12, "between 2 and 12"),
+    "method.notes_max_per_field": (int, lambda v: 4 <= v <= 40, "between 4 and 40"),
+    "method.evidence_min_cases": (int, lambda v: 1 <= v <= 6, "between 1 and 6"),
+    "method.heuristics": (bool, None, "true or false"),
+    "trial.enabled": (bool, None, "true or false"),
+    "trial.sample": (int, lambda v: 4 <= v <= 20, "between 4 and 20"),
+    "trial.max_per_step": (int, lambda v: 0 <= v <= 4, "between 0 and 4"),
+    "plan.max_groups": (int, lambda v: 1 <= v <= 5, "between 1 and 5"),
+    "consult.blind_opinion": (bool, None, "true or false"),
+    "consult.direction": (bool, None, "true or false"),
+    "consult.escalate_after_rejections": (int, lambda v: 0 <= v <= 6, "between 0 and 6"),
+    "audit.suspects": (bool, None, "true or false"),
+    "audit.max_suspects_per_round": (int, lambda v: 0 <= v <= 20, "between 0 and 20"),
     "skills.trainer": (list, lambda v: all(isinstance(x, str) and re.fullmatch(_NAME, x) for x in v),
                        "a list of skill names (it may be empty)"),
     "rethink.required_after_rejections": (int, lambda v: 0 <= v <= 6, "between 0 and 6"),
@@ -130,6 +144,10 @@ def parse(text: str) -> tuple[dict, list[str]]:
             problems.append("`moves.fix.enabled` is false: without the fix move the trainer has no way to improve a field")
         if raw["consult"]["enabled"] and raw["consult"]["max_per_round"] == 0:
             problems.append("`consult.enabled` is true but `consult.max_per_round` is 0")
+        if raw["consult"]["escalate_after_rejections"] and not raw["consult"]["enabled"]:
+            problems.append("`consult.escalate_after_rejections` is set but `consult.enabled` is false: there is nobody to escalate to")
+        if raw["audit"]["suspects"] and not raw["method"]["notes"]:
+            problems.append("`audit.suspects` needs `method.notes`: a suspect label is named in a note")
     return raw, problems
 
 

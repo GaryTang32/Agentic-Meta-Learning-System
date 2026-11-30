@@ -1,0 +1,22 @@
+BRIGHTWATER POLY.
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-20892 dated 03/22/2026.
+Invoice no.: INV-20892
+Invoice date: 04/01/2026
+Customer account: AC-38310
+PO number: PO-75620
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200              4        550.06      2,200.24
+Stainless bracket type C           5        377.12      1,885.60
+Cable gland PG21                  12        535.04      6,420.48
+Hydraulic seal kit HS-40           1        578.02        578.02
+
+                                         Net total     11,084.34
+                                           VAT 20%      2,216.87
+                                         Total due         13,301.21
+
+Due date: 05/31/2026

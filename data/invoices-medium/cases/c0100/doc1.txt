@@ -1,0 +1,21 @@
+ORCHARD VALLEY PACKAGING
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-21306
+Date: 30 May 2026
+Customer account: AC-48540
+Your order: PO-39761
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Stainless bracket type C           2        332.70        665.40
+Hydraulic seal kit HS-40          20        302.92      6,058.40
+Cable gland PG21                  12         24.76        297.12
+Pallet wrap 500mm                 50        579.95     28,997.50
+
+                                          Subtotal     36,018.42
+                                           VAT 19%      6,843.50
+                                     Invoice total         42,861.92
+
+Terms: Net 14

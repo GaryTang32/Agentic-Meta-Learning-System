@@ -1,0 +1,13 @@
+From: accounts@saffron.example
+To: Dmitri Volkov
+Sent: 15 Jun 2026
+Subject: Invoice INV-20104
+
+Dear Dmitri,
+
+Please find attached our invoice INV-20104.
+The total of 26.335,50 is due by 28.06.2026.
+
+Kind regards,
+Accounts receivable
+Saffron Hill Chemicals NV

@@ -1,0 +1,23 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-2O264
+Date: 23 April 2026
+Customer account: AC-39231
+Your order: PO-86134
+Delivery note: DN-5828
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                 2        445.73        891.46
+Gasket set G-7                     4        429.11      1,716.44
+Stainless bracket type C          20        591.12     11,822.40
+Bearing housing 62mm              12         29.92        359.04
+Pallet wrap 500mm                 25        451.73     11,293.25
+
+                                          Subtotal     26,082.59
+                                           VAT 21%      5,477.34
+                                     Invoice total     GBP 31,559.93
+
+Terms: Net 14

@@ -1,0 +1,13 @@
+From: accounts@brightwater.example
+To: Lucia Ferrante
+Sent: 4 May 2026
+Subject: Invoice INV-20057
+
+Dear Lucia,
+
+Please find attached our invoice INV-20057.
+The total of 19,191.62 is due by 07/03/2026.
+
+Kind regards,
+Accounts receivable
+Brightwater Polymers LLC

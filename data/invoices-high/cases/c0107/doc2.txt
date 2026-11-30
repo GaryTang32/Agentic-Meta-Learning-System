@@ -1,0 +1,21 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-2l400
+Date: 12.07.2026
+Customer account: AC-50372
+Your order: PO-11146
+Delivery note: DN-9309
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg         5        294,57      1.472,85
+Bearing housing 62mm             100        399,32     39.932,00
+Machined flange F-200              1        223,20        223,20
+
+                                          Subtotal     41.628,05
+                                            VAT 0%          0,00
+                                     Invoice total        €41.628,05
+
+Terms: Net 60

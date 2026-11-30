@@ -1,0 +1,18 @@
+Halvorsen Industrial Supply AS
+63 Mill Lane, Bergen, Norway
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-21027
+Invoice date: 12.07.2026
+Customer account: AC-86125
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200              4         37,22        148,88
+Pallet wrap 500mm                  5        493,97      2.469,85
+Bearing housing 62mm             100        101,28     10.128,00
+
+                                         Net total     12.746,73
+                                            VAT 0%          0,00
+                                         Total due        €12.746,73
+

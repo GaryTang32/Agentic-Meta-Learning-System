@@ -1,0 +1,21 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20227
+Date: 20 March 2026
+Customer account: AC-51114
+Delivery note: DN-2142
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm              50        426.90     21,345.00
+Gasket set G-7                     4        260.20      1,040.80
+Control valve DN50                 1        257.33        257.33
+Machined flange F-200              4        253.21      1,012.84
+
+                                          Subtotal     23,655.97
+                                           VAT 20%      4,731.19
+                                     Invoice total     GBP 28,387.16
+
+Terms: Net 14

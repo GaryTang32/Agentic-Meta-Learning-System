@@ -1,0 +1,21 @@
+Orchard Valley Pkg
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-21096 dated 7 April 2026.
+Invoice number: INV-21096
+Date: 17 April 2026
+Customer account: AC-33829
+Delivery note: DN-8192
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                12        136.97      1,643.64
+Machined flange F-200              1        282.86        282.86
+Stainless bracket type C         100        164.39     16,439.00
+
+                                          Subtotal     18,365.50
+                                            VAT 7%      1,285.59
+                                     Invoice total        £19,651.09
+
+Due date: 1 May 2026

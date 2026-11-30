@@ -1,0 +1,13 @@
+From: accounts@lumen.example
+To: Tomasz Wieczorek
+Sent: 13 Jun 2026
+Subject: Invoice INV-21326
+
+Dear Tomasz,
+
+Please find attached our invoice INV-21326.
+The total of 18.943,00 is due by 27.07.2026.
+
+Kind regards,
+Accounts receivable
+Lumen Electrical Wholesale BV

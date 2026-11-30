@@ -1,0 +1,21 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-21054
+Date of issue: 02/12/2026
+Customer account: AC-78489
+Purchase order: PO-83963
+Delivery note: DN-2397
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Hydraulic seal kit HS-40         100         42.78      4,278.00
+Pallet wrap 500mm                  4        182.72        730.88
+Machined flange F-200             10        325.14      3,251.40
+
+                                        Net amount      8,260.28
+                                           VAT 20%      1,652.06
+                                    Amount payable         $9,912.34
+
+Payable within 14 days of the invoice date

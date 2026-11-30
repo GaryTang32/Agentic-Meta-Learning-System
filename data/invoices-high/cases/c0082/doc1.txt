@@ -1,0 +1,22 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+CORRECTED INVOICE. This document replaces our invoice INV-21072 dated 08/16/2026.
+Document no.: INV-2l072
+Date of issue: 08/22/2026
+Customer account: AC-51906
+Purchase order: PO-72288
+Delivery note: DN-8597
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                   5        179.32        896.60
+Pallet wrap 500mm                  1        576.63        576.63
+Gasket set G-7                    50        492.91     24,645.50
+Stainless bracket type C          50        171.64      8,582.00
+
+                                        Net amount     34,700.73
+                                            VAT 0%          0.00
+                                    Amount payable        $34,700.73
+

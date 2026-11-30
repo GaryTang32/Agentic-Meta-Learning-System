@@ -1,0 +1,22 @@
+Ironbridge Castings plc
+49 Canal Street, Telford, United Kingdom
+----------------------------------------------------------------
+Invoice / Rechnung
+*** VOID *** superseded draft, do not pay ***
+Document no.: INV-21450
+Date of issue: 30 April 2026
+Customer account: AC-96272
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Control valve DN50                25         75.15      1,878.75
+Polymer granulate PA6 25kg         4        571.44      2,285.76
+Cable gland PG21                   5        137.46        687.30
+Stainless bracket type C           4        271.97      1,087.88
+
+                                        Net amount      5,939.69
+                                            VAT 0%          0.00
+                                    Amount payable         £5,939.69
+
+Payable within 30 days of the invoice date
+Due date: 30 May 2026

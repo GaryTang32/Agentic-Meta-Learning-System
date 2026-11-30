@@ -1,0 +1,14 @@
+From: accounts@meridian.example
+To: Tomasz Wieczorek
+Sent: 9 Feb 2026
+Subject: Invoice INV-20968
+
+Dear Tomasz,
+
+Please find attached our invoice INV-20968.
+The total of 3.500,60 is due by 03.04.2026.
+Your purchase order: PO-68482
+
+Kind regards,
+Accounts receivable
+Meridian Fasteners GmbH

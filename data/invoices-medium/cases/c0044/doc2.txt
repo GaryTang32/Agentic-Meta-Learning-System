@@ -1,0 +1,19 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20581
+Date of issue: 08/31/2026
+Customer account: AC-56826
+Purchase order: PO-13005
+Bill to: Castellan Manufacturing Group
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200             10        304.58      3,045.80
+Bearing housing 62mm               5        591.91      2,959.55
+Cable gland PG21                  10        637.89      6,378.90
+
+                                        Net amount     12,384.25
+                                           VAT 20%      2,476.85
+                                    Amount payable     USD 14,861.10
+

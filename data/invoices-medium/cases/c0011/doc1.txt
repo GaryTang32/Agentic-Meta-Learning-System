@@ -1,0 +1,21 @@
+Lumen Electrical Wholesale BV
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+Invoice no.: INV-20145
+Invoice date: 29.06.2026
+Customer account: AC-85136
+PO number: PO-33195
+Delivery note: DN-1565
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200             12        606,77      7.281,24
+Gasket set G-7                    50        621,23     31.061,50
+
+                                         Net total     38.342,74
+                                           VAT 20%      7.668,55
+                                         Total due     EUR 46.011,29
+
+Payment terms: 45 days net
+Due date: 13.08.2026

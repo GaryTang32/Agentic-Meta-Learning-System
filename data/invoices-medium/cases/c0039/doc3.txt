@@ -1,0 +1,22 @@
+BRIGHTWATER POLY.
+51 Harbour Road, Houston, TX, USA
+----------------------------------------------------------------
+INVOICE
+*** VOID *** superseded draft, do not pay ***
+Invoice no.: INV-20508
+Invoice date: 05/14/2026
+Customer account: AC-53670
+Delivery note: DN-2640
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Hex bolt M12x80 zinc               5        359.57      1,797.85
+Pallet wrap 500mm                  4        190.97        763.88
+Polymer granulate PA6 25kg         4         26.42        105.68
+
+                                         Net total      2,667.41
+                                            VAT 7%        186.72
+                                         Total due      USD 2,854.13
+
+Payment terms: 60 days net
+Due date: 07/13/2026

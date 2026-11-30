@@ -1,0 +1,13 @@
+From: accounts@ironbridge.example
+To: Kenji Morita
+Sent: 3 Apr 2026
+Subject: Invoice INV-20617
+
+Dear Kenji,
+
+Please find attached our invoice INV-20617.
+The total of 22,264.91 is due by 3 May 2026.
+
+Kind regards,
+Accounts receivable
+Ironbridge Castings plc

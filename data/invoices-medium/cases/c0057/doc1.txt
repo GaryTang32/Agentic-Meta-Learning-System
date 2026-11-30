@@ -1,0 +1,20 @@
+MERIDIAN FASTENERS GMBH & CO
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20744
+Date: 17.05.2026
+Customer account: AC-19857
+Your order: PO-73939
+Delivery note: DN-2715
+Bill to: Amberley Works plc
+
+Item                             Qty    Unit price        Amount
+Hydraulic seal kit HS-40           5        252,55      1.262,75
+Cable gland PG21                   1        595,62        595,62
+
+                                          Subtotal      1.858,37
+                                           VAT 21%        390,26
+                                     Invoice total         €2.248,63
+
+Due date: 16.06.2026

@@ -1,0 +1,22 @@
+Lumen Electrical Wholesale BV
+61 Industrial Park, Rotterdam, Netherlands
+----------------------------------------------------------------
+INVOICE
+*** VOID *** superseded draft, do not pay ***
+Invoice no.: INV-21346
+Invoice date: 06.03.2026
+Customer account: AC-57809
+PO number: PO-69331
+Delivery note: DN-9338
+Bill to: Gantry Point Industries
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg        25        274,78      6.869,50
+Control valve DN50               100        626,70     62.670,00
+Bearing housing 62mm              10        199,57      1.995,70
+
+                                         Net total     71.535,20
+                                           VAT 19%     13.591,69
+                                         Total due         85.126,89
+
+Payment terms: 45 days net

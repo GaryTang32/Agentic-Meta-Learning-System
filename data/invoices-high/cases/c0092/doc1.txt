@@ -1,0 +1,14 @@
+From: accounts@kestrel.example
+To: Tomasz Wieczorek
+Sent: 25 Jul 2026
+Subject: Invoice INV-21205
+
+Dear Tomasz,
+
+Please find attached our invoice INV-21205.
+The total of 3,860.89 is due by 09/06/2026.
+Your purchase order: PO-56289
+
+Kind regards,
+Accounts receivable
+Kestrel Hydraulics Inc

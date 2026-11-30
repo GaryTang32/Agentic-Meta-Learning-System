@@ -1,0 +1,20 @@
+Kestrel Hydraulics Inc
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-20630
+Date of issue: 03/09/2026
+Customer account: AC-73892
+Delivery note: DN-9323
+Bill to: Polar Ridge Distribution
+
+Item                             Qty    Unit price        Amount
+Machined flange F-200             10        298.45      2,984.50
+Stainless bracket type C           2        190.25        380.50
+Cable gland PG21                  50        535.52     26,776.00
+
+                                        Net amount     30,141.00
+                                            VAT 0%          0.00
+                                    Amount payable        $30,141.00
+
+Due date: 04/23/2026

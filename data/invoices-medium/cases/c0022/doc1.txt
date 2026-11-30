@@ -1,0 +1,13 @@
+From: accounts@meridian.example
+To: Aoife Brennan
+Sent: 27 May 2026
+Subject: Invoice INV-20291
+
+Dear Aoife,
+
+Please find attached our invoice INV-20291.
+The total of 9.342,70 is due by 04.07.2026.
+
+Kind regards,
+Accounts receivable
+Meridian Fasteners GmbH

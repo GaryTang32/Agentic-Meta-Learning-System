@@ -1,0 +1,19 @@
+Ironbridge Castings plc
+49 Canal Street, Telford, United Kingdom
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-21230
+Date of issue: 16 June 2026
+Customer account: AC-86991
+Purchase order: PO-83569
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Hydraulic seal kit HS-40          10        193.09      1,930.90
+Hex bolt M12x80 zinc              12         40.04        480.48
+
+                                        Net amount      2,411.38
+                                           VAT 19%        458.16
+                                    Amount payable         £2,869.54
+
+Due date: 16 July 2026

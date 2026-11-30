@@ -1,0 +1,22 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-21150 dated 27 August 2026.
+Invoice number: INV-21150
+Date: 31 August 2026
+Customer account: AC-51087
+Your order: PO-84982
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Polymer granulate PA6 25kg        10        539.03      5,390.30
+Stainless bracket type C         100        299.57     29,957.00
+Hydraulic seal kit HS-40           5        514.13      2,570.65
+Machined flange F-200             10        560.52      5,605.20
+Hex bolt M12x80 zinc               4         35.21        140.84
+
+                                          Subtotal     43,663.99
+                                            VAT 7%      3,056.48
+                                     Invoice total     GBP 46,720.47
+

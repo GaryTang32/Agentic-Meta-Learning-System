@@ -1,0 +1,20 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-2O968
+Date: 09.02.2026
+Customer account: AC-73557
+Delivery note: DN-4024
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Bearing housing 62mm              25        530,81     13.270,25
+Stainless bracket type C           2         19,75         39,50
+
+                                          Subtotal     13.309,75
+                                           VAT 20%      2.661,95
+                                     Invoice total         15.971,70
+
+Terms: Net 60
+Due date: 10.04.2026

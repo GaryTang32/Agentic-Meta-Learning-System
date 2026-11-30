@@ -1,0 +1,23 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20607
+Date: 9 January 2026
+Customer account: AC-67944
+Your order: PO-79123
+Delivery note: DN-4516
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Cable gland PG21                 100        398.66     39,866.00
+Control valve DN50                 4        588.38      2,353.52
+Bearing housing 62mm               5        291.27      1,456.35
+Polymer granulate PA6 25kg        10        207.48      2,074.80
+Stainless bracket type C          12         46.89        562.68
+
+                                          Subtotal     46,313.35
+                                            VAT 0%          0.00
+                                     Invoice total     GBP 46,313.35
+
+Due date: 23 January 2026

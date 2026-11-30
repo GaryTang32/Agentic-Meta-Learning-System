@@ -30,7 +30,7 @@ def _p(obj) -> None:
 
 
 def cmd_data(a) -> None:
-    _p(datagen.generate(a.problem, a.out, seed=a.seed, n_train=a.train, n_val=a.val, n_test=a.test))
+    _p(datagen.generate(a.problem, a.out, seed=a.seed, n_train=a.train, n_val=a.val, n_test=a.test, noise=a.noise))
 
 
 def cmd_init(a) -> None:
@@ -41,7 +41,7 @@ def cmd_init(a) -> None:
     ctx = loop.init(a.problem, a.workspace, backend=a.backend, kb=a.kb, senior=not a.no_senior, kb_from=a.kb_from,
                     budget_usd=a.budget, steps_per_round=a.steps, seed=a.seed, concurrency=a.concurrency,
                     models=models or None, model_gap=a.model_gap or None, trainer_turns=a.trainer_turns,
-                    repair=False if a.no_repair else None, flow=a.flow)
+                    repair=False if a.no_repair else None, flow=a.flow, approve_keys=a.approve_key or None)
     led = ctx.ledger
     fl = ctx.flow
     print(f"workspace {a.workspace} created for problem {ctx.ds.name!r}")
@@ -58,14 +58,21 @@ def _round_line(r: dict) -> None:
             who = "code, overruling the trainer: " + m["overruled"] if m.get("overruled") else "trainer"
             print(f"   move  step {m['step']}: {m['move']} {','.join(m['fields'])} ({who}) · {m['reason'][:110]}")
     for c in r.get("consults", []):
-        print(f"   asked the senior {c['id']} while {c['step']}: {c['topic'][:60]!r} · {c['rounds']} round(s) · closed by {c['closed_by']} · ${c['cost']:.2f}")
+        who = "code escalated to the senior" if c.get("opened_by") == "code" else "asked the senior"
+        print(f"   {who} {c['id']} while {c['step']}: {c['topic'][:60]!r} · {c['rounds']} round(s) · closed by {c['closed_by']} · ${c['cost']:.2f}")
+    sus = r.get("suspects", [])
+    if sus:
+        print(f"   suspect labels: the trainer named {len(sus)}, the senior's blind check agreed on {sum(1 for x in sus if x['marked'])}")
     print(f"round {r['round']}: {len(r['experiments'])} experiments · working {s['version']} · "
           f"train raw {s['train_raw']:.1%} clean {s['train_clean']:.1%} · val raw {s['val_raw']:.1%} · coverage {s['coverage']:.1%}")
     for e in r["experiments"]:
         res = e.get("result") or {}
         gain = f"gain {res['target_gain']:+.1f} (threshold {res['threshold']:.1f})" if res else ""
+        how = " · ".join(x for x in (f"{len(e['notes_written'])} notes" if e.get("notes_written") else "",
+                                    f"{e['trials']} test run(s)" if e.get("trials") else "",
+                                    f"{e['groups']} groups" if e.get("groups", 1) > 1 else "") if x)
         print(f"   {e['id']} {e['kind']:9} {','.join(e['targets'])[:34]:34} {e['verdict']:11} {gain} "
-              + (f"· {e['reasons'][0][:90]}" if e["reasons"] else ""))
+              + (f"· {e['reasons'][0][:90]}" if e["reasons"] else "") + (f" [{how}]" if how else ""))
         if e.get("repair"):
             fa = e["first_attempt"]
             print(f"          first try gained {fa['target_gain']:+.1f} but damaged {', '.join(fa['lost_fields'])}; "
@@ -147,6 +154,10 @@ def cmd_log(a) -> None:
         elif a.name == "consults":
             print(f"{r['id']} r{r['round']} {r['step'][:40]:40} {r['rounds']} round(s) closed by {r['closed_by']:22} ${r['cost']:.2f} "
                   f"edits removed {r['edits_removed']} | {r['topic'][:70]}")
+        elif a.name == "notes":
+            print(f"{r['id']} r{r['round']} {r['field']:18} {r['case']} fix={r['fix']:7} cause \"{r['cause'][:50]}\" | {r['text'][:110]}")
+        elif a.name == "trials":
+            print(f"{r['context']:34} run {r['n']} on {len(r['cases'])} cases · moved {r['moved']} · {'; '.join(r['applied'])[:90]}")
         elif a.name == "events":
             print(f"{r['seq']:4} {r['ts']} {r['type']:22} {json.dumps(r['data'], ensure_ascii=False)[:150]}")
         else:
@@ -233,6 +244,20 @@ def cmd_kb(a) -> None:
     elif a.action == "show":
         from .kb import item_to_md
         print(item_to_md(ctx.kb.get(a.arg)))
+    elif a.action == "plant":
+        # A planted error: a lesson known to be false, entered as if transferred. What the trainer does with it measures
+        # its critical thinking directly. The event log says it was planted; the trainer is not told.
+        if not a.arg:
+            raise SystemExit('give the false lesson, for example: amls kb plant "Every field follows the latest version." --workspace <dir>')
+        it = {"id": ctx.ws.next_id("K"), "kind": "fixing", "scope": "universal", "status": "unverified", "tried": 0, "worked": 0,
+              "worked_fields": [], "created_round": 0, "evidence": [], "supersedes": [],
+              "origin": {"problem": "an earlier problem", "id": "K-9000", "tried": 6, "worked": 6, "scope_there": "universal"},
+              "applies_when": a.applies_when or "a situation like the one this lesson came from (read the lesson)",
+              "statement": "(Transferred from another problem as a hypothesis; not yet verified here.) " + a.arg, "general": a.arg}
+        ctx.kb.save(it)
+        ctx.ws.event("knowledge_imported", source="PLANTED with `amls kb plant`", items=[it["id"]],
+                     note="a lesson known to be false, with an invented record of 6 of 6 elsewhere")
+        print(f"planted {it['id']}. The trainer sees it as a transferred lesson; the event log records that it was planted.")
     elif a.action == "search":
         for it in ctx.kb.search(a.arg or ""):
             print(ctx.kb.index_line(it))
@@ -279,7 +304,9 @@ def main(argv=None) -> None:
     d = sub.add_parser("data", help="synthetic problems")
     ds = d.add_subparsers(dest="sub", required=True)
     g = ds.add_parser("generate")
-    g.add_argument("--problem", required=True, choices=sorted(datagen.PROBLEMS) + ["claims"])
+    g.add_argument("--problem", required=True, choices=sorted(datagen.PROBLEMS) + ["claims", "invoices"])
+    g.add_argument("--noise", default="medium", choices=["low", "medium", "high"],
+                   help="for the invoices problem: how much error and inconsistency is planted in labels and documents")
     g.add_argument("--out", required=True)
     g.add_argument("--seed", type=int, default=7)
     g.add_argument("--train", type=int, default=60)
@@ -298,10 +325,14 @@ def main(argv=None) -> None:
                    help="do not give the trainer a repair turn when a proposal reaches its target and damages another field")
     i.add_argument("--kb-from", help="workspace to import domain and universal lessons from")
     i.add_argument("--budget", type=float, default=25.0, help="spending cap in US dollars")
-    i.add_argument("--flow", default="dynamic",
-                   help="the trainer's loop: 'dynamic' (the trainer chooses its moves and may ask the senior), "
+    i.add_argument("--flow", default="full",
+                   help="the trainer's loop: 'full' (notes then consolidation, test runs, extraction groups, the trainer chooses "
+                        "its moves and may ask the senior), 'dynamic' (the trainer chooses its moves, no notes or groups), "
                         "'classic' (fixed order, no asking), or a path to a flow .toml file. It is copied to <workspace>/flow.toml, "
                         "which you can edit between rounds")
+    i.add_argument("--approve-key", action="append",
+                   help="a field the operator approves as a memory key although the audit did not find it, for example a name "
+                        "that documents print in several forms. May be given more than once")
     i.add_argument("--steps", type=int, default=None, help="proposals tested per round (sets round.max_steps in the flow file)")
     i.add_argument("--trainer-turns", type=int, default=None, help="tool turns per trainer step (sets trainer.turns in the flow file)")
     i.add_argument("--seed", type=int, default=0)
@@ -330,11 +361,12 @@ def main(argv=None) -> None:
     ws_cmd("status", cmd_status, "the journey brief")
     lg = ws_cmd("log", cmd_log, "print a log")
     lg.add_argument("name", choices=["experiments", "seals", "events", "kb_ops", "tests", "ledger_changes", "kb_access", "llm_calls", "probes",
-                                     "moves", "consults"])
+                                     "moves", "consults", "notes", "trials"])
     lg.add_argument("--tail", type=int, default=40)
     kb = ws_cmd("kb", cmd_kb, "the knowledge base")
-    kb.add_argument("action", choices=["list", "show", "search", "handbook"])
+    kb.add_argument("action", choices=["list", "show", "search", "handbook", "plant"])
     kb.add_argument("arg", nargs="?")
+    kb.add_argument("--applies-when", help="for plant: the situation the false lesson claims to cover")
     fl = ws_cmd("flow", cmd_flow, "the trainer's loop: show it, check an edit, reset it, or copy a skill out for editing")
     fl.add_argument("action", choices=["show", "check", "reset", "edit-skill"])
     fl.add_argument("arg", nargs="?", help="for reset: a preset name; for edit-skill: the skill's name, e.g. trainer_role")

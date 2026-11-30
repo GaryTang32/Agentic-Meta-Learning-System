@@ -1,0 +1,20 @@
+Orchard Valley Packaging Ltd
+59 Harbour Road, Leeds, United Kingdom
+----------------------------------------------------------------
+TAX INVOICE
+Invoice number: INV-20639
+Date: 2 April 2026
+Customer account: AC-95388
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                 20        271.23      5,424.60
+Bearing housing 62mm              20        276.87      5,537.40
+Stainless bracket type C           5        125.21        626.05
+Hydraulic seal kit HS-40           4        418.75      1,675.00
+
+                                          Subtotal     13,263.05
+                                            VAT 0%          0.00
+                                     Invoice total         13,263.05
+
+Terms: Net 45

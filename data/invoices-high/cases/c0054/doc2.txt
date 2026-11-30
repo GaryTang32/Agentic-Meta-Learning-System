@@ -1,0 +1,21 @@
+Kestrel Hydraulics
+47 Mill Lane, Cleveland, OH, USA
+----------------------------------------------------------------
+Invoice / Rechnung
+Document no.: INV-207O5
+Date of issue: 01/23/2026
+Customer account: AC-88475
+Bill to: Northwind Procurement Ltd
+
+Item                             Qty    Unit price        Amount
+Pallet wrap 500mm                 25        428.65     10,716.25
+Machined flange F-200              5        594.26      2,971.30
+Polymer granulate PA6 25kg         1        329.50        329.50
+Hydraulic seal kit HS-40          10        421.71      4,217.10
+Control valve DN50                 1        396.63        396.63
+
+                                        Net amount     18,630.78
+                                           VAT 21%      3,912.46
+                                    Amount payable        $22,543.24
+
+Payable within 45 days of the invoice date

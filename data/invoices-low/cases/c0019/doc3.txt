@@ -1,0 +1,14 @@
+From: accounts@halvorsen.example
+To: Tomasz Wieczorek
+Sent: 15 May 2026
+Subject: Invoice INV-20248
+
+Dear Tomasz,
+
+Please find attached our invoice INV-20248.
+The total of 6.955,44 is due by 28.05.2026.
+Your purchase order: PO-86018
+
+Kind regards,
+Accounts receivable
+Halvorsen Industrial Supply AS

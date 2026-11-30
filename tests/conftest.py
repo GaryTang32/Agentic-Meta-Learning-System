@@ -37,3 +37,15 @@ def dyn(problem, tmp_path_factory):
         loop.run_round(ctx)
     loop.final_test(ctx)
     return ctx
+
+
+@pytest.fixture(scope="session")
+def full(problem, tmp_path_factory):
+    """A complete simulated run on the full flow: notes, consolidation, test runs, groups, direction, suspects."""
+    ws = tmp_path_factory.mktemp("runs") / "full"
+    ctx = loop.init(str(problem), str(ws), backend="sim", flow="full")
+    loop.round0(ctx)
+    for _ in range(3):
+        loop.run_round(ctx)
+    loop.final_test(ctx)
+    return ctx

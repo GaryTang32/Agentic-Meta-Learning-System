@@ -1,0 +1,23 @@
+Meridian Fasteners GmbH
+49 Canal Street, Stuttgart, Germany
+----------------------------------------------------------------
+TAX INVOICE
+CORRECTED INVOICE. This document replaces our invoice INV-21400 dated 12.07.2026.
+Invoice number: INV-21400
+Date: 16.07.2026
+Customer account: AC-50372
+Your order: PO-11146
+Delivery note: DN-9309
+Bill to: Redfern & Hale Engineering
+
+Item                             Qty    Unit price        Amount
+Stainless bracket type C          20        109,86      2.197,20
+Hex bolt M12x80 zinc              50         39,70      1.985,00
+Cable gland PG21                  25        638,49     15.962,25
+Pallet wrap 500mm                 20        493,27      9.865,40
+
+                                          Subtotal     30.009,85
+                                           VAT 19%      5.701,87
+                                     Invoice total        €35.711,72
+
+Terms: Net 60
