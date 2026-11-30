@@ -31,9 +31,9 @@ Everything here was measured with real models through the `amls` command line: H
 - **"Empty".** The bundle the extractor starts with: field names and nothing else.
 - **Locked test.** Run once per workspace, after learning stopped. The trainer and the senior never see validation or test cases.
 - **Against the hidden truth.** The same test outputs scored against the true values. It is higher than the score against the labels because some labels are wrong on purpose.
-- **Each run has a report** under [`results/`](results/), built by `amls report` from the run's records: for example [`results/C-claims/REPORT.md`](results/C-claims/REPORT.md). The records themselves are under [`runs/`](../runs/).
+- **Each run has a report** under [`results/`](results/), built by `amls report` from the run's records: for example [`results/C-claims/REPORT.md`](results/C-claims/REPORT.md). The records themselves are under [`runs/`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw/runs) on the working branch.
 
-Eleven earlier runs are kept as evidence of what went wrong: [`runs/attempt-1`](../runs/attempt-1) (3 runs) and [`runs/attempt-2`](../runs/attempt-2) (8 runs). The tracebacks of the runs that a usage limit cut off are in [`runs/interrupted`](../runs/interrupted).
+Eleven earlier runs are kept as evidence of what went wrong: [`runs/attempt-1`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw/runs/attempt-1) (3 runs) and [`runs/attempt-2`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw/runs/attempt-2) (8 runs). The tracebacks of the runs that a usage limit cut off are in [`runs/interrupted`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw/runs/interrupted).
 
 ## 2. The scenarios
 
