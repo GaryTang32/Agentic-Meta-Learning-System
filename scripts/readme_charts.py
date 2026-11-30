@@ -512,6 +512,144 @@ def generalise(plt):
     return True
 
 
+# One finished run on the full flow, taken apart call by call.
+ANATOMY_RUN = "G2-medium"
+STEPS = [  # (key, words, agent)
+    ("measure", "Measure the working bundle\non training cases", "extractor"),
+    ("gate", "Full runs for the gate\nold bundle against new", "extractor"),
+    ("trial", "Small tests\nbefore a full run", "extractor"),
+    ("seal", "Validate each sealed bundle", "extractor"),
+    ("test", "Locked test, once", "extractor"),
+    ("plan", "Choose the next move", "trainer"),
+    ("bootstrap", "Write the first bundle", "trainer"),
+    ("notes", "One note per error cell", "trainer"),
+    ("fix", "Fix proposals and repairs", "trainer"),
+    ("consult", "Answer the trainer's questions", "senior"),
+    ("distil", "Distil lessons and coaching", "senior"),
+    ("suspects", "Check suspect labels, blind", "senior"),
+]
+
+
+def _step_of(call: dict, split_of: dict) -> str:
+    """Which step of the loop a recorded model call belongs to, read from its purpose line."""
+    import re
+    p = call["purpose"]
+    if call["role"] == "extractor":
+        if " cand-" in p:
+            return "gate"
+        if " trial-" in p:
+            return "trial"
+        m = re.search(r"\b(c\d{4})\b", p)
+        return {"train": "measure", "val": "seal", "test": "test"}.get(split_of.get(m.group(1) if m else "", ""), "measure")
+    if call["role"] == "trainer":
+        for key in ("plan", "bootstrap", "notes"):
+            if p.startswith(f"trainer {key}"):
+                return key
+        return "fix"
+    for key in ("consult", "suspects"):
+        if p.startswith(f"senior {key}"):
+            return key
+    return "distil"
+
+
+def anatomy(plt):
+    """One run taken apart: how many model calls each step of the loop makes, and what they cost."""
+    ws = ROOT / "runs" / ANATOMY_RUN
+    if not (ws / "log" / "llm_calls.jsonl").exists():
+        return False
+    calls = [json.loads(line) for line in (ws / "log" / "llm_calls.jsonl").read_text().splitlines() if line.strip()]
+    cfg = json.loads((ws / "config.json").read_text())
+    root = Path(cfg["problem_root"])
+    splits = json.loads(((root if root.is_absolute() else ROOT / root) / "splits.json").read_text())
+    split_of = {c: name for name, ids in splits.items() for c in ids}
+    n, usd = {k: 0 for k, _, _ in STEPS}, {k: 0.0 for k, _, _ in STEPS}
+    for c in calls:
+        k = _step_of(c, split_of)
+        n[k] += 1
+        usd[k] += c.get("cost") or 0.0
+    color = {"extractor": C["blue"], "trainer": C["orange"], "senior": C["aqua"]}
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11.2, 6.0), sharey=True, gridspec_kw={"width_ratios": [1, 1]})
+    ys = list(range(len(STEPS)))[::-1]
+    for y, (k, _, who) in zip(ys, STEPS):
+        ax.barh(y, n[k], height=0.6, color=color[who], zorder=3)
+        ax.text(n[k] + max(n.values()) * 0.015, y, f"{n[k]:,}", ha="left", va="center", fontsize=9, color=INK)
+        bx.barh(y, usd[k], height=0.6, color=color[who], zorder=3)
+        bx.text(usd[k] + max(usd.values()) * 0.015, y, f"${usd[k]:.2f}", ha="left", va="center", fontsize=9, color=INK)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([w for _, w, _ in STEPS], fontsize=8.8)
+    for lab in ax.get_yticklabels():
+        lab.set_color(INK)
+    for a, top, word in ((ax, max(n.values()), "Model calls"), (bx, max(usd.values()), "Cost in US dollars, at list prices")):
+        a.set_xlim(0, top * 1.16)
+        a.grid(axis="y", visible=False)
+        a.set_xlabel(word)
+        a.set_ylim(-0.6, len(STEPS) - 0.4)
+    ax.set_title(f"One run, taken apart: {len(calls):,} model calls", fontsize=11)
+    bx.set_title(f"and what they cost: ${sum(usd.values()):.2f}", fontsize=11)
+    from matplotlib.patches import Patch
+    names = {"extractor": "Extractor · tier 3", "trainer": "Trainer · tier 2", "senior": "Senior · top tier"}
+    fig.legend(handles=[Patch(color=color[k], label=names[k]) for k in ("extractor", "trainer", "senior")], loc="lower center", ncol=3,
+               fontsize=8.8, bbox_to_anchor=(0.5, -0.01))
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.savefig(OUT / "anatomy.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
+# Every source file of the package, by the job it does.
+JOBS = [
+    ("The agents: where a model is called", C["orange"],
+     ["trainer.py", "senior.py", "consult.py", "extractor.py", "protocol.py", "llm.py", "skills/*.md"]),
+    ("The code skeleton: what no agent can change", C["blue"],
+     ["loop.py", "gate.py", "audit.py", "bundle.py", "scoring.py", "flow.py", "sandbox.py", "runner.py", "dataset.py", "context.py",
+      "brief.py", "flows/*.toml"]),
+    ("Records and memory", C["aqua"], ["store.py", "kb.py", "graph.py", "index.py"]),
+    ("Checking and reporting", C["yellow"], ["verify.py", "report.py", "cli.py"]),
+    ("Test rig: simulator, synthetic problems, tests", GREY,
+     ["sim.py", "datagen.py", "datagen_claims.py", "datagen_invoices.py", "../tests/*.py"]),
+]
+
+
+def codebase(plt):
+    """What the package is made of: lines per source file, grouped by the job the file does."""
+    pkg = ROOT / "amls"
+    rows = []
+    for job, col, files in JOBS:
+        for f in files:
+            paths = sorted(pkg.glob(f)) if "*" in f else [pkg / f]
+            lines = sum(len(x.read_text(encoding="utf-8").splitlines()) for x in paths if x.exists())
+            name = {"skills/*.md": "skills/*.md · the agents' written instructions", "flows/*.toml": "flows/*.toml · the three loops",
+                    "../tests/*.py": "tests/*.py"}.get(f, f)
+            rows.append((job, col, name, lines))
+    total = sum(r[3] for r in rows)
+    fig, ax = plt.subplots(figsize=(9.8, 0.27 * len(rows) + 2.2))
+    y, ticks, labels, seen = 0, [], [], set()
+    for job, col, name, lines in rows:
+        if job not in seen:
+            seen.add(job)
+            y -= 0.9 if ticks else 0
+            share = sum(r[3] for r in rows if r[0] == job)
+            ax.text(0, y + 0.72, f"{job} · {share:,} lines, {share / total:.0%}", fontsize=9, color=INK, fontweight="bold", va="center")
+        ax.barh(y, lines, height=0.62, color=col, zorder=3)
+        ax.text(lines + 14, y, f"{lines:,}", ha="left", va="center", fontsize=8.2, color=INK2)
+        ticks.append(y)
+        labels.append(name)
+        y -= 1
+    ax.set_yticks(ticks)
+    ax.set_yticklabels(labels, fontsize=8.4)
+    for lab in ax.get_yticklabels():
+        lab.set_color(INK)
+    ax.set_xlim(0, max(r[3] for r in rows) * 1.1)
+    ax.set_ylim(y + 0.3, 1.3)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Lines")
+    ax.set_title(f"What the system is made of: {total:,} lines, by the job each file does", fontsize=11)
+    fig.tight_layout()
+    fig.savefig(OUT / "codebase.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     plt = _plt()
@@ -520,7 +658,7 @@ def main() -> None:
     cost(rows, plt)
     audit(rows, plt)
     repair(plt)
-    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise))
+    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise, anatomy, codebase))
     print(f"wrote {made} graphs for {len(rows)} runs to {OUT.relative_to(ROOT)}")
 
 

@@ -1,0 +1,48 @@
+# The documents
+
+| To find out | Read |
+| --- | --- |
+| What the idea is, how one round works, and what was shown | [`../README.md`](../README.md) |
+| One real error followed from the page to the shipped bundle | [`../README.md`, section 5](../README.md#5-one-error-from-the-page-to-the-shipped-bundle) |
+| How the code is laid out, what a run records, and which commands exist | [`../README.md`, section 11](../README.md#11-how-it-is-built) |
+| How each part works and why it is built that way, setting by setting | [`design.md`](design.md) |
+| What was measured, run by run, with what it does and does not establish | [`results.md`](results.md) |
+| The original plan, kept as it was written | [`blueprint.md`](blueprint.md) |
+| One run in full: its report, graphs and numbers | `results/<run>/REPORT.md` |
+| A conversation between the trainer and the senior, word for word | [`results/D-haiku-2/consultations.md`](results/D-haiku-2/consultations.md), [`results/consultation-example.md`](results/consultation-example.md) |
+
+## Where a topic is described
+
+| Topic | README | `design.md` | `results.md` |
+| --- | --- | --- | --- |
+| The three agents and the code skeleton | 1, 3 | 2 | |
+| One learning round | 4 | 3.1 | |
+| The trainer's loop as a file | 4, "The loop is a file" | 3.5 | 8 |
+| Notes first, then rules; the evidence bar | 4, "Notes first, rules after" | 3.7 | 14 |
+| One fix for a pattern, none for a single label | 4, "Generalise before you fix" | 3.10 | 15.6 |
+| The gate, and a fix that disturbs another field | 4, "The gate" | 4, 4.1, 3.8 | 4, 7 |
+| Asking the senior | 4, "Asking the senior" | 3.6 | 15.2 |
+| Labels that may be wrong | 6 | 5 | 5, 14 |
+| The bundle | 7 | 3.3, 3.4 | |
+| The knowledge base | 8 | 6 | 9 |
+| The journey graph | 8, "The journey graph" | 3.9 | 15.3 |
+| The records of a run | 11, "What is recorded" | 7 | 12 |
+| Where each hard rule is enforced | 11, "Where each rule lives in the code" | 8 | 6 |
+| Cost | 11, "Where a run's effort goes" | | 11 |
+
+## Graphs
+
+Every graph in the README is drawn from the committed records by [`../scripts/readme_charts.py`](../scripts/readme_charts.py), and can be redrawn at any time without calling a model.
+
+| File | Shows |
+| --- | --- |
+| `img/overview.png` | Every run, from an empty bundle to the shipped bundle |
+| `img/cost.png` | What each run cost, by agent |
+| `img/anatomy.png` | One run taken apart: model calls and cost by step of the loop |
+| `img/codebase.png` | The source files by the job each does |
+| `img/audit.png` | The label audit against the sealed truth |
+| `img/repair.png` | Two stalled runs, before and after the repair turn |
+| `img/noise_passes.png` | The noisy problem at three noise levels, in two passes |
+| `img/asking.png` | The same problem as the design changed: accuracy, cost, who was asked |
+| `img/journey_graph.png` | The journey graph of one real run |
+| `img/generalise.png` | A fix for the letters seen against a fix for the pattern |

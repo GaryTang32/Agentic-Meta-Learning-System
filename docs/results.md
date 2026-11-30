@@ -1,6 +1,6 @@
 # Results of the proof of concept
 
-Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer (Haiku in two runs), Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the first run with the journey graph and with the trainer asking the senior whenever it is in doubt. The design is in [design.md](design.md); the concept is in the [README](../README.md).
+Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer (Haiku in two runs), Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, and, in 15.6, what the earlier runs show about writing a fix for a pattern. The design is in [design.md](design.md); the concept is in the [README](../README.md).
 
 ## In short
 
@@ -11,6 +11,8 @@ Everything here was measured with real models through the `amls` command line: H
 | **Shown** | The system works on a problem it was not developed on. The third problem was written after the loop was frozen and run once: 38.7% to 93.6% on the test split. |
 | **Shown** | The new design runs: the trainer chooses its own moves, groups fields that fail for the same reason, stops when nothing is left, and after a failed proposal writes a rethink that changed what it did next. The weaker Haiku trainer got stuck on one field, asked the senior twice without being told to, and then fixed the field. The senior wrote no edits in any consultation. |
 | **Shown** | The merged design holds up on noisy data. On a fourth problem with 3%, 8% and 15% of labels wrong, the shipped bundles score 93.6%, 92.0% and 88.8% against the true values on the locked test, and none reproduces a planted wrong label. Of 56 labels the trainer and the senior both marked as wrong, 55 are. Section 14. |
+| **Shown** | The trainer asks when it should, in short conversations. With code reading each proposal, 10 of the 11 fix proposals that needed the senior went to it over two runs, in conversations of one or two rounds. In one of ten consultations the senior's question turned a wrong call round. The journey graph was written with every fix and matches the records. Section 15. |
+| **Counted, not yet run** | One fix for a pattern, none for a single label. Over the eight runs on noisy data, a fix written for the whole pattern would have turned 11 more cells right and broken none; five of the six trainers that wrote this fix had written it that way unprompted. The step that makes it a rule is built and tested by code. Section 15.6. |
 | **Not shown** | That the knowledge base makes learning faster or better. With and without it, runs end within noise of each other. These problems are solved in one or two rounds without any lessons, so there is no room for lessons to help. |
 | **Not shown** | That asking the senior helps in general. The Sonnet trainer never judged itself lost and never asked. The Haiku trainer's two consultations are one case: the field was fixed afterwards, and nothing shows it would not have been fixed anyway. |
 | **Found and fixed** | Seven design flaws that only real runs exposed. They are listed in section 10 with the records that show each one. |
@@ -345,10 +347,22 @@ amls kb handbook --workspace runs/C-claims
 amls trace E-0003 --workspace runs/D-dyn-2
 ```
 
-The tests run in under a minute on the simulator and make no model calls. Everything else above reads stored records and makes no model calls either. To make a new run:
+```bash
+amls graph playbook wrong_candidate --workspace runs/G2-medium
+```
 
 ```bash
-amls init --problem data/claims --workspace runs/my-run --backend claude-cli --flow dynamic --budget 4
+python scripts/whatif_general_fix.py
+```
+
+```bash
+python scripts/readme_charts.py
+```
+
+The tests run in about two minutes on the simulator and make no model calls. Everything else above reads stored records and makes no model calls either: the playbook reads the journey graph, the first script applies a fix written for a whole pattern to the stored answers of the noisy runs (section 15.6), and the second redraws every graph in the README. To make a new run:
+
+```bash
+amls init --problem data/claims --workspace runs/my-run --backend claude-cli --flow full --budget 6
 ```
 
 ```bash

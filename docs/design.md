@@ -1,19 +1,19 @@
 # System design: the proof of concept
 
-This document describes what was built in the `amls` package, how its parts connect and talk to each other, and where each hard rule is enforced. The concept and the plan are in the [README](../README.md); the measured results are in [results.md](results.md).
+This document describes what was built in the `amls` package, how its parts connect and talk to each other, and where each hard rule is enforced. The concept and the plan are in the [README](../README.md), which also has a shorter tour of the code in its section 11 and one real error followed end to end in its section 5. The measured results are in [results.md](results.md).
 
 ## 1. Scope
 
 | Built and run | Not built |
 | --- | --- |
 | All three agents on real models, the code skeleton, the gate, the label audit, the knowledge base, logging, verification, reporting | Reading PDFs, scans and Excel files (documents are plain text) |
-| Two synthetic problems with known ground truth | The real dataset and the existing bundle schema |
+| Four synthetic problems with known ground truth, one of them built to be noisy at three levels | The real dataset and the existing bundle schema |
 | A `claude -p` backend (used for every result here) and a deterministic simulator (used for tests) | The Bedrock backend is written but was not exercised: no AWS credentials were available |
-| Knowledge transfer from one problem to another | Structural moves (passes, grouping), the operator queue, an embedding index |
+| Knowledge transfer from one problem to another, for lessons and for the method level of the journey graph | The operator queue; an embedding index |
 | The trainer's loop as an editable file; the trainer choosing its own moves; loadable skills; a required rethink after a failure; asking the senior | Structural moves beyond grouping: passes, ordering, a checking pass |
 | The blueprint's learning method: a note per error cell, then one consolidated rewrite per field, with an evidence bar | The student profile of the extractor |
-| Extraction groups, small-sample test runs, the senior's blind opinion, direction, escalation and coaching, lessons written by the trainer, a blind check of suspect labels | The operator queue; an embedding index |
-| A fourth, noisy problem at three noise levels | |
+| Extraction groups, small-sample test runs, the senior's blind opinion, direction, escalation and coaching, lessons written by the trainer, a blind check of suspect labels | |
+| The journey graph, asking the senior when in doubt, and counting errors by pattern so that a fix is written for the pattern and a single case gets none | |
 
 ## 2. Components
 
@@ -42,6 +42,7 @@ flowchart TB
     subgraph records["Records: plain files"]
         WS[("store.py<br/>workspace, logs, hash chain")]
         KB[("kb.py<br/>knowledge items, checks, search")]
+        GR[("graph.py<br/>journey graph, rebuilt from the logs")]
     end
 
     LOOP --> TR --> PROTO["protocol.py<br/>tagged text, tool loop"]
@@ -61,6 +62,9 @@ flowchart TB
     TR -. "search only" .-> KB
     LLM --> WS
     LOOP --> WS
+    WS --> GR
+    GR -. "read during a run" .-> TR
+    GR -. "read in a consultation" .-> CO
     VER["verify.py"] --> WS
     REP["report.py · index.py · brief.py"] --> WS
 ```
@@ -70,7 +74,7 @@ flowchart TB
 | `datagen.py`, `datagen_claims.py`, `datagen_invoices.py` | Generate the four synthetic problems and their sealed truth |
 | `dataset.py` | Read access to a problem. A `View` limited to the training split raises `AccessError` for any other case |
 | `scoring.py` | Exact match after trimming, collapsing whitespace and ignoring case |
-| `audit.py` | Label support classes, error hints, memory-key discovery, mapping detection, cell statuses |
+| `audit.py` | Label support classes, error hints, the pattern of each error (section 3.10), memory-key discovery, mapping detection, cell statuses |
 | `bundle.py` | The bundle model, applying itemised edits, and the hard-rule lint |
 | `sandbox.py` | Static check and isolated execution of trainer-written tools |
 | `extractor.py` | Builds the extractor's prompt, parses its answer, runs the bundle's tools and memory |
@@ -78,7 +82,7 @@ flowchart TB
 | `gate.py` | Cell-by-cell comparison, noise, and the accept or reject decision |
 | `protocol.py` | Parses calls, edits and knowledge operations; drives one agent step |
 | `flow.py` | Reads and validates `flow.toml`, keeps every version that ran, and builds each system prompt from the skill files the flow lists |
-| `trainer.py` | Evidence packs, the trainer's tools, and its steps: plan, survey, bootstrap, fix and repair |
+| `trainer.py` | Evidence packs, the trainer's tools, and its steps: plan, survey, bootstrap, notes, fix and repair. Also code's checks of a finished proposal: the evidence bar, decisions not taken alone, one-offs |
 | `consult.py` | A consultation: the trainer asks, the senior answers with questions. Removes any edit the senior writes. Stores the conversation |
 | `senior.py` | The round digest, the senior's tools, validation of knowledge operations |
 | `kb.py` | Knowledge items as Markdown, checks, counts, search, transfer, the handbook |
@@ -217,6 +221,8 @@ There are three presets. `full` is the default and is the merged design: the blu
 | `round.planner` | Who chooses each move | `trainer` | `trainer` | `code` |
 | `round.max_steps` | Proposals tested per round | 5 | 5 | 3 |
 | `method.notes`, `evidence_min_cases` | A note per error cell before any rule, and how many cases a rule needs behind it (section 3.7) | on, 3 | off | off |
+| `method.evidence_min_cases_after_direction` | How many cases are enough in a step where the senior gave a direction (section 3.7) | 2 | 3 | 3 |
+| `method.generalise` | Code counts the errors by pattern before each fix; the fix is written for the pattern; a cause in a single case gets no fix and no consultation (section 3.10) | on | off | off |
 | `method.heuristics` | The trainer writes a lesson with each proposal | on | off | off |
 | `trial.*` | Small-sample test runs the trainer may request, and code's check of each fix before the full run (section 3.8) | 2 per step, 8 cases, check on | off | off |
 | `plan.max_groups` | How many extraction groups a bundle may have (section 3.8) | 3 | 1 | 1 |
@@ -698,7 +704,11 @@ runs/<name>/
     llm_calls.jsonl        every model call: role, model, purpose, cost, tokens, seconds
     blobs.jsonl.gz         every prompt and reply, stored once by hash
     extractions.jsonl      every extractor run with its values, sources and tool trace
-    experiments.jsonl      every proposal: prediction, edits, measured result, verdict, any repair, rethink, skills loaded
+    notes.jsonl            one note per error cell: cause, evidence, kind of fix, and the patterns code found in the cell
+    experiments.jsonl      every proposal: prediction, edits, code's check, measured result, verdict, any repair, rethink,
+                           skills loaded, its doubt, the pattern rows it was shown and the notes it left as one-offs
+    trials.jsonl           every small test, by the trainer or by code
+    journey.jsonl          the trainer's own account of each fix: causes, approach, solutions, rivals
     moves.jsonl            every move: what was chosen, by whom, why, and whether code overruled it
     consults.jsonl         every consultation with the senior, word for word
     seals.jsonl            accuracy at every sealed bundle
@@ -708,6 +718,8 @@ runs/<name>/
     tests.jsonl            every use of the locked test split
     probes.jsonl           every planted bad change and what caught it
   reports/                 journey brief · handbook
+  graph.lbug               the journey graph, rebuilt from the logs (not committed)
+  index.sqlite             tables for SQL, rebuilt from the logs (not committed)
 ```
 
 - A run is keyed by (bundle content hash, model, case, repeat). Asking for an existing run returns the stored one, which makes a round resumable and lets `amls verify` recompute every score.
@@ -725,6 +737,10 @@ runs/<name>/
 | The trainer never sees validation or test | `dataset.View`, `TrainerTools` | `test_trainer_tools_refuse_*`, `test_the_verifier_catches_a_real_leak…` | Stored trainer and senior prompts are scanned for markers unique to validation and test cases: case identifiers, reference-like labels, and document lines found in no training case |
 | Measured results only | `gate.decide` reads runs, never the form | `test_gate_*` | Every sealed score recomputes from stored outputs; no accepted change is below its threshold |
 | A change that damages another field is not kept | `gate.decide` condition 3; the repair turn faces the same gate | `test_gate_rejects_a_fix_that_breaks_another_field`, `test_a_field_fix_that_damages_another_field_may_repair…`, `test_without_repair_the_same_proposal_is_rejected…` | Every repair followed measured damage and edited only the target and the damaged fields |
+| A rule needs several cases behind it | `trainer.evidence_bar`, run once in code's check and again before the run | `test_an_edit_resting_on_too_few_cases_is_dropped_by_code`, `test_instances_of_one_pattern_land_in_one_row…` | Every rule written under the learning method rests on notes from enough different cases |
+| A cause in a single case gets no fix, and several cases of one pattern count together | `audit.diff_patterns`, `trainer.one_offs`, and the evidence bar, which counts the cases of all the notes an edit names | `test_a_cause_that_stands_alone_is_a_one_off…`, `test_leaving_a_single_open_error_is_the_rule…` | The check in the row above |
+| A judgement about the labels is not made alone | `trainer.judged_alone`, `proposal_check` | `test_leaving_errors_unfixed_goes_to_the_senior…` | Recorded with each experiment as its `doubt`; it has no check of its own |
+| The journey graph is true to the records and holds nothing an agent may not see | `graph.ensure` rebuilds it from the logs; every query opens it read-only | `test_the_graph_is_rebuilt_from_the_records…`, `test_the_graph_holds_no_case_the_trainer_may_not_see…` | The journey graph matches the record and holds no case the trainer may not see |
 | The senior never writes the bundle | `senior.py` has no edit path; operations are validated. In a consultation `consult.strip_edits` removes any edit block | `test_senior_operations_are_validated_by_code`, `test_the_senior_cannot_write_edits_through_a_consultation` | Every item traces to a validated operation or an import; no stored message of the senior contains an edit block |
 | The senior sees only what the trainer may see | The senior's tools in a consultation are the trainer's tools for that step | `test_in_a_consultation_the_senior_sees_only_what_the_trainer_may_see` | Senior prompts are scanned for validation and test markers |
 | An edited flow cannot run unchecked or unrecorded | `flow.parse`, `flow.active` | `test_an_invalid_flow_file_stops_the_run…`, `test_an_edit_to_the_flow_takes_effect_next_round…` | Every flow version that ran is on file, unchanged and valid; consultations stayed inside the flow's limits |
@@ -777,6 +793,7 @@ amls verify --workspace runs/A
 amls probe --workspace runs/A --kind harm --field quote_date --text "Use the first date you find."
 amls report --workspace runs/A --out docs/results/A
 amls compare --workspace runs/B-off-1 --workspace runs/B-on-1 --out docs/results/B-compare
+amls noise --workspace runs/N-low --workspace runs/N-high --out docs/results/noise   # one problem at several noise levels, against the sealed truth
 amls index --workspace runs/A
 amls graph stats --workspace runs/A          # the journey graph: size by kind of node and relationship
 amls graph playbook label_not_in_docs --workspace runs/A   # what was tried against one error type, and how it fared
@@ -790,7 +807,8 @@ amls query "select bundle, avg(correct) from cells group by 1" --workspace runs/
 | Option of `amls init` | Meaning |
 | --- | --- |
 | `--backend sim\|claude-cli\|bedrock` | Where model calls go |
-| `--flow dynamic\|classic\|<path>` | The trainer's loop. It is copied to `<workspace>/flow.toml` |
+| `--flow full\|dynamic\|classic\|<path>` | The trainer's loop; `full` is the default. It is copied to `<workspace>/flow.toml` |
+| `--approve-key <field>` | A field the operator approves as a memory key although the audit did not find it |
 | `--kb on\|off\|random` | Knowledge base for the trainer; `random` flips a coin per step |
 | `--kb-from <workspace>` | Import transferable lessons from another run |
 | `--no-senior` | Do not run the senior |
