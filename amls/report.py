@@ -165,7 +165,40 @@ def _method_stats(ctx, exps: list[dict]) -> dict:
             "consults_opened_by": dict(Counter(c.get("opened_by", "the trainer") for c in consults)),
             "blind_opinions": sum(1 for c in consults if c.get("blind_opinion")),
             "directions": sum(1 for c in consults if c.get("direction")), "directions_followed": followed,
-            "escalations": sum(1 for e in exps if e.get("escalated")), "coaching": ws.state("coaching", {}).get("lines", [])}
+            "escalations": sum(1 for e in exps if e.get("escalated")), "coaching": ws.state("coaching", {}).get("lines", []),
+            "doubt": _doubt_stats(ctx, exps, consults), "graph": _graph_stats(ctx, exps)}
+
+
+def _doubt_stats(ctx, exps: list[dict], consults: list[dict]) -> dict:
+    """Asking in place of guessing: what the proposals said about their own doubt, and what became of each doubt."""
+    ds = [e["doubt"] for e in exps if e.get("doubt")]
+    stated = [d for d in ds if d["stated"]]
+    return {"rule_on": bool(ctx.flow["consult"]["enabled"] and ctx.flow["consult"]["ask_when_in_doubt"]),
+            "proposals": len([e for e in exps if e["kind"] == "fix"]), "stated_a_doubt": len(stated),
+            "asked_the_senior": sum(1 for d in stated if d["asked_senior"]), "sent_back_by_code": sum(1 for d in stated if d["sent_back_by_code"]),
+            "no_consultation_left": sum(1 for d in stated if d["no_consultation_left"]),
+            "still_open_at_the_end": sum(1 for d in ds if d["still_open"]),
+            "consultations": len(consults), "rounds": [c["rounds"] for c in consults],
+            "longest_message_chars": max((len(m["text"]) for c in consults for m in c["messages"]), default=0)}
+
+
+def _graph_stats(ctx, exps: list[dict]) -> dict:
+    """The journey graph of the run: its size, what the trainer wrote into it, how often the agents read it."""
+    from . import graph
+    if not graph.available():
+        return {"available": False}
+    try:
+        st = graph.stats(ctx)
+        journeys = ctx.ws.read("journey")
+        reads = Counter(c.split()[0] for e in exps for c in e.get("graph_calls") or [])
+        return {"available": True, "kept_during_the_run": bool(ctx.flow["graph"]["enabled"]), "nodes": st["nodes"], "relationships": st["relationships"],
+                "engine": st["engine"], "by_table": st["by_table"], "journey_entries": len(journeys),
+                "causes": st["by_table"].get("Cause", 0), "solutions": st["by_table"].get("Solution", 0),
+                "rivals": st["by_table"].get("Rival", 0), "relations_between_causes": st["by_table"].get("RELATED", 0),
+                "reads_by_the_trainer": dict(reads), "matrix": [r for r in graph.error_fix_matrix(ctx)],
+                "mermaid": graph.mermaid(ctx, limit=14)}
+    except graph.GraphError as e:
+        return {"available": False, "error": str(e)}
 
 
 def summary(ctx) -> dict:
@@ -546,6 +579,30 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
         if m["coaching"]:
             out += ["", "Coaching notes now in the trainer's brief: " + " · ".join(m["coaching"])]
         out.append("")
+    d, g = (m or {}).get("doubt") or {}, (m or {}).get("graph") or {}
+    if d.get("rule_on"):
+        out += ["## Asking in place of guessing", "",
+                f"Every fix proposal states its doubt, or none. Of {d['proposals']} fix proposals, {d['stated_a_doubt']} stated a doubt. "
+                f"{d['asked_the_senior']} of those went to the senior, {d['sent_back_by_code']} only after code sent the answer back; "
+                f"{d['no_consultation_left']} could not be asked because the round's allowance was used up. "
+                f"{d['still_open_at_the_end']} proposal(s) were submitted with a doubt still open.",
+                f"{d['consultations']} consultation(s), rounds in each: {d['rounds'] or '-'} (limit {ctx.flow['consult']['max_rounds']}); "
+                f"the longest message was {d['longest_message_chars']} characters.", ""]
+    if g.get("available") and (g.get("kept_during_the_run") or g.get("journey_entries")):
+        out += ["## The journey graph", "",
+                f"{g['nodes']} nodes and {g['relationships']} relationships ({g['engine']}), rebuilt from the records. "
+                f"The trainer wrote {g['journey_entries']} journey entr{'y' if g['journey_entries'] == 1 else 'ies'}: "
+                f"{g['solutions']} solutions and {g['rivals']} rival explanations, across {g['causes']} named causes, "
+                f"with {g['relations_between_causes']} link(s) between causes. "
+                f"Reads of the graph by the trainer during the run: {g['reads_by_the_trainer'] or 'none'}.", ""]
+        mine = [r for r in g["matrix"] if r["problem"] == ctx.ds.name]
+        if mine:
+            out += ["Error type against kind of fix, as the graph holds it for this run (a proposal with two kinds counts for both):", "",
+                    _table(["Error type", "Kind of fix", "Tried", "Accepted", "Mean gain of the accepted"],
+                           [[r["error_type"], "no edit proposed" if r["fix"] == "none" else r["fix"], r["tried"], r["accepted"],
+                             f"{r['mean_gain']:+.1f}" if r["mean_gain"] is not None else ""] for r in mine]), ""]
+        out += ["The journey as a graph: error types, the causes named under them, the experiments that addressed each cause, "
+                "the solutions proposed, consultations and the bundle versions produced.", "", "```mermaid", g["mermaid"], "```", ""]
     out += ["## Knowledge base", "",
             f"{s['kb']['items']} items · by kind {s['kb']['by_kind']} · by status {s['kb']['by_status']} · senior operations {s['kb']['ops']}.",
             f"{s['kb']['ever_opened']} items were opened by the trainer at least once; {s['kb']['ever_cited_by_trainer']} were cited as used in a proposal; "

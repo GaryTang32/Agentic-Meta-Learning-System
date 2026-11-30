@@ -85,6 +85,7 @@ flowchart TB
 | `loop.py` | Orchestrates everything above |
 | `llm.py` | Backends, cost tracking, the budget cap, and a record of every call |
 | `store.py` | The workspace: append-only logs, the hash-chained event log, stored prompts |
+| `graph.py` | The journey graph: a graph database rebuilt from the records, read by the trainer and the senior during a run (section 3.9) |
 | `brief.py`, `index.py`, `report.py`, `verify.py` | Views and audits built from the records |
 | `sim.py` | A deterministic stand-in for the three models, for tests |
 
@@ -221,6 +222,8 @@ There are three presets. `full` is the default and is the merged design: the blu
 | `plan.max_groups` | How many extraction groups a bundle may have (section 3.8) | 3 | 1 | 1 |
 | `consult.blind_opinion`, `direction`, `escalate_after_rejections` | The senior's own diagnosis first, a direction with a prediction, and escalation by code (section 3.6) | on, on, 2 | off | off |
 | `audit.suspects` | The trainer may name suspect labels; the senior checks them blind (section 5) | on | off | off |
+| `graph.*` | The journey graph: kept during the run, written to by the trainer, read by the trainer and the senior, shown at each fix step (section 3.9) | all on | off | off |
+| `consult.ask_when_in_doubt`, `max_question_chars`, `max_answer_chars` | Every proposal states its doubt; an unasked doubt is sent back once. Each message is cut at a fixed length (section 3.6) | on, 1500, 2000 | off, no cap | off |
 | `round.stall_after`, `reopen_after_consult` | A field closes after this many failed proposals in a row, and reopens when the trainer has asked the senior and chooses it again | 2, yes | 2, yes | 2, no |
 | `round.holdout` | `fixed`: one part of the training cases is hidden from the trainer for the whole run and is what every proposal is tested on as "unseen". `per_step`: a fresh part at each step | `fixed` | `fixed` | `per_step` |
 | `moves.*` | Which moves exist, their limits, and the guidance shown to the trainer for each | bootstrap, fix (up to 3 fields), survey, stop | the same | bootstrap, fix (1 field) |
@@ -313,6 +316,28 @@ What a consultation cannot do:
 
 A first consultation run with real models is in [results.md](results.md).
 
+**Asking when in doubt, not only when lost.** In the first runs on noisy data no trainer asked the senior of its own accord. It decided alone, including on questions such as "is this pattern a rule or label noise?". It was usually right, and nothing in the design made it check. The `full` flow now makes doubt explicit and acts on it.
+
+```mermaid
+flowchart TD
+    P["The trainer finishes a proposal<br/>and writes its doubt in the form"] --> D{"doubt: none?"}
+    D -- "yes" --> C["Code checks the edits<br/>evidence bar · lint · small test"]
+    D -- "no, but the senior was asked in this step" --> C
+    D -- "no, and nobody was asked" --> A{"A consultation left<br/>this round?"}
+    A -- "yes" --> S["The answer is sent back, once<br/>ask the senior, do not guess"]
+    S --> T["Conversation<br/>at most 3 rounds · each message cut at a fixed length"]
+    T --> P2["Final answer again<br/>the doubt settled, or what is still open"]
+    P2 --> C
+    A -- "no" --> R["Recorded as a doubt that could not be asked"]
+    R --> C
+```
+
+- **The trainer is told to ask instead of guessing**, and what counts as doubt: two explanations that fit, a pattern that may be a rule or noise, a cause it is about to leave alone, a choice between two fixes, a prediction that is a guess. It is also told to settle with its own tools what its own tools can settle.
+- **The form has a `doubt:` line.** `none` means the trainer would stake the run on the proposal as it stands.
+- **Code enforces it once per step.** A stated doubt with no consultation in that step sends the answer back with one instruction: ask. The trainer then holds the conversation and answers again.
+- **A conversation cannot grow long.** It has a fixed number of rounds (`consult.max_rounds`, three), each message of the trainer is cut at `max_question_chars` and each answer of the senior at `max_answer_chars`, and a round has a fixed number of consultations (`max_per_round`, three). The senior is told to answer the doubt first and to ask at most three questions.
+- **Everything is recorded** with the experiment: the doubt as first stated, whether the senior was asked, whether code had to send the answer back, and what was still open at the end.
+
 **What the `full` flow adds to a consultation.** These come from the blueprint, where the senior is a mentor and reviewer as well as a tutor.
 
 | Addition | What happens | Why |
@@ -388,6 +413,98 @@ flowchart LR
 | Small test | Run by code on the final edits, unless the trainer tried exactly those edits itself. Which cells broke, field by field |
 
 A clean check costs no turn. A problem gives the trainer one turn to revise, and its second answer stands. It may send the same edits again and say why.
+
+### 3.9 The journey graph
+
+Everything a run learns is also kept as a graph, in a graph database inside the workspace. The trainer writes to it, the trainer and the senior read it in the middle of a run, and code keeps it true.
+
+**What it joins.** The left side is written by the trainer, as words. The right side is written by code, as facts. The relationships between them are what make it useful: a cause is joined to the solutions proposed for it, and each solution to what the gate measured.
+
+```mermaid
+flowchart LR
+    subgraph words["Written by the trainer · words"]
+        NO["Note<br/>one per error cell"]
+        CA(["Cause"])
+        AP["Approach<br/>how it was tackled"]
+        SO[/"Solution"/]
+        RI["Rival explanation"]
+    end
+    subgraph facts["Written by code · facts"]
+        ET{{"Error type"}}
+        FK{{"Kind of fix"}}
+        EX["Experiment<br/>verdict · gain"]
+        BU[("Bundle version")]
+        CO(("Consultation"))
+        LE["Lesson"]
+    end
+    NO -- "shows" --> CA
+    CA -- "of type" --> ET
+    CA -- "related to" --> CA
+    EX -- "addressed" --> CA
+    EX -- "approached by" --> AP
+    EX -- "proposed" --> SO
+    SO -- "answers" --> CA
+    SO -- "of kind" --> FK
+    RI -- "rival of" --> CA
+    EX -- "aimed at" --> ET
+    EX -- "used fix" --> FK
+    EX -- "rests on" --> NO
+    EX -- "produced" --> BU
+    EX -- "followed" --> CO
+    LE -- "evidence" --> EX
+```
+
+| The graph records | As |
+| --- | --- |
+| **The error type** of every error | An `ErrorType` node per class code can tell apart by string matching (label not in the documents, wrong candidate, reading error, empty output, format). Every note and every experiment is joined to the types it concerns |
+| **How to fix** | A `FixKind` node per kind of fix (rule, tool, memory value, keyed rule, mapping, extraction group, no edit). Each experiment is joined to the kinds it used, with its verdict and gain |
+| **How errors relate to solutions** | Error type → cause → solution → experiment → measured outcome. Asked at the method level it gives, for one error type, every kind of fix tried with how often it was accepted and its mean gain. Asked at the cause level it gives the solutions proposed for that cause and what became of each |
+| **How to think about it and tackle it** | An `Approach` node per step: the trainer's account of the checks it made, in order, beside the tools it in fact called, whether it rethought and whether it asked the senior. Rival explanations with what ruled each out. Links between causes that share a mechanism |
+| **What an earlier problem learned** | The method level of that problem's graph, marked with its name |
+
+**How the trainer writes its part.** It ends each fix with a `<journey>` block:
+
+```
+<journey>
+<cause name="letter printed for a digit" error="wrong_candidate">A letter sits inside the digit run of the number.</cause>
+<approach>label_profile for the shapes, then two transcripts: the extractor copies the page, so the fault is on the page.</approach>
+<solution for="letter printed for a digit" kind="tool" expect="2">Post tool mapping lookalike letters to digits.</solution>
+<solution for="label drops the prefix" kind="none">No visible cue separates the cases, so no rule.</solution>
+<rival for="letter printed for a digit" ruled_out="the transcript shows an exact copy">The extractor misreads the digits.</rival>
+<related from="letter printed for a digit" to="vendor name shortened" how="the page prints a degraded form of the value"/>
+</journey>
+```
+
+The block is stored in `log/journey.jsonl`. The trainer never writes an outcome: the verdict and the gain on a solution are the experiment's, attached by code. Cause names are the join: the trainer is told to reuse the name from its notes, and a name used in two fields makes one cause joined to both.
+
+**How it is read during a run.**
+
+| Reader | How |
+| --- | --- |
+| The trainer, pushed | Each fix step opens with a few lines from the graph: for the error types it faces, which kinds of fix were accepted how often, in this run and earlier, and the causes already named for its fields |
+| The trainer and the senior, pulled | `playbook` for an error type or a field: kinds of fix tried, the causes under it, the solutions for each cause with their outcome, how the accepted fixes were approached, the lessons that rest on them |
+| | `trace` for one record: everything joined to it |
+| | `graph` for any read-only Cypher query. The schema is in the trainer's prompt |
+| A person | `amls graph ...` and `amls trace` |
+
+**How it is kept true.**
+
+```mermaid
+flowchart LR
+    R["Records<br/>notes · experiments · journey entries<br/>consultations · lessons · bundles"] --> F{"Changed since<br/>the graph was built?"}
+    F -- "yes" --> B["Rebuild the whole graph<br/>into a new file, then swap it in"]
+    F -- "no" --> G[("graph.lbug")]
+    B --> G
+    G --> Q["Read-only query<br/>trainer · senior · command line"]
+    T["Trainer's journey block"] --> R
+```
+
+- **The files are the record.** Before every read, code compares a fingerprint of the record files with the one stored beside the graph and rebuilds the graph when they differ. A rebuild takes about half a second. So the graph is current at every read, in the middle of a run, and cannot disagree with the record. Delete the file and it comes back.
+- **Reads cannot write.** Every query opens the database read-only.
+- **It holds nothing an agent may not see.** There is no column for a label value or an extractor output. Cases appear only where a note names them, and notes are written only about cases the trainer was shown. `amls verify` checks both, and checks the graph against a fresh rebuild.
+- **Only the method travels.** A workspace created with `--kb-from` receives the earlier run's error types, kinds of fix, causes, approaches, solutions and experiment outcomes, each id prefixed with that problem's name. Notes, cases, bundles and label statuses stay behind.
+
+The engine is [LadybugDB](https://ladybugdb.com/), the maintained continuation of Kùzu: an embedded property-graph database queried in Cypher, under the MIT licence. It runs inside the process and stores one file; there is no server to run.
 
 ## 4. The gate
 
@@ -544,7 +661,8 @@ runs/<name>/
 
 - A run is keyed by (bundle content hash, model, case, repeat). Asking for an existing run returns the stored one, which makes a round resumable and lets `amls verify` recompute every score.
 - Each event carries the hash of the one before it. Editing or deleting a line breaks the chain.
-- `amls index` rebuilds `index.sqlite` from these files: tables for cells, experiments, seals, the ledger and knowledge items; a `links` table for the graph view; a full-text index over knowledge items.
+- `amls index` rebuilds `index.sqlite` from these files: tables for cells, experiments, seals, the ledger and knowledge items, and a full-text index over knowledge items. It is for a person's SQL.
+- The links between records are kept in the journey graph, `graph.lbug` (section 3.9). It too is rebuilt from these files, and `log/journey.jsonl` holds the one part of it that only the trainer can supply: its own account of each step.
 
 ## 8. Where each hard rule is enforced
 
@@ -609,7 +727,12 @@ amls probe --workspace runs/A --kind harm --field quote_date --text "Use the fir
 amls report --workspace runs/A --out docs/results/A
 amls compare --workspace runs/B-off-1 --workspace runs/B-on-1 --out docs/results/B-compare
 amls index --workspace runs/A
-amls trace E-0004 --workspace runs/A
+amls graph stats --workspace runs/A          # the journey graph: size by kind of node and relationship
+amls graph playbook label_not_in_docs --workspace runs/A   # what was tried against one error type, and how it fared
+amls graph matrix --workspace runs/A         # error type against kind of fix: tried, accepted, mean gain
+amls graph query "MATCH (c:Cause)-[:OF_TYPE]->(t:ErrorType) RETURN t.id, count(c)" --workspace runs/A
+amls graph mermaid --workspace runs/A        # the journey as a diagram
+amls trace E-0004 --workspace runs/A         # everything joined to one record
 amls query "select bundle, avg(correct) from cells group by 1" --workspace runs/A
 ```
 
