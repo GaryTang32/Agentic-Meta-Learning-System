@@ -176,6 +176,7 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
                           for e in prop["edits"] if e.get("note_ids")],
            "evidence_min_cases": ctx.flow["method"]["evidence_min_cases"] if ctx.flow["method"]["notes"] and prop["kind"] == "fix" else None,
            "trials": prop.get("trials", 0), "escalated": bool(prop.get("escalated")), "heuristic": prop.get("heuristic"),
+           "checked": prop.get("checked"),
            "groups": len(base.groups),
            "fix_types": sorted({FIX_TYPE.get(e.get("op", ""), "other") for e in prop["edits"]}),
            "applied": [], "problems": [], "reasons": [], "result": None, "verdict": "", "new_version": None}
@@ -384,6 +385,25 @@ def _note_stall(ctx, fields: list[str], accepted: bool) -> None:
     for f in fields:
         stall[f] = 0 if accepted else stall.get(f, 0) + 1
     ctx.ws.save_state("stall", stall)
+    if accepted:                      # a new run of failures may be taken to the senior again
+        esc = ctx.ws.state("escalated", {})
+        if any(f in esc for f in fields):
+            ctx.ws.save_state("escalated", {f: r for f, r in esc.items() if f not in fields})
+
+
+def forced_escalation(ctx, round_no: int, errors: dict, need: int, open_moves: dict) -> str | None:
+    """The blueprint's forced escalation. A field whose proposals have failed several times in a row, and that still
+    has errors a proposal could be judged on, is taken to the senior by code, at once: the trainer is not asked whether
+    it feels lost. Once per run of failures, and only while consultations are left this round."""
+    c = ctx.flow["consult"]
+    after = c["escalate_after_rejections"] if c["enabled"] else 0
+    if not after or "fix" not in open_moves:
+        return None
+    if c["max_per_round"] - sum(1 for x in ctx.ws.read("consults") if x["round"] == round_no) <= 0:
+        return None
+    stall, done = ctx.ws.state("stall", {}), ctx.ws.state("escalated", {})
+    due = [f for f in ctx.ds.fields if stall.get(f, 0) >= after and errors.get(f, 0) >= need and f not in done]
+    return max(due, key=lambda f: errors[f]) if due else None
 
 
 def _move(ctx, round_no: int, step: int, move: str, fields: list[str], reason: str, chosen_by: str, **more) -> dict:
@@ -519,9 +539,16 @@ def _steps_chosen(ctx, n: int, st: dict, base: Bundle, runs: list[dict], results
             open_moves["stop"] = moves["stop"]
         step = len(st["done"])
         tried = {f for d in st["done"] if d.startswith("fix:") for f in d.split(":", 1)[1].split("+")}
+        stuck = None if empty else forced_escalation(ctx, n, errors, need, open_moves)
         if empty and "bootstrap" in open_moves and not flags.get("bootstrapped"):
             d = {"move": "bootstrap", "fields": [], "reason": "the bundle is empty", "consults": [], "overruled": None, "reopened": []}
             mv = _move(ctx, n, step, "bootstrap", [], d["reason"], "code")
+        elif stuck:
+            fails = ws.state("stall", {}).get(stuck, 0)
+            d = {"move": "fix", "fields": [stuck], "consults": [], "overruled": None, "reopened": [stuck], "escalate": [stuck],
+                 "reason": f"proposals for {stuck} have failed {fails} times in a row and it still has {errors[stuck]} stable errors, "
+                           "so code takes it to the senior for a direction and gives it one more try"}
+            mv = _move(ctx, n, step, "fix", [stuck], d["reason"], "code", reopened=[stuck], escalate=[stuck], open_moves=list(open_moves))
         else:
             d = trainer.plan_move(ctx, n, runs, step, open_moves, flow["round"]["max_steps"] - gated())
             c = flow["consult"]

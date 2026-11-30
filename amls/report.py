@@ -132,7 +132,17 @@ def _method_stats(ctx, exps: list[dict]) -> dict:
     return {"notes": len(notes), "notes_by_fix": dict(Counter(n["fix"] for n in notes)),
             "notes_by_status": dict(Counter(status.get(n["id"], "open") for n in notes)),
             "edits_dropped_below_the_bar": sum(1 for e in exps for d in e.get("dropped_edits", []) if "evidence bar" in d),
-            "test_runs": len(ws.read("trials")), "groups_in_shipped_bundle": len(ctx.champion().groups),
+            "test_runs": len(ws.read("trials")),
+            "test_runs_by": dict(Counter(t.get("by", "trainer") for t in ws.read("trials"))),
+            "checks": {"proposals_checked": sum(1 for e in exps if e.get("checked")),
+                       "found_a_problem": sum(1 for e in exps if (c := e.get("checked")) and (c.get("dropped") or c.get("violations") or c.get("broke"))),
+                       "lint": sum(1 for e in exps if (e.get("checked") or {}).get("violations")),
+                       "evidence_bar": sum(1 for e in exps if (e.get("checked") or {}).get("dropped")),
+                       "small_test_broke_a_field": sum(1 for e in exps if (e.get("checked") or {}).get("broke")),
+                       "accepted_after_a_problem": sum(1 for e in exps if (c := e.get("checked")) and (c.get("dropped") or c.get("violations") or c.get("broke"))
+                                                       and e["verdict"] == "accepted")},
+            "forced_escalations": sum(1 for mv in ws.read("moves") if mv.get("chosen_by") == "code" and mv.get("escalate")),
+            "groups_in_shipped_bundle": len(ctx.champion().groups),
             "plan": [", ".join(g) for g in ctx.champion().groups] if len(ctx.champion().groups) > 1 else [],
             "regroupings": sum(1 for e in exps if (e.get("repair") or {}).get("regrouped") and e["verdict"] == "accepted"),
             "lessons_by_author": dict(Counter(f"{i.get('author') or 'senior'}: {i['status']}" for i in items if not i.get("origin"))),
@@ -502,12 +512,18 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
         out += ["## The learning method", "",
                 f"- **Notes.** {m['notes']} notes, one per error cell: by suggested fix {m['notes_by_fix']}; now {m['notes_by_status']}. "
                 f"Code dropped {m['edits_dropped_below_the_bar']} edit(s) whose notes came from too few cases.",
-                f"- **Test runs.** The trainer ran {m['test_runs']} small-sample test(s) before proposing.",
+                f"- **Test runs.** {m['test_runs']} small-sample test(s): {m.get('test_runs_by') or 'none'}.",
+                (f"- **Code's check before the full run.** {m['checks']['proposals_checked']} proposal(s) checked; {m['checks']['found_a_problem']} had a "
+                 f"problem (lint {m['checks']['lint']}, evidence bar {m['checks']['evidence_bar']}, a field broken on the small test "
+                 f"{m['checks']['small_test_broke_a_field']}) and the trainer had one turn to revise; {m['checks']['accepted_after_a_problem']} of those "
+                 "were then accepted by the gate." if m.get("checks", {}).get("proposals_checked") else
+                 "- **Code's check before the full run.** Not part of this run."),
                 f"- **Extraction plan.** The shipped bundle fills the fields in {m['groups_in_shipped_bundle']} model call(s) per case"
                 + (": " + " | ".join(m["plan"]) + f". {m['regroupings']} accepted proposal(s) separated fields after one disturbed another." if m["plan"] else "."),
                 f"- **Lessons.** By author and status: {m['lessons_by_author'] or 'none'}.",
                 f"- **The senior.** Consultations opened by {m['consults_opened_by'] or 'nobody'}; {m['blind_opinions']} began with its own blind diagnosis; "
-                f"{m['directions']} ended with a direction; code escalated {m['escalations']} time(s)."]
+                f"{m['directions']} ended with a direction; code escalated {m['escalations']} time(s), "
+                f"{m.get('forced_escalations', 0)} of them without waiting for the trainer to choose the field."]
         if m["directions_followed"]:
             out += ["", _table(["Consultation", "The senior's prediction", "Experiment that followed", "Verdict", "Gain"],
                                [[d["consult"], d["prediction"].replace("|", "/").replace("\n", " "), d["experiment"], d["verdict"], d["gain"]] for d in m["directions_followed"]])]

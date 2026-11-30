@@ -60,6 +60,7 @@ heuristics = false             # the trainer writes no lessons; only the senior 
 enabled = false                # no small-sample test runs
 sample = 8
 max_per_step = 0
+preflight = false              # code does not check a proposal before the full run
 
 [plan]
 max_groups = 1                 # always one model call per case

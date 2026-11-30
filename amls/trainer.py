@@ -112,6 +112,8 @@ class TrainerTools:
         self.consult: Consult | None = None   # set when the flow lets the trainer ask the senior in this step
         self.skills_used: list[str] = []
         self.trial_cfg: dict | None = None    # set when the flow lets the trainer run small tests in this step
+        self.tried_hash: str | None = None    # the bundle the last small test ran, so code need not test the same edits again
+        self.checked: dict | None = None      # what code's check of the proposal found, if it ran
         self.kb_on = ctx.kb.enabled if kb_on is None else (kb_on and ctx.kb.enabled)
         self.values = ctx.runner.values(runs)
         self.opened_cases: set[str] = set()
@@ -186,8 +188,11 @@ class TrainerTools:
 
     def crosstab(self, a, body):
         key, f = self._field(a, "key"), self._field(a)
-        rows = audit.crosstab(key, f, self.ctx.train, self.ctx.ledger, only_unexplained=a.get("only_unexplained", "") in ("true", "1", "yes"))
-        head = f"{key} -> {f}" + (" (only cases where the label is not found in the documents)" if a.get("only_unexplained") else "")
+        yes = ("true", "1", "yes")
+        shapes = a.get("shapes", "") in yes
+        rows = audit.crosstab(key, f, self.ctx.train, self.ctx.ledger, only_unexplained=a.get("only_unexplained", "") in yes, shapes=shapes)
+        head = (f"{key} -> {f}" + (" (only cases where the label is not found in the documents)" if a.get("only_unexplained") else "")
+                + (" · by the shape of the label: 9 is a digit, A and a are letters" if shapes else ""))
         note = "" if key in self.ctx.approved_keys else f"\nNote: {key} is not an approved memory key. Approved: {self.ctx.approved_keys}"
         return head + "\n" + "\n".join(f"{json.dumps(r['key'])}: n={r['n']} majority={json.dumps(r['majority'])} "
                                        f"consistency={r['consistency']:.0%} distribution={json.dumps(r['distribution'], ensure_ascii=False)}" for r in rows) + note
@@ -263,14 +268,25 @@ class TrainerTools:
         edits = [e for e in parse_edits(body or "") if in_scope(e, t["kind"], set(t["fields"]), groups=True)]
         if not edits:
             raise ValueError("put the <edit> blocks you want to test inside the call; edits outside this step's fields are dropped")
+        return self.sample_run(edits, by="trainer")["text"]
+
+    def sample_run(self, edits: list[dict], by: str) -> dict:
+        """Run the extractor with these edits on a few training cases. Returns the text shown to the trainer, what moved
+        per field, the lint violations, and the hash of the bundle that was tried. `by` is who asked: trainer or code."""
+        t, ctx = self.trial_cfg, self.ctx
         base = self.bundle or ctx.working()
-        cand, applied, problems = apply_edits(base, edits, "TRIAL", ctx.train, ctx.ledger)
+        cand, applied, problems = apply_edits(base, [dict(e) for e in edits], "TRIAL", ctx.train, ctx.ledger)
+        out = {"text": "", "moved": {}, "broke": {}, "violations": [], "hash": cand.content_hash(), "ran": False}
         if cand.content_hash() == base.content_hash():
-            return "error: these edits change nothing. " + "; ".join(problems)
+            out["text"] = "error: these edits change nothing. " + "; ".join(problems)
+            return out
         t["used"] += 1
+        self.tried_hash = cand.content_hash()
         violations = lint(cand, ctx.train, ctx.ledger, ctx.approved_keys, max_groups=ctx.flow["plan"]["max_groups"])
         if violations:
-            return "These edits fail the lint, so the gate would refuse them without a run:\n" + "\n".join(f"- {v}" for v in violations[:6])
+            out["violations"] = violations
+            out["text"] = "These edits fail the lint, so the gate would refuse them without a run:\n" + "\n".join(f"- {v}" for v in violations[:6])
+            return out
         rng = random.Random(f"{self.context_id}-trial-{t['used']}")
         visible = [c for c in ctx.train.case_ids if c not in self.held_out]
         wrong = [c for c in visible if any(not any(is_correct(rep[c].get(f, ""), ctx.train.labels(c).get(f, "")) for rep in self.values)
@@ -280,7 +296,7 @@ class TrainerTools:
         pick += rng.sample(rest, min(len(rest), t["sample"] - len(pick)))
         cand.d["version"] = f"trial-{self.context_id}-{t['used']}"
         new = ctx.runner.values(ctx.runner.ensure(cand, pick, 1))[0]
-        rows, table, moved = [], [], {}
+        rows, table, moved, broke = [], [], {}, {}
         for f in ctx.ds.fields:
             before = after = 0
             for c in pick:
@@ -289,6 +305,7 @@ class TrainerTools:
                 now = is_correct(new[c].get(f, ""), lab)
                 before, after = before + was, after + now
                 if was and not now:
+                    broke[f] = broke.get(f, 0) + 1
                     rows.append(f"BROKEN {c} {f}: label {json.dumps(lab)} · before {json.dumps(self.values[0][c].get(f, ''))} · after {json.dumps(new[c].get(f, ''))}")
                 elif not was and not now and f in t["fields"]:
                     rows.append(f"still wrong {c} {f}: label {json.dumps(lab)} · after {json.dumps(new[c].get(f, ''))}")
@@ -297,9 +314,13 @@ class TrainerTools:
             moved[f] = after - before
         self.opened_cases.update(pick)
         ctx.ws.append("trials", {"context": self.context_id, "n": t["used"], "fields": t["fields"], "cases": pick, "applied": applied,
-                                 "moved": {f: v for f, v in moved.items() if v}, "base": base.version})
-        return (f"Test run {t['used']} of {t['max']} on {len(pick)} training cases, one repeat. It is a sample: the gate runs every case twice.\n"
-                f"Edits applied: {'; '.join(applied)}\n" + "\n".join(table) + ("\n" + "\n".join(rows[:14]) if rows else "\nNothing broke on this sample."))
+                                 "moved": {f: v for f, v in moved.items() if v}, "broke": broke, "base": base.version, "by": by})
+        head = (f"Test run {t['used']} of {t['max']}" if by == "trainer" else "A test run made by code")
+        out.update(ran=True, moved=moved, broke=broke,
+                   text=(f"{head} on {len(pick)} training cases, one repeat. It is a sample: the gate runs every case twice.\n"
+                         f"Edits applied: {'; '.join(applied)}\n" + "\n".join(table)
+                         + ("\n" + "\n".join(rows[:14]) if rows else "\nNothing broke on this sample.")))
+        return out
 
     def table(self) -> dict:
         t = {n: getattr(self, n) for n in ("case", "errors", "transcript", "doc_search", "label_profile", "crosstab",
@@ -426,7 +447,7 @@ def _consult_note(ctx, tools: TrainerTools, fields: list[str]) -> list[str]:
 
 
 def _run(ctx, tools: TrainerTools, pack: list[str], final_tag, purpose: str, sim_meta: dict, planner: bool = False,
-         require: tuple = ()) -> dict:
+         require: tuple = (), on_final=None) -> dict:
     c = tools.consult
     can_ask = c is not None and c.left() > 0
     skills = ctx.flow["skills"]["trainer"]
@@ -434,7 +455,7 @@ def _run(ctx, tools: TrainerTools, pack: list[str], final_tag, purpose: str, sim
     return run_agent(ctx.llm, "trainer", system_prompt(ctx, planner=planner, consult=can_ask), "\n".join(pack), tools.table(),
                      final_tag, purpose=purpose, max_turns=ctx.flow["trainer"]["turns"],
                      sim_meta={**sim_meta, "can_consult": can_ask, "skills": skills, "rethink_required": bool(require)},
-                     free_tools=("ask_senior", "use_skill"), max_free_turns=free, require=require)
+                     free_tools=("ask_senior", "use_skill"), max_free_turns=free, require=require, on_final=on_final)
 
 
 def _rethink_note(ctx, fields: list[str]) -> tuple[list[str], bool]:
@@ -612,7 +633,39 @@ def bootstrap(ctx, round_no: int, runs: list[dict]) -> dict:
     return out
 
 
-# ---- fix: one field, or a few that fail for the same reason ------------------------------------------------
+def proposal_check(ctx, tools: TrainerTools, kind: str, fields: list[str], notes: list[dict], can_group: bool):
+    """What code checks on a finished proposal before spending a full run on it. Returns a function for `on_final`.
+
+    Three things are checked, in the order the gate would meet them: edits the evidence bar would drop, the lint,
+    and a small test run. If any of them finds a problem the trainer is told what, and has one turn to revise.
+    A clean check costs no turn. The trainer still decides: it may send the same edits again."""
+    method, trial = ctx.flow["method"], ctx.flow["trial"]
+
+    def check(text: str) -> str | None:
+        edits = [e for e in parse_edits(text) if in_scope(e, kind, set(fields), groups=can_group)]
+        found, lines = {"dropped": [], "violations": [], "broke": {}, "ran": False}, []
+        if method["notes"] and kind == "fix":
+            edits, below = evidence_bar([dict(e) for e in edits], notes, fields, method["evidence_min_cases"])
+            if below:
+                found["dropped"] = below
+                lines += ["Code would drop these edits before the run:"] + [f"- {b}" for b in below]
+        if edits and tools.trial_cfg is not None:
+            cand, _, _ = apply_edits(tools.bundle or ctx.working(), [dict(e) for e in edits], "CHECK", ctx.train, ctx.ledger)
+            if cand.content_hash() != tools.tried_hash:          # the trainer has not already tried exactly these edits
+                res = tools.sample_run(edits, by="code")
+                found.update(violations=res["violations"], broke=res["broke"], ran=res["ran"], moved={f: v for f, v in res["moved"].items() if v})
+                if res["violations"] or res["broke"]:
+                    lines += ["", res["text"]]
+        tools.checked = found
+        if not lines:
+            return None
+        return ("Code checked your proposal before running it on every case.\n" + "\n".join(lines) + "\n\n"
+                "You have one more turn. Give your whole final answer again. Revise the edits so that the problem above is gone, "
+                "or withdraw the edit that causes it. If you judge the check wrong, you may send the same edits; say why in the diagnosis.")
+
+    return check if trial["preflight"] else None
+
+
 
 # ---- the learning method: one note per error cell, then one consolidated rewrite ---------------------------
 
@@ -728,28 +781,36 @@ def _notes_section(notes: list[dict], field: str, min_cases: int) -> list[str]:
     for cause, ns in sorted(groups.items(), key=lambda kv: -len(kv[1])):
         out.append(f"#### cause \"{cause}\" · {len(ns)} case(s)" + (" · suggested: " + ", ".join(sorted({n['fix'] for n in ns}))))
         out += [f"- {n['id']} ({n['case']}): label {json.dumps(n['label'])} · extractor {json.dumps(n['output'])} · {clip(n['text'], 260)}" for n in ns]
-    out.append(f"A rule, tool or memory entry needs notes from at least {min_cases} cases behind it. Causes worded differently may be "
-               "the same cause: merge them when you group.")
+    out.append(f"A rule, tool or memory entry needs notes from at least {min_cases} cases that show its cause, and at least two of those "
+               "must be cells it would turn right. A note marked `none` may be named when its documents show the same cause and only "
+               "its label is in doubt. Causes worded differently may be the same cause: merge them when you group.")
     return out
 
 
 def evidence_bar(edits: list[dict], notes: list[dict], fields: list[str], min_cases: int) -> tuple[list[dict], list[str]]:
     """Code's check on the consolidation: an edit that writes a rule, a tool or a memory entry must name notes
-    from enough different cases. Returns (edits kept, what was dropped and why)."""
+    from enough different cases. Returns (edits kept, what was dropped and why).
+
+    The cases must show the cause. A note whose own label looks wrong (fix "none") can still show it: a misprinted
+    character is on the page whatever the label says. Such notes count towards the bar, but at least two of the
+    cases must be cells the fix is meant to turn right, so that suspect labels are never most of the evidence."""
     by_id = {n["id"]: n for n in notes if n["field"] in fields}
+    need_fixable = min(2, min_cases)
     kept, dropped = [], []
     for e in edits:
         if e.get("op") not in ("set_card", "add_tool", "add_memory"):
             kept.append(e)                    # mappings have their own bar; removals and group moves write no rule
             continue
-        ids = [i for i in re.findall(r"N-\d{4}", e.get("notes", "")) if i in by_id and by_id[i]["fix"] != "none"]
+        ids = [i for i in re.findall(r"N-\d{4}", e.get("notes", "")) if i in by_id]
         cases = {by_id[i]["case"] for i in ids}
-        if len(cases) >= min_cases:
+        fixable = {by_id[i]["case"] for i in ids if by_id[i]["fix"] != "none"}
+        if len(cases) >= min_cases and len(fixable) >= need_fixable:
             e["note_ids"] = sorted(set(ids))
             kept.append(e)
         else:
             dropped.append(f"{e.get('op')} {e.get('field') or e.get('name', '')}: below the evidence bar "
-                           f"({len(cases)} case(s) named in its notes, {min_cases} needed)")
+                           f"({len(cases)} case(s) named in its notes, {min_cases} needed; {len(fixable)} of them cells the fix "
+                           f"would turn right, {need_fixable} needed)")
     return kept, dropped
 
 
@@ -807,8 +868,8 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
                  "4. Rewrite the card as one procedure, through itemised edits. Do not append a line per note.",
                  f"Each edit that writes a rule, a tool or a memory entry must name the notes it rests on, as an attribute: "
                  f"`<edit op=\"set_card\" field=\"...\" notes=\"N-0003,N-0005,N-0011\">`. Code drops an edit whose notes come from "
-                 f"fewer than {method['evidence_min_cases']} cases. A cause with fewer cases than that gets no rule: those cells may "
-                 "be wrong labels, and a rule written for them would fit noise."]
+                 f"fewer than {method['evidence_min_cases']} cases, or from fewer than two cells the edit would turn right. A cause with "
+                 "fewer cases than that gets no rule: those cells may be wrong labels, and a rule written for them would fit noise."]
     for f in fields:
         rows, hints = error_rows(ctx, f, values, visible)
         all_hints.update(hints)
@@ -834,6 +895,10 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
         pack += ["", "## Testing before you propose", f"You may run up to {tools.trial_cfg['max']} small test runs with `try`: put the "
                  "edits inside the call, and code runs the extractor with them on a few training cases and shows what moved in every "
                  "field. Use it to see whether your wording disturbs a neighbouring field before the gate does."]
+        if ctx.flow["trial"]["preflight"]:
+            pack.append("When you give your final answer, code checks it before the full run: the evidence bar, the lint, and a small "
+                        "test of the edits if you have not tried exactly those edits yourself. If the check finds a problem you are "
+                        "shown it and have one turn to revise.")
     if can_group:
         g = (tools.bundle or ctx.working()).groups
         pack += ["", "## Extraction groups", "The extractor fills the fields in " + (f"{len(g)} separate model calls: "
@@ -854,6 +919,7 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
     rethink_lines, need_rethink = _rethink_note(ctx, fields)
     pack += _plan_note(ctx) + rethink_lines + _consult_note(ctx, tools, fields)
     agent = _run(ctx, tools, pack, "edits", f"trainer fix {key} r{round_no}", require=("rethink",) if need_rethink else (),
+                 on_final=proposal_check(ctx, tools, "fix", list(fields), notes, can_group),
                  sim_meta={"step": "fix", "field": fields[0], "fields": fields, "problem_root": str(ctx.ds.root),
                            "bundle": ctx.working().d, "kb": [i for i in ctx.kb.items()] if tools.kb_on else [],
                            "top_hint": all_hints.most_common(1)[0][0] if all_hints else "",
@@ -869,6 +935,7 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
     out["rethink_required"] = need_rethink
     out["notes_written"] = [n["id"] for n in new_notes]
     out["escalated"] = bool(senior_says)
+    out["checked"] = tools.checked
     # One reason at a time: drop edits that reach outside the target fields.
     kept = [e for e in out["edits"] if in_scope(e, "fix", set(fields), groups=can_group)]
     out["dropped_edits"] = [f"{e.get('op')} {e.get('field', '')}".strip() for e in out["edits"] if e not in kept]

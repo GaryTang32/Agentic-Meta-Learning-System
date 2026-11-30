@@ -50,6 +50,8 @@ heuristics = true              # with each proposal the trainer writes one lesso
 enabled = true
 sample = 8                     # cases per test run
 max_per_step = 2               # test runs per step
+preflight = true               # code checks each fix before the full run: evidence bar, lint, and a small test of the
+                               # edits unless the trainer tried exactly those. A problem gives the trainer one turn to revise
 
 # ---- extraction groups -------------------------------------------------------------------------------
 

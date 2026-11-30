@@ -62,6 +62,7 @@ _SCHEMA = {
     "trial.enabled": (bool, None, "true or false"),
     "trial.sample": (int, lambda v: 4 <= v <= 20, "between 4 and 20"),
     "trial.max_per_step": (int, lambda v: 0 <= v <= 4, "between 0 and 4"),
+    "trial.preflight": (bool, None, "true or false"),
     "plan.max_groups": (int, lambda v: 1 <= v <= 5, "between 1 and 5"),
     "consult.blind_opinion": (bool, None, "true or false"),
     "consult.direction": (bool, None, "true or false"),

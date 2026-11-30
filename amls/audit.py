@@ -198,14 +198,18 @@ def label_profile(field: str, view, ledger: dict | None = None) -> dict:
     return prof
 
 
-def crosstab(key_field: str, target_field: str, view, ledger: dict | None = None, only_unexplained: bool = False) -> list[dict]:
-    """For each value of key_field, how consistently it leads to one label of target_field."""
+def crosstab(key_field: str, target_field: str, view, ledger: dict | None = None, only_unexplained: bool = False,
+             shapes: bool = False) -> list[dict]:
+    """For each value of key_field, how consistently it leads to one label of target_field.
+    `shapes`: compare what the labels look like (digits, letters, punctuation) and not their values. A field whose values
+    never repeat can still be recorded in one form for one key and in another form for the rest."""
     groups: dict[str, Counter] = defaultdict(Counter)
     for c in view.case_ids:
         lab = view.labels(c)
         if only_unexplained and ledger and ledger["cells"][f"{c}|{target_field}"]["support"] in ("direct", "normalised"):
             continue
-        groups[lab.get(key_field, "")][lab.get(target_field, "")] += 1
+        value = lab.get(target_field, "")
+        groups[lab.get(key_field, "")][(shape(value) if value else "(empty)") if shapes else value] += 1
     rows = []
     for key, cnt in sorted(groups.items(), key=lambda kv: -sum(kv[1].values())):
         n = sum(cnt.values())

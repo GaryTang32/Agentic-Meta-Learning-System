@@ -144,14 +144,112 @@ def test_the_full_flow_writes_a_note_per_error_cell_before_any_rule(full):
 
 def test_an_edit_resting_on_too_few_cases_is_dropped_by_code():
     notes = [{"id": f"N-000{i}", "field": "f", "case": f"c000{i}", "cause": "x", "fix": "rule"} for i in range(1, 5)]
-    notes.append({"id": "N-0009", "field": "f", "case": "c0009", "cause": "y", "fix": "none"})
+    notes += [{"id": f"N-001{i}", "field": "f", "case": f"c001{i}", "cause": "x, label also differs", "fix": "none"} for i in range(1, 4)]
     edits = [{"op": "set_card", "field": "f", "notes": "N-0001, N-0002,N-0003"},
-             {"op": "set_card", "field": "f", "notes": "N-0001,N-0002"},
-             {"op": "add_tool", "name": "t", "field": "f", "notes": "N-0001,N-0002,N-0009,N-7777"},       # a suspect cell and an invented note do not count
+             {"op": "set_card", "field": "f", "notes": "N-0001,N-0002"},                               # two cases
+             {"op": "add_tool", "name": "t", "field": "f", "notes": "N-0001,N-7777,N-8888"},           # invented notes do not count
              {"op": "learn_mapping", "field": "f"}, {"op": "split_group", "fields": "f"}]
     kept, dropped = evidence_bar(edits, notes, ["f"], 3)
     assert [e["op"] for e in kept] == ["set_card", "learn_mapping", "split_group"] and kept[0]["note_ids"] == ["N-0001", "N-0002", "N-0003"]
-    assert len(dropped) == 2 and all("below the evidence bar (2 case(s)" in d for d in dropped)
+    assert len(dropped) == 2 and "below the evidence bar (2 case(s)" in dropped[0] and "(1 case(s)" in dropped[1]
+
+
+def test_a_suspect_label_can_show_a_cause_but_cannot_be_most_of_the_evidence():
+    notes = [{"id": f"N-000{i}", "field": "f", "case": f"c000{i}", "cause": "x", "fix": "tool"} for i in range(1, 3)]
+    notes += [{"id": f"N-001{i}", "field": "f", "case": f"c001{i}", "cause": "x, label also differs", "fix": "none"} for i in range(1, 4)]
+    two_and_two = {"op": "add_tool", "name": "t", "field": "f", "notes": "N-0001,N-0002,N-0011,N-0012"}
+    one_and_two = {"op": "add_tool", "name": "t", "field": "f", "notes": "N-0001,N-0011,N-0012"}
+    all_suspect = {"op": "set_card", "field": "f", "notes": "N-0011,N-0012,N-0013"}
+    kept, dropped = evidence_bar([two_and_two, one_and_two, all_suspect], notes, ["f"], 3)
+    assert kept == [two_and_two] and kept[0]["note_ids"] == ["N-0001", "N-0002", "N-0011", "N-0012"]
+    assert "1 of them cells the fix would turn right" in dropped[0] and "0 of them" in dropped[1]
+
+
+def test_code_checks_a_proposal_before_the_full_run_and_the_trainer_gets_one_turn_to_revise(full):
+    from amls.trainer import proposal_check
+    ctx = full
+    assert ctx.flow["trial"]["preflight"]
+    runs = ctx.runner.ensure(ctx.working(), ctx.train.case_ids, 2)
+
+    def tools():
+        t = TrainerTools(ctx, runs, reserve(ctx), "t-check")
+        t.trial_cfg = {"kind": "fix", "fields": ["quote_number"], "sample": 6, "max": 2, "used": 0}
+        return t
+
+    before = len(ctx.ws.read("trials"))
+    cases = ctx.train.case_ids
+    notes = [{"id": f"N-000{i}", "field": "quote_number", "case": cases[i], "cause": "x", "fix": "rule"} for i in range(1, 4)]
+    t = tools()
+    harm = ('<edits><edit op="set_card" field="quote_number" notes="N-0001,N-0002,N-0003"><limits>Copy the number. '
+            '{harm:supplier_name}</limits></edit></edits>')
+    note = proposal_check(ctx, t, "fix", ["quote_number"], notes, False)(harm)
+    assert "Code checked your proposal" in note and "BROKEN" in note and "supplier_name" in note and "one more turn" in note
+    assert t.checked["ran"] and t.checked["broke"]["supplier_name"] > 0 and ctx.ws.read("trials")[-1]["by"] == "code"
+    t = tools()
+    clean = harm.replace("{harm:supplier_name}", "Keep the prefix.")
+    assert proposal_check(ctx, t, "fix", ["quote_number"], notes, False)(clean) is None and t.checked["ran"]   # a clean check costs no turn
+    t = tools()
+    t.trial({}, clean)                                                                                        # the trainer tried these edits itself
+    n = len(ctx.ws.read("trials"))
+    assert proposal_check(ctx, t, "fix", ["quote_number"], notes, False)(clean) is None and len(ctx.ws.read("trials")) == n
+    t = tools()
+    case = ctx.train.case_ids[0]
+    bad = harm.replace("{harm:supplier_name}", f"As in {case}.")
+    note = proposal_check(ctx, t, "fix", ["quote_number"], notes, False)(bad)
+    assert "fail the lint" in note and "case identifier" in note and not t.checked["ran"]                      # refused before any run
+    t = tools()
+    thin = clean.replace('notes="N-0001,N-0002,N-0003"', 'notes="N-0001"')
+    note = proposal_check(ctx, t, "fix", ["quote_number"], notes, False)(thin)
+    assert "below the evidence bar" in note and not t.checked["ran"]
+    assert len(ctx.ws.read("trials")) > before and ctx.ws.state("pointers")["working"] == ctx.working().version   # nothing was installed
+
+
+def test_the_classic_and_dynamic_flows_have_no_proposal_check(finished, dyn):
+    from amls.trainer import proposal_check
+    for ctx in (finished, dyn):
+        runs = ctx.runner.ensure(ctx.working(), ctx.train.case_ids, 2)
+        assert proposal_check(ctx, TrainerTools(ctx, runs, set(), "t"), "fix", ["quote_number"], [], False) is None
+
+
+def test_a_note_from_code_on_the_final_answer_gives_the_agent_one_more_turn():
+    from amls.protocol import run_agent
+
+    class LLM:
+        n = 0
+
+        def complete(self, role, system, prompt, purpose, sim_meta=None):
+            self.n += 1
+            self.last = prompt
+            return type("R", (), {"text": f"<edits>v{self.n}</edits>", "cost": 0.0, "call_id": f"L{self.n}"})()
+
+    seen = []
+    llm = LLM()
+    out = run_agent(llm, "trainer", "s", "p", {}, "edits", "t", max_turns=4, on_final=lambda text: seen.append(text) or "this broke a field")
+    assert out["turns"] == 2 and out["text"] == "<edits>v2</edits>" and len(seen) == 1 and "this broke a field" in llm.last
+    out = run_agent(LLM(), "trainer", "s", "p", {}, "edits", "t", max_turns=4, on_final=lambda text: None)
+    assert out["turns"] == 1                                             # nothing to say: the first answer stands
+    out = run_agent(LLM(), "trainer", "s", "p", {}, "edits", "t", max_turns=1, on_final=lambda text: "x")
+    assert out["turns"] == 1                                             # no turn left: no check
+
+
+def test_code_takes_a_stuck_field_to_the_senior_without_waiting_to_be_asked(full, dyn):
+    ctx = full
+    open_moves = {"fix": ctx.flow["moves"]["fix"]}
+    errors = {f: 0 for f in ctx.ds.fields} | {"total_amount": 7, "currency": 9}
+    keep = (ctx.ws.state("stall", {}), ctx.ws.state("escalated", {}))
+    ctx.ws.save_state("escalated", {})
+    ctx.ws.save_state("stall", {"total_amount": 2, "currency": 1})
+    assert loop.forced_escalation(ctx, 99, errors, 3, open_moves) == "total_amount"       # two failures in a row; currency has one
+    assert loop.forced_escalation(ctx, 99, errors | {"total_amount": 2}, 3, open_moves) is None   # too few errors to judge a proposal on
+    assert loop.forced_escalation(ctx, 99, errors, 3, {"stop": {}}) is None
+    ctx.ws.save_state("escalated", {"total_amount": 99})
+    assert loop.forced_escalation(ctx, 99, errors, 3, open_moves) is None                  # once per run of failures
+    loop._note_stall(ctx, ["total_amount"], accepted=True)
+    assert "total_amount" not in ctx.ws.state("escalated", {})                             # an accepted change starts a new count
+    ctx.ws.save_state("stall", {"total_amount": 2})
+    assert loop.forced_escalation(dyn, 99, errors, 3, open_moves) is None                  # the dynamic flow never escalates by itself
+    ctx.ws.save_state("stall", keep[0])
+    ctx.ws.save_state("escalated", keep[1])
 
 
 def test_notes_are_settled_by_the_run_and_a_failed_fix_sends_the_cell_back_for_diagnosis(full):
