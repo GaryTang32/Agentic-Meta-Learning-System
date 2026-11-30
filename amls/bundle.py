@@ -37,7 +37,8 @@ OUTPUT_CONTRACT = (
 )
 
 LIMITS = {"card_chars": 1800, "shared_rules_chars": 1800, "system_chars": 22000,
-          "examples_per_card": 3, "memory_min_cases": 2, "memory_min_agree": 0.6, "tool_notes_chars": 700}
+          "examples_per_card": 3, "memory_min_cases": 2, "memory_min_agree": 0.6, "tool_notes_chars": 700,
+          "memory_rule_min_cases": 3, "memory_rule_chars": 300}
 
 
 class Bundle:
@@ -189,9 +190,15 @@ def apply_edits(bundle: Bundle, edits: list[dict], exp_id: str, train_view, ledg
                 applied.append(f"removed tool {e['name']}")
             elif op == "add_memory":
                 m = {"key_field": e["key_field"], "key": e["key"].strip(), "field": e["field"],
-                     "value": e["value"].strip(), "when": e.get("when", "always"), "note": e.get("note", "").strip()}
+                     "value": e.get("value", "").strip(), "when": e.get("when", "always"), "note": e.get("note", "").strip()}
                 if m["field"] not in b.fields:
                     raise ValueError(f"unknown field {m['field']!r}")
+                # A keyed rule: not the answer itself, but how the field is recorded when this key is visible
+                # ("written without its prefix"). Stored only when used, so older bundles keep their identity.
+                if e.get("rule", "").strip():
+                    if m["value"]:
+                        raise ValueError("add_memory takes a value or a rule, not both")
+                    m["rule"] = e["rule"].strip()
                 b.d["memory"] = [x for x in b.d["memory"] if _mem_id(x) != _mem_id(m)] + [m]
                 b.d["provenance"][f"memory:{_mem_id(m)}"] = exp_id
                 applied.append(f"memory {_mem_id(m)}")
@@ -287,13 +294,15 @@ def lint(bundle: Bundle, train_view, ledger: dict, approved_keys: list[str], run
         texts[f"tool {name}"] = t["code"]
     for m in bundle.d["memory"]:
         texts[f"memory {_mem_id(m)}"] = f"{m['key']} {m['value']} {m.get('note', '')}"
+        if m.get("rule"):
+            texts[f"keyed rule {_mem_id(m)}"] = m["rule"]
 
     for where, text in texts.items():
         if _CASE_ID.search(text):
             v.append(f"{where}: contains a case identifier; the bundle must never refer to a specific case")
         low = norm(text)
         hits = [u for u in uniq if u in low]
-        limit = 1 if where.startswith("tool") else LIMITS["examples_per_card"]
+        limit = 1 if where.startswith("tool") else 0 if where.startswith("keyed rule") else LIMITS["examples_per_card"]
         if where.startswith("memory"):
             continue
         if len(hits) > limit:
@@ -315,15 +324,26 @@ def lint(bundle: Bundle, train_view, ledger: dict, approved_keys: list[str], run
             continue
         if m["when"] not in ("always", "if_silent"):
             v.append(f"memory {mid}: when must be always or if_silent")
-        if not m["value"]:
-            v.append(f"memory {mid}: empty value")
         cases = [c for c in train_view.case_ids if clean_value(train_view.labels(c).get(m["key_field"], "")) == clean_value(m["key"])]
+        if m.get("rule"):
+            # A keyed rule holds no answer, so there is no label to count agreement with. The key must recur, the text must
+            # be short, and the run decides whether the rule is right.
+            if len(cases) < LIMITS["memory_rule_min_cases"]:
+                v.append(f"memory {mid}: a keyed rule needs its key in at least {LIMITS['memory_rule_min_cases']} training cases; "
+                         f"this key is in {len(cases)}")
+            if len(m["rule"]) > LIMITS["memory_rule_chars"]:
+                v.append(f"memory {mid}: the rule is {len(m['rule'])} characters, over the budget of {LIMITS['memory_rule_chars']}")
+            continue
+        if not m["value"]:
+            v.append(f"memory {mid}: empty value. Give value=\"...\" for a fact, or rule=\"...\" for how the field is recorded with this key")
         if m["when"] == "if_silent":
             cases = [c for c in cases if ledger["cells"][f"{c}|{m['field']}"]["support"] not in ("direct", "normalised")]
         agree = sum(1 for c in cases if clean_value(train_view.labels(c).get(m["field"], "")) == clean_value(m["value"]))
         if len(cases) < LIMITS["memory_min_cases"] or agree < LIMITS["memory_min_cases"]:
+            hint = (" A value is the answer itself. If this is an instruction for how the field is recorded with this key, "
+                    "give it as rule=\"...\" instead of value") if len(cases) >= LIMITS["memory_rule_min_cases"] and not agree else ""
             v.append(f"memory {mid}: evidence bar not met ({agree} agreeing of {len(cases)} training cases with this key; "
-                     f"need at least {LIMITS['memory_min_cases']})")
+                     f"need at least {LIMITS['memory_min_cases']}).{hint}")
         elif agree / len(cases) < LIMITS["memory_min_agree"]:
             v.append(f"memory {mid}: only {agree} of {len(cases)} training cases with this key agree")
 

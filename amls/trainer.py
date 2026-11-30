@@ -201,7 +201,7 @@ class TrainerTools:
         for n, t in tools.items():
             out += [f"--- tool {n} ({t['kind']}) ---", t["code"].rstrip()]
         if mem:
-            out.append(f"--- {len(mem)} memory entries, e.g. " + "; ".join(f"{m['key']} -> {m['value']} ({m['when']})" for m in mem[:4]))
+            out.append(f"--- {len(mem)} memory entries, e.g. " + "; ".join(f"{m['key']} -> {m.get('rule') or m['value']} ({'rule' if m.get('rule') else m['when']})" for m in mem[:4]))
         return "\n".join(out)
 
     def history(self, a, body):

@@ -44,6 +44,10 @@ def build_prompts(bundle: Bundle, docs: list[dict], fields: list[str] | None = N
         for m in memory:
             cond = "always use this" if m["when"] == "always" else "use this ONLY if the documents do not state it"
             note = f" ({m['note']})" if m.get("note") else ""
+            if m.get("rule"):      # how the field is recorded for this key, not the answer itself
+                parts.append(f"- {m['field']}: {m['rule']}   [applies because {m['key_field']} is \"{m['key']}\"; "
+                             f"it overrides the general rule for this field]{note}")
+                continue
             parts.append(f"- {m['field']} = {m['value']}   [{m['key_field']} is \"{m['key']}\"; {cond}]{note}")
         parts.append("")
     if notes:
@@ -115,5 +119,5 @@ def extract_case(llm, bundle: Bundle, case_id: str, docs: list[dict], repeat: in
                     step["error"] = r.get("error", "returned nothing")
                 trace.setdefault(f, []).append(step)
     return {"case_id": case_id, "repeat": repeat, "bundle": bundle.version, "bundle_hash": bundle.content_hash(),
-            "model": served, "values": values, "raw": raw, "memory": [f"{m['field']}={m['value']}" for m in memory],
+            "model": served, "values": values, "raw": raw, "memory": [f"{m['field']}~{m['rule']}" if m.get("rule") else f"{m['field']}={m['value']}" for m in memory],
             "tool_notes": notes, "tool_trace": trace, "parse_ok": ok, "call_id": call_ids[0], "call_ids": call_ids}

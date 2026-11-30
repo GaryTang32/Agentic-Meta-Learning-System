@@ -51,6 +51,46 @@ def test_lint_rejects_memory_without_two_agreeing_cases(fresh):
     assert any("evidence bar" in v for v in _lint(fresh, b))
 
 
+def _common_key(ctx, field="supplier_name"):
+    from collections import Counter
+    return Counter(ctx.train.labels(c)[field] for c in ctx.train.case_ids).most_common(1)[0]
+
+
+def test_memory_can_hold_a_keyed_rule_and_the_extractor_is_shown_it(fresh):
+    from amls.extractor import build_prompts
+    key, n = _common_key(fresh)
+    assert n >= 3
+    b, applied, problems = _cand(fresh, [{"op": "add_memory", "key_field": "supplier_name", "key": key, "field": "quote_number",
+                                          "rule": "Write the number without its prefix."}])
+    assert not problems and _lint(fresh, b) == []
+    case = next(c for c in fresh.train.case_ids if fresh.train.labels(c)["supplier_name"] == key)
+    _, user, loaded, _ = build_prompts(b, fresh.train.docs(case))
+    if loaded:        # the key is printed in this case's documents
+        assert "Write the number without its prefix." in user and "overrides the general rule" in user
+
+
+def test_a_keyed_rule_needs_a_recurring_key_and_may_not_hold_an_answer(fresh):
+    from collections import Counter
+    counts = Counter(fresh.train.labels(c)["supplier_name"] for c in fresh.train.case_ids)
+    rare = [k for k, n in counts.items() if n < 3]
+    key, _ = _common_key(fresh)
+    lab = next(fresh.train.labels(c) for c in fresh.train.case_ids if fresh.train.labels(c)["supplier_name"] == key)
+    if rare:
+        b, _, _ = _cand(fresh, [{"op": "add_memory", "key_field": "supplier_name", "key": rare[0], "field": "quote_number", "rule": "Drop the prefix."}])
+        assert any("keyed rule needs its key" in v for v in _lint(fresh, b))
+    b, _, _ = _cand(fresh, [{"op": "add_memory", "key_field": "supplier_name", "key": key, "field": "quote_number",
+                             "rule": f"The answer is {lab['quote_number']}."}])
+    assert any("answer to a single training case" in v for v in _lint(fresh, b))
+    b, _, problems = _cand(fresh, [{"op": "add_memory", "key_field": "supplier_name", "key": key, "field": "quote_number",
+                                    "value": "x", "rule": "Drop the prefix."}])
+    assert any("not both" in p for p in problems)
+
+
+def test_a_bundle_without_keyed_rules_keeps_its_identity(fresh):
+    b, _, _ = _cand(fresh, [{"op": "learn_mapping", "key_field": "supplier_name", "field": "supplier_code", "when": "always"}])
+    assert all("rule" not in m for m in b.d["memory"])
+
+
 def test_learn_mapping_builds_entries_from_training_labels_only(fresh):
     b, applied, problems = _cand(fresh, [{"op": "learn_mapping", "key_field": "supplier_name", "field": "supplier_code", "when": "always"}])
     assert b.d["memory"] and not problems and _lint(fresh, b) == []
