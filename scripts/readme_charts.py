@@ -29,9 +29,12 @@ RUNS = [
     ("D-dyn-2", "shipments", "dynamic flow"),
     ("D-haiku-2", "shipments", "dynamic flow, Haiku trainer"),
     ("C-claims", "claims", "dynamic flow"),
-    ("N-low", "invoices, low noise", "full flow"),
-    ("N-medium", "invoices, medium noise", "full flow"),
-    ("N-high", "invoices, high noise", "full flow"),
+    ("N-low", "invoices, 3% of labels wrong", "full flow, first pass"),
+    ("N-medium", "invoices, 8% of labels wrong", "full flow, first pass"),
+    ("N-high", "invoices, 15% of labels wrong", "full flow, first pass"),
+    ("N2-low", "invoices, 3% of labels wrong", "full flow, second pass"),
+    ("N2-medium", "invoices, 8% of labels wrong", "full flow, second pass"),
+    ("N2-high", "invoices, 15% of labels wrong", "full flow, second pass"),
 ]
 # Before and after the repair turn: same problem, seed and models.
 STALLED = [("Sonnet trainer", 0.750, 0.926, "attempt-2/B-on-2", "D-classic-2"),
@@ -198,6 +201,69 @@ def repair(plt):
     plt.close(fig)
 
 
+def noise_passes(plt):
+    """The noisy problem, first pass against second pass: accuracy against the sealed truth, and by planted scenario."""
+    a, b = RES / "noise" / "noise.json", RES / "noise2" / "noise.json"
+    if not (a.exists() and b.exists()):
+        return False
+    first, second = json.loads(a.read_text()), json.loads(b.read_text())
+    n = min(len(first), len(second))
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11.6, 4.6), gridspec_kw={"width_ratios": [1, 1.25]})
+    ys = list(range(n))[::-1]
+    for y, f, g in zip(ys, first, second):
+        ax.plot([f["vs_truth"], g["vs_truth"]], [y, y], color=GRID, linewidth=5, solid_capstyle="round", zorder=1)
+        ax.plot([g["truth_ceiling"]] * 2, [y - 0.26, y + 0.26], color=INK, linewidth=1.6, zorder=2)
+        ax.scatter([f["vs_truth"]], [y], s=80, color=GREY, edgecolor=SURFACE, linewidth=1.6, zorder=3)
+        ax.scatter([g["vs_truth"]], [y], s=80, color=C["blue"], edgecolor=SURFACE, linewidth=1.6, zorder=4)
+        lo, hi = sorted([f["vs_truth"], g["vs_truth"]])
+        ax.text(lo - 0.006, y, f"{lo:.1%}", ha="right", va="center", fontsize=9, color=INK if lo == g["vs_truth"] else INK2)
+        ax.text(hi + 0.006, y + 0.3, f"{hi:.1%}", ha="center", va="bottom", fontsize=9, color=INK if hi == g["vs_truth"] else INK2)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([f"{f['label_error_rate']:.0%} of labels wrong" for f in first[:n]], fontsize=9)
+    for lab in ax.get_yticklabels():
+        lab.set_color(INK)
+    ax.set_xlim(0.80, 1.0)
+    ax.set_ylim(-0.6, n - 0.3)
+    _pctx(ax)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Locked test, against the sealed truth")
+    ax.set_title("Accuracy against the truth", fontsize=11)
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], marker="o", color="none", markerfacecolor=GREY, markersize=8, label="First pass"),
+               Line2D([], [], marker="o", color="none", markerfacecolor=C["blue"], markersize=8, label="Second pass, after the fixes"),
+               Line2D([], [], marker="|", color=INK, linestyle="none", markersize=11, markeredgewidth=1.6, markeredgecolor=INK,
+                      label="Ceiling: cells a document can answer")]
+    fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8.5, bbox_to_anchor=(0.5, -0.02))
+    # By planted scenario, at the highest noise level.
+    f, g = first[n - 1]["by_scenario"], second[n - 1]["by_scenario"]
+    names = {"alias": "Vendor name shortened", "conflict": "Email quotes a stale value", "corrected": "Corrected invoice",
+             "keyed": "One vendor's own convention", "label corrupt": "Label is wrong (random or another candidate)",
+             "label systematic": "Label follows a labeller's habit", "locale": "National date and number style",
+             "missing_doc": "Invoice missing, email only", "ocr": "Letter printed for a digit", "void": "Superseded draft marked void"}
+    tags = [t for t in names if t in f and t in g]
+    ys = list(range(len(tags)))[::-1]
+    for y, t in zip(ys, tags):
+        x0, x1 = f[t]["vs_truth"], g[t]["vs_truth"]
+        bx.plot([x0, x1], [y, y], color=GRID, linewidth=5, solid_capstyle="round", zorder=1)
+        bx.scatter([x0], [y], s=70, color=GREY, edgecolor=SURFACE, linewidth=1.6, zorder=3)
+        bx.scatter([x1], [y], s=70, color=C["blue"], edgecolor=SURFACE, linewidth=1.6, zorder=4)
+        bx.text(1.04, y, f"{x1:.0%}", ha="left", va="center", fontsize=9, color=INK, fontweight="bold")
+    bx.set_yticks(ys)
+    bx.set_yticklabels([f"{names[t]} · {g[t]['cells']} cells" for t in tags], fontsize=8.5)
+    for lab in bx.get_yticklabels():
+        lab.set_color(INK)
+    bx.set_xlim(-0.04, 1.02)
+    bx.set_ylim(-0.6, len(tags) - 0.4)
+    _pctx(bx)
+    bx.grid(axis="y", visible=False)
+    bx.set_xlabel("Right against the truth, test cells touched by the scenario")
+    bx.set_title(f"By planted scenario, at {first[n - 1]['label_error_rate']:.0%} of labels wrong", fontsize=11)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.savefig(OUT / "noise_passes.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     plt = _plt()
@@ -206,7 +272,8 @@ def main() -> None:
     cost(rows, plt)
     audit(rows, plt)
     repair(plt)
-    print(f"wrote 4 graphs for {len(rows)} runs to {OUT.relative_to(ROOT)}")
+    both = noise_passes(plt)
+    print(f"wrote {5 if both else 4} graphs for {len(rows)} runs to {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
