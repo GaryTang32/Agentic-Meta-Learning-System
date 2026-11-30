@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): carrier_code is a mapping problem, not a finding problem. Check the gate result against the per-carrier consistency figures: if a carrier at 100% is still wrong, the mapping is not loading, and the key text is not reaching the extractor. Next, look at the 20 held-back cells for carriers with 88–91% consistency before adding any more rules.

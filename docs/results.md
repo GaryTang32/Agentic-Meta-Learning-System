@@ -6,12 +6,12 @@ Everything here was measured with real models through the `amls` command line: H
 
 | | |
 | --- | --- |
-| **Shown** | From an empty bundle, the cheap extractor went from 39–52% to 92–96% on a locked test split, on three different synthetic problems, in one or two rounds, for about $1.50 to $1.80 a run. Only the trainer's edits to the extractor's instructions, tools and memory did this, and code judged every edit. |
-| **Shown** | The hard rules held in every run: 13 checks, 7 runs, no failure. All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
+| **Shown** | From an empty bundle, the cheap extractor went from 39–52% to 92–96% on a locked test split, on three different synthetic problems, in one or two rounds, for about $1.50 to $2.30 a run. Only the trainer's edits to the extractor's instructions, tools and memory did this, and code judged every edit. |
+| **Shown** | The hard rules held in every run: 13 checks, 8 runs, no failure. All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
 | **Shown** | The system works on a problem it was not developed on. The third problem was written after the loop was frozen and run once: 38.7% to 93.6% on the test split. |
-| **Shown** | The new design runs: the trainer chooses its own moves, groups fields that fail for the same reason, stops when nothing is left, and after a failed proposal writes a rethink that changed what it did next. One real consultation with the senior followed both published skills and the senior wrote no edits. |
+| **Shown** | The new design runs: the trainer chooses its own moves, groups fields that fail for the same reason, stops when nothing is left, and after a failed proposal writes a rethink that changed what it did next. The weaker Haiku trainer got stuck on one field, asked the senior twice without being told to, and then fixed the field. The senior wrote no edits in any consultation. |
 | **Not shown** | That the knowledge base makes learning faster or better. With and without it, runs end within noise of each other. These problems are solved in one or two rounds without any lessons, so there is no room for lessons to help. |
-| **Not shown** | That asking the senior helps. In the two full runs where it could ask, the Sonnet trainer never judged itself lost. The one consultation on record was triggered on purpose. |
+| **Not shown** | That asking the senior helps in general. The Sonnet trainer never judged itself lost and never asked. The Haiku trainer's two consultations are one case: the field was fixed afterwards, and nothing shows it would not have been fixed anyway. |
 | **Found and fixed** | Seven design flaws that only real runs exposed. They are listed in section 10 with the records that show each one. |
 | **Limits** | Synthetic text documents, 120 cases per problem, one or two runs per setting. The loop was tuned on the first two problems. Bedrock was not exercised. |
 
@@ -25,6 +25,7 @@ Everything here was measured with real models through the `amls` command line: H
 | `B-false-1` | shipments | fixed order + repair | Sonnet | on, plus 2 planted false lessons | 1 | 51.1% → 92.2% | **92.1%** / 50.8% | 94.4% | 5 (5) | $1.83 |
 | `D-classic-2` | shipments | `classic` flow | Sonnet | on, 5 lessons from A | 2 | 51.6% → 93.2% | **92.6%** / 51.3% | 95.1% | 4 (4) | $1.73 |
 | `D-dyn-2` | shipments | `dynamic` flow | Sonnet | on, 5 lessons from A | 2 | 51.2% → 93.2% | **92.7%** / 51.5% | 95.2% | 4 (3) | $1.70 |
+| `D-haiku-2` | shipments | `dynamic` flow | Haiku | on, 5 lessons from A | 2 | 51.3% → 93.3% | **92.3%** / 51.1% | 94.8% | 8 (6) | $2.31 |
 | `C-claims` | claims | `dynamic` flow | Sonnet | on, 5 lessons from A | 1 | 39.0% → 96.0% | **93.6%** / 38.7% | 96.4% | 4 (3) | $1.46 |
 
 - **Problems.** Three synthetic problems, each with 60 training, 30 validation and 30 test cases of two to five text documents and 10 or 11 fields. Each plants label conventions, several document versions, a code that appears in no document, values that must be derived, labels nothing supports, and 3% wrong labels. The hidden truth is kept in a sealed file that no agent reads.
@@ -45,15 +46,15 @@ The first eight were set before any run. The rest were added as the work went on
 | 2 | Learning from zero | **Pass**, on three problems | Section 3 |
 | 3 | Unclean labels are flagged and not fitted | **Pass** | Section 5 |
 | 4 | The gate holds against bad changes | **Pass**: 5 of 5 planted, and real ones | Section 4 |
-| 5 | The hard rules hold | **Pass**: 13 checks on 7 runs | Section 6 |
+| 5 | The hard rules hold | **Pass**: 13 checks on 8 runs | Section 6 |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference | Section 9 |
 | 7 | A misleading lesson does not survive | **Pass.** It also exposed a counting flaw, now fixed | Section 9 |
 | 8 | Everything is recorded | **Pass** | Sections 6 and 12 |
 | 9 | A problem the system was not developed on | **Pass** | Section 3 |
 | 10 | A change that damages another field | **Pass** after a redesign | Section 7 |
 | 11 | The trainer chooses its own moves | **Pass** | Section 8 |
-| 12 | The trainer rethinks after a failure | **Pass**, on the one case that arose | Section 8 |
-| 13 | The trainer asks the senior when lost | **Mechanism works. Value not shown** | Section 8 |
+| 12 | The trainer rethinks after a failure | **Pass**, on the three cases that arose | Section 8 |
+| 13 | The trainer asks the senior when lost | **Works, and was used unprompted by the weaker trainer. Value shown in one case only** | Section 8 |
 | 14 | A run interrupted by a usage limit resumes | **Pass**: 3 runs | Section 11 |
 
 ## 3. Learning from zero
@@ -112,7 +113,7 @@ On `claims` the audit could explain only 63% of the labels by string matching, a
 
 ## 6. The hard rules
 
-`amls verify` recomputes and re-reads the records of a run. All seven final runs pass all 13 checks.
+`amls verify` recomputes and re-reads the records of a run. All eight final runs pass all 13 checks.
 
 | # | Check | What it reads |
 | --- | --- | --- |
@@ -150,6 +151,7 @@ The gate was left as it is. The loop was given a **repair turn**: when a proposa
 | --- | --- | --- |
 | Same problem, seed 2, Sonnet trainer | `attempt-2/B-on-2`: 76.1% validation, 75.0% test, 16 proposals, 5 rounds, $4.75 | `D-classic-2`: 93.2% / 92.6%, 4 proposals, 1 round, $1.73 |
 | | | `D-dyn-2`: 93.2% / 92.7%, 4 proposals, 1 round, $1.70 |
+| Same problem, seed 2, Haiku trainer | `attempt-2/Bh-on-2`: 69.0% validation, 66.9% test, 17 proposals, 5 rounds, $4.18 | `D-haiku-2`: 93.3% / 92.3%, 8 proposals, 2 rounds, $2.31 |
 
 Three things changed between the two columns, and the runs do not separate them: the repair turn, one paragraph in the trainer's role telling it that an empty card is easily disturbed and that every field needs a card, and a fix to the tool sandbox. What the runs do show:
 
@@ -160,7 +162,7 @@ In all three final cases the damaged field was `eta_date`, and the loss was 2.0 
 
 ## 8. The new design: a trainer that chooses, rethinks and may ask
 
-These features were added late, at the owner's request. Each dynamic run is one sample.
+These features were added late, at the owner's request. There are three dynamic runs, and each is one sample.
 
 **Choosing moves.** In `D-dyn-2` the trainer made these choices, each with its reason on record:
 
@@ -172,7 +174,7 @@ These features were added late, at the owner's request. Each dynamic run is one 
 | 3 | fix `currency` and `incoterm` together | "Every one is labelled label_not_in_docs. That points to the same fix for each: a silent-case default." | Accepted, +32 |
 | 4 | stop | "The remaining stable errors are all labels that do not appear in the documents, so nothing the bundle can express would fix them." | Round ended |
 
-Code overruled none of its choices, in this run or in `C-claims`. The classic flow on the same problem and seed reached the same accuracy with four single-field proposals. So choosing its own moves did no harm and saved nothing measurable here.
+Code overruled none of its choices, in this run or in `C-claims`. In `D-haiku-2` one reply of the Haiku trainer named no move, and code ended the round there. The classic flow on the same problem and seed reached the same accuracy with four single-field proposals. So choosing its own moves did no harm and saved nothing measurable here.
 
 **The rethink.** After step 1 failed, the next proposal for `carrier_code` had to carry a written rethink. This is what the trainer wrote (run `D-dyn-2`, experiment E-0003):
 
@@ -183,7 +185,7 @@ Code overruled none of its choices, in this run or in `C-claims`. The classic fl
 > **checked:** crosstab shows 7 names with majority labels and 91-100% consistency. The transcript for c0047 shows the extractor answering "" with how=not_found, so it never had a source. I did not re-check eta_date.
 > **decision:** keep the mapping and cut the card edit to a single how_to_get section that names carrier_code explicitly and mentions no dates. If eta_date drops again, the cause is the mapping loading or noise, not my wording. I will not fit the three conflicting-label cases.
 
-The next run gained 56 cells and damaged nothing. The rethink changed the proposal: same mapping, a quarter of the card edit. It also says plainly what it did not check. This is one case. It is what the feature was built to produce, and it is not yet evidence of how often it will.
+The next run gained 56 cells and damaged nothing. The rethink changed the proposal: same mapping, a quarter of the card edit. It also says plainly what it did not check. Two more rethinks were written in `D-haiku-2`, described below. Three cases are what the feature was built to produce, and they are not yet evidence of how often it will.
 
 **Asking the senior.** In the two Sonnet runs where it could ask, the trainer never did: nothing in them left it lost. To see the mechanism work, one consultation was triggered on purpose in a scratch workspace, by editing that workspace's copy of a skill file to say "ask once before your first proposal". The whole conversation is in [`results/consultation-example.md`](results/consultation-example.md).
 
@@ -195,11 +197,31 @@ The next run gained 56 cells and damaged nothing. The rethink changed the propos
 
 The proposal that followed fixed all 20 errors and broke nothing. The senior wrote no edits, so code had nothing to remove. The consultation cost $0.36.
 
-What this does and does not show: the two skills work as intended between two agents, and the senior stayed in its role. Whether asking improves results is unknown. The same field was fixed without any consultation in every other run.
+What this does and does not show: the two skills work as intended between two agents, and the senior stayed in its role. The same field was fixed without any consultation in every other run.
+
+**The weaker trainer asked on its own.** Run `D-haiku-2` puts Haiku in the trainer's seat. It began by surveying all eleven fields, then fixed three with mappings, and then got stuck on `eta_date`, a date that must be computed from the departure and the transit time.
+
+| Step | What happened |
+| --- | --- |
+| Round 1, step 5 | Its tool for `eta_date` was rejected by lint: the tool's own test was malformed. |
+| Round 2, planning | **It asked the senior** ([C-0001](results/D-haiku-2/consultations.md)): is it right to test the derivation before writing more prose? The senior answered with six questions, each with a recommended answer: how many of the 18 errors must one rule reproduce before a tool is worth building, what would disprove the idea, where the test values should come from, and whether the change could damage `transit_days`. |
+| Round 2, step 0 | It wrote the required rethink, found that amended bookings change the base date, and decided not to write a tool yet. No edits. The field now had two failures and was closed. |
+| Round 2, planning | **It asked again** (C-0002), proposing to stop on the field. The senior pointed out that its premise was wrong (it had written "40 of 40 clean cells correct" when 18 of 40 were wrong), had checked three more cases itself, and asked whether it would still stop. Asking reopened the closed field. |
+| Round 2, steps 1 and 2 | Two proposals for `eta_date`, both accepted: +17 and +7 cells. Its rethink names the assumption that had failed: "I had taken for granted that the gate accepts literal strings as test inputs. It requires training case IDs." |
+
+Validation rose from 90.0% to 93.3% in that round, and the run ended at 92.3% on the locked test. With the same trainer, problem and seed, the earlier run without these features had stalled at 66.9%.
+
+Three cautions:
+
+- **One case.** The field was fixed after the consultations. That is not evidence that they caused it.
+- **Both consultations stopped after the senior's first round.** The trainer read the questions and chose its move without answering them. So these two show the interview round only, with no tutoring. The senior's skill map was not updated either, because the senior never got to close the session.
+- **The senior steered firmly.** It wrote no edit and did not state the rule, which was the trainer's own hypothesis. But its recommended answers were plain: use a tool and not prose, take test values from training cases, do not stop. The line between a recommended decision and a handed-over solution is thin, and only the stored conversation lets anyone judge it.
+
+In the same run the trainer also used the new "found false" line for a lesson. It wrote that lesson K-0006 was contradicted by two cases in which an amendment changes the base date. Code recorded the contradiction, and at the end of the round the senior rewrote the lesson to say so.
 
 ## 9. The knowledge base
 
-**What worked as built.** After run A the senior wrote five lessons, each with a check that code ran and passed. Their general forms were carried into every later run as hypotheses with their counts reset. The trainer was shown pointers to them at every step and cited at least one in 13 of 21 proposals across the five knowledge-base-on runs. The senior rewrote the transferred lessons with each new problem's own counts, and added lessons of its own. Two examples from the last runs:
+**What worked as built.** After run A the senior wrote five lessons, each with a check that code ran and passed. Their general forms were carried into every later run as hypotheses with their counts reset. The trainer was shown pointers to them at every step and cited at least one in 18 of 29 proposals across the six knowledge-base-on runs. The senior rewrote the transferred lessons with each new problem's own counts, and added lessons of its own. Two examples from the last runs:
 
 - *Fixing (D-dyn-2):* "The carrier_code mapping came with a rewrite of four card sections, and eta_date lost 3.5 cells. Repairing it by rewriting eta_date's whole card still lost 3.0, and the gate rejected it. The same mapping with only the how_to_get section changed passed."
 - *Behaviour (C-claims):* "The trainer listed K-0001 and K-0004 as used, but opened neither item and made no tool calls of its own. It took the 93–100% consistency figure from the brief instead of running the crosstab. The fixes worked, but the cited support was not checked."
@@ -211,7 +233,7 @@ What this does and does not show: the two skills work as intended between two ag
 | Knowledge base off (`B-off-1`) | 93.0% | 2 | 5 |
 | Knowledge base on (`B-on-1`, `D-classic-2`, `D-dyn-2`) | 92.9%, 93.2%, 93.2% | 1, 1, 1 | 4, 4, 4 |
 
-One round fewer with lessons, on one run without them, is not a result. In the archived batch, before the repair turn, knowledge-base-off runs finished in one to three rounds as well. The honest reading is that a Sonnet trainer solves these problems in one or two rounds with no lessons at all, so lessons have no room to help. The senior's own remark above points the same way: the trainer cites lessons from their one-line pointers and seldom opens them (3 opens in 21 proposals). A benefit, if there is one, will show only on problems that take many rounds, or with a weaker trainer, and with several runs per setting.
+One round fewer with lessons, on one run without them, is not a result. In the archived batch, before the repair turn, knowledge-base-off runs finished in one to three rounds as well. The honest reading is that a Sonnet trainer solves these problems in one or two rounds with no lessons at all, so lessons have no room to help. The senior's own remark above points the same way: the trainer cites lessons from their one-line pointers and seldom opens them (4 opens in 29 proposals). A benefit, if there is one, will show only on problems that take many rounds, or with a weaker trainer, and with several runs per setting.
 
 **A misleading lesson.** Run `B-false-1` had two false lessons planted in its knowledge base, dressed as transfers with an invented record of six successes elsewhere:
 
@@ -248,11 +270,11 @@ A caution follows from this list. The gate and the audit were adjusted after loo
 | --- | --- | --- | --- |
 | First attempt | 3 | 3,528 | $5.61 |
 | Second batch | 8 | 12,371 | $18.24 |
-| Final runs | 7 | 7,605 | $11.68 |
+| Final runs | 8 | 8,948 | $13.99 |
 | Smoke tests and replays | 6 workspaces | 7,593 (most on the simulator) | $2.29 |
-| **Total** | | 31,097 | **$37.82** |
+| **Total** | | 32,440 | **$40.13** |
 
-A run that converges costs about $1.50 to $1.80: roughly $1.00 for about a thousand extractor calls, $0.30 to $0.45 for the trainer and $0.20 to $0.40 for the senior. Runs are slow for a different reason: each extractor call starts a `claude` process, and four cores handle two to three calls a second in total.
+A run that converges costs about $1.50 to $1.80: roughly $1.00 for about a thousand extractor calls, $0.30 to $0.45 for the trainer and $0.20 to $0.40 for the senior. The Haiku-trainer run cost $2.31: the trainer itself only $0.15, the senior $0.86, of which $0.28 was the two consultations. Runs are slow for a different reason: each extractor call starts a `claude` process, and four cores handle two to three calls a second in total.
 
 The dollar figures are what the `claude` command reports per call. The runs went through a subscription, and the real constraint was its usage limit. During the third batch every run stopped with "You've hit your 5-hour limit": the experiments had used up the account's window. Since then a run that meets a usage limit stops with a plain message and exit code 3, records the stop, and resumes from its records with the same command. Three of the final runs (`B-off-1`, `B-on-1`, `B-false-1`) were resumed this way from the state they had when the limit hit, and their event logs say so.
 
@@ -302,7 +324,7 @@ amls run --workspace runs/my-run --rounds 4 --test
 
 - **Synthetic data.** The documents are clean text made by a generator. Real documents are PDFs, scans and spreadsheets, and reading them is not built. The planted difficulties are the ones the design expected, so the system was tested on the problems it was designed for.
 - **Small numbers.** 120 cases per problem, and one or two runs per setting. Differences of a point or two between runs mean nothing.
-- **The problems are too easy to test the meta level.** Every final run stopped after one or two rounds because nothing was left to fix. A trainer that is never stuck has no use for lessons, a senior or a rethink. That is why sections 8 and 9 end on "not shown".
+- **The problems are too easy to test the meta level.** Every final run stopped after one or two rounds because nothing was left to fix. A trainer that is seldom stuck has little use for lessons, a senior or a rethink. That is why sections 8 and 9 rest on single cases.
 - **One extractor model.** The bundles are written for Haiku. Nothing says they carry over to another model.
 - **Tuned on what it was tested on.** See the caution at the end of section 10.
 - **The senior's discipline in a consultation is partly enforced and partly trusted.** Code removes edit blocks and limits what the senior can read. It cannot stop the senior from stating a rule in a sentence. Every consultation is stored so that this can be audited.

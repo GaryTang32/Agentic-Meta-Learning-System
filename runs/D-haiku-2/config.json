@@ -1,0 +1,26 @@
+{
+  "backend": "claude-cli",
+  "budget_usd": 4.0,
+  "code_version": "0becd92",
+  "concurrency": 8,
+  "effort": {},
+  "flow": "dynamic",
+  "kb": "on",
+  "kb_from": "runs/A-quotes",
+  "min_gain": 2.0,
+  "models": {
+    "trainer": "haiku"
+  },
+  "noise_mult": 2.0,
+  "problem_name": "shipments",
+  "problem_root": "data/shipments",
+  "repair": true,
+  "repeats_train": 2,
+  "repeats_val": 3,
+  "seed": 2,
+  "senior": true,
+  "senior_turns": 4,
+  "shown_cases": 3,
+  "steps_per_round": 3,
+  "trainer_turns": 5
+}

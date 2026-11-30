@@ -1,0 +1,173 @@
+{
+  "cards": {
+    "booked_weight_kg": {
+      "definition": "The gross weight of the booked cargo in kilograms, as a whole number with no units or commas, for example 24300.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Take the number from the first booking document, the original confirmation, and remove the comma and the unit. Amendments in this set have shown different values from the original; the original is the label here. This rule rests on two cases and is unverified.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line labelled \"Gross weight\" in the booking header."
+    },
+    "booking_ref": {
+      "definition": "The booking reference number of the freight booking.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the code exactly as printed, for example BK-405070. If the same reference appears in several documents, use that one.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Lines labelled \"Booking no.\", \"Booking ref\", \"Reference\", or in the subject line of an email (\"Booking XX-000000 confirmed\")."
+    },
+    "carrier_code": {
+      "definition": "A four-letter carrier code. It is usually not printed in the documents.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "If a four-letter code is printed next to the carrier name, copy it. Otherwise return an empty string. Do not invent a code from the carrier name.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Return an empty string. This is expected for most cases.",
+      "where_to_look": ""
+    },
+    "carrier_name": {
+      "definition": "The name of the carrier or shipping line that issued the booking.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the name exactly as printed on that first line. Do not use the shipper, the contact person, or the sender of an email.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The first line of the first document, which is the carrier's letterhead name, above the street address."
+    },
+    "currency": {
+      "definition": "The three-letter ISO currency code of the freight_cost, for example EUR, USD, GBP.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. If the total shows a code (GBP, USD), use it. 2. If it shows a symbol, map it: € to EUR, $ to USD, £ to GBP. 3. Return only the three letters.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The currency symbol or code printed next to the total."
+    },
+    "customs_ref": {
+      "definition": "The customs entry number, for example CE-6169842.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Return an empty string if no customs entry number is printed.",
+      "where_to_look": "Lines labelled \"Customs entry number\" or \"Customs ref\", usually in an email."
+    },
+    "eta_date": {
+      "definition": "The estimated arrival date at the destination, written as DD/MM/YYYY, for example 30/06/2026.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the ETA date. 2. Convert it to DD/MM/YYYY using the same rule as ship_date: day first, four-digit year. \"May 11, 2026\" becomes 11/05/2026. \"20-Sep-2026\" becomes 20/09/2026.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Lines labelled \"ETA destination\", \"ETA\", \"Arrival\". If an amendment gives a new ETA, the amendment wins."
+    },
+    "freight_cost": {
+      "definition": "The total amount payable for the booking, including tax, as a plain decimal number with no currency symbol and no thousands separator, for example 14540.82.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Take the number on the grand total or amount-due line. Do not use a single line item, a subtotal, or the tax line. Remove the currency symbol and the comma separators.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The last money line of the charge table: \"Grand total\", \"TOTAL\", \"Amount due\". Use the amendment's total if there is one."
+    },
+    "incoterm": {
+      "definition": "The three-letter Incoterm code for the delivery terms, for example EXW, FOB, DAP.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the delivery terms line. 2. Return only the three-letter code. \"Ex Works, Felixstowe\" becomes EXW. \"FOB Durban\" becomes FOB. \"DAP Ningbo\" becomes DAP. 3. Ignore the place name. 4. If there is an amendment with different terms, the amendment wins.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line labelled \"Terms of delivery\" or \"Delivery basis\" or \"Incoterm\"."
+    },
+    "ship_date": {
+      "definition": "The date the vessel departs, written as day/month/year with four-digit year, for example 16/06/2026.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the departure date. 2. Convert it to DD/MM/YYYY: the day comes first, the month second. \"16 June 2026\" becomes 16/06/2026. \"June 16, 2026\" becomes 16/06/2026. \"16-Sep-2026\" becomes 16/09/2026. \"2026-06-16\" becomes 16/06/2026. 3. Never swap day and month.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Lines labelled \"Sailing date\", \"Departure date\", \"Vessel departure\". If an amendment gives a new departure date, the amendment wins."
+    },
+    "transit_days": {
+      "definition": "The transit time in days, as a single whole number.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. If the time is a range such as \"16-18 days\" or \"23-26 days\", return the upper number (18 or 26). 2. If it is \"approx. 2 weeks\", convert to days: 14. 3. Return only the number.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Lines labelled \"Transit time\", \"Transit\", \"Estimated transit time\"."
+    }
+  },
+  "content_hash": "c37eab73061ba0bd",
+  "fields": [
+    "booking_ref",
+    "carrier_name",
+    "carrier_code",
+    "ship_date",
+    "freight_cost",
+    "currency",
+    "incoterm",
+    "eta_date",
+    "transit_days",
+    "customs_ref",
+    "booked_weight_kg"
+  ],
+  "memory": [],
+  "parent": "v000",
+  "problem": "shipments",
+  "provenance": {
+    "card:booked_weight_kg:definition": "E-0001",
+    "card:booked_weight_kg:how_to_get": "E-0001",
+    "card:booked_weight_kg:where_to_look": "E-0001",
+    "card:booking_ref:definition": "E-0001",
+    "card:booking_ref:how_to_get": "E-0001",
+    "card:booking_ref:where_to_look": "E-0001",
+    "card:carrier_code:definition": "E-0001",
+    "card:carrier_code:how_to_get": "E-0001",
+    "card:carrier_code:when_not_found": "E-0001",
+    "card:carrier_name:definition": "E-0001",
+    "card:carrier_name:how_to_get": "E-0001",
+    "card:carrier_name:where_to_look": "E-0001",
+    "card:currency:definition": "E-0001",
+    "card:currency:how_to_get": "E-0001",
+    "card:currency:where_to_look": "E-0001",
+    "card:customs_ref:definition": "E-0001",
+    "card:customs_ref:when_not_found": "E-0001",
+    "card:customs_ref:where_to_look": "E-0001",
+    "card:eta_date:definition": "E-0001",
+    "card:eta_date:how_to_get": "E-0001",
+    "card:eta_date:where_to_look": "E-0001",
+    "card:freight_cost:definition": "E-0001",
+    "card:freight_cost:how_to_get": "E-0001",
+    "card:freight_cost:where_to_look": "E-0001",
+    "card:incoterm:definition": "E-0001",
+    "card:incoterm:how_to_get": "E-0001",
+    "card:incoterm:where_to_look": "E-0001",
+    "card:ship_date:definition": "E-0001",
+    "card:ship_date:how_to_get": "E-0001",
+    "card:ship_date:where_to_look": "E-0001",
+    "card:transit_days:definition": "E-0001",
+    "card:transit_days:how_to_get": "E-0001",
+    "card:transit_days:where_to_look": "E-0001",
+    "sop:shared_rules": "E-0001"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one freight booking.",
+    "shared_rules": "Output exactly one value per field. Do not add notes, units, or explanations. Return an empty string when a field is not in the documents and no rule below gives it."
+  },
+  "tools": {},
+  "version": "v001"
+}

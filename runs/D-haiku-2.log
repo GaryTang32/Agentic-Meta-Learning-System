@@ -1,0 +1,28 @@
+round 0: baseline train raw 54.2% · val raw 51.3% · 19 training cells flipped between identical runs · 85.9% of training labels have a known path from the documents
+   move  step 1: survey  (trainer) · Eleven fields carry stable errors, more than three, and the hints point to a few shared causes: most flagged e
+   move  step 2: fix carrier_code (trainer) · The largest single error block (57/57 wrong) has one cause: the code is not printed but is a near-deterministi
+   move  step 3: fix currency (trainer) · The crosstab confirms the survey's currency mapping on the current cases (98% consistency on the silent cases,
+   move  step 4: fix incoterm (trainer) · The 35 unprinted incoterm labels score zero now, so a carrier_name default with `when="if_silent"` cannot lose
+   move  step 5: fix eta_date (trainer) · The 18 visible eta_date errors all have labels absent from the documents, and c0008 shows the label equals sai
+round 1: 5 experiments · working v004 · train raw 93.8% clean 95.5% · val raw 90.0% · coverage 97.5%
+   E-0001 bootstrap booking_ref,carrier_name,carrier_c accepted    gain +172.0 (threshold 6.2) 
+   E-0002 fix       carrier_code                       accepted    gain +56.0 (threshold 2.0) 
+   E-0003 fix       currency                           accepted    gain +16.5 (threshold 2.4) 
+   E-0004 fix       incoterm                           accepted    gain +15.0 (threshold 3.2) 
+   E-0005 fix       eta_date                           lint_failed  · tool eta_from_departure: bad test ['Sailing date: March 30, 2026\nEstimated transit time: 
+   senior: 5 knowledge operations applied, 1 rejected by code
+   move  step 0: fix eta_date (trainer) · The 18 unexplained ETAs appear to follow one rule, and the rule can be checked in code. Each proposal so far h
+   move  step 1: fix eta_date (trainer) · The three hand checks match the derivation, including the amendment rule in c0016. I can write one pre tool an
+   move  step 2: fix eta_date (trainer) · Two of the six errors reproduce exactly from printed fields, and both come from the computed-ETA tool: one use
+   move  step 3: stop  (code, overruling the trainer: the reply named no move) · 
+   asked the senior C-0001 while choosing the next move (round 2): 'eta_date after failed E-0005' · 1 round(s) · closed by the trainer's step ending · $0.06
+   asked the senior C-0002 while choosing the next move (round 2): 'eta_date after two failed proposals' · 1 round(s) · closed by the trainer's step ending · $0.22
+round 2: 3 experiments · working v006 · train raw 97.1% clean 99.5% · val raw 93.3% · coverage 97.1%
+   E-0006 fix       eta_date                           no_change    · the trainer proposed no edits
+   E-0007 fix       eta_date                           accepted    gain +17.0 (threshold 2.0) 
+   E-0008 fix       eta_date                           accepted    gain +7.0 (threshold 2.0) 
+   senior: 4 knowledge operations applied, 0 rejected by code
+round 3: 0 experiments · working v006 · train raw 97.1% clean 99.5% · val raw 93.3% · coverage 97.1%
+   plateau: no field has two stable errors left on clean cells, or every such field is stalled; stopping
+locked test (use 1): shipped bundle v006 raw 92.3% · empty bundle 51.1%
+spent $2.31

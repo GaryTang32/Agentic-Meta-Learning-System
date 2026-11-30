@@ -1,0 +1,339 @@
+{
+  "summary": {
+    "bundle": {
+      "card_lines": 42,
+      "chars": 6826,
+      "memory": 20,
+      "tools": 1
+    },
+    "config": {
+      "backend": "claude-cli",
+      "kb": "on",
+      "min_gain": 2.0,
+      "noise_mult": 2.0,
+      "repeats_train": 2,
+      "repeats_val": 3,
+      "seed": 2,
+      "senior": true,
+      "steps_per_round": 3
+    },
+    "consults": {
+      "accepted_after_a_consult": 1,
+      "cost": 0.278,
+      "edits_removed": 0,
+      "experiments_after_a_consult": 2,
+      "n": 2,
+      "rounds": 2
+    },
+    "cost": {
+      "by_role": {
+        "extractor": {
+          "calls": 1290,
+          "cost": 1.3049,
+          "seconds": 11950.3
+        },
+        "senior": {
+          "calls": 9,
+          "cost": 0.8637,
+          "seconds": 175.2
+        },
+        "trainer": {
+          "calls": 44,
+          "cost": 0.1458,
+          "seconds": 756.4
+        }
+      },
+      "calls": 1343,
+      "total": 2.314
+    },
+    "experiments": {
+      "accepted": 6,
+      "lint_failed": 1,
+      "no_change": 1,
+      "total": 8
+    },
+    "flow": {
+      "consult": true,
+      "name": "dynamic",
+      "planner": "trainer",
+      "versions_run": 1
+    },
+    "kb": {
+      "by_kind": {
+        "behaviour": 1,
+        "data": 4,
+        "extractor": 1,
+        "fixing": 2
+      },
+      "by_status": {
+        "candidate": 5,
+        "proven": 1,
+        "unverified": 2
+      },
+      "ever_cited_by_trainer": 4,
+      "ever_opened": 1,
+      "found_false_by_trainer": [
+        "K-0006"
+      ],
+      "items": 8,
+      "ops": {
+        "applied": 9,
+        "rejected by code": 1
+      }
+    },
+    "kb_arms_fix_steps": {
+      "off": {
+        "accepted": 0,
+        "mean_gain_accepted": null,
+        "steps": 0,
+        "used_an_item": 0
+      },
+      "on": {
+        "accepted": 5,
+        "mean_gain_accepted": 22.3,
+        "steps": 7,
+        "used_an_item": 4
+      }
+    },
+    "ledger": {
+      "status": {
+        "conflicting": 24,
+        "ok": 1288,
+        "unsupported": 8
+      },
+      "support": {
+        "direct": 489,
+        "empty": 39,
+        "mapped": 179,
+        "normalised": 406,
+        "unexplained": 207
+      },
+      "version": 3
+    },
+    "models": {
+      "extractor": "haiku",
+      "senior": "opus",
+      "trainer": "haiku"
+    },
+    "moves": {
+      "bootstrap by code": 1,
+      "fix by trainer": 7,
+      "stop by code": 1,
+      "survey by trainer": 1
+    },
+    "moves_overruled": 1,
+    "noise": {
+      "flips": {
+        "booked_weight_kg": 0,
+        "booking_ref": 0,
+        "carrier_code": 0,
+        "carrier_name": 5,
+        "currency": 3,
+        "customs_ref": 0,
+        "eta_date": 0,
+        "freight_cost": 6,
+        "incoterm": 5,
+        "ship_date": 0,
+        "transit_days": 0
+      },
+      "floor": {
+        "__all__": 3.08,
+        "booked_weight_kg": 0.0,
+        "booking_ref": 0.0,
+        "carrier_code": 0.0,
+        "carrier_name": 1.58,
+        "currency": 1.22,
+        "customs_ref": 0.0,
+        "eta_date": 0.0,
+        "freight_cost": 1.73,
+        "incoterm": 1.58,
+        "ship_date": 0.0,
+        "transit_days": 0.0
+      },
+      "net_spread": 5,
+      "repeats": 2
+    },
+    "pointers": {
+      "champion": "v006",
+      "working": "v006"
+    },
+    "prediction": {
+      "mean_predicted_minus_measured": -18.67,
+      "n": 6
+    },
+    "problem": "shipments",
+    "repairs": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "rethinks": {
+      "accepted_after_a_rethink": 1,
+      "required": 2,
+      "written": 2
+    },
+    "round0": {
+      "baseline": {
+        "train_flips": 19,
+        "train_raw": 0.5417,
+        "val_flips": 18,
+        "val_raw": 0.5131
+      },
+      "ceiling": {
+        "cells": 660,
+        "explained_share": 0.8591,
+        "support": {
+          "direct": 240,
+          "empty": 23,
+          "mapped": 98,
+          "normalised": 206,
+          "unexplained": 93
+        }
+      },
+      "flips_per_field": {
+        "booked_weight_kg": 0,
+        "booking_ref": 0,
+        "carrier_code": 0,
+        "carrier_name": 5,
+        "currency": 3,
+        "customs_ref": 0,
+        "eta_date": 0,
+        "freight_cost": 6,
+        "incoterm": 5,
+        "ship_date": 0,
+        "transit_days": 0
+      },
+      "noise_floor_cells": {
+        "__all__": 3.08,
+        "booked_weight_kg": 0.0,
+        "booking_ref": 0.0,
+        "carrier_code": 0.0,
+        "carrier_name": 1.58,
+        "currency": 1.22,
+        "customs_ref": 0.0,
+        "eta_date": 0.0,
+        "freight_cost": 1.73,
+        "incoterm": 1.58,
+        "ship_date": 0.0,
+        "transit_days": 0.0
+      }
+    },
+    "seals": [
+      {
+        "cost_so_far": 0.1989,
+        "coverage": 0.9929,
+        "round": 0,
+        "train_clean": 0.545,
+        "train_flips": 19,
+        "train_raw": 0.5417,
+        "val_clean": 0.5178,
+        "val_raw": 0.5131,
+        "version": "v000"
+      },
+      {
+        "cost_so_far": 0.8316,
+        "coverage": 0.9747,
+        "round": 1,
+        "train_clean": 0.9552,
+        "train_flips": 0,
+        "train_raw": 0.9379,
+        "val_clean": 0.9338,
+        "val_raw": 0.9,
+        "version": "v004"
+      },
+      {
+        "cost_so_far": 1.7901,
+        "coverage": 0.9707,
+        "round": 2,
+        "train_clean": 0.9953,
+        "train_flips": 0,
+        "train_raw": 0.9712,
+        "val_clean": 0.9685,
+        "val_raw": 0.9333,
+        "version": "v006"
+      },
+      {
+        "cost_so_far": 2.1377,
+        "coverage": 0.9707,
+        "round": 3,
+        "train_clean": 0.9953,
+        "train_flips": 0,
+        "train_raw": 0.9712,
+        "val_clean": 0.9685,
+        "val_raw": 0.9333,
+        "version": "v006"
+      }
+    ],
+    "skills_loaded": {},
+    "tests": [
+      {
+        "cells": 330,
+        "coverage": 0.9909,
+        "fields": {
+          "booked_weight_kg": 0.9667,
+          "booking_ref": 1.0,
+          "carrier_code": 0.8,
+          "carrier_name": 0.9667,
+          "currency": 0.8667,
+          "customs_ref": 0.9,
+          "eta_date": 0.9,
+          "freight_cost": 0.8667,
+          "incoterm": 0.9,
+          "ship_date": 1.0,
+          "transit_days": 0.9889
+        },
+        "test_raw": 0.9232,
+        "test_raw_v000": 0.5111,
+        "test_totals": [
+          304,
+          305,
+          305
+        ],
+        "ts": "2026-11-30T01:01:25Z",
+        "use": 1,
+        "version": "v006"
+      }
+    ]
+  },
+  "truth_audit": {
+    "caught_by_kind": {
+      "corrupt": 21,
+      "unsupported": 3
+    },
+    "cells": 990,
+    "corrupt_answered_with_truth": 10,
+    "corrupt_cells": 10,
+    "corrupt_reproduced": 0,
+    "flag_precision": 0.828,
+    "flag_recall": 0.75,
+    "flagged": 29,
+    "flagged_planted": 24,
+    "planted": {
+      "corrupt": 24,
+      "unseen_key": 5,
+      "unsupported": 3
+    },
+    "shipped": "v006",
+    "test": {
+      "mapped_code_seen_keys": 0.889,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9765,
+      "reachable_share": 0.9455,
+      "vs_labels": 0.9232,
+      "vs_truth": 0.9475
+    },
+    "train": {
+      "on_reachable_cells": 0.9892,
+      "reachable_share": 0.9818,
+      "vs_labels": 0.9712,
+      "vs_truth": 0.9864
+    },
+    "val": {
+      "mapped_code_seen_keys": 1.0,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9935,
+      "reachable_share": 0.9394,
+      "vs_labels": 0.9333,
+      "vs_truth": 0.9758
+    }
+  }
+}

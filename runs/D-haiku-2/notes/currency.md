@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): currency is a silent-field problem: the printed value is usually present and the errors are unprinted totals. Check that the carrier_name default is applied only when nothing is printed, and watch the held-back cases for printed-currency breakage. Next, look at whether the eight held-back errors share a carrier that the mapping misses.
