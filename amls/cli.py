@@ -107,7 +107,11 @@ def cmd_run(a) -> None:
         r = loop.run_round(ctx)
         _round_line(r)
         if not r["experiments"]:
-            print("   plateau: no field has two stable errors left on clean cells, or every such field is stalled; stopping")
+            stop = next((m for m in reversed(r.get("moves") or []) if m["move"] == "stop"), None)
+            if stop and stop.get("chosen_by") == "trainer":
+                print("   the trainer chose to stop; no proposal was made this round")
+            else:
+                print("   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping")
             break
     if a.test:
         t = loop.final_test(ctx)

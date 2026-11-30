@@ -159,7 +159,7 @@ The trainer's `<form>` is the scientific-method template: claim, evidence, predi
 | `add_tool kind="post"` | A Python function applied to the extractor's value for one field |
 | `add_tool kind="pre"` | A Python function that reads the documents and adds a short note for the extractor |
 | `learn_mapping` | Code builds memory entries from training labels: key value → majority label |
-| `add_memory`, `remove_memory`, `remove_tool` | Single entries |
+| `add_memory`, `remove_memory`, `remove_tool` | Single entries. A memory entry holds a keyed **value** ("for this vendor the code is V-1", which must agree with two training cases) or a keyed **rule** ("for this vendor the number is recorded without its prefix", whose key must be in three training cases and whose text may not contain an answer) |
 | `set_shared_rules` | Rules for every field (first step only) |
 
 | `split_group`, `join_group` | Move fields between extraction groups (section 3.8) |
