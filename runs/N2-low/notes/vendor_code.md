@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): Unprinted supplier-level fields (vendor_code, currency) call for a vendor_name mapping rather than a rule inferred from country. I should run crosstab on vendor_name against both fields to check consistency, and check whether currency ever prints a code that contradicts the vendor default.

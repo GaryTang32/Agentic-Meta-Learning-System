@@ -15,11 +15,11 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | | |
 | --- | --- |
 | **Design** | The blueprint in [`docs/blueprint.md`](docs/blueprint.md), merged with what the runs taught. This page explains the merged design; [section 11](#11-what-changed-since-the-blueprint) lists every difference. |
-| **Proof of concept** | Built and run with real models on three synthetic problems. See [Proof of concept](#10-proof-of-concept). |
-| **In progress** | Runs of the merged design on a fourth problem with noise planted on purpose. |
+| **Proof of concept** | Built and run with real models on four synthetic problems, 14 complete runs. See [Proof of concept](#10-proof-of-concept). |
+| **Noisy data** | The fourth problem has noise planted on purpose. With 15% of labels wrong the shipped bundle scores 88.8% against the true values and reproduces none of the wrong labels. See [The noisy problem](#the-noisy-problem). |
 | **Not built yet** | Reading PDFs, scans and Excel files; the Bedrock runtime; the real dataset. |
 
-**The result so far, in one graph.** Each row is one complete run with real models: where the cheap extractor starts with nothing, and where it ends with the bundle the trainer wrote for it.
+**The result so far, in one graph.** Each row is one complete run with real models: where the cheap extractor starts with nothing, and where it ends with the bundle the trainer wrote for it. The black tick is the most a bundle could score against the labels. In the last six rows many labels are wrong on purpose, so the tick is lower; scored against the true values those runs reach 88 to 94%.
 
 ![Every run, from an empty bundle to the shipped bundle](docs/img/overview.png)
 
@@ -34,6 +34,7 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | A real bundle's history, version by version | [Section 6](#6-the-bundle-what-the-extractor-loads) |
 | What every tested proposal came to | [Results](#results) |
 | Cost, label audit and the repair turn, measured | [Results](#results) |
+| How accuracy holds as labels get worse | [The noisy problem](#the-noisy-problem) |
 
 ## Contents
 
@@ -871,7 +872,7 @@ The whole design was built and run end to end on synthetic data, with real model
 
 | | |
 | --- | --- |
-| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 123 tests, the run records and the reports |
+| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 131 tests, the run records and the reports. The same content is on `main` |
 | **Data** | Four synthetic problems with a sealed ground truth, so planted label errors and conventions can be checked |
 | **Models** | Extractor on Haiku, trainer on Sonnet (Haiku in some runs), senior on Opus, through the `claude` command line |
 | **Out of scope** | PDFs and scans (documents are text), Bedrock, the operator queue |
@@ -991,17 +992,67 @@ xychart-beta
     bar [2.8, 8.3, 14.9]
 ```
 
-What a good result looks like here is not a high score against the labels, since up to 15% of them are wrong. It is three things together: a score against the **sealed truth** that stays high as the noise rises, **no wrong label reproduced** by the shipped bundle, and an audit that sets aside planted problems and little else. The runs are in progress; their results will be added here and in [`docs/results.md`](docs/results.md).
+What a good result looks like here is not a high score against the labels, since up to 15% of them are wrong. It is three things together: a score against the **sealed truth** that stays high as the noise rises, **no wrong label reproduced** by the shipped bundle, and an audit that sets aside planted problems and little else.
+
+**The result.** Six runs with real models: each noise level twice. The second pass was made after four fixes that the first pass pointed to, on the same data and seed.
+
+![The same invoices with more and more noise](docs/results/noise2/noise.png)
+
+| Labels that are wrong | Empty bundle | Shipped, against the labels | Shipped, against the sealed truth | Wrong labels reproduced | Suspect labels marked, and truly wrong | Cost |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2.8% · first pass | 47.7% | 90.0% of 94.2% | 92.8% of 96.9% | 0 of 10 | 2 of 2 | $2.21 |
+| 2.8% · second pass | 45.1% | 90.8% of 94.2% | **93.6%** of 96.9% | 0 of 10 | 1 of 1 | $1.73 |
+| 8.3% · first pass | 43.1% | 83.8% of 87.2% | 91.6% of 95.3% | 0 of 29 | 6 of 6 | $2.46 |
+| 8.3% · second pass | 41.9% | 84.1% of 87.2% | **92.0%** of 95.3% | 0 of 29 | 9 of 9 | $3.98 |
+| 14.9% · first pass | 41.4% | 75.4% of 80.8% | 87.8% of 94.2% | 0 of 48 | 21 of 22 | $4.76 |
+| 14.9% · second pass | 40.7% | 76.3% of 80.8% | **88.8%** of 94.2% | 0 of 48 | 16 of 16 | $4.34 |
+
+"Of" gives the ceiling of each score on the locked test split. Against the labels it is the share of cells whose label is right and can be reached. Against the truth it is the share of cells some document can answer.
+
+What the shipped bundle does with each kind of label, at the highest noise level (second pass, 360 test cells):
+
+```mermaid
+sankey-beta
+
+Label is right,Bundle gives the true value,275
+Label is right,Bundle gives something else,16
+Label is wrong,Bundle gives the true value,45
+Label is wrong,Bundle gives something else,3
+No document can answer,Bundle gives something else,21
+```
+
+No link runs from "label is wrong" to "bundle repeats the wrong label": that count is zero in all six runs.
+
+- **Noise is not fitted.** With five times more wrong labels, accuracy against the truth falls by five points, and most of that is the documents getting harder as well. On the cells whose label is wrong, the bundle gives the true value 93 to 100% of the time.
+- **A labeller's habit is recognised and left alone.** The trainer found the day-and-month swap in the invoice dates, saw that nothing printed separates the swapped cases, and wrote no rule. The few such cells in the test split all come out right against the truth.
+- **Suspect labels are caught.** The trainer names a label it distrusts and the senior checks it blind. Over the six runs 56 labels were marked by both, and 55 are truly wrong.
+- **The audit is less sharp at low noise.** Of the cells code set aside, 88 to 93% are planted problems at the highest noise, 75% at the middle level and 54 to 56% at the lowest. The rest are clean labels that need a vendor default the bundle has not learned. They are left out of the clean score, never edited, and return when the bundle explains them.
+
+**What the first pass exposed, and the second pass after the fixes**
+
+![First pass against second pass](docs/img/noise_passes.png)
+
+| Found in the first pass | Fix | Second pass |
+| --- | --- | --- |
+| One vendor's invoice numbers are recorded without their prefix. The trainer worked it out, but memory could hold only an answer, never a convention. 0 of 18 such test cells right | Keyed rules in memory | The rule for that vendor was stored and accepted in all three runs. 8 of 18 right: 8 of the 9 cells of the vendor with nine training cases, none of the vendor with three |
+| Two proposals were lost to a lint failure and two edits to the evidence bar. Each cost a whole step | Code checks a proposal before the full run and the trainer may revise once | None lost |
+| No trainer ran a small test | The same check tries every fix on eight cases | 8 small tests, all by code. One found a field broken; the trainer withdrew the edit and fixed the field another way at the next step |
+| The senior was never consulted. Escalation waited for the trainer to pick a field its own board called closed | After two failures in a row, code takes the field to the senior at once | 4 consultations, each with a blind diagnosis, a direction and a prediction |
+| A correct tool for misprinted digits was dropped: two of its four supporting cases had doubtful labels | A doubtful label may show a cause, if two cases are cells the fix would turn right | The tool was accepted at the highest noise level. Misprinted digits: 7 of 9 right, then 8 of 9 |
+
+**How to read the second pass.** It is higher at every level, by 0.4 to 1.0 points against the truth. Two identical runs differ by about that much (the empty bundle alone moves by 1 to 3 points between the passes), so the totals are not evidence that the fixes help. The evidence is in the particular cells each fix was aimed at, in the table above. The fixes were made after seeing the first pass on this problem, so the second pass is not an independent test either.
+
+**What the senior's four consultations did.** In each one its direction was a check, with a prediction that at most one cell could be fixed, and the trainer then proposed no edit. That confirmed the remaining errors as label noise; it added no accuracy. The four cost $0.87 together. With three rounds to distil and more suspects to check, the senior's whole share of those two runs was $1.55 of $3.98 and $1.28 of $4.34. No trainer asked the senior or ran a small test of its own accord, and no run split a field into its own extraction group, so those three parts of the design are still exercised only in tests and in the earlier runs.
 
 ### Scenarios
 
 | # | Scenario | Result |
 | --- | --- | --- |
 | 1 | The noise floor is measured and used | **Pass.** 13 to 37 cells flip between two runs of the same bundle; every change must beat two standard errors |
-| 2 | Learning from zero | **Pass**, on three problems |
+| 2 | Learning from zero | **Pass**, on four problems |
 | 3 | Unclean labels | **Pass.** 80–92% of the cells set aside are planted problems; no shipped bundle reproduces a planted wrong label |
 | 4 | The gate holds | **Pass.** 5 of 5 planted bad changes caught, four by lint and one by measurement |
-| 5 | The hard rules hold | **Pass.** `amls verify`: 15 checks on 8 runs, no failure |
+| 5 | The hard rules hold | **Pass.** `amls verify`: 15 checks on 14 runs, no failure |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference. The problems are solved in one or two rounds without lessons |
 | 7 | A misleading lesson | **Pass.** The trainer contradicted one planted lesson from the evidence and ignored the other. It exposed a flaw in how lesson use was counted, now fixed |
 | 8 | Everything is recorded | **Pass.** Scores recompute from stored outputs; the event log is hash-chained |
@@ -1011,12 +1062,15 @@ What a good result looks like here is not a high score against the labels, since
 | 12 | The trainer rethinks after a failure | **Pass**, on the three cases that arose. In one: same fix, a quarter of the card edit, and the next run passed |
 | 13 | The trainer asks the senior when lost | **Works; value shown in one case only.** The Sonnet trainer never asked. The weaker Haiku trainer got stuck on one field, asked twice unprompted, and then fixed it: [word for word](docs/results/D-haiku-2/consultations.md). A longer conversation, triggered on purpose, is [here](docs/results/consultation-example.md) |
 | 14 | A run cut off by a usage limit resumes from its records | **Pass**, three runs |
-| 15 | The merged design: notes, consolidation, groups, small tests, the senior's direction | **Built; 123 tests pass on the simulator.** Real runs in progress on the noisy problem |
-| 16 | Noisy labels and inconsistent documents | **In progress** |
+| 15 | The merged design: notes before rules, the evidence bar, lessons by the trainer, suspect labels checked blind, the senior's coaching | **Pass**, six runs. 441 notes were written; about four in ten said "this label is wrong, write no rule" |
+| 16 | Noisy labels and inconsistent documents | **Pass.** With 15% of labels wrong: 88.8% against the truth, no wrong label reproduced, 16 of 16 marked suspects truly wrong |
+| 17 | A convention that holds for one vendor only | **Partly.** Learned for the vendor with nine training cases, not for the one with three |
+| 18 | The senior brought in by code after repeated failures | **Works; no gain shown.** Four consultations, each agreeing that nothing was left to fix |
+| 19 | Small tests, and extraction groups to keep fields apart | **Small tests by code: pass. By the trainer, and groups: not exercised.** No run needed a split, and no trainer tested on its own |
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
 
-**What is not shown.** That the knowledge base or the senior's help makes learning faster or better in general. On problems A to C the trainer is seldom stuck, so the meta level has little to add. Testing it needs problems that take many rounds, and several runs per setting.
+**What is not shown.** That the knowledge base or the senior's help makes learning faster or better in general. On problems A to C the trainer is seldom stuck, so the meta level has little to add, and on the noisy problem the senior's consultations confirmed decisions without changing them. Testing it needs problems that take many rounds, and several runs per setting. Every result here rests on one run per setting.
 
 ---
 
@@ -1033,7 +1087,8 @@ timeline
     Repair turn : The trainer sees the damage and may mend it : The same runs reach 92 to 93%
     Editable loop : flow.toml and moves chosen by the trainer : Skills, rethink, asking the senior
     Merged design : The blueprint's method inside the editable loop : Groups, small tests, the senior's direction
-    Noisy data : Invoices at three noise levels : Runs in progress
+    Noisy data, first pass : No wrong label reproduced : One convention could not be stored, the senior never called
+    Noisy data, second pass : Keyed rules, a check before each full run : The senior brought in by code
 ```
 
 | Topic | Blueprint | First proof of concept | Now · the `full` flow |
@@ -1067,6 +1122,7 @@ timeline
 - The repair turn, the written rethink, and the `critical_thinking` skill.
 - The flow file, with the survey, multi-field fix and stop moves, and a fixed set of held-back cases.
 - Small test runs the trainer can ask for, and the senior's prediction recorded beside the measured result.
+- Code's check of every proposal before the full run, and keyed rules in memory. Both came from the first runs on noisy data.
 - `amls verify` with 15 checks, a hash-chained event log, and planted-error probes from the command line.
 - A clean stop and resume when the model account runs out of usage.
 - A "found false here" count per lesson, and the disputed and failed statuses.

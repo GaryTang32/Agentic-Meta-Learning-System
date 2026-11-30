@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): Vendor-name mappings reach only about 80% consistency, so expect partial gains on vendor_code. Check whether printed name variants (e.g. "Kestrel Hydr.") stop the memory keys from loading, and if they do, consider a pre tool that writes the standard name. If the date-derived payment_terms rule breaks printed-terms cases, tighten step 1.

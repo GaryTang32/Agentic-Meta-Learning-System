@@ -1,0 +1,1 @@
+- E-0005 (round 1, no_change): These three amount fields are limited by suspect labels, not by extraction. Before any future rule, run crosstab on vendor_name against whether the net_amount label equals the printed gross. Leave the fields alone if no key separates them.

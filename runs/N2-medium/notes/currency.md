@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): The unprinted vendor_code and currency labels are vendor-level constants, so mappings fit them. Check that the vendor_name key text matches how the vendor is printed (LLC suffix variants), and check c0060-type cases where a currency is printed but the label differs.

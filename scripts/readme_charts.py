@@ -87,12 +87,12 @@ def overview(rows, plt):
     ax.set_xlabel("Accuracy on the locked test split, against the labels as given")
     ax.set_title("Every run: from an empty bundle to the shipped bundle")
     from matplotlib.lines import Line2D
-    ax.legend(handles=[Line2D([], [], marker="o", color="none", markerfacecolor=GREY, markersize=8, label="Empty bundle"),
-                       Line2D([], [], marker="o", color="none", markerfacecolor=C["blue"], markersize=8, label="Shipped bundle"),
-                       Line2D([], [], marker="|", color=INK, linestyle="none", markersize=11, markeredgewidth=1.6, markeredgecolor=INK,
-                              label="Ceiling: share of labels the documents can explain")],
-              loc="upper center", bbox_to_anchor=(0.5, -0.13 - 0.12 / max(len(rows), 1)), ncol=3, fontsize=8.5)
-    fig.tight_layout()
+    fig.legend(handles=[Line2D([], [], marker="o", color="none", markerfacecolor=GREY, markersize=8, label="Empty bundle"),
+                        Line2D([], [], marker="o", color="none", markerfacecolor=C["blue"], markersize=8, label="Shipped bundle"),
+                        Line2D([], [], marker="|", color=INK, linestyle="none", markersize=11, markeredgewidth=1.6, markeredgecolor=INK,
+                               label="Ceiling: share of labels that are right and can be reached")],
+               loc="lower center", ncol=3, fontsize=8.5, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(rect=(0, 0.35 / fig.get_figheight(), 1, 1))
     fig.savefig(OUT / "overview.png", bbox_inches="tight")
     plt.close(fig)
 

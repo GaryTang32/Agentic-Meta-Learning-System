@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem invoices-medium · round 3 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v000 45% / 46% → v003 95% / 85% → v003 95% / 85% → v003 95% / 85%
+Stable errors per field now (of clean training cells): currency 0/56 · due_date 0/54 · gross_amount 1/55 · invoice_date 11/60 · invoice_number 3/55 · net_amount 1/57 · payment_terms 8/56 · po_number 4/56 · tax_amount 3/57 · total_quantity 0/57 · vendor_code 4/54 · vendor_name 0/52
+Noise: 1 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0009 payment_terms: no_change (the trainer proposed no edits)
+  E-0010 payment_terms: no_change (the trainer proposed no edits)
+  E-0011 invoice_number: no_change (the trainer proposed no edits)
+  E-0012 po_number: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -25.3 cells over 3 experiments; 3 of 3 proposals passed the gate.
+Bundle: 50 card lines · 0 tools · 15 memory entries · 5437 characters
+Knowledge base: 11 items (0 proven, 2 transferred and unverified here)
+Coaching from the senior after round 3: Before you write a "next time, test X with threshold N" note, count how many cases the key has; if fewer than N, decide now instead of deferring. · When your own note or the coaching names a test, make it your first tool call on that field; a no_change filed without it counts as unfinished work. · Before choosing stop, list each field's stable errors minus those marked conflicting or unsupported; work on the largest remainder, and stop only if every remainder is 1 or less.
+Budget: $3.79 of $7.00 spent

@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "After a field gets a no-edit verdict, do not target it again unless you bring one new piece of evidence (a crosstab, a key, a tool result) that the last diagnosis did not have.",
+    "When errors share an exact transformation (swapped parts, a constant shift, a dropped prefix), count that pattern across the field's full error list, not just the sample shown, before deciding whether they are noise or a fixable cause.",
+    "Before marking a KB item false, check whether its applies-when condition actually held on your cases (for example, the crosstab consistency it requires). An item applied outside its condition has not been contradicted."
+  ],
+  "round": 2
+}

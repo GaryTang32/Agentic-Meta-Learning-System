@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before writing any format or normalisation rule, run a crosstab of label shape against the visible entity key, and look at the correct cells as well as the errors.",
+    "Predict the fixed-cell count as the whole error class your diagnosis explains minus the suspect labels, not the number of cases you inspected; your last two predictions were low by 2 and by 36 cells.",
+    "When a field's residual errors are all label_not_in_docs or conflicting, propose no edit and move on to the field with the largest fixable class."
+  ],
+  "round": 1
+}

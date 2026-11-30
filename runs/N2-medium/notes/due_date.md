@@ -1,0 +1,1 @@
+- E-0004 (round 1, no_change): The date fields are limited by suspect labels, not by the extractor. Before any rule, check with crosstab on vendor_name whether the swapped labels cluster on one vendor. A default of invoice date plus 60 days needs a third silent case before it can be written.

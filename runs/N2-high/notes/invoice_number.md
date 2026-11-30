@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): Prefix convention is vendor-keyed (Meridian digits only). OCR letter repair is deterministic, so it belongs in a tool. Next: check whether c0056 and c0109 have a visible source for their other digits, and whether the 2 Meridian INV-prefixed labels have a visible cue.

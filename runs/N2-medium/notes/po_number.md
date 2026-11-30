@@ -1,0 +1,1 @@
+- E-0012 (round 3, no_change): po_number has 2 visible errors with different causes, one probable wrong label (c0112) and one email-only miss (c0074). Neither meets the 3-case bar. If a later step shows more email-only misses, count the error cases where the PO appears only in an email document before writing a where_to_look rule.

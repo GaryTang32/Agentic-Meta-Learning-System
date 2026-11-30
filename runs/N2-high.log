@@ -1,0 +1,32 @@
+round 0: baseline train raw 38.0% · val raw 43.0% · 77 training cells flipped between identical runs · 51.4% of training labels have a known path from the documents
+   move  step 1: fix vendor_code,payment_terms,currency (trainer) · All three have errors whose labels are not in the documents (vendor_code 40/40 errors, payment_terms 17, curre
+   move  step 2: fix invoice_number (trainer) · invoice_number has the largest share of errors that a card can fix: 9 of its 14 stable errors are the extracto
+   move  step 3: survey  (trainer) · More than three fields still have errors, and most of them are tagged label_not_in_docs. I want to see which f
+   move  step 4: fix vendor_name,vendor_code (trainer) · These two fields have the most stable errors (15 and 24 of 40 clean cells), and every one is hinted `label_not
+   move  step 5: fix net_amount,tax_amount,gross_amount (trainer) · These three fields share one cause: picking the wrong candidate among the amounts printed on the page (7 wrong
+   suspect labels: the trainer named 8, the senior's blind check agreed on 8
+round 1: 5 experiments · working v004 · train raw 79.7% clean 86.1% · val raw 74.2% · coverage 93.3%
+   E-0001 bootstrap invoice_number,vendor_name,vendor_ accepted    gain +204.0 (threshold 12.4) 
+   E-0002 fix       vendor_code,payment_terms,currency accepted    gain +28.5 (threshold 2.0)  [36 notes · 1 test run(s)]
+   E-0003 fix       invoice_number                     accepted    gain +14.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       vendor_name,vendor_code            accepted    gain +37.0 (threshold 3.7)  [24 notes · 1 test run(s)]
+   E-0005 fix       net_amount,tax_amount,gross_amount no_change    · the trainer proposed no edits [22 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix invoice_date,due_date (trainer) · These two fields have the most stable errors that no experiment has targeted yet (13 and 8). The survey traced
+   move  step 1: fix invoice_date,due_date (trainer) · invoice_date has the most stable errors (13 of 40) and due_date has 8. Both fields have shown a no_change resu
+   move  step 4: fix po_number,total_quantity (trainer) · po_number and total_quantity have no proposals yet and 8 stable errors each, so they are the largest untargete
+   code escalated to the senior C-0001 while fixing invoice_date (round 2): 'escalated by code: Proposals for invoice_date have failed 1 ' · 1 round(s) · closed by the trainer's step ending · $0.21
+   code escalated to the senior C-0002 while fixing due_date (round 2): 'escalated by code: Proposals for due_date have failed 1 time' · 1 round(s) · closed by the trainer's step ending · $0.32
+   suspect labels: the trainer named 8, the senior's blind check agreed on 8
+round 2: 5 experiments · working v004 · train raw 79.7% clean 86.1% · val raw 74.2% · coverage 93.3%
+   E-0006 fix       invoice_date,due_date              no_change    · the trainer proposed no edits [20 notes]
+   E-0007 fix       invoice_date,due_date              no_change    · the trainer proposed no edits [1 notes]
+   E-0008 fix       invoice_date                       no_change    · the trainer proposed no edits
+   E-0009 fix       due_date                           no_change    · the trainer proposed no edits
+   E-0010 fix       po_number,total_quantity           no_change    · the trainer proposed no edits [16 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The remaining errors are mostly labels that cannot be derived from the documents, and the closed or no-edit fi
+round 3: 0 experiments · working v004 · train raw 79.7% clean 86.1% · val raw 74.2% · coverage 93.3%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 76.3% · empty bundle 40.7%
+spent $4.34

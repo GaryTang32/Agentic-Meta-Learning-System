@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before you write a \"next time, test X with threshold N\" note, count how many cases the key has; if fewer than N, decide now instead of deferring.",
+    "When your own note or the coaching names a test, make it your first tool call on that field; a no_change filed without it counts as unfinished work.",
+    "Before choosing stop, list each field's stable errors minus those marked conflicting or unsupported; work on the largest remainder, and stop only if every remainder is 1 or less."
+  ],
+  "round": 3
+}

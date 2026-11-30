@@ -1,0 +1,1 @@
+- E-0005 (round 1, no_change): po_number: the card is fine, and the visible errors are missing or suspect labels. If the two held-back error cells show a wrong-candidate pattern, such as picking a DN- or AC- number, revisit then. Next time, run crosstab on vendor_name against po_number before concluding, to rule out a keyed value.

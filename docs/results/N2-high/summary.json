@@ -1,0 +1,518 @@
+{
+  "summary": {
+    "bundle": {
+      "card_lines": 53,
+      "chars": 5335,
+      "groups": 1,
+      "memory": 9,
+      "tools": 2
+    },
+    "config": {
+      "backend": "claude-cli",
+      "kb": "on",
+      "min_gain": 2.0,
+      "noise_mult": 2.0,
+      "repeats_train": 2,
+      "repeats_val": 3,
+      "seed": 1,
+      "senior": true,
+      "steps_per_round": 3
+    },
+    "consults": {
+      "accepted_after_a_consult": 0,
+      "cost": 0.529,
+      "edits_removed": 0,
+      "experiments_after_a_consult": 2,
+      "n": 2,
+      "rounds": 2
+    },
+    "cost": {
+      "by_role": {
+        "extractor": {
+          "calls": 960,
+          "cost": 1.0391,
+          "seconds": 9551.9
+        },
+        "senior": {
+          "calls": 13,
+          "cost": 1.2762,
+          "seconds": 287.7
+        },
+        "trainer": {
+          "calls": 51,
+          "cost": 2.0216,
+          "seconds": 603.2
+        }
+      },
+      "calls": 1024,
+      "total": 4.336
+    },
+    "experiments": {
+      "accepted": 4,
+      "no_change": 6,
+      "total": 10
+    },
+    "flow": {
+      "consult": true,
+      "name": "full",
+      "planner": "trainer",
+      "versions_run": 1
+    },
+    "kb": {
+      "by_kind": {
+        "behaviour": 2,
+        "data": 5,
+        "fixing": 4,
+        "generalising": 1
+      },
+      "by_status": {
+        "candidate": 10,
+        "unverified": 2
+      },
+      "ever_cited_by_trainer": 4,
+      "ever_opened": 0,
+      "found_false_by_trainer": [
+        "K-0001",
+        "K-0006"
+      ],
+      "items": 12,
+      "ops": {
+        "applied": 13
+      }
+    },
+    "kb_arms_fix_steps": {
+      "off": {
+        "accepted": 0,
+        "mean_gain_accepted": null,
+        "steps": 0,
+        "used_an_item": 0
+      },
+      "on": {
+        "accepted": 3,
+        "mean_gain_accepted": 26.5,
+        "steps": 9,
+        "used_an_item": 3
+      }
+    },
+    "ledger": {
+      "status": {
+        "conflicting": 55,
+        "ok": 1368,
+        "unsupported": 17
+      },
+      "support": {
+        "derived": 3,
+        "direct": 348,
+        "empty": 25,
+        "mapped": 71,
+        "normalised": 381,
+        "pattern": 5,
+        "unexplained": 607
+      },
+      "version": 2
+    },
+    "method": {
+      "blind_opinions": 2,
+      "checks": {
+        "accepted_after_a_problem": 0,
+        "evidence_bar": 0,
+        "found_a_problem": 0,
+        "lint": 0,
+        "proposals_checked": 9,
+        "small_test_broke_a_field": 0
+      },
+      "coaching": [
+        "After a field gets a no-edit verdict, do not target it again unless you bring one new piece of evidence (a crosstab, a key, a tool result) that the last diagnosis did not have.",
+        "When errors share an exact transformation (swapped parts, a constant shift, a dropped prefix), count that pattern across the field's full error list, not just the sample shown, before deciding whether they are noise or a fixable cause.",
+        "Before marking a KB item false, check whether its applies-when condition actually held on your cases (for example, the crosstab consistency it requires). An item applied outside its condition has not been contradicted."
+      ],
+      "consults_opened_by": {
+        "code": 2
+      },
+      "directions": 2,
+      "directions_followed": [
+        {
+          "consult": "C-0001",
+          "experiment": "E-0008",
+          "gain": null,
+          "prediction": "At least 5 of the 6 swap cases are consistent with the extractor's reading and not with the label's reading. I expect 0 ",
+          "verdict": "no_change"
+        },
+        {
+          "consult": "C-0002",
+          "experiment": "E-0009",
+          "gain": null,
+          "prediction": "Only 2–3 training cases will qualify as having no printed due date and no printed terms. At most 1 of them (c0032) is a ",
+          "verdict": "no_change"
+        }
+      ],
+      "edits_dropped_below_the_bar": 0,
+      "escalations": 2,
+      "forced_escalations": 2,
+      "groups_in_shipped_bundle": 1,
+      "lessons_by_author": {
+        "senior: candidate": 4,
+        "trainer: candidate": 3
+      },
+      "notes": 131,
+      "notes_by_fix": {
+        "mapping": 12,
+        "memory": 15,
+        "none": 67,
+        "rule": 28,
+        "tool": 9
+      },
+      "notes_by_status": {
+        "failed": 2,
+        "open": 83,
+        "resolved": 46
+      },
+      "plan": [],
+      "regroupings": 0,
+      "test_runs": 3,
+      "test_runs_by": {
+        "code": 3
+      }
+    },
+    "models": {
+      "extractor": "haiku",
+      "senior": "opus",
+      "trainer": "sonnet"
+    },
+    "moves": {
+      "bootstrap by code": 1,
+      "fix by code": 2,
+      "fix by trainer": 7,
+      "stop by trainer": 1,
+      "survey by trainer": 1
+    },
+    "moves_overruled": 0,
+    "noise": {
+      "flips": {
+        "currency": 1,
+        "due_date": 11,
+        "gross_amount": 22,
+        "invoice_date": 7,
+        "invoice_number": 2,
+        "net_amount": 17,
+        "payment_terms": 0,
+        "po_number": 0,
+        "tax_amount": 15,
+        "total_quantity": 1,
+        "vendor_code": 0,
+        "vendor_name": 1
+      },
+      "floor": {
+        "__all__": 6.2,
+        "currency": 0.71,
+        "due_date": 2.35,
+        "gross_amount": 3.32,
+        "invoice_date": 1.87,
+        "invoice_number": 1.0,
+        "net_amount": 2.92,
+        "payment_terms": 0.0,
+        "po_number": 0.0,
+        "tax_amount": 2.74,
+        "total_quantity": 0.71,
+        "vendor_code": 0.0,
+        "vendor_name": 0.71
+      },
+      "net_spread": 1,
+      "repeats": 2
+    },
+    "pointers": {
+      "champion": "v004",
+      "working": "v004"
+    },
+    "prediction": {
+      "mean_predicted_minus_measured": -38.0,
+      "n": 4
+    },
+    "problem": "invoices-high",
+    "repairs": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "rethinks": {
+      "accepted_after_a_rethink": 0,
+      "required": 3,
+      "written": 3
+    },
+    "round0": {
+      "baseline": {
+        "train_flips": 77,
+        "train_raw": 0.3799,
+        "val_flips": 63,
+        "val_raw": 0.4296
+      },
+      "ceiling": {
+        "cells": 720,
+        "explained_share": 0.5139,
+        "support": {
+          "direct": 166,
+          "empty": 11,
+          "normalised": 193,
+          "unexplained": 350
+        }
+      },
+      "flips_per_field": {
+        "currency": 1,
+        "due_date": 11,
+        "gross_amount": 22,
+        "invoice_date": 7,
+        "invoice_number": 2,
+        "net_amount": 17,
+        "payment_terms": 0,
+        "po_number": 0,
+        "tax_amount": 15,
+        "total_quantity": 1,
+        "vendor_code": 0,
+        "vendor_name": 1
+      },
+      "noise_floor_cells": {
+        "__all__": 6.2,
+        "currency": 0.71,
+        "due_date": 2.35,
+        "gross_amount": 3.32,
+        "invoice_date": 1.87,
+        "invoice_number": 1.0,
+        "net_amount": 2.92,
+        "payment_terms": 0.0,
+        "po_number": 0.0,
+        "tax_amount": 2.74,
+        "total_quantity": 0.71,
+        "vendor_code": 0.0,
+        "vendor_name": 0.71
+      }
+    },
+    "seals": [
+      {
+        "cost_so_far": 0.2288,
+        "coverage": 1.0,
+        "round": 0,
+        "train_clean": 0.3799,
+        "train_flips": 77,
+        "train_raw": 0.3799,
+        "val_clean": 0.4296,
+        "val_raw": 0.4296,
+        "version": "v000"
+      },
+      {
+        "cost_so_far": 1.9924,
+        "coverage": 0.9333,
+        "round": 1,
+        "train_clean": 0.8606,
+        "train_flips": 4,
+        "train_raw": 0.7972,
+        "val_clean": 0.783,
+        "val_raw": 0.7417,
+        "version": "v004"
+      },
+      {
+        "cost_so_far": 3.6219,
+        "coverage": 0.9333,
+        "round": 2,
+        "train_clean": 0.8606,
+        "train_flips": 4,
+        "train_raw": 0.7972,
+        "val_clean": 0.783,
+        "val_raw": 0.7417,
+        "version": "v004"
+      },
+      {
+        "cost_so_far": 4.1471,
+        "coverage": 0.9333,
+        "round": 3,
+        "train_clean": 0.8606,
+        "train_flips": 4,
+        "train_raw": 0.7972,
+        "val_clean": 0.783,
+        "val_raw": 0.7417,
+        "version": "v004"
+      }
+    ],
+    "skills_loaded": {},
+    "tests": [
+      {
+        "cells": 360,
+        "coverage": 1.0,
+        "fields": {
+          "currency": 0.8,
+          "due_date": 0.7,
+          "gross_amount": 0.8556,
+          "invoice_date": 0.6333,
+          "invoice_number": 0.8,
+          "net_amount": 0.7,
+          "payment_terms": 0.6667,
+          "po_number": 0.9333,
+          "tax_amount": 0.7667,
+          "total_quantity": 0.8,
+          "vendor_code": 0.6667,
+          "vendor_name": 0.8333
+        },
+        "test_raw": 0.763,
+        "test_raw_v000": 0.4074,
+        "test_totals": [
+          275,
+          275,
+          274
+        ],
+        "ts": "2026-11-30T05:09:11Z",
+        "use": 1,
+        "version": "v004"
+      }
+    ]
+  },
+  "truth_audit": {
+    "caught_by_kind": {
+      "corrupt": 56,
+      "missing_doc": 7
+    },
+    "cells": 1080,
+    "corrupt_answered_with_truth": 98,
+    "corrupt_cells": 103,
+    "corrupt_reproduced": 0,
+    "flag_precision": 0.875,
+    "flag_recall": 0.33,
+    "flagged": 72,
+    "flagged_planted": 63,
+    "label_error_rate": 0.1486,
+    "planted": {
+      "corrupt": 144,
+      "missing_doc": 16,
+      "systematic": 22,
+      "unseen_key": 5,
+      "unsupported": 4
+    },
+    "shipped": "v004",
+    "suspects": {
+      "checked": 16,
+      "marked": 16,
+      "truly_wrong": 16
+    },
+    "test": {
+      "answerable_share": 0.9417,
+      "by_scenario": {
+        "alias": {
+          "cells": 14,
+          "vs_truth": 1.0
+        },
+        "conflict": {
+          "cells": 8,
+          "vs_truth": 0.75
+        },
+        "corrected": {
+          "cells": 42,
+          "vs_truth": 0.9762
+        },
+        "keyed": {
+          "cells": 6,
+          "vs_truth": 0.5
+        },
+        "label corrupt": {
+          "cells": 46,
+          "vs_truth": 0.9348
+        },
+        "label systematic": {
+          "cells": 2,
+          "vs_truth": 1.0
+        },
+        "locale": {
+          "cells": 83,
+          "vs_truth": 0.9639
+        },
+        "missing_doc": {
+          "cells": 18,
+          "vs_truth": 0.9815
+        },
+        "ocr": {
+          "cells": 9,
+          "vs_truth": 0.8889
+        },
+        "void": {
+          "cells": 38,
+          "vs_truth": 0.9386
+        }
+      },
+      "fate": {
+        "label right -> something else": 16.3,
+        "label right -> true value": 274.7,
+        "label wrong -> something else": 3.0,
+        "label wrong -> true value": 45.0,
+        "no document can answer -> something else": 21.0
+      },
+      "mapped_code_seen_keys": 0.889,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9439,
+      "reachable_share": 0.8083,
+      "vs_labels": 0.763,
+      "vs_truth": 0.888,
+      "wrong_labels": 48,
+      "wrong_labels_reproduced": 0
+    },
+    "train": {
+      "answerable_share": 0.9736,
+      "on_reachable_cells": 0.9599,
+      "reachable_share": 0.8306,
+      "vs_labels": 0.7972,
+      "vs_truth": 0.9333
+    },
+    "val": {
+      "answerable_share": 0.9833,
+      "by_scenario": {
+        "alias": {
+          "cells": 16,
+          "vs_truth": 1.0
+        },
+        "conflict": {
+          "cells": 14,
+          "vs_truth": 0.7857
+        },
+        "corrected": {
+          "cells": 54,
+          "vs_truth": 0.963
+        },
+        "keyed": {
+          "cells": 9,
+          "vs_truth": 0.5556
+        },
+        "label corrupt": {
+          "cells": 53,
+          "vs_truth": 0.9811
+        },
+        "label systematic": {
+          "cells": 10,
+          "vs_truth": 1.0
+        },
+        "locale": {
+          "cells": 89,
+          "vs_truth": 0.9775
+        },
+        "ocr": {
+          "cells": 11,
+          "vs_truth": 0.8182
+        },
+        "void": {
+          "cells": 18,
+          "vs_truth": 1.0
+        }
+      },
+      "fate": {
+        "label right -> something else": 26.0,
+        "label right -> true value": 265.0,
+        "label wrong -> something else": 1.0,
+        "label wrong -> true value": 62.0,
+        "no document can answer -> something else": 4.0,
+        "no document can answer -> true value": 2.0
+      },
+      "mapped_code_seen_keys": 0.852,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9107,
+      "reachable_share": 0.8083,
+      "vs_labels": 0.7417,
+      "vs_truth": 0.9139,
+      "wrong_labels": 63,
+      "wrong_labels_reproduced": 0
+    }
+  }
+}

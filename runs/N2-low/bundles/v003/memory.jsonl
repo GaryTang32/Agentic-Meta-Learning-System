@@ -1,0 +1,15 @@
+{"field": "vendor_code", "key": "Halvorsen Industrial Supply AS", "key_field": "vendor_name", "note": "vendor code is a supplier-level constant", "value": "V-22537", "when": "always"}
+{"field": "vendor_code", "key": "Brightwater Polymers LLC", "key_field": "vendor_name", "note": "vendor code is a supplier-level constant", "value": "V-69742", "when": "always"}
+{"field": "vendor_code", "key": "Kestrel Hydraulics Inc", "key_field": "vendor_name", "note": "vendor code is a supplier-level constant", "value": "V-26114", "when": "always"}
+{"field": "vendor_code", "key": "Meridian Fasteners GmbH", "key_field": "vendor_name", "note": "vendor code is a supplier-level constant", "value": "V-25093", "when": "always"}
+{"field": "vendor_code", "key": "Orchard Valley Packaging Ltd", "key_field": "vendor_name", "note": "vendor code is a supplier-level constant", "value": "V-23081", "when": "always"}
+{"field": "vendor_code", "key": "Quillon Aerospace Parts SAS", "key_field": "vendor_name", "note": "vendor code is a supplier-level constant", "value": "V-16167", "when": "always"}
+{"field": "vendor_code", "key": "Lumen Electrical Wholesale BV", "key_field": "vendor_name", "note": "vendor code is a supplier-level constant", "value": "V-82936", "when": "always"}
+{"field": "vendor_code", "key": "Ironbridge Castings plc", "key_field": "vendor_name", "note": "vendor code is a supplier-level constant", "value": "V-47970", "when": "always"}
+{"field": "currency", "key": "Brightwater Polymers LLC", "key_field": "vendor_name", "note": "currency follows the vendor when none is printed", "value": "USD", "when": "if_silent"}
+{"field": "currency", "key": "Halvorsen Industrial Supply AS", "key_field": "vendor_name", "note": "currency follows the vendor when none is printed", "value": "EUR", "when": "if_silent"}
+{"field": "currency", "key": "Kestrel Hydraulics Inc", "key_field": "vendor_name", "note": "currency follows the vendor when none is printed", "value": "USD", "when": "if_silent"}
+{"field": "currency", "key": "Meridian Fasteners GmbH", "key_field": "vendor_name", "note": "currency follows the vendor when none is printed", "value": "EUR", "when": "if_silent"}
+{"field": "currency", "key": "Quillon Aerospace Parts SAS", "key_field": "vendor_name", "note": "currency follows the vendor when none is printed", "value": "EUR", "when": "if_silent"}
+{"field": "currency", "key": "Orchard Valley Packaging Ltd", "key_field": "vendor_name", "note": "currency follows the vendor when none is printed", "value": "GBP", "when": "if_silent"}
+{"field": "invoice_number", "key": "Meridian Fasteners GmbH", "key_field": "vendor_name", "note": "Applies to this vendor only. For all other vendors keep the prefix exactly as printed.", "rule": "Write the invoice number as digits only, without the INV- prefix (printed INV-12345 is recorded as 12345).", "value": "", "when": "always"}

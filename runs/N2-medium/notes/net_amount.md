@@ -1,0 +1,1 @@
+- E-0005 (round 1, no_change): The amount fields have only label-not-in-docs errors left, and the extractor follows the cards. Check whether the validation set shows the same pattern before spending more rounds on these fields. If c0044 appears again with a swap, look at the bilingual header.

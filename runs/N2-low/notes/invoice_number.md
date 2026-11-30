@@ -1,0 +1,2 @@
+- E-0003 (round 1, no_change): A global normalisation rule built from error cells only is unsafe: always check how the currently correct cells are labelled. Next time, run crosstab with shapes="true" on vendor_name before any format rule, and keep the rule keyed on the vendor that shows one convention.
+- E-0004 (round 1, accepted): The prefix convention is per vendor. Run crosstab with shapes="true" before any format rule, and write the rule keyed on the vendor that shows one convention. Ironbridge Castings plc (n=2) is too small for a rule; recheck if more cases appear.

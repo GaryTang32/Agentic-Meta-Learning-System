@@ -1,0 +1,12 @@
+{
+  "currency": 0,
+  "due_date": 1,
+  "gross_amount": 1,
+  "invoice_date": 2,
+  "invoice_number": 1,
+  "net_amount": 1,
+  "payment_terms": 2,
+  "po_number": 1,
+  "tax_amount": 1,
+  "vendor_code": 0
+}

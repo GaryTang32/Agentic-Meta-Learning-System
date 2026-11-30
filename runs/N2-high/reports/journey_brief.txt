@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem invoices-high · round 3 · working bundle v004 · shipped bundle v004
+
+Accuracy by sealed bundle (training clean / validation raw): v000 38% / 43% → v004 86% / 74% → v004 86% / 74% → v004 86% / 74%
+Stable errors per field now (of clean training cells): currency 0/49 · due_date 12/59 · gross_amount 2/56 · invoice_date 29/60 · invoice_number 2/55 · net_amount 4/54 · payment_terms 11/60 · po_number 12/58 · tax_amount 2/51 · total_quantity 9/60 · vendor_code 7/60 · vendor_name 1/45
+Noise: 4 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0007 invoice_date,due_date: no_change (the trainer proposed no edits)
+  E-0008 invoice_date: no_change (the trainer proposed no edits)
+  E-0009 due_date: no_change (the trainer proposed no edits)
+  E-0010 po_number,total_quantity: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -38.0 cells over 4 experiments; 4 of 4 proposals passed the gate.
+Bundle: 53 card lines · 2 tools · 9 memory entries · 5335 characters
+Knowledge base: 12 items (0 proven, 2 transferred and unverified here)
+Coaching from the senior after round 2: After a field gets a no-edit verdict, do not target it again unless you bring one new piece of evidence (a crosstab, a key, a tool result) that the last diagnosis did not have. · When errors share an exact transformation (swapped parts, a constant shift, a dropped prefix), count that pattern across the field's full error list, not just the sample shown, before deciding whether they are noise or a fixable cause. · Before marking a KB item false, check whether its applies-when condition actually held on your cases (for example, the crosstab consistency it requires). An item applied outside its condition has not been contradicted.
+Budget: $4.15 of $7.00 spent

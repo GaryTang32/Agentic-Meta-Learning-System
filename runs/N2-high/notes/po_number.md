@@ -1,0 +1,1 @@
+- E-0010 (round 2, no_change): po_number and total_quantity have no document-visible cause left. The 7 empty-PO cases and the 8 sum or email cases look like unreadable or suspect labels. Next time, look at the fields where the extractor's output differs from a label that is printed in the documents (invoice_date with 29 errors is the biggest).

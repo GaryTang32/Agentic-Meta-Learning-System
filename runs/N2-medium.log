@@ -1,0 +1,37 @@
+round 0: baseline train raw 45.0% · val raw 45.8% · 76 training cells flipped between identical runs · 64.4% of training labels have a known path from the documents
+   move  step 1: fix vendor_code,currency (trainer) · Both fields have stable errors whose labels are not in the documents (vendor_code 37 of 37, currency 14 of 38)
+   move  step 2: fix invoice_number (trainer) · invoice_number has the most stable errors on the board (11 of 40 clean cells), and 7 of them are `wrong_candid
+   move  step 3: fix invoice_date,due_date (trainer) · Both date fields have stable errors and no proposal yet. They probably share a cause, the label format or the 
+   move  step 4: fix net_amount,tax_amount,gross_amount (trainer) · These three amount fields have 12 stable errors between them and are linked by net + tax = gross. One selectio
+   suspect labels: the trainer named 8, the senior's blind check agreed on 6
+round 1: 5 experiments · working v003 · train raw 88.0% clean 94.7% · val raw 84.7% · coverage 91.9%
+   E-0001 bootstrap invoice_number,vendor_name,vendor_ accepted    gain +235.5 (threshold 12.3) 
+          first try gained +229.0 but damaged invoice_number; repair: accepted after repair
+   E-0002 fix       vendor_code,currency               accepted    gain +67.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0003 fix       invoice_number                     accepted    gain +6.5 (threshold 2.0)  [11 notes · 1 test run(s)]
+   E-0004 fix       invoice_date,due_date              no_change    · the trainer proposed no edits [10 notes]
+   E-0005 fix       net_amount,tax_amount,gross_amount no_change    · the trainer proposed no edits [12 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix invoice_date (trainer) · invoice_date has the most stable errors left (6 on 40 clean cells), and the earlier no_change on it skipped th
+   move  step 2: fix payment_terms (trainer) · payment_terms has the most stable errors of any open field (8 of 56 clean cells) and has had no proposal yet. 
+   move  step 3: fix payment_terms (trainer) · payment_terms has the most stable errors left (4 of 38 clean cells) apart from the closed invoice_date. The la
+   code escalated to the senior C-0001 while fixing invoice_date (round 2): 'escalated by code: Proposals for invoice_date have failed 1 ' · 1 round(s) · closed by the trainer's step ending · $0.24
+   code escalated to the senior C-0002 while fixing payment_terms (round 2): 'escalated by code: Proposals for payment_terms have failed 1' · 1 round(s) · closed by the trainer's step ending · $0.10
+   suspect labels: the trainer named 2, the senior's blind check agreed on 2
+round 2: 5 experiments · working v003 · train raw 88.0% clean 94.7% · val raw 84.7% · coverage 91.9%
+   E-0006 fix       invoice_date                       no_change    · the trainer proposed no edits
+   E-0007 fix       invoice_date                       no_change    · the trainer proposed no edits
+   E-0008 fix       payment_terms                      no_change    · the trainer proposed no edits [4 notes]
+   E-0009 fix       payment_terms                      no_change    · the trainer proposed no edits
+   E-0010 fix       payment_terms                      no_change    · the trainer proposed no edits
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix invoice_number (trainer) · invoice_number has 3 stable wrong_candidate errors, the only error type here that a card can fix by saying whi
+   move  step 1: fix po_number (trainer) · po_number has 4 stable errors in the training cells (2 on the visible clean ones) and no proposal yet. Most ot
+   move  step 2: stop  (trainer) · The remaining stable errors are mostly labels not found in the documents. Every field with errors has already 
+   suspect labels: the trainer named 1, the senior's blind check agreed on 1
+round 3: 2 experiments · working v003 · train raw 88.0% clean 94.7% · val raw 84.7% · coverage 91.9%
+   E-0011 fix       invoice_number                     no_change    · the trainer proposed no edits [3 notes]
+   E-0012 fix       po_number                          no_change    · the trainer proposed no edits [2 notes]
+   senior: 3 knowledge operations applied, 0 rejected by code
+locked test (use 1): shipped bundle v003 raw 84.1% · empty bundle 41.9%
+spent $3.98

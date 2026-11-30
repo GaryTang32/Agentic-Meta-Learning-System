@@ -1,0 +1,17 @@
+round 0: baseline train raw 46.5% · val raw 46.9% · 83 training cells flipped between identical runs · 70.3% of training labels have a known path from the documents
+   move  step 1: fix vendor_code,currency (trainer) · Both fields fail because the label is not stated in the documents (vendor_code 39 of 39 cells, currency 13 of 
+   move  step 2: fix invoice_number (trainer) · invoice_number has the most stable errors on the board (8), and all of them are wrong_candidate, so the extrac
+   move  step 3: fix invoice_number (trainer) · invoice_number has the most stable errors (8 of 40 clean cells), and all of them are wrong_candidate, meaning 
+   move  step 4: fix po_number (trainer) · po_number has the most stable errors on the board (4 of 40): one wrong-candidate choice that the card can fix,
+   suspect labels: the trainer named 4, the senior's blind check agreed on 1
+round 1: 5 experiments · working v003 · train raw 94.3% clean 98.7% · val raw 90.5% · coverage 95.4%
+   E-0001 bootstrap invoice_number,vendor_name,vendor_ accepted    gain +265.5 (threshold 12.9) 
+   E-0002 fix       vendor_code,currency               accepted    gain +71.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0003 fix       invoice_number                     no_change    · the trainer proposed no edits [8 notes · 1 test run(s)]
+   E-0004 fix       invoice_number                     accepted    gain +9.0 (threshold 2.0)  [1 test run(s)]
+   E-0005 fix       po_number                          no_change    · the trainer proposed no edits [4 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+round 2: 0 experiments · working v003 · train raw 94.3% clean 98.7% · val raw 90.5% · coverage 95.4%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 1): shipped bundle v003 raw 90.8% · empty bundle 45.1%
+spent $1.73

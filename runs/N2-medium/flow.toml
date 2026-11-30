@@ -1,0 +1,115 @@
+# The trainer's loop, complete: the blueprint's learning method (a note per error cell, then one consolidated
+# rewrite per field) inside a loop in which the trainer chooses its own moves, may test on a small sample,
+# may split fields into extraction groups, and may ask the senior.
+#
+# Edit this file to change how the trainer works. It is read again at the start of every round,
+# and every version that ran is kept in flow_history/. Check an edit with:  amls flow check --workspace <dir>
+#
+# The gate, the lint and the split guard are code. Nothing in this file can loosen them.
+
+name = "full"
+
+[round]
+planner = "trainer"            # "trainer": before each step the trainer chooses one of the moves below.
+                               # "code": a fixed order: the first bundle, then the field with the most errors.
+max_steps = 5                  # proposals tested per round
+stall_after = 2                # a field whose proposals failed this many times in a row is closed ...
+reopen_after_consult = true    # ... until the trainer has asked the senior and then chooses the field again
+holdout = "fixed"              # "fixed": one part of the training cases is hidden from the trainer for the whole run
+                               #          and is what every proposal is tested on as "cases it did not see".
+                               # "per_step": a fresh random part is hidden at each step.
+holdout_share = 0.34
+
+[trainer]
+turns = 5                      # tool turns per step. Turns spent talking to the senior are not counted.
+shown_cases = 3                # cases printed in full in each evidence pack
+
+# ---- moves: what the trainer may choose. `when` is shown to the trainer as guidance. ----------------
+
+[moves.bootstrap]
+enabled = true
+when = "The bundle is still empty. Write a first card for every field in one proposal."
+
+[moves.fix]
+enabled = true
+max_fields = 3
+when = "Fix one field, or up to three fields that fail for the same reason (the same label format, the same choice between document versions). One reason per move: do not group fields that fail for different reasons. Code first has you write a note for each error cell, then you consolidate the notes into one rewrite."
+
+# ---- the learning method: how a fix is produced ------------------------------------------------------
+
+[method]
+notes = true                   # one note per error cell (cause, evidence, suggested fix) before any rule is written
+notes_batch = 6                # error cells diagnosed together in one sitting
+notes_max_per_field = 12       # at most this many new notes per field per move: a sample, when a field has more errors
+evidence_min_cases = 3         # a rule, tool or memory entry needs notes from at least this many cases behind it
+heuristics = true              # with each proposal the trainer writes one lesson; code counts how it fares
+
+# ---- small-sample tests the trainer may run itself ---------------------------------------------------
+
+[trial]
+enabled = true
+sample = 8                     # cases per test run
+max_per_step = 2               # test runs per step
+preflight = true               # code checks each fix before the full run: evidence bar, lint, and a small test of the
+                               # edits unless the trainer tried exactly those. A problem gives the trainer one turn to revise
+
+# ---- extraction groups -------------------------------------------------------------------------------
+
+[plan]
+max_groups = 3                 # the trainer may split the fields into up to this many groups. Each group is its
+                               # own model call per case and sees only its own cards, so a change in one group
+                               # cannot disturb another. 1 = always one call.
+
+[moves.survey]
+enabled = true
+max_per_round = 1
+when = "Look at the errors of every field together and write a plan: which errors share a cause, and in what order to fix them. Changes nothing in the bundle. Useful at the start of a round when more than three fields still have errors."
+
+[moves.stop]
+enabled = true
+when = "Nothing the bundle can express would fix the errors that are left."
+
+# ---- asking the senior ------------------------------------------------------------------------------
+
+[consult]
+enabled = true
+max_per_round = 2              # consultations per round
+max_rounds = 3                 # question-and-answer rounds in one consultation
+senior_turns = 3               # tool turns the senior may use in a round to look up facts
+suggest_after_rejections = 1   # the trainer is reminded that it may ask once a field has failed this often
+blind_opinion = true           # the senior forms its own diagnosis from the evidence before it reads the trainer's
+direction = true               # the senior may end with a direction: the smallest next experiment. Never an edit.
+escalate_after_rejections = 2  # after this many failed proposals for a field, code opens the consultation itself
+when = "You feel lost: you cannot explain the errors, a proposal was rejected and you do not know why, or you cannot choose between plans."
+
+# ---- labels ---------------------------------------------------------------------------------------------
+
+[audit]
+suspects = true                # a note may name a label as suspect; the senior checks those cells blind
+max_suspects_per_round = 8
+
+# ---- skills the trainer may load and apply to itself --------------------------------------------------
+# Each name is a Markdown file, built in or in <workspace>/skills/. The trainer sees one line per skill and loads
+# the full text with the tool `use_skill` when it wants it. To add a skill of your own, put the file in
+# <workspace>/skills/ and add its name here.
+
+[skills]
+trainer = ["critical_thinking", "vendor/grilling", "vendor/socratic-tutor"]
+
+# ---- rethinking after a failure -----------------------------------------------------------------------
+
+[rethink]
+required_after_rejections = 1  # once a field's proposals have failed this often, the next proposal for that field
+                               # must carry a written rethink. 0 = never required.
+skill = "critical_thinking"    # the skill that defines the rethink. Its text is put in front of the trainer.
+
+# ---- prompts: the skill files that make up each system prompt, in order ---------------------------
+# A file <workspace>/skills/<name>.md replaces the built-in skill of the same name.
+# Copy one out for editing with:  amls flow edit-skill <name> --workspace <dir>
+
+[prompts]
+trainer = ["trainer_role", "scientific_method"]
+trainer_planner = ["trainer_planner"]
+trainer_consult = ["trainer_consult", "vendor/grill-me", "vendor/socratic-tutor"]
+senior_distil = ["senior_role", "scientific_method"]
+senior_consult = ["senior_consult_role", "vendor/socratic-tutor", "vendor/grilling", "scientific_method"]
