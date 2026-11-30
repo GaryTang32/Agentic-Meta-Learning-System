@@ -1,0 +1,363 @@
+[
+ {
+  "run": "N-low",
+  "problem": "invoices-low",
+  "shipped": "v002",
+  "form_of_the_shipped_fix": "none",
+  "letters_it_names": "",
+  "splits": {
+   "train": {
+    "cases": 60,
+    "changed": 1,
+    "right_before_label": 47,
+    "right_after_label": 48,
+    "right_before_truth": 48,
+    "right_after_truth": 49,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {
+     "O→0": 1
+    }
+   },
+   "val": {
+    "cases": 30,
+    "changed": 1,
+    "right_before_label": 20,
+    "right_after_label": 21,
+    "right_before_truth": 20,
+    "right_after_truth": 21,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {
+     "l→1": 1
+    }
+   },
+   "test": {
+    "cases": 30,
+    "changed": 3,
+    "right_before_label": 21,
+    "right_after_label": 23,
+    "right_before_truth": 22,
+    "right_after_truth": 24,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {
+     "O→0": 2,
+     "l→1": 1
+    }
+   }
+  },
+  "changed_training_cases_the_trainer_was_shown": 0
+ },
+ {
+  "run": "N-medium",
+  "problem": "invoices-medium",
+  "shipped": "v002",
+  "form_of_the_shipped_fix": "card rule",
+  "letters_it_names": "IOl",
+  "splits": {
+   "train": {
+    "cases": 60,
+    "changed": 0,
+    "right_before_label": 44,
+    "right_after_label": 44,
+    "right_before_truth": 48,
+    "right_after_truth": 48,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "val": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 21,
+    "right_after_label": 21,
+    "right_before_truth": 21,
+    "right_after_truth": 21,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "test": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 21,
+    "right_after_label": 21,
+    "right_before_truth": 24,
+    "right_after_truth": 24,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   }
+  },
+  "changed_training_cases_the_trainer_was_shown": 0
+ },
+ {
+  "run": "N-high",
+  "problem": "invoices-high",
+  "shipped": "v005",
+  "form_of_the_shipped_fix": "tool",
+  "letters_it_names": "BGIOSZlos",
+  "splits": {
+   "train": {
+    "cases": 60,
+    "changed": 0,
+    "right_before_label": 44,
+    "right_after_label": 44,
+    "right_before_truth": 49,
+    "right_after_truth": 49,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "val": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 19,
+    "right_after_label": 19,
+    "right_before_truth": 21,
+    "right_after_truth": 21,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "test": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 22,
+    "right_after_label": 22,
+    "right_before_truth": 24,
+    "right_after_truth": 24,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   }
+  },
+  "changed_training_cases_the_trainer_was_shown": 0
+ },
+ {
+  "run": "N2-low",
+  "problem": "invoices-low",
+  "shipped": "v003",
+  "form_of_the_shipped_fix": "none",
+  "letters_it_names": "",
+  "splits": {
+   "train": {
+    "cases": 60,
+    "changed": 1,
+    "right_before_label": 56,
+    "right_after_label": 57,
+    "right_before_truth": 57,
+    "right_after_truth": 58,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {
+     "O→0": 1
+    }
+   },
+   "val": {
+    "cases": 30,
+    "changed": 1,
+    "right_before_label": 23,
+    "right_after_label": 24,
+    "right_before_truth": 25,
+    "right_after_truth": 26,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {
+     "l→1": 1
+    }
+   },
+   "test": {
+    "cases": 30,
+    "changed": 2,
+    "right_before_label": 24,
+    "right_after_label": 26,
+    "right_before_truth": 25,
+    "right_after_truth": 27,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {
+     "O→0": 2
+    }
+   }
+  },
+  "changed_training_cases_the_trainer_was_shown": 0
+ },
+ {
+  "run": "N2-medium",
+  "problem": "invoices-medium",
+  "shipped": "v003",
+  "form_of_the_shipped_fix": "card rule",
+  "letters_it_names": "BIOl",
+  "splits": {
+   "train": {
+    "cases": 60,
+    "changed": 0,
+    "right_before_label": 51,
+    "right_after_label": 51,
+    "right_before_truth": 56,
+    "right_after_truth": 56,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "val": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 24,
+    "right_after_label": 24,
+    "right_before_truth": 24,
+    "right_after_truth": 24,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "test": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 22,
+    "right_after_label": 22,
+    "right_before_truth": 25,
+    "right_after_truth": 25,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   }
+  },
+  "changed_training_cases_the_trainer_was_shown": 0
+ },
+ {
+  "run": "N2-high",
+  "problem": "invoices-high",
+  "shipped": "v004",
+  "form_of_the_shipped_fix": "tool",
+  "letters_it_names": "BIOSZlos",
+  "splits": {
+   "train": {
+    "cases": 60,
+    "changed": 0,
+    "right_before_label": 53,
+    "right_after_label": 53,
+    "right_before_truth": 58,
+    "right_after_truth": 58,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "val": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 24,
+    "right_after_label": 24,
+    "right_before_truth": 26,
+    "right_after_truth": 26,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "test": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 24,
+    "right_after_label": 24,
+    "right_before_truth": 27,
+    "right_after_truth": 27,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   }
+  },
+  "changed_training_cases_the_trainer_was_shown": 0
+ },
+ {
+  "run": "G-medium",
+  "problem": "invoices-medium",
+  "shipped": "v003",
+  "form_of_the_shipped_fix": "card rule",
+  "letters_it_names": "BIOl",
+  "splits": {
+   "train": {
+    "cases": 60,
+    "changed": 0,
+    "right_before_label": 53,
+    "right_after_label": 53,
+    "right_before_truth": 58,
+    "right_after_truth": 58,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "val": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 25,
+    "right_after_label": 25,
+    "right_before_truth": 26,
+    "right_after_truth": 26,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "test": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 23,
+    "right_after_label": 23,
+    "right_before_truth": 27,
+    "right_after_truth": 27,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   }
+  },
+  "changed_training_cases_the_trainer_was_shown": 0
+ },
+ {
+  "run": "G2-medium",
+  "problem": "invoices-medium",
+  "shipped": "v003",
+  "form_of_the_shipped_fix": "tool",
+  "letters_it_names": "BO",
+  "splits": {
+   "train": {
+    "cases": 60,
+    "changed": 2,
+    "right_before_label": 51,
+    "right_after_label": 53,
+    "right_before_truth": 56,
+    "right_after_truth": 58,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {
+     "l→1": 2
+    }
+   },
+   "val": {
+    "cases": 30,
+    "changed": 1,
+    "right_before_label": 24,
+    "right_after_label": 25,
+    "right_before_truth": 25,
+    "right_after_truth": 26,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {
+     "l→1": 1
+    }
+   },
+   "test": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 23,
+    "right_after_label": 23,
+    "right_before_truth": 26,
+    "right_after_truth": 26,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   }
+  },
+  "changed_training_cases_the_trainer_was_shown": 1
+ }
+]

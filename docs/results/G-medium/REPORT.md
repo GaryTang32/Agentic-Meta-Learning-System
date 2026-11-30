@@ -90,9 +90,37 @@ Coaching notes now in the trainer's brief: Before giving a residual error its ow
 Every fix proposal states its doubt, or none. Two decisions go to the senior whatever it states: proposing no edit, and leaving alone a cause that enough cases show. Of 7 fix proposals, 4 stated a doubt and 5 made such a decision; 7 needed the senior in all. 6 of those went to the senior, 1 only after code sent the answer back; 1 could not be asked because the round's allowance was used up. 4 proposal(s) were submitted with a doubt still open. Fields left as they are after the senior checked: gross_amount, invoice_date, net_amount, payment_terms, po_number, tax_amount.
 6 consultation(s), rounds in each: [1, 2, 1, 1, 1, 1] (limit 3); the longest message was 2233 characters.
 
+## Patterns behind the errors
+
+Every note of the run, counted by code by how the extractor's answer differs from the label. A pattern is the general form; the instances are what was seen. This run was made before the trainer was shown these rows; they are worked out from its notes.
+
+| Field | Pattern | Cases | Instances seen | Turned right | Still open | Reading of what is open |
+| --- | --- | --- | --- | --- | --- | --- |
+| vendor_code | empty_answer | 12 | - | 11 | 1 | one-off: 1 case, left alone |
+| currency | empty_answer | 11 | - | 11 | 0 | all turned right |
+| payment_terms | empty_answer | 10 | - | 6 | 4 | left as labels in doubt |
+| invoice_number | extra_at_start | 6 | INV- ×6 | 5 | 1 | one-off: 1 case, left alone (INV-) |
+| invoice_date | day_month_exchanged | 5 | - | 0 | 5 | left as labels in doubt |
+| tax_amount | number_differs | 5 | - | 0 | 5 | left as labels in doubt |
+| gross_amount | number_differs | 4 | - | 0 | 4 | left as labels in doubt |
+| invoice_number | another_value | 4 | - | 0 | 4 | left as labels in doubt |
+| invoice_number | letter_for_digit | 3 | B→8 ×2, O→0 ×1 | 3 | 0 | all turned right |
+| net_amount | number_differs | 3 | - | 0 | 3 | left as labels in doubt |
+| due_date | date_differs | 2 | -7 days ×1, +76 days ×1 | 0 | 2 | one-off: 1 case, left alone (-7 days) |
+| due_date | empty_answer | 2 | - | 0 | 2 | one-off: 2 case, left alone |
+| payment_terms | characters_differ | 2 | 0→5 ×1, 3→4 ×1, 1→3 ×1, 4→0 ×1 | 0 | 2 | left as labels in doubt |
+| currency | another_value | 1 | - | 0 | 1 | left as labels in doubt |
+| invoice_date | date_differs | 1 | +65 days ×1 | 0 | 1 | left as labels in doubt |
+| po_number | another_value | 1 | - | 0 | 1 | left as labels in doubt |
+| po_number | empty_answer | 1 | - | 0 | 1 | one-off: 1 case, left alone |
+
+Accepted fixes that rest on several instances of one pattern: `invoice_number` letter_for_digit (B→8 ×2, O→0 ×1).
+
+Causes that a single open case shows at the end of the run (6): `vendor_code` c0016 empty_answer, cause "code only via vendor name"; `invoice_number` c0016 extra_at_start (INV-), cause "bare number vendor convention"; `due_date` c0022 date_differs (-7 days), cause "terms override email date"; `due_date` c0032 empty_answer, cause "no due date printed, vendor default terms"; `due_date` c0055 empty_answer, cause "no due date printed, vendor default terms"; `po_number` c0074 empty_answer, cause "po only in email, missed".
+
 ## The journey graph
 
-236 nodes and 555 relationships (LadybugDB 0.15.3), rebuilt from the records. The trainer wrote 7 journey entries: 24 solutions and 6 rival explanations, across 22 named causes, with 0 link(s) between causes. Reads of the graph by the trainer during the run: none.
+251 nodes and 651 relationships (LadybugDB 0.15.3), rebuilt from the records. The trainer wrote 7 journey entries: 24 solutions and 6 rival explanations, across 22 named causes, with 0 link(s) between causes. Reads of the graph by the trainer during the run: none.
 
 Error type against kind of fix, as the graph holds it for this run (a proposal with two kinds counts for both):
 
@@ -100,8 +128,8 @@ Error type against kind of fix, as the graph holds it for this run (a proposal w
 | --- | --- | --- | --- | --- |
 | empty_output | no edit proposed | 1 | 0 |  |
 | label_not_in_docs | rule | 2 | 2 | +46.5 |
-| label_not_in_docs | mapping | 1 | 1 | +80.0 |
 | label_not_in_docs | keyed rule | 1 | 1 | +13.0 |
+| label_not_in_docs | mapping | 1 | 1 | +80.0 |
 | label_not_in_docs | no edit proposed | 5 | 0 |  |
 | wrong_candidate | rule | 1 | 1 | +13.0 |
 | wrong_candidate | keyed rule | 1 | 1 | +13.0 |
@@ -283,7 +311,7 @@ Total: $5.45 over 1043 model calls.
 ## Against the hidden truth (synthetic data only; no agent sees this)
 
 - Planted label problems in training and validation: {'corrupt': 79, 'systematic': 12, 'unseen_key': 5, 'unsupported': 3}.
-- Code flagged 86 cells; 65 of them are planted problems (precision 76%, recall 66%; caught by kind {'corrupt': 58, 'unseen_key': 3, 'systematic': 4}).
+- Code flagged 86 cells; 65 of them are planted problems (precision 76%, recall 66%; caught by kind {'corrupt': 58, 'systematic': 4, 'unseen_key': 3}).
 - Of 61 planted wrong labels in training, the shipped bundle reproduces 0 and answers 58 with the true value instead.
 - val: 85.2% against the labels (the most an honest bundle could score is 89.4%: the cells whose label is right and can be reached), 93.5% against the truth (ceiling 97.8%: the cells some document can answer). On cells with nothing planted the bundle scores 94.6%. Mapped code: 1.0 on seen keys, 0.0 on unseen keys. Wrong labels in this split: 30, reproduced by the bundle: 0.
 - test: 84.4% against the labels (the most an honest bundle could score is 87.2%: the cells whose label is right and can be reached), 92.4% against the truth (ceiling 95.3%: the cells some document can answer). On cells with nothing planted the bundle scores 96.1%. Mapped code: 0.963 on seen keys, 0.0 on unseen keys. Wrong labels in this split: 29, reproduced by the bundle: 0.

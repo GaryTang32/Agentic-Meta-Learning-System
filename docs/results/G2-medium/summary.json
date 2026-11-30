@@ -205,14 +205,17 @@
           "FOLLOWED": 4,
           "Field": 22,
           "FixKind": 8,
+          "HAS_PATTERN": 14,
           "IN_CASE": 44,
           "LEARNED": 2,
           "Lesson": 12,
+          "MATCHES": 45,
           "Note": 44,
           "OF_KIND": 21,
           "OF_TYPE": 14,
           "PRODUCED": 3,
           "PROPOSED": 21,
+          "Pattern": 15,
           "Problem": 2,
           "RESTS_ON": 19,
           "RIVAL_OF": 4,
@@ -314,12 +317,12 @@
           }
         ],
         "mermaid": "flowchart LR\n    E_0001[\"E-0001 · bootstrap<br/>rejected +235.5\"]:::no\n    E_0002[\"E-0002 · bootstrap<br/>rejected +236.0\"]:::no\n    E_0003[\"E-0003 · bootstrap<br/>accepted +251.5\"]:::ok\n    E_0004[\"E-0004 · fix<br/>accepted +64.0\"]:::ok\n    E_0005[\"E-0005 · fix<br/>accepted +10.0\"]:::ok\n    E_0006[\"E-0006 · fix<br/>no_change \"]:::no\n    E_0007[\"E-0007 · fix<br/>no_change \"]:::no\n    E_0008[\"E-0008 · fix<br/>no_change \"]:::no\n    E_0009[\"E-0009 · fix<br/>no_change \"]:::no\n    quotes_E_0001[\"quotes/E-0001 · bootstrap<br/>accepted +173.5\"]:::ok\n    quotes_E_0002[\"quotes/E-0002 · fix<br/>accepted +59.0\"]:::ok\n    quotes_E_0003[\"quotes/E-0003 · fix<br/>accepted +15.0\"]:::ok\n    quotes_E_0004[\"quotes/E-0004 · fix<br/>accepted +13.0\"]:::ok\n    cause_code_not_printed_maps_from_vendor_name([\"code not printed, maps from vendor name<br/>6 cases\"]):::cause\n    cause_code_not_printed_maps_from_vendor_name --> E_0004\n    cause_maps_from_vendor_name([\"maps from vendor name<br/>6 cases\"]):::cause\n    cause_maps_from_vendor_name --> E_0004\n    cause_label_contradicts_dates([\"label contradicts dates<br/>2 cases\"]):::cause\n    cause_label_contradicts_dates --> E_0007\n    cause_label_contradicts_dates --> E_0004\n    cause_terms_derived_from_due_minus_invoice_date([\"terms derived from due minus invoice date<br/>6 cases\"]):::cause\n    cause_terms_derived_from_due_minus_invoice_date --> E_0004\n    cause_no_terms_and_no_due_date([\"no terms and no due date<br/>2 cases\"]):::cause\n    cause_no_terms_and_no_due_date --> E_0007\n    cause_no_terms_and_no_due_date --> E_0004\n    cause_stated_terms_contradict_label([\"stated terms contradict label<br/>2 cases\"]):::cause\n    cause_stated_terms_contradict_label --> E_0007\n    cause_stated_terms_contradict_label --> E_0004\n    cause_label_not_in_documents([\"label not in documents<br/>4 cases\"]):::cause\n    cause_label_not_in_documents --> E_0009\n    cause_label_not_in_documents --> E_0008\n    cause_label_not_in_documents --> E_0005\n    cause_letter_in_place_of_digit([\"letter in place of digit<br/>4 cases\"]):::cause\n    cause_letter_in_place_of_digit --> E_0009\n    cause_letter_in_place_of_digit --> E_0008\n    cause_letter_in_place_of_digit --> E_0005\n    cause_prefix_dropped_in_label([\"prefix dropped in label<br/>6 cases\"]):::cause\n    cause_prefix_dropped_in_label --> E_0009\n    cause_prefix_dropped_in_label --> E_0008\n    cause_prefix_dropped_in_label --> E_0005\n    cause_label_unrelated_to_any_printed_date([\"label unrelated to any printed date<br/>1 cases\"]):::cause\n    cause_label_unrelated_to_any_printed_date --> E_0006\n    cause_label_swaps_day_and_month_on_dotted_date([\"label swaps day and month on dotted date<br/>3 cases\"]):::cause\n    cause_label_swaps_day_and_month_on_dotted_date --> E_0006\n    cause_label_swaps_day_and_month_on_slashed_date([\"label swaps day and month on slashed date<br/>1 cases\"]):::cause\n    cause_label_swaps_day_and_month_on_slashed_date --> E_0006\n    cause_label_swaps_day_and_month_on_written_date([\"label swaps day and month on written date<br/>1 cases\"]):::cause\n    cause_label_swaps_day_and_month_on_written_date --> E_0006\n    wrong_candidate{{\"wrong_candidate\"}}:::etype\n    wrong_candidate --> cause_label_swaps_day_and_month_on_written_date\n    wrong_candidate --> cause_label_swaps_day_and_month_on_slashed_date\n    wrong_candidate --> cause_prefix_dropped_in_label\n    wrong_candidate --> cause_letter_in_place_of_digit\n    label_not_in_docs{{\"label_not_in_docs\"}}:::etype\n    label_not_in_docs --> cause_label_swaps_day_and_month_on_dotted_date\n    label_not_in_docs --> cause_label_unrelated_to_any_printed_date\n    label_not_in_docs --> cause_letter_in_place_of_digit\n    label_not_in_docs --> cause_label_not_in_documents\n    label_not_in_docs --> cause_stated_terms_contradict_label\n    label_not_in_docs --> cause_no_terms_and_no_due_date\n    label_not_in_docs --> cause_terms_derived_from_due_minus_invoice_date\n    label_not_in_docs --> cause_label_contradicts_dates\n    label_not_in_docs --> cause_maps_from_vendor_name\n    label_not_in_docs --> cause_code_not_printed_maps_from_vendor_name\n    S_E_0004_1[/\"mapping: learn_mapping from vendor_name to vendo…\"/]:::sol\n    E_0004 --> S_E_0004_1\n    S_E_0004_2[/\"rule: Card procedure: compute the day gap, ch…\"/]:::sol\n    E_0004 --> S_E_0004_2\n    S_E_0004_3[/\"none: Only 2 cases, so probably wrong labels.\"/]:::sol\n    E_0004 --> S_E_0004_3\n    S_E_0004_4[/\"none: Only 2 cases and the label cannot be de…\"/]:::sol\n    E_0004 --> S_E_0004_4\n    S_E_0004_5[/\"none: Only 2 cases, so probably wrong labels.\"/]:::sol\n    E_0004 --> S_E_0004_5\n    S_E_0005_1[/\"keyed rule: Memory rule for Meridian Fasteners GmbH…\"/]:::sol\n    E_0005 --> S_E_0005_1\n    S_E_0005_2[/\"tool: Post tool replaces O with 0 and B with…\"/]:::sol\n    E_0005 --> S_E_0005_2\n    S_E_0005_3[/\"none: The documents give no path to these lab…\"/]:::sol\n    E_0005 --> S_E_0005_3\n    S_E_0006_1[/\"none: Left alone as label noise. Three cases…\"/]:::sol\n    E_0006 --> S_E_0006_1\n    S_E_0006_2[/\"none: Left alone. The swap goes the opposite…\"/]:::sol\n    E_0006 --> S_E_0006_2\n    S_E_0006_3[/\"none: Left alone. A written month name leaves…\"/]:::sol\n    E_0006 --> S_E_0006_3\n    S_E_0006_4[/\"none: Left alone. The label date appears in n…\"/]:::sol\n    E_0006 --> S_E_0006_4\n    S_E_0007_1[/\"none: Wrong labels; the dates and documents p…\"/]:::sol\n    E_0007 --> S_E_0007_1\n    S_E_0007_2[/\"none: Unsupported labels; no vendor or global…\"/]:::sol\n    E_0007 --> S_E_0007_2\n    S_E_0007_3[/\"none: The extractor is right and the label is…\"/]:::sol\n    E_0007 --> S_E_0007_3\n    S_E_0008_1[/\"none: The documents give no path to the label…\"/]:::sol\n    E_0008 --> S_E_0008_1\n    S_E_0008_2[/\"none: Ironbridge is mixed, with 2 of 3 bare a…\"/]:::sol\n    E_0008 --> S_E_0008_2\n    S_E_0008_3[/\"none: Only one case is listed in this step, b…\"/]:::sol\n    E_0008 --> S_E_0008_3\n    S_E_0009_1[/\"none: Only one training case shows it, which…\"/]:::sol\n    E_0009 --> S_E_0009_1\n    S_E_0009_2[/\"none: Treated as wrong labels that cluster by…\"/]:::sol\n    E_0009 --> S_E_0009_2\n    S_E_0009_3[/\"none: No visible key, and c0111 is suspect be…\"/]:::sol\n    E_0009 --> S_E_0009_3\n    C_0001((\"C-0001<br/>senior, opened by the trainer\")):::senior\n    C_0001 --> E_0005\n    C_0002((\"C-0002<br/>senior, opened by the trainer\")):::senior\n    C_0002 --> E_0006\n    C_0003((\"C-0003<br/>senior, opened by the trainer\")):::senior\n    C_0003 --> E_0007\n    C_0004((\"C-0004<br/>senior, opened by the trainer\")):::senior\n    C_0004 --> E_0009\n    v001[(\"v001\")]:::bundle\n    E_0003 --> v001\n    v002[(\"v002\")]:::bundle\n    E_0004 --> v002\n    v003[(\"v003\")]:::bundle\n    E_0005 --> v003\n    classDef ok fill:#d8f5e9,stroke:#00b894,color:#191919\n    classDef no fill:#f3f3f3,stroke:#9a9a9a,color:#191919\n    classDef cause fill:#e3effd,stroke:#257de0,color:#191919\n    classDef etype fill:#fff3d6,stroke:#f2a600,color:#191919\n    classDef sol fill:#fde8de,stroke:#f47230,color:#191919\n    classDef senior fill:#fbe6ef,stroke:#ee7fac,color:#191919\n    classDef bundle fill:#ffffff,stroke:#666666,color:#191919",
-        "nodes": 189,
+        "nodes": 204,
         "reads_by_the_trainer": {
           "shown": 5
         },
         "relations_between_causes": 0,
-        "relationships": 432,
+        "relationships": 491,
         "rivals": 4,
         "solutions": 21
       },
@@ -342,6 +345,205 @@
         "failed": 2,
         "open": 19,
         "resolved": 23
+      },
+      "patterns": {
+        "low_bar": 2,
+        "one_offs": [
+          {
+            "case": "c0016",
+            "cause": "code not printed, maps from vendor name",
+            "field": "vendor_code",
+            "instance": "",
+            "note": "N-0006",
+            "pattern": "empty_answer"
+          },
+          {
+            "case": "c0031",
+            "cause": "letter in place of digit",
+            "field": "invoice_number",
+            "instance": "l→1",
+            "note": "N-0043",
+            "pattern": "letter_for_digit"
+          }
+        ],
+        "one_offs_recorded": 0,
+        "pooled": [
+          {
+            "field": "invoice_number",
+            "instances": {
+              "B→8": 2,
+              "O→0": 1
+            },
+            "pattern": "letter_for_digit"
+          }
+        ],
+        "rows": [
+          {
+            "cases": 12,
+            "causes": [
+              "code not printed, maps from vendor name",
+              "maps from vendor name"
+            ],
+            "cited_by_an_accepted_fix": 6,
+            "field": "vendor_code",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 1,
+            "pattern": "empty_answer",
+            "reading": "one-off: 1 case, left alone",
+            "specific": false,
+            "still_open": 1,
+            "turned_right": 11
+          },
+          {
+            "cases": 10,
+            "causes": [
+              "label contradicts dates",
+              "terms derived from due minus invoice date",
+              "no terms and no due date"
+            ],
+            "cited_by_an_accepted_fix": 6,
+            "field": "payment_terms",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "empty_answer",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 4,
+            "turned_right": 6
+          },
+          {
+            "cases": 7,
+            "causes": [
+              "prefix dropped in label",
+              "letter in place of digit"
+            ],
+            "cited_by_an_accepted_fix": 5,
+            "field": "invoice_number",
+            "instances": {
+              "INV-": 7
+            },
+            "instances_still_open": {
+              "INV-": 3
+            },
+            "instances_under_an_accepted_fix": {
+              "INV-": 5
+            },
+            "open_fixable": 3,
+            "pattern": "extra_at_start",
+            "reading": "open: 3 cases a fix could turn right",
+            "specific": true,
+            "still_open": 3,
+            "turned_right": 4
+          },
+          {
+            "cases": 5,
+            "causes": [
+              "label swaps day and month on dotted date",
+              "label swaps day and month on slashed date",
+              "label swaps day and month on written date"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "invoice_date",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "day_month_exchanged",
+            "reading": "left as labels in doubt",
+            "specific": true,
+            "still_open": 5,
+            "turned_right": 0
+          },
+          {
+            "cases": 4,
+            "causes": [
+              "label not in documents"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "invoice_number",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "another_value",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 4,
+            "turned_right": 0
+          },
+          {
+            "cases": 4,
+            "causes": [
+              "letter in place of digit"
+            ],
+            "cited_by_an_accepted_fix": 3,
+            "field": "invoice_number",
+            "instances": {
+              "B→8": 2,
+              "O→0": 1,
+              "l→1": 1
+            },
+            "instances_still_open": {
+              "l→1": 1
+            },
+            "instances_under_an_accepted_fix": {
+              "B→8": 2,
+              "O→0": 1
+            },
+            "open_fixable": 1,
+            "pattern": "letter_for_digit",
+            "reading": "one-off: 1 case, left alone",
+            "specific": true,
+            "still_open": 1,
+            "turned_right": 3
+          },
+          {
+            "cases": 2,
+            "causes": [
+              "stated terms contradict label"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "payment_terms",
+            "instances": {
+              "0→5": 1,
+              "1→3": 1,
+              "3→4": 1,
+              "4→0": 1
+            },
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "characters_differ",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 2,
+            "turned_right": 0
+          },
+          {
+            "cases": 1,
+            "causes": [
+              "label unrelated to any printed date"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "invoice_date",
+            "instances": {
+              "+65 days": 1
+            },
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "date_differs",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 1,
+            "turned_right": 0
+          }
+        ],
+        "rule_on": false
       },
       "plan": [],
       "regroupings": 0,

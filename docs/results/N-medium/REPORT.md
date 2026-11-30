@@ -48,12 +48,31 @@ Totals: {"total": 5, "accepted": 2, "no_change": 2, "lint_failed": 1}. Repair tu
 ## The learning method
 
 - **Notes.** 44 notes, one per error cell: by suggested fix {'mapping': 12, 'tool': 11, 'none': 12, 'rule': 7, 'memory': 2}; now {'resolved': 17, 'open': 27}. Code dropped 0 edit(s) whose notes came from too few cases.
-- **Test runs.** The trainer ran 0 small-sample test(s) before proposing.
+- **Test runs.** 0 small-sample test(s): none.
+- **Code's check before the full run.** Not part of this run.
 - **Extraction plan.** The shipped bundle fills the fields in 1 model call(s) per case.
 - **Lessons.** By author and status: {'trainer: retired': 1, 'senior: candidate': 2}.
-- **The senior.** Consultations opened by nobody; 0 began with its own blind diagnosis; 0 ended with a direction; code escalated 0 time(s).
+- **The senior.** Consultations opened by nobody; 0 began with its own blind diagnosis; 0 ended with a direction; code escalated 0 time(s), 0 of them without waiting for the trainer to choose the field.
 
 Coaching notes now in the trainer's brief: Before proposing a memory or mapping entry, read the crosstab consistency for that key and field; if the label value itself does not repeat under the key (here 11%), a stored entry cannot pass, so write a conditional rule instead. · Set the predicted fix count to the full size of the error class your mechanism explains, minus the suspect labels, not to the number of cases you inspected; your forecasts have run about 38 cells low. · When the same field gets no_change or lint_failed twice, move to another field and record what printed cue you would need to see before returning.
+
+## Patterns behind the errors
+
+Every note of the run, counted by code by how the extractor's answer differs from the label. A pattern is the general form; the instances are what was seen. This run was made before the trainer was shown these rows; they are worked out from its notes.
+
+| Field | Pattern | Cases | Instances seen | Turned right | Still open | Reading of what is open |
+| --- | --- | --- | --- | --- | --- | --- |
+| vendor_code | empty_answer | 12 | - | 11 | 1 | one-off: 1 case, left alone |
+| payment_terms | empty_answer | 10 | - | 6 | 4 | left as labels in doubt |
+| invoice_number | extra_at_start | 7 | INV- ×7 | 0 | 7 | open: 7 cases a fix could turn right (INV-) |
+| invoice_date | day_month_exchanged | 5 | - | 0 | 5 | open: 5 cases a fix could turn right |
+| invoice_number | another_value | 4 | - | 0 | 4 | left as labels in doubt |
+| due_date | empty_answer | 2 | - | 0 | 2 | one-off: 2 case, left alone |
+| payment_terms | characters_differ | 2 | 0→5 ×1, 3→4 ×1, 1→3 ×1, 4→0 ×1 | 0 | 2 | left as labels in doubt |
+| due_date | date_differs | 1 | +76 days ×1 | 0 | 1 | left as labels in doubt |
+| invoice_date | date_differs | 1 | +65 days ×1 | 0 | 1 | left as labels in doubt |
+
+Causes that a single open case shows at the end of the run (3): `vendor_code` c0016 empty_answer, cause "code not printed, maps from vendor"; `due_date` c0032 empty_answer, cause "terms not printed, vendor default"; `due_date` c0055 empty_answer, cause "terms not printed, vendor default".
 
 ## Knowledge base
 
@@ -72,8 +91,8 @@ Total: $2.46 over 874 model calls.
 
 ## Against the hidden truth (synthetic data only; no agent sees this)
 
-- Planted label problems in training and validation: {'corrupt': 79, 'unseen_key': 5, 'unsupported': 3, 'systematic': 12}.
-- Code flagged 79 cells; 60 of them are planted problems (precision 76%, recall 61%; caught by kind {'corrupt': 53, 'unseen_key': 3, 'systematic': 4}).
+- Planted label problems in training and validation: {'corrupt': 79, 'systematic': 12, 'unseen_key': 5, 'unsupported': 3}.
+- Code flagged 79 cells; 60 of them are planted problems (precision 76%, recall 61%; caught by kind {'corrupt': 53, 'systematic': 4, 'unseen_key': 3}).
 - Of 61 planted wrong labels in training, the shipped bundle reproduces 0 and answers 58 with the true value instead.
 - val: 84.5% against the labels (the most an honest bundle could score is 89.4%: the cells whose label is right and can be reached), 92.6% against the truth (ceiling 97.8%: the cells some document can answer). On cells with nothing planted the bundle scores 93.9%. Mapped code: 1.0 on seen keys, 0.0 on unseen keys. Wrong labels in this split: 30, reproduced by the bundle: 0.
 - test: 83.8% against the labels (the most an honest bundle could score is 87.2%: the cells whose label is right and can be reached), 91.6% against the truth (ceiling 95.3%: the cells some document can answer). On cells with nothing planted the bundle scores 95.8%. Mapped code: 0.963 on seen keys, 0.0 on unseen keys. Wrong labels in this split: 29, reproduced by the bundle: 0.

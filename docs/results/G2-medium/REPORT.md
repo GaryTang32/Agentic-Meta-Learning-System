@@ -88,9 +88,28 @@ Coaching notes now in the trainer's brief: Before opening a field, read its hint
 Every fix proposal states its doubt, or none. Two decisions go to the senior whatever it states: proposing no edit, and leaving alone a cause that enough cases show. Of 6 fix proposals, 2 stated a doubt and 3 made such a decision; 4 needed the senior in all. 4 of those went to the senior, 1 only after code sent the answer back; 0 could not be asked because the round's allowance was used up. 1 proposal(s) were submitted with a doubt still open. Fields left as they are after the senior checked: invoice_date, invoice_number, payment_terms.
 4 consultation(s), rounds in each: [1, 1, 1, 1] (limit 3); the longest message was 1993 characters.
 
+## Patterns behind the errors
+
+Every note of the run, counted by code by how the extractor's answer differs from the label. A pattern is the general form; the instances are what was seen. This run was made before the trainer was shown these rows; they are worked out from its notes.
+
+| Field | Pattern | Cases | Instances seen | Turned right | Still open | Reading of what is open |
+| --- | --- | --- | --- | --- | --- | --- |
+| vendor_code | empty_answer | 12 | - | 11 | 1 | one-off: 1 case, left alone |
+| payment_terms | empty_answer | 10 | - | 6 | 4 | left as labels in doubt |
+| invoice_number | extra_at_start | 7 | INV- ×7 | 4 | 3 | open: 3 cases a fix could turn right (INV-) |
+| invoice_date | day_month_exchanged | 5 | - | 0 | 5 | left as labels in doubt |
+| invoice_number | another_value | 4 | - | 0 | 4 | left as labels in doubt |
+| invoice_number | letter_for_digit | 4 | B→8 ×2, O→0 ×1, l→1 ×1 | 3 | 1 | one-off: 1 case, left alone (l→1) |
+| payment_terms | characters_differ | 2 | 0→5 ×1, 3→4 ×1, 1→3 ×1, 4→0 ×1 | 0 | 2 | left as labels in doubt |
+| invoice_date | date_differs | 1 | +65 days ×1 | 0 | 1 | left as labels in doubt |
+
+Accepted fixes that rest on several instances of one pattern: `invoice_number` letter_for_digit (B→8 ×2, O→0 ×1).
+
+Causes that a single open case shows at the end of the run (2): `vendor_code` c0016 empty_answer, cause "code not printed, maps from vendor name"; `invoice_number` c0031 letter_for_digit (l→1), cause "letter in place of digit".
+
 ## The journey graph
 
-189 nodes and 432 relationships (LadybugDB 0.15.3), rebuilt from the records. The trainer wrote 6 journey entries: 21 solutions and 4 rival explanations, across 13 named causes, with 0 link(s) between causes. Reads of the graph by the trainer during the run: {'shown': 5}.
+204 nodes and 491 relationships (LadybugDB 0.15.3), rebuilt from the records. The trainer wrote 6 journey entries: 21 solutions and 4 rival explanations, across 13 named causes, with 0 link(s) between causes. Reads of the graph by the trainer during the run: {'shown': 5}.
 
 Error type against kind of fix, as the graph holds it for this run (a proposal with two kinds counts for both):
 
@@ -255,8 +274,8 @@ Total: $5.59 over 1388 model calls.
 
 ## Against the hidden truth (synthetic data only; no agent sees this)
 
-- Planted label problems in training and validation: {'corrupt': 79, 'systematic': 12, 'unseen_key': 5, 'unsupported': 3}.
-- Code flagged 85 cells; 65 of them are planted problems (precision 76%, recall 66%; caught by kind {'corrupt': 58, 'unseen_key': 3, 'systematic': 4}).
+- Planted label problems in training and validation: {'corrupt': 79, 'unseen_key': 5, 'systematic': 12, 'unsupported': 3}.
+- Code flagged 85 cells; 65 of them are planted problems (precision 76%, recall 66%; caught by kind {'corrupt': 58, 'systematic': 4, 'unseen_key': 3}).
 - Of 61 planted wrong labels in training, the shipped bundle reproduces 0 and answers 59 with the true value instead.
 - val: 85.4% against the labels (the most an honest bundle could score is 89.4%: the cells whose label is right and can be reached), 93.7% against the truth (ceiling 97.8%: the cells some document can answer). On cells with nothing planted the bundle scores 94.8%. Mapped code: 1.0 on seen keys, 0.0 on unseen keys. Wrong labels in this split: 30, reproduced by the bundle: 0.
 - test: 84.1% against the labels (the most an honest bundle could score is 87.2%: the cells whose label is right and can be reached), 91.9% against the truth (ceiling 95.3%: the cells some document can answer). On cells with nothing planted the bundle scores 96.1%. Mapped code: 0.963 on seen keys, 0.0 on unseen keys. Wrong labels in this split: 29, reproduced by the bundle: 0.

@@ -643,9 +643,50 @@ How accepted fixes for this error type were approached:
 - **`C-0004`, a tool for one more misprinted character.** One training case prints a lowercase l where a 1 belongs. The senior argued that the bar should not stop it: "The bar exists so you don't write exceptions that fit single cells. A tool that maps a lowercase l or I to 1 inside a mostly-digit number is not an exception for c0031. It is a general OCR mechanism [...] Count the cases the mechanism covers, not the cases shown, and test the widening as one experiment." It predicted 1 cell fixed and none broken. The trainer proposed the edit, code's check reported one case where two were needed, and the trainer withdrew it: "The mechanism is sound, but the evidence bar needs 2 cases and 2 cells, and the training data has 1."
 - **`C-0003`, a vendor default for payment terms.** The senior asked for a count over the cases that print neither terms nor a due date. The trainer's tools cannot select exactly those cases. It ran the nearest count it could, found vendor agreement of 50 to 67%, and proposed nothing. With the evidence it could get, that was a fair call.
 
-So the lower bar of two did not help: the fixes the senior names on this problem rest on one or two cases. Lowering it to one would let them through and leave the gate as the only judge of a single-case fix. That is a choice about a safeguard and is left open here; see the README.
+So the lower bar of two did not help: the fixes the senior names on this problem rest on one or two cases. Lowering it to one would let them through and leave the gate as the only judge of a single-case fix. That choice has since been made, the other way: section 15.6.
 
 **The trainer also overruled the senior, with evidence.** In `C-0001` the senior's own hypothesis was that the prefix depended on where in the document the number was printed. The trainer opened the nine cases the senior named, found the prefix printed in every location, ruled the hypothesis out, and keyed its rule on the vendor, where its crosstab showed 9 of 9. The gate accepted it: 10 cell-readings fixed, none broken. The conversation is a check in both directions.
 
 **One inefficiency.** The first bundle was rejected twice before it was accepted. Each time it gained about 235 cells and one field, `currency`, lost 1.5 cells against an allowance of 1.2, and the repair turn did not mend it. A third attempt passed. That cost two extra full runs, which is why the extractor's share is $1.33 here against $0.96. The gate was right by its rule; a rule that throws away 235 cells for 1.5 at the first step is worth revisiting.
 
+### 15.6 The decision: no fix for one label, one fix for a pattern
+
+The open choice of 15.5 was put to the owner of the project, and decided:
+
+- **The bar is not lowered.** Widening a tool for one more letter that a single case shows is a patch. If an error appears once among a few hundred cases, it is left alone.
+- **Several such cases are another matter.** If one case needs `l`, another `S` and a third `Z`, they are not three patches. They are one pattern, and the fix should be written for the pattern so that it covers all of them.
+
+The design change is section 3.10 of [`design.md`](design.md): code names the pattern of every error, instances of one pattern count together, the trainer is told to write the fix for the pattern, the senior is told not to direct a fix for a single case, and a one-off is left without a consultation.
+
+**What the existing runs show about it.** Nothing was re-run for this. The notes and the stored answers of the eight runs on the noisy problem were read again with the new code, which costs nothing.
+
+*The run in question, by pattern.* These are the notes of `G2-medium` on `invoice_number`, as the trainer would now be shown them:
+
+| Pattern | Cases | Instances seen | Turned right | Still open |
+| --- | --- | --- | --- | --- |
+| A letter where the label has a digit | 4 | `B→8` ×2, `O→0` ×1, `l→1` ×1 | 3 | 1: the `l` |
+| The answer has a prefix the label lacks | 7 | `INV-` ×7 | 4 | 3 |
+| A different value altogether | 4 | | 0 | 4, left as labels in doubt |
+
+In round 1 the trainer had three notes, with two letters, and named the cause in general words: "letter in place of digit". The tool it then wrote matched `[0-9OB]` and replaced those two letters. The `l` arrived in round 2 as a fourth case of the same cause. The cause had been general from the start. The fix had not.
+
+*How each run wrote this fix.* [`scripts/whatif_general_fix.py`](../scripts/whatif_general_fix.py) reads the shipped bundle of each run, then applies a tool written for the whole pattern on top of the stored answers: every letter commonly printed for a digit, inside a value that is otherwise digits. It counts what changes against the sealed truth.
+
+![Listing the letters seen, against writing the fix for the pattern](img/generalise.png)
+
+| Run | How the shipped fix was written | What a tool for the pattern adds | Right answers it breaks |
+| --- | --- | --- | --- |
+| `N-medium`, `N2-medium`, `G-medium` | A card rule for a class of letters: `l`, `I`, `O`, and `B` in two of them | Nothing | 0 |
+| `N-high`, `N2-high` | A tool with a table of eight or nine letters | Nothing | 0 |
+| `G2-medium` | A tool for the two letters seen, `O` and `B` | 3 cells: 2 training, 1 validation | 0 |
+| `N-low`, `N2-low` | No fix. The one training case with the pattern was among those held back, so the trainer was never shown it | 4 cells each: 1 training, 1 validation, 2 test | 0 |
+
+The full table is [`results/generalise/whatif.md`](results/generalise/whatif.md).
+
+**What this does and does not establish.**
+
+- **A fix for the pattern is safe here.** Over eight runs and three splits the general tool changed 12 answers. Eleven became right and none that was right became wrong.
+- **The trainer can already generalise, and does not always.** Five of the six runs that wrote this fix wrote it for a class of letters, unprompted. `G2-medium` listed what it had seen and missed three cells. The new step makes the general form an instruction and puts the instances in front of the trainer, counted.
+- **The single case was not alone.** In `G2-medium` the trainer saw one case with `l`. A second was among the held-back training cases and a third in validation. Leaving the single case was still the right rule, because one case cannot show that. Writing the first fix for the pattern would have caught all three.
+- **No rule helps with a pattern the trainer never sees.** At the lowest noise level the pattern is in one training case, and that case is held back to test the trainer's changes. The four cells per run are out of reach of any evidence rule.
+- **Not yet shown: that the new step changes what a trainer writes.** That needs a run. The table above is a count over old runs made by hand-written code, and is a ceiling for this one pattern on this problem.

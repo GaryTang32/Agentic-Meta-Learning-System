@@ -84,6 +84,31 @@ Totals: {"total": 12, "accepted": 3, "no_change": 9}. Repair turns: 1 offered, 1
 
 Coaching notes now in the trainer's brief: Before you write a "next time, test X with threshold N" note, count how many cases the key has; if fewer than N, decide now instead of deferring. · When your own note or the coaching names a test, make it your first tool call on that field; a no_change filed without it counts as unfinished work. · Before choosing stop, list each field's stable errors minus those marked conflicting or unsupported; work on the largest remainder, and stop only if every remainder is 1 or less.
 
+## Patterns behind the errors
+
+Every note of the run, counted by code by how the extractor's answer differs from the label. A pattern is the general form; the instances are what was seen. This run was made before the trainer was shown these rows; they are worked out from its notes.
+
+| Field | Pattern | Cases | Instances seen | Turned right | Still open | Reading of what is open |
+| --- | --- | --- | --- | --- | --- | --- |
+| vendor_code | empty_answer | 12 | - | 11 | 1 | one-off: 1 case, left alone |
+| currency | empty_answer | 11 | - | 11 | 0 | all turned right |
+| invoice_number | extra_at_start | 7 | INV- ×7 | 4 | 3 | open: 3 cases a fix could turn right (INV-) |
+| invoice_date | day_month_exchanged | 5 | - | 0 | 5 | left as labels in doubt |
+| tax_amount | number_differs | 5 | - | 0 | 5 | left as labels in doubt |
+| gross_amount | number_differs | 4 | - | 0 | 4 | left as labels in doubt |
+| invoice_number | another_value | 4 | - | 0 | 4 | left as labels in doubt |
+| net_amount | number_differs | 3 | - | 0 | 3 | left as labels in doubt |
+| due_date | date_differs | 2 | -7 days ×1, +76 days ×1 | 0 | 2 | one-off: 1 case, left alone (-7 days) |
+| due_date | empty_answer | 2 | - | 0 | 2 | one-off: 2 case, left alone |
+| payment_terms | characters_differ | 2 | 0→4 ×1, 6→1 ×1, 1→6 ×1, 4→0 ×1 | 0 | 2 | left as labels in doubt |
+| payment_terms | empty_answer | 2 | - | 0 | 2 | one-off: 2 case, left alone |
+| currency | another_value | 1 | - | 0 | 1 | left as labels in doubt |
+| invoice_date | date_differs | 1 | +65 days ×1 | 0 | 1 | left as labels in doubt |
+| po_number | another_value | 1 | - | 0 | 1 | left as labels in doubt |
+| po_number | empty_answer | 1 | - | 0 | 1 | one-off: 1 case, left alone |
+
+Causes that a single open case shows at the end of the run (7): `vendor_code` c0016 empty_answer, cause "code not printed, vendor maps to code"; `due_date` c0022 date_differs (-7 days), cause "terms override email due-by"; `due_date` c0032 empty_answer, cause "no due date or terms, default 60 days"; `due_date` c0055 empty_answer, cause "no due date or terms, default 60 days"; `payment_terms` c0032 empty_answer, cause "terms silent, label is default"; `payment_terms` c0055 empty_answer, cause "terms silent, label is default"; `po_number` c0074 empty_answer, cause "po only in email, not extracted".
+
 ## Knowledge base
 
 11 items · by kind {'data': 6, 'fixing': 3, 'behaviour': 2} · by status {'candidate': 9, 'unverified': 2} · senior operations {'applied': 14}.
@@ -101,8 +126,8 @@ Total: $3.98 over 1019 model calls.
 
 ## Against the hidden truth (synthetic data only; no agent sees this)
 
-- Planted label problems in training and validation: {'corrupt': 79, 'systematic': 12, 'unsupported': 3, 'unseen_key': 5}.
-- Code flagged 87 cells; 65 of them are planted problems (precision 75%, recall 66%; caught by kind {'corrupt': 58, 'systematic': 4, 'unseen_key': 3}).
+- Planted label problems in training and validation: {'corrupt': 79, 'unsupported': 3, 'unseen_key': 5, 'systematic': 12}.
+- Code flagged 87 cells; 65 of them are planted problems (precision 75%, recall 66%; caught by kind {'corrupt': 58, 'unseen_key': 3, 'systematic': 4}).
 - Of 61 planted wrong labels in training, the shipped bundle reproduces 0 and answers 59 with the true value instead.
 - val: 84.7% against the labels (the most an honest bundle could score is 89.4%: the cells whose label is right and can be reached), 92.9% against the truth (ceiling 97.8%: the cells some document can answer). On cells with nothing planted the bundle scores 94.1%. Mapped code: 1.0 on seen keys, 0.0 on unseen keys. Wrong labels in this split: 30, reproduced by the bundle: 0.
 - test: 84.1% against the labels (the most an honest bundle could score is 87.2%: the cells whose label is right and can be reached), 92.0% against the truth (ceiling 95.3%: the cells some document can answer). On cells with nothing planted the bundle scores 95.8%. Mapped code: 0.963 on seen keys, 0.0 on unseen keys. Wrong labels in this split: 29, reproduced by the bundle: 0.

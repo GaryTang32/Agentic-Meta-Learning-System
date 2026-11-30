@@ -54,6 +54,20 @@ Totals: {"total": 5, "accepted": 3, "no_change": 2}. Repair turns: 0 offered, 0 
 
 Coaching notes now in the trainer's brief: Before writing any format or normalisation rule, run a crosstab of label shape against the visible entity key, and look at the correct cells as well as the errors. · Predict the fixed-cell count as the whole error class your diagnosis explains minus the suspect labels, not the number of cases you inspected; your last two predictions were low by 2 and by 36 cells. · When a field's residual errors are all label_not_in_docs or conflicting, propose no edit and move on to the field with the largest fixable class.
 
+## Patterns behind the errors
+
+Every note of the run, counted by code by how the extractor's answer differs from the label. A pattern is the general form; the instances are what was seen. This run was made before the trainer was shown these rows; they are worked out from its notes.
+
+| Field | Pattern | Cases | Instances seen | Turned right | Still open | Reading of what is open |
+| --- | --- | --- | --- | --- | --- | --- |
+| currency | empty_answer | 12 | - | 12 | 0 | all turned right |
+| vendor_code | empty_answer | 12 | - | 11 | 1 | one-off: 1 case, left alone |
+| invoice_number | extra_at_start | 8 | INV- ×8 | 6 | 2 | one-off: 2 case, left alone (INV-) |
+| po_number | empty_answer | 3 | - | 0 | 3 | left as labels in doubt |
+| po_number | another_value | 1 | - | 0 | 1 | left as labels in doubt |
+
+Causes that a single open case shows at the end of the run (3): `vendor_code` c0016 empty_answer, cause "vendor code mapped from vendor name"; `invoice_number` c0016 extra_at_start (INV-), cause "label drops inv- prefix"; `invoice_number` c0111 extra_at_start (INV-), cause "label drops inv- prefix".
+
 ## Knowledge base
 
 10 items · by kind {'data': 4, 'fixing': 4, 'behaviour': 2} · by status {'candidate': 7, 'unverified': 3} · senior operations {'applied': 7}.

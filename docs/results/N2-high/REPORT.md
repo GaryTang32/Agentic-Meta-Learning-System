@@ -81,6 +81,35 @@ Totals: {"total": 10, "accepted": 4, "no_change": 6}. Repair turns: 0 offered, 0
 
 Coaching notes now in the trainer's brief: After a field gets a no-edit verdict, do not target it again unless you bring one new piece of evidence (a crosstab, a key, a tool result) that the last diagnosis did not have. · When errors share an exact transformation (swapped parts, a constant shift, a dropped prefix), count that pattern across the field's full error list, not just the sample shown, before deciding whether they are noise or a fixable cause. · Before marking a KB item false, check whether its applies-when condition actually held on your cases (for example, the crosstab consistency it requires). An item applied outside its condition has not been contradicted.
 
+## Patterns behind the errors
+
+Every note of the run, counted by code by how the extractor's answer differs from the label. A pattern is the general form; the instances are what was seen. This run was made before the trainer was shown these rows; they are worked out from its notes.
+
+| Field | Pattern | Cases | Instances seen | Turned right | Still open | Reading of what is open |
+| --- | --- | --- | --- | --- | --- | --- |
+| vendor_code | empty_answer | 24 | - | 21 | 3 | one-off: 2 case, left alone |
+| currency | empty_answer | 11 | - | 8 | 3 | one-off: 1 case, left alone |
+| payment_terms | empty_answer | 11 | - | 7 | 4 | open: 3 cases a fix could turn right |
+| vendor_name | another_value | 11 | - | 1 | 10 | left as labels in doubt |
+| net_amount | number_differs | 7 | - | 0 | 7 | left as labels in doubt |
+| po_number | empty_answer | 7 | - | 0 | 7 | left as labels in doubt |
+| due_date | date_differs | 6 | +128 days ×1, -83 days ×1, +12 days ×1, -14 days ×1, -252 days ×1, -6 days ×1 | 0 | 6 | left as labels in doubt |
+| invoice_date | day_month_exchanged | 6 | - | 0 | 6 | open: 5 cases a fix could turn right |
+| invoice_number | extra_at_start | 6 | INV- ×6 | 5 | 1 | one-off: 1 case, left alone (INV-) |
+| tax_amount | number_differs | 6 | - | 0 | 6 | left as labels in doubt |
+| total_quantity | number_differs | 6 | - | 0 | 6 | left as labels in doubt |
+| gross_amount | number_differs | 5 | - | 0 | 5 | left as labels in doubt |
+| invoice_date | date_differs | 5 | +46 days ×1, -19 days ×1, +77 days ×1, +2 days ×1, +143 days ×1 | 0 | 5 | left as labels in doubt |
+| invoice_number | letter_for_digit | 3 | S→5 ×1, B→8 ×2 | 3 | 0 | all turned right |
+| due_date | empty_answer | 2 | - | 0 | 2 | one-off: 2 case, left alone |
+| invoice_date | empty_answer | 2 | - | 0 | 2 | one-off: 2 case, left alone |
+| invoice_number | another_value | 2 | - | 0 | 2 | one-off: 1 case, left alone |
+| net_amount | empty_answer | 2 | - | 0 | 2 | left as labels in doubt |
+
+Accepted fixes that rest on several instances of one pattern: `invoice_number` letter_for_digit (S→5 ×1, B→8 ×2).
+
+Causes that a single open case shows at the end of the run (12): `vendor_code` c0016 empty_answer, cause "vendor code not printed, maps from vendor name"; `vendor_code` c0025 empty_answer, cause "maps from vendor name"; `payment_terms` c0032 empty_answer, cause "no due date; vendor default"; `payment_terms` c0055 empty_answer, cause "no due date"; `currency` c0061 empty_answer, cause "no currency printed, infer from number format"; `invoice_number` c0056 another_value, cause "ocr_letter_in_digits"; `invoice_number` c0109 characters_differ (9→1, l→0), cause "ocr_letter_in_digits"; `invoice_number` c0016 extra_at_start (INV-), cause "prefix_dropped_in_label".
+
 ## Knowledge base
 
 12 items · by kind {'data': 5, 'fixing': 4, 'behaviour': 2, 'generalising': 1} · by status {'candidate': 10, 'unverified': 2} · senior operations {'applied': 13}.
@@ -98,7 +127,7 @@ Total: $4.34 over 1024 model calls.
 
 ## Against the hidden truth (synthetic data only; no agent sees this)
 
-- Planted label problems in training and validation: {'corrupt': 144, 'systematic': 22, 'missing_doc': 16, 'unseen_key': 5, 'unsupported': 4}.
+- Planted label problems in training and validation: {'corrupt': 144, 'missing_doc': 16, 'unsupported': 4, 'systematic': 22, 'unseen_key': 5}.
 - Code flagged 72 cells; 63 of them are planted problems (precision 88%, recall 33%; caught by kind {'corrupt': 56, 'missing_doc': 7}).
 - Of 103 planted wrong labels in training, the shipped bundle reproduces 0 and answers 98 with the true value instead.
 - val: 74.2% against the labels (the most an honest bundle could score is 80.8%: the cells whose label is right and can be reached), 91.4% against the truth (ceiling 98.3%: the cells some document can answer). On cells with nothing planted the bundle scores 91.1%. Mapped code: 0.852 on seen keys, 0.0 on unseen keys. Wrong labels in this split: 63, reproduced by the bundle: 0.

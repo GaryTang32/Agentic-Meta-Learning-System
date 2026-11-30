@@ -373,6 +373,7 @@ flowchart TD
 - **A note** has a cause in a few words, the evidence, and a suggested kind of fix: `rule`, `tool`, `memory`, `mapping` or `none`. The trainer is told to reuse the same words for the same cause so that notes can be counted, and code shows it the causes already named for the field.
 - **A sample, in sittings.** At most twelve new notes per field per move, six cells to a sitting, sorted so that similar errors sit together.
 - **The evidence bar is checked by code.** An edit that writes a rule, a tool or a keyed rule must name notes from at least three different cases that show its cause. A cause seen in one or two cells is more likely a wrong label than a rule, and a rule written for it would fit noise.
+- **Instances of one pattern count together.** Three causes of one case each, which share the form of their error, are one cause of three cases, and the fix is written for that form. A cause that stays alone in one case gets no fix. Section 3.10.
 - **Mappings and memory values keep their own bar.** For those, code counts from the labels how many training cases with the key agree, and two are enough. That count is the evidence, so notes are not asked for as well.
 - **After a direction from the senior, two cases are enough** in that step (`method.evidence_min_cases_after_direction`). The senior forms its diagnosis before it reads the trainer's, so it is one independent confirmation of the cause. This was added after three consultations in which the senior named a real two-case pattern and the bar stopped the trainer from testing it. The gate still decides.
 - **A doubtful label can still show a cause.** A note marked `none` says the trainer distrusts that cell's label. If the documents of the case show the same cause, such as a letter printed where a digit belongs, the note counts towards the three. At least two of the cases must be cells the fix would turn right, so suspect labels are never most of the evidence. Without this, a correct and tested tool was dropped in the first high-noise run.
@@ -461,6 +462,7 @@ flowchart LR
 | The graph records | As |
 | --- | --- |
 | **The error type** of every error | An `ErrorType` node per class code can tell apart by string matching (label not in the documents, wrong candidate, reading error, empty output, format). Every note and every experiment is joined to the types it concerns |
+| **The pattern** of every error | A `Pattern` node per form of difference between the answer and the label (section 3.10). Each note is joined to its patterns with the instance seen, and each cause to the patterns of its notes. Causes that share a pattern are one cause with several faces |
 | **How to fix** | A `FixKind` node per kind of fix (rule, tool, memory value, keyed rule, mapping, extraction group, no edit). Each experiment is joined to the kinds it used, with its verdict and gain |
 | **How errors relate to solutions** | Error type → cause → solution → experiment → measured outcome. Asked at the method level it gives, for one error type, every kind of fix tried with how often it was accepted and its mean gain. Asked at the cause level it gives the solutions proposed for that cause and what became of each |
 | **How to think about it and tackle it** | An `Approach` node per step: the trainer's account of the checks it made, in order, beside the tools it in fact called, whether it rethought and whether it asked the senior. Rival explanations with what ruled each out. Links between causes that share a mechanism |
@@ -509,6 +511,51 @@ flowchart LR
 - **Only the method travels.** A workspace created with `--kb-from` receives the earlier run's error types, kinds of fix, causes, approaches, solutions and experiment outcomes, each id prefixed with that problem's name. Notes, cases, bundles and label statuses stay behind.
 
 The engine is [LadybugDB](https://ladybugdb.com/), the maintained continuation of Kùzu: an embedded property-graph database queried in Cypher, under the MIT licence. It runs inside the process and stores one file; there is no server to run.
+
+### 3.10 Generalise before you fix
+
+Two rules, decided after the re-run in which the senior asked for a tool to be widened by one letter that a single case showed:
+
+1. **A fix is never written for one label.** A cause that a single open case shows is a one-off. It gets no fix. Among a few hundred cases it is not worth a rule, a gain of one cell cannot pass the gate, and the label may be wrong.
+2. **Several single cases can be one cause.** `O` printed for `0` in one case, `l` for `1` in a second and `S` for `5` in a third are three cases of "a letter printed for a digit". They count together, and the fix is written for that pattern and not for the three letters.
+
+The evidence bar is unchanged: three cases, or two in a step where the senior gave a direction. What changes is what is counted and what is written.
+
+```mermaid
+flowchart TD
+    N["Open notes of the step<br/>one per error cell"] --> P["Code names the pattern of each cell<br/>how the answer differs from the label"]
+    P --> T["Rows by field and pattern<br/>cases · cells a fix could turn right · instances seen"]
+    T --> Q{"Does a cause, or a pattern,<br/>reach the evidence bar<br/>when its instances are pooled?"}
+    Q -- "yes" --> F["One fix for the pattern<br/>the class, under a guard<br/>one edit names all the notes"]
+    Q -- "no, a single case" --> O["One-off<br/>no fix · no question to the senior<br/>recorded with the experiment"]
+    F --> G["Evidence bar, lint, small test, gate"]
+    O --> W["The note stays open.<br/>If a second case appears later,<br/>the two are pooled"]
+```
+
+**What code does.** `audit.diff_patterns` compares an answer with its label, as strings, and returns the general form of the difference with the instance seen. One cell can show two patterns.
+
+| Pattern | Meaning | Instance recorded |
+| --- | --- | --- |
+| `letter_for_digit`, `digit_for_letter` | A character of one class stands where the label has the other | `O→0`, `l→1` |
+| `extra_at_start`, `missing_at_start`, `extra_at_end`, `missing_at_end` | One value is the other with a piece added | The piece: `INV-` |
+| `day_month_exchanged` | Both are dates, with day and month exchanged | |
+| `case_or_spacing`, `parts_reordered` | The same characters, written or ordered differently | |
+| `date_differs`, `number_differs`, `characters_differ` | Both of one kind, and unequal | Days apart, a factor such as `×100`, the characters |
+| `empty_answer`, `answer_not_expected`, `another_value` | Nothing more can be said from the strings | |
+
+The first nine name a transformation, so two cells that share one are kin. The last six only say that the values differ. A wrong label with two other digits also "differs in two characters", so sharing one of those means nothing.
+
+- **Every note carries its patterns**, written by code when the note is written.
+- **The fix step shows the rows** between the notes and the fix: field, pattern, cases, cells a fix could turn right, instances with counts, the causes the trainer named, and the same pattern among the open notes of other fields. The trainer's cause names are its own words, so two causes worded differently land in one row.
+- **The tool `patterns`** returns the same rows on request, to the trainer and to the senior.
+- **A one-off is not a judgement.** Proposing no edit for a field normally goes to the senior (section 3.6). When the open notes of the field come from fewer cases than any fix could rest on, nobody is asked: leaving it is the rule.
+- **Every fix experiment records** the rows it was shown and the notes it left as one-offs. The report has a section, "Patterns behind the errors", that reads each row at the end of the run as turned right, open, one-off, or labels in doubt.
+
+**What the agents are told.** The trainer: pool the instances, write the fix for the pattern, keep the guard, leave one-offs. A tool gets one test for an instance the trainer has not seen and one for a value it must leave unchanged. The senior: direct the pattern and never the patch. It does not direct a fix for a single case, and when several single cases are faces of one pattern it says so and asks the trainer what its fix does with an instance it has not seen.
+
+**Why the gate is not enough on its own.** The gate measures a fix on training cases the trainer was not shown, so a fix that lists instances does lose there. With few cases the loss is one or two cells, which is inside the noise. Section 15.6 of the results has the measured case: a tool written for the two letters seen passed the gate, and missed a third letter in three cases.
+
+The setting is `method.generalise`: on in the `full` flow, off in the other two.
 
 ## 4. The gate
 

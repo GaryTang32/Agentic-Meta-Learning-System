@@ -123,9 +123,114 @@
       "consults_opened_by": {},
       "directions": 0,
       "directions_followed": [],
+      "doubt": {
+        "asked_the_senior": 0,
+        "consultations": 0,
+        "fields_settled_with_the_senior": [],
+        "judged_alone": 0,
+        "longest_message_chars": 0,
+        "needed_the_senior": 0,
+        "no_consultation_left": 0,
+        "proposals": 4,
+        "rounds": [],
+        "rule_on": false,
+        "sent_back_by_code": 0,
+        "stated_a_doubt": 0,
+        "still_open_at_the_end": 0
+      },
       "edits_dropped_below_the_bar": 0,
       "escalations": 0,
       "forced_escalations": 0,
+      "graph": {
+        "available": true,
+        "by_table": {
+          "ABOUT": 41,
+          "ADDRESSED": 3,
+          "AIMED_AT": 5,
+          "APPROACHED_BY": 1,
+          "Approach": 1,
+          "Bundle": 4,
+          "CHILD_OF": 3,
+          "Cause": 5,
+          "EVIDENCE": 8,
+          "ErrorType": 6,
+          "Experiment": 5,
+          "Field": 12,
+          "FixKind": 8,
+          "HAS_PATTERN": 5,
+          "IN_CASE": 36,
+          "LEARNED": 2,
+          "Lesson": 10,
+          "MATCHES": 36,
+          "Note": 36,
+          "OF_TYPE": 5,
+          "PRODUCED": 3,
+          "Pattern": 15,
+          "Problem": 1,
+          "RESTS_ON": 24,
+          "SHOWS": 36,
+          "TARGETS": 17,
+          "TESTED_ON": 5,
+          "TrainCase": 24,
+          "USED_FIX": 6,
+          "USED_LESSON": 2
+        },
+        "causes": 5,
+        "engine": "LadybugDB 0.15.3",
+        "journey_entries": 0,
+        "kept_during_the_run": false,
+        "matrix": [
+          {
+            "accepted": 1,
+            "error_type": "label_not_in_docs",
+            "fix": "rule",
+            "mean_gain": 71.0,
+            "problem": "invoices-low",
+            "tried": 1
+          },
+          {
+            "accepted": 1,
+            "error_type": "label_not_in_docs",
+            "fix": "mapping",
+            "mean_gain": 71.0,
+            "problem": "invoices-low",
+            "tried": 1
+          },
+          {
+            "accepted": 0,
+            "error_type": "label_not_in_docs",
+            "fix": "none",
+            "gain": 0.0,
+            "mean_gain": null,
+            "problem": "invoices-low",
+            "tried": 1
+          },
+          {
+            "accepted": 1,
+            "error_type": "wrong_candidate",
+            "fix": "memory",
+            "mean_gain": 9.0,
+            "problem": "invoices-low",
+            "tried": 1
+          },
+          {
+            "accepted": 0,
+            "error_type": "wrong_candidate",
+            "fix": "none",
+            "gain": 0.0,
+            "mean_gain": null,
+            "problem": "invoices-low",
+            "tried": 2
+          }
+        ],
+        "mermaid": "flowchart LR\n    E_0001[\"E-0001 · bootstrap<br/>accepted +265.5\"]:::ok\n    E_0002[\"E-0002 · fix<br/>accepted +71.0\"]:::ok\n    E_0003[\"E-0003 · fix<br/>no_change \"]:::no\n    E_0004[\"E-0004 · fix<br/>accepted +9.0\"]:::ok\n    E_0005[\"E-0005 · fix<br/>no_change \"]:::no\n    cause_vendor_code_mapped_from_vendor_name([\"vendor code mapped from vendor name<br/>12 cases\"]):::cause\n    cause_vendor_code_mapped_from_vendor_name --> E_0002\n    cause_currency_inferred_from_country_format([\"currency inferred from country/format<br/>12 cases\"]):::cause\n    cause_currency_inferred_from_country_format --> E_0002\n    cause_label_drops_inv_prefix([\"label drops inv- prefix<br/>8 cases\"]):::cause\n    cause_label_drops_inv_prefix --> E_0004\n    wrong_candidate{{\"wrong_candidate\"}}:::etype\n    wrong_candidate --> cause_label_drops_inv_prefix\n    label_not_in_docs{{\"label_not_in_docs\"}}:::etype\n    label_not_in_docs --> cause_currency_inferred_from_country_format\n    label_not_in_docs --> cause_vendor_code_mapped_from_vendor_name\n    v001[(\"v001\")]:::bundle\n    E_0001 --> v001\n    v002[(\"v002\")]:::bundle\n    E_0002 --> v002\n    v003[(\"v003\")]:::bundle\n    E_0004 --> v003\n    classDef ok fill:#d8f5e9,stroke:#00b894,color:#191919\n    classDef no fill:#f3f3f3,stroke:#9a9a9a,color:#191919\n    classDef cause fill:#e3effd,stroke:#257de0,color:#191919\n    classDef etype fill:#fff3d6,stroke:#f2a600,color:#191919\n    classDef sol fill:#fde8de,stroke:#f47230,color:#191919\n    classDef senior fill:#fbe6ef,stroke:#ee7fac,color:#191919\n    classDef bundle fill:#ffffff,stroke:#666666,color:#191919",
+        "nodes": 127,
+        "reads_by_the_trainer": {},
+        "relations_between_causes": 0,
+        "relationships": 238,
+        "rivals": 0,
+        "solutions": 0
+      },
       "groups_in_shipped_bundle": 1,
       "lessons_by_author": {
         "senior: candidate": 3,
@@ -142,6 +247,131 @@
         "failed": 2,
         "open": 5,
         "resolved": 29
+      },
+      "patterns": {
+        "low_bar": 3,
+        "one_offs": [
+          {
+            "case": "c0016",
+            "cause": "vendor code mapped from vendor name",
+            "field": "vendor_code",
+            "instance": "",
+            "note": "N-0005",
+            "pattern": "empty_answer"
+          },
+          {
+            "case": "c0016",
+            "cause": "label drops inv- prefix",
+            "field": "invoice_number",
+            "instance": "INV-",
+            "note": "N-0026",
+            "pattern": "extra_at_start"
+          },
+          {
+            "case": "c0111",
+            "cause": "label drops inv- prefix",
+            "field": "invoice_number",
+            "instance": "INV-",
+            "note": "N-0032",
+            "pattern": "extra_at_start"
+          }
+        ],
+        "one_offs_recorded": 0,
+        "pooled": [],
+        "rows": [
+          {
+            "cases": 12,
+            "causes": [
+              "currency inferred from country/format"
+            ],
+            "cited_by_an_accepted_fix": 10,
+            "field": "currency",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "empty_answer",
+            "reading": "all turned right",
+            "specific": false,
+            "still_open": 0,
+            "turned_right": 12
+          },
+          {
+            "cases": 12,
+            "causes": [
+              "vendor code mapped from vendor name"
+            ],
+            "cited_by_an_accepted_fix": 6,
+            "field": "vendor_code",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 1,
+            "pattern": "empty_answer",
+            "reading": "one-off: 1 case, left alone",
+            "specific": false,
+            "still_open": 1,
+            "turned_right": 11
+          },
+          {
+            "cases": 8,
+            "causes": [
+              "label drops inv- prefix"
+            ],
+            "cited_by_an_accepted_fix": 8,
+            "field": "invoice_number",
+            "instances": {
+              "INV-": 8
+            },
+            "instances_still_open": {
+              "INV-": 2
+            },
+            "instances_under_an_accepted_fix": {
+              "INV-": 8
+            },
+            "open_fixable": 2,
+            "pattern": "extra_at_start",
+            "reading": "one-off: 2 case, left alone",
+            "specific": true,
+            "still_open": 2,
+            "turned_right": 6
+          },
+          {
+            "cases": 3,
+            "causes": [
+              "label absent from docs"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "po_number",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "empty_answer",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 3,
+            "turned_right": 0
+          },
+          {
+            "cases": 1,
+            "causes": [
+              "suspect label (account number as po)"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "po_number",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "another_value",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 1,
+            "turned_right": 0
+          }
+        ],
+        "rule_on": false
       },
       "plan": [],
       "regroupings": 0,

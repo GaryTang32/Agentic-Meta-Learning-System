@@ -463,6 +463,55 @@ def journey(plt):
     return True
 
 
+def generalise(plt):
+    """What a fix written for the pattern would have added, run by run: the stored answers of each shipped bundle,
+    with a tool for every letter commonly printed for a digit applied on top. Worked out by scripts/whatif_general_fix.py."""
+    src = RES / "generalise" / "whatif.json"
+    if not src.exists():
+        return False
+    rows = json.loads(src.read_text())
+    noise = {"low": "3%", "medium": "8%", "high": "15%"}
+    fig, ax = plt.subplots(figsize=(10.6, 0.62 * len(rows) + 1.5))
+    splits, colors = ["train", "val", "test"], [C["blue"], C["orange"], C["aqua"]]
+    ys = list(range(len(rows)))[::-1]
+    labels = []
+    for y, r in zip(ys, rows):
+        left = 0
+        for sp, col in zip(splits, colors):
+            s = r["splits"].get(sp)
+            gain = (s["right_after_truth"] - s["right_before_truth"]) if s else 0
+            if gain:
+                ax.barh(y, gain, left=left, height=0.56, color=col, edgecolor=SURFACE, linewidth=2, zorder=3)
+                ax.text(left + gain / 2, y, str(gain), ha="center", va="center", fontsize=9, color=SURFACE, fontweight="bold", zorder=4)
+                left += gain
+        ax.text(left + 0.12, y, f"+{left} cells" if left else "nothing to add", ha="left", va="center", fontsize=9,
+                color=INK if left else INK2, fontweight="bold" if left else "normal")
+        form, letters = r["form_of_the_shipped_fix"], " ".join(r["letters_it_names"])
+        shown = r.get("changed_training_cases_the_trainer_was_shown", 0)
+        how = {"none": "no fix: the trainer was shown " + ("no case of it" if not shown else f"{shown} case(s) of it"), "card rule": f"card rule for the class: {letters}",
+               "tool": (f"tool for the two letters seen: {letters}" if len(r["letters_it_names"]) <= 2 else f"tool for the class: {letters}")}[form]
+        level = noise.get(r["problem"].split("-")[-1], "")
+        labels.append(f"{r['run']} · {level} of labels wrong\n{how}")
+    ax.set_yticks(ys)
+    ax.set_yticklabels(labels, fontsize=8.6)
+    for lab in ax.get_yticklabels():
+        lab.set_color(INK)
+    ax.set_xlim(0, 5.6)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.set_xticks(range(0, 6))
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Invoice numbers a tool written for the whole pattern would also turn right, against the sealed truth")
+    ax.set_title("Listing the letters seen, against writing the fix for the pattern", fontsize=11, loc="left")
+    from matplotlib.patches import Patch
+    names = {"train": "Training cases", "val": "Validation cases", "test": "Locked test cases"}
+    ax.legend(handles=[Patch(facecolor=c, edgecolor=SURFACE, label=names[sp]) for sp, c in zip(splits, colors)], loc="lower right",
+              fontsize=8.5, frameon=False, ncol=1)
+    fig.tight_layout()
+    fig.savefig(OUT / "generalise.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     plt = _plt()
@@ -471,7 +520,7 @@ def main() -> None:
     cost(rows, plt)
     audit(rows, plt)
     repair(plt)
-    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey))
+    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise))
     print(f"wrote {made} graphs for {len(rows)} runs to {OUT.relative_to(ROOT)}")
 
 

@@ -31,6 +31,8 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | The whole system in one diagram | [Section 1](#1-the-idea-in-one-picture) |
 | One learning round, step by step | [Section 4](#4-one-learning-round) |
 | How a rule is earned from notes | [Notes first, rules after](#notes-first-rules-after) |
+| How several errors become one fix, and one error none | [Generalise before you fix](#generalise-before-you-fix) |
+| What a fix for the pattern would have added, run by run | [One fix for a pattern](#one-fix-for-a-pattern-none-for-one-label) |
 | What the journey graph holds and who writes it | [The journey graph](#the-journey-graph) |
 | When the trainer must ask the senior | [Asking the senior](#asking-the-senior) |
 | One fix step from start to finish | [One fix step, end to end](#one-fix-step-end-to-end) |
@@ -352,6 +354,63 @@ stateDiagram-v2
 | The same cause must be named in the same words to be counted | Code shows the trainer the causes already named for the field |
 | A rule that fits a wrong label fails on the cases the trainer was not shown | The gate tests on held-back cases |
 | The trainer may say "this label is wrong", and may not act on it | Only the senior's blind check and code can set a label aside |
+| Three single cases can be one cause in three forms | Code counts the errors by pattern, so the three count together. See below |
+
+### Generalise before you fix
+
+Two rules sit between the notes and the fix.
+
+- **No fix for one label.** A cause that a single open case shows is a one-off. Among a few hundred cases it is not worth a rule, a gain of one cell cannot pass the gate, and the label may be wrong. It gets no fix, and nobody is asked about it.
+- **One fix for a pattern.** A letter `O` printed for `0` in one case, `l` for `1` in a second and `S` for `5` in a third are not three patches. They are three cases of one cause. They count together, and the fix is written for the pattern: every letter that is commonly printed for a digit, under one guard.
+
+```mermaid
+flowchart TD
+    N["Open notes of the step<br/>one per error cell"] --> P["Code names the pattern of each cell:<br/>how the answer differs from the label"]
+    P --> T["Rows by field and pattern<br/>cases · cells a fix could turn right · instances seen"]
+    T --> Q{"Pooled over its instances,<br/>does a cause or a pattern<br/>reach the evidence bar?"}
+    Q -- "yes" --> F["One fix for the pattern<br/>the class of instances, under a guard<br/>one edit names all the notes"]
+    Q -- "no: a single case" --> O["One-off<br/>no fix · no question to the senior"]
+    F --> G["Evidence bar, lint, small test, gate"]
+    O --> W["The note stays open.<br/>A second case later is pooled with it"]
+```
+
+The trainer's cause names are its own words, and the same cause can be worded three ways. So the rows are made by code, from the strings alone. A pattern is the general form of a difference; an instance is what was seen in one cell. The three cells below are from the run `G2-medium`; the wordings are an illustration.
+
+```mermaid
+flowchart LR
+    subgraph seen["Three real cells, worded as a trainer might"]
+        A["c0056 · INV-2072B<br/>'B printed for 8'"]
+        B["c0074 · INV-2O968<br/>'O where a zero belongs'"]
+        C["c0031 · INV-2041l<br/>'l read as 1'"]
+    end
+    A --> R
+    B --> R
+    C --> R
+    R{{"One row, by code<br/>letter_for_digit · 3 cases<br/>B→8 · O→0 · l→1"}}
+    R --> X["Fix for the instances seen<br/>replace O and B"]
+    R --> Y["Fix for the pattern<br/>every letter commonly printed for a digit,<br/>inside a value that is otherwise digits"]
+    X --> X2["Misses the next letter"]
+    Y --> Y2["Covers S, Z, I and the rest,<br/>and leaves other values unchanged"]
+```
+
+| Code names fifteen patterns | Example | Instance recorded |
+| --- | --- | --- |
+| A letter where the label has a digit, or the reverse | `INV-2O968` for `INV-20968` | `O→0` |
+| Something added or missing at the start or the end | `INV-20968` for `20968` | `INV-` |
+| Day and month exchanged | `2025-03-04` for `2025-04-03` | |
+| The same characters, in another case, spacing or order | `net 30` for `NET30` | |
+| Two dates, two numbers or two near-equal strings that differ | `12.00` for `1200.00` | `÷100` |
+| An empty answer, an answer where none is expected, another value | | |
+
+| Who | What changes |
+| --- | --- |
+| **Code** | Writes the patterns on every note. Shows the rows at each fix step, with the same pattern in other fields. Records, with each experiment, the notes left as one-offs |
+| **The trainer** | Pools the instances, writes the fix for the pattern, keeps the guard, leaves one-offs. A tool gets one test for an instance not yet seen and one for a value it must not change |
+| **The senior** | Directs the pattern and never the patch. It does not direct a fix for a single case |
+| **The evidence bar** | Unchanged: three cases, or two after a direction from the senior. What is counted is the pattern |
+| **The journey graph** | Holds a node per pattern, joined to notes and causes. The playbook shows which patterns the causes of an error type share |
+
+What the earlier runs show about this is [measured below](#one-fix-for-a-pattern-none-for-one-label). The design is section 3.10 of [`docs/design.md`](docs/design.md).
 
 ### The gate
 
@@ -812,6 +871,7 @@ flowchart LR
     end
     subgraph facts["Written by code · facts"]
         ET{{"Error type"}}
+        PA{{"Pattern<br/>with the instances seen"}}
         FK{{"Kind of fix"}}
         EX["Experiment<br/>verdict · gain"]
         BU[("Bundle version")]
@@ -819,6 +879,8 @@ flowchart LR
         LE["Lesson"]
     end
     NO -- "shows" --> CA
+    NO -- "matches" --> PA
+    CA -- "has pattern" --> PA
     CA -- "of type" --> ET
     CA -- "related to" --> CA
     EX -- "addressed" --> CA
@@ -1063,7 +1125,7 @@ The whole design was built and run end to end on synthetic data, with real model
 
 | | |
 | --- | --- |
-| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 146 tests, the run records and the reports. The same content is on `main` |
+| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 155 tests, the run records and the reports. The same content is on `main` |
 | **Data** | Four synthetic problems with a sealed ground truth, so planted label errors and conventions can be checked |
 | **Models** | Extractor on Haiku, trainer on Sonnet (Haiku in some runs), senior on Opus, through the `claude` command line |
 | **Out of scope** | PDFs and scans (documents are text), Bedrock, the operator queue |
@@ -1259,13 +1321,38 @@ pie showData
 
 **Did the senior's guidance change anything?** In one consultation of six, yes, and it is the one drawn [above](#a-real-conversation): the trainer was about to leave a vendor's convention alone as wrong labels, the senior's question turned it round, and the fix was accepted. In four the senior agreed that nothing was left to fix, and the fields were closed. In one it named a small fix, a vendor default resting on two cases, and the trainer withdrew it under the three-case evidence bar. Five of the senior's six predictions matched what followed.
 
-**The re-run, and an open choice.** The bar was lowered to two cases for a step in which the senior gives a direction, and the run was repeated. It did not help. The senior again named a fix, this time a tool for one more misprinted character that a single training case shows, and argued that the bar should not apply: "A tool that maps a lowercase l or I to 1 inside a mostly-digit number is not an exception [...] It is a general OCR mechanism." The trainer proposed it, code reported one case where two were needed, and the trainer withdrew it. On this problem the fixes the senior names rest on one or two cases. Letting them through means a bar of one after a direction, with the gate as the only judge of a single-case fix. That is a choice about a safeguard, and it has not been made.
+**The re-run, and a choice.** The bar was lowered to two cases for a step in which the senior gives a direction, and the run was repeated. It did not help. The senior again named a fix, this time a tool for one more misprinted character that a single training case shows, and argued that the bar should not apply: "A tool that maps a lowercase l or I to 1 inside a mostly-digit number is not an exception [...] It is a general OCR mechanism." The trainer proposed it, code reported one case where two were needed, and the trainer withdrew it. Letting it through would have meant a bar of one after a direction. The choice was made the other way: the bar stays, a single case gets no fix, and several cases of one pattern get one general fix. See [the next section](#one-fix-for-a-pattern-none-for-one-label).
 
 **The check runs both ways.** In the re-run the senior's own idea about the prefix was wrong: it thought the prefix depended on where the number was printed. The trainer opened the cases the senior named, ruled that out, and kept its own rule, which the gate accepted.
 
 The total did not rise, because in two earlier runs the trainer found that vendor's convention unaided. What the record shows is narrower and still useful: when this trainer was about to make a wrong call, the senior caught it with a question and not with an answer.
 
 The write-up is in [`docs/results.md`](docs/results.md), section 15.
+
+### One fix for a pattern, none for one label
+
+This step is built and tested by code. No model run has been made with it yet. What follows is a count over the eight earlier runs on the noisy problem, made by reading their notes and stored answers again. It costs nothing and is not a result of the learning system.
+
+**The run that raised the question.** In `G2-medium` the trainer had three notes in round 1, with two letters, and named the cause in general words: "letter in place of digit". The tool it wrote matched `[0-9OB]` and replaced those two letters. The cause was general. The fix was not. A fourth case, with `l`, arrived in round 2.
+
+**How each run wrote this fix, and what a fix for the pattern would add.** A tool for every letter commonly printed for a digit was applied on top of each shipped bundle's stored answers:
+
+![Listing the letters seen, against writing the fix for the pattern](docs/img/generalise.png)
+
+- **Safe.** Over eight runs and three splits the general tool changed 12 answers. Eleven became right. None that was right became wrong.
+- **The trainer can generalise, and does not always.** Five of the six runs that wrote this fix wrote it for a class of letters, unprompted. One listed the two letters it had seen and missed three cells.
+- **The single case was not alone.** The trainer saw one case with `l`. A second was among the training cases held back from it, and a third in validation. One case cannot show that, so leaving it was the right rule. Writing the first fix for the pattern would have caught all three.
+- **Out of reach of any rule.** At the lowest noise level the pattern is in one training case, and that case is held back to test the trainer's changes. The trainer never sees it.
+
+```mermaid
+pie showData
+    title Eight runs: how the fix for a letter printed as a digit was written
+    "For a class of letters, unprompted" : 5
+    "For the two letters seen" : 1
+    "No fix: no case shown to the trainer" : 2
+```
+
+The write-up is in [`docs/results.md`](docs/results.md), section 15.6.
 
 ### Scenarios
 
@@ -1293,6 +1380,8 @@ The write-up is in [`docs/results.md`](docs/results.md), section 15.
 | 20 | The journey graph: written by the trainer, read during the run, true to the records | **Writing: pass. Reading: as far as code shows it.** In two real runs the trainer wrote a journey entry with every fix: 35 causes, 45 solutions and 10 rivals in all, each joined to its measured outcome. In the second run it was shown the graph's playbook at five of six fix steps. It called none of the graph tools itself; the senior queried the graph twice |
 | 21 | The trainer asks the senior when in doubt and does not guess | **Pass, after a correction.** With only a doubt line the trainer wrote "none" every time. With code reading the proposal, 10 of the 11 fix proposals that needed the senior went to it over two runs, 8 of them before the trainer was told to; one had no consultation left. Conversations took 1 or 2 rounds of a limit of 3 |
 | 22 | The senior's guidance changes the outcome | **Shown in one case.** The trainer was about to dismiss a vendor's convention as label noise; the senior's question turned it round and the fix was accepted. Five of its six predictions matched what followed. Three more fixes it named, each resting on one or two cases, were not tested: two stopped by the evidence bar and one for want of a tool. The total is no higher than in runs where the trainer found the convention alone, and these runs cost about 40% more |
+
+| 23 | One fix for a pattern, none for a single label | **Built and tested by code; no model run yet.** Over the eight earlier runs, a fix written for the pattern would have turned 11 more cells right and broken none. Five of six trainers had written it that way unprompted |
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
 
@@ -1354,6 +1443,7 @@ timeline
 - Code's check of every proposal before the full run, and keyed rules in memory. Both came from the first runs on noisy data.
 - The journey entry the trainer writes with each fix, and the playbook: for one error type, every kind of fix tried and how it fared.
 - The doubt line on every proposal, and sending an unasked doubt back.
+- Patterns: code names how each wrong answer differs from its label, instances of one pattern count together, the fix is written for the pattern, and a single case gets no fix.
 - `amls verify` with 15 checks, a hash-chained event log, and planted-error probes from the command line.
 - A clean stop and resume when the model account runs out of usage.
 - A "found false here" count per lesson, and the disputed and failed statuses.
@@ -1422,6 +1512,9 @@ The full list, with notes on which were read directly, is in the [blueprint](doc
 | **Note** | The trainer's record for one error cell: cause, evidence and kind of fix. Rules are written from notes, never straight from errors |
 | **Consolidation** | Turning all open notes of a field into one set of edits. The blueprint called it the dream phase |
 | **Evidence bar** | The rule, checked by code, that a rule, tool or keyed rule must name notes from at least three cases that show its cause, two of them cells it would turn right. Two cases are enough after a direction from the senior. Mappings and memory values are counted from the labels instead |
+| **Pattern** | The general form of the difference between an answer and its label, named by code from the strings: a letter where the label has a digit, a prefix the label lacks. Fifteen exist |
+| **Instance** | What one cell shows of a pattern: `O→0`, `INV-`. Instances of one pattern count together towards the evidence bar |
+| **One-off** | A cause that a single open case shows, after pooling. It gets no fix and no question to the senior |
 | **Keyed rule** | A memory entry that says how a field is recorded when its key is visible, as opposed to a keyed value, which is the answer itself |
 | **Journey graph** | A graph database in the workspace that joins what the trainer wrote (causes, approach, solutions, rivals) to what was measured (verdict and gain), and error types to kinds of fix. Rebuilt from the records before every read |
 | **Journey entry** | The block the trainer writes with each fix: its account of the step as linked items. Code attaches the outcome |

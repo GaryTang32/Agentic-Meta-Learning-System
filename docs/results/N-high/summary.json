@@ -114,6 +114,14 @@
     },
     "method": {
       "blind_opinions": 0,
+      "checks": {
+        "accepted_after_a_problem": 0,
+        "evidence_bar": 0,
+        "found_a_problem": 0,
+        "lint": 0,
+        "proposals_checked": 0,
+        "small_test_broke_a_field": 0
+      },
       "coaching": [
         "Before choosing a field, check whether its stable errors are mostly label_not_in_docs and a key crosstab has already failed. If so, the field is at its ceiling: skip it, and stop the round when every remaining field is like t …[truncated]",
         "If your own note says \"run X first\", run X before you write the diagnosis. In E-0014 the diagnosis says no probe was run, even though the note named one.",
@@ -122,8 +130,141 @@
       "consults_opened_by": {},
       "directions": 0,
       "directions_followed": [],
+      "doubt": {
+        "asked_the_senior": 0,
+        "consultations": 0,
+        "fields_settled_with_the_senior": [],
+        "judged_alone": 0,
+        "longest_message_chars": 0,
+        "needed_the_senior": 0,
+        "no_consultation_left": 0,
+        "proposals": 13,
+        "rounds": [],
+        "rule_on": false,
+        "sent_back_by_code": 0,
+        "stated_a_doubt": 0,
+        "still_open_at_the_end": 0
+      },
       "edits_dropped_below_the_bar": 1,
       "escalations": 0,
+      "forced_escalations": 0,
+      "graph": {
+        "available": true,
+        "by_table": {
+          "ABOUT": 143,
+          "ADDRESSED": 9,
+          "AIMED_AT": 24,
+          "APPROACHED_BY": 4,
+          "Approach": 4,
+          "Bundle": 6,
+          "CHILD_OF": 5,
+          "CONTRADICTED": 2,
+          "Cause": 32,
+          "EVIDENCE": 29,
+          "ErrorType": 6,
+          "Experiment": 14,
+          "Field": 12,
+          "FixKind": 8,
+          "HAS_PATTERN": 36,
+          "IN_CASE": 111,
+          "LEARNED": 4,
+          "Lesson": 17,
+          "MATCHES": 112,
+          "Note": 111,
+          "OF_TYPE": 35,
+          "PRODUCED": 5,
+          "Pattern": 15,
+          "Problem": 1,
+          "RESTS_ON": 33,
+          "SHOWS": 111,
+          "TARGETS": 27,
+          "TESTED_ON": 14,
+          "TrainCase": 37,
+          "USED_FIX": 17,
+          "USED_LESSON": 10
+        },
+        "causes": 32,
+        "engine": "LadybugDB 0.15.3",
+        "journey_entries": 0,
+        "kept_during_the_run": false,
+        "matrix": [
+          {
+            "accepted": 0,
+            "error_type": "empty_output",
+            "fix": "none",
+            "gain": 0.0,
+            "mean_gain": null,
+            "problem": "invoices-high",
+            "tried": 2
+          },
+          {
+            "accepted": 3,
+            "error_type": "label_not_in_docs",
+            "fix": "rule",
+            "mean_gain": 29.2,
+            "problem": "invoices-high",
+            "tried": 3
+          },
+          {
+            "accepted": 2,
+            "error_type": "label_not_in_docs",
+            "fix": "mapping",
+            "mean_gain": 38.8,
+            "problem": "invoices-high",
+            "tried": 2
+          },
+          {
+            "accepted": 2,
+            "error_type": "label_not_in_docs",
+            "fix": "tool",
+            "mean_gain": 7.0,
+            "problem": "invoices-high",
+            "tried": 2
+          },
+          {
+            "accepted": 0,
+            "error_type": "label_not_in_docs",
+            "fix": "none",
+            "gain": 0.0,
+            "mean_gain": null,
+            "problem": "invoices-high",
+            "tried": 9
+          },
+          {
+            "accepted": 0,
+            "error_type": "reading",
+            "fix": "none",
+            "gain": 0.0,
+            "mean_gain": null,
+            "problem": "invoices-high",
+            "tried": 2
+          },
+          {
+            "accepted": 1,
+            "error_type": "wrong_candidate",
+            "fix": "tool",
+            "mean_gain": 4.0,
+            "problem": "invoices-high",
+            "tried": 1
+          },
+          {
+            "accepted": 0,
+            "error_type": "wrong_candidate",
+            "fix": "none",
+            "gain": 0.0,
+            "mean_gain": null,
+            "problem": "invoices-high",
+            "tried": 6
+          }
+        ],
+        "mermaid": "flowchart LR\n    E_0001[\"E-0001 · bootstrap<br/>accepted +200.0\"]:::ok\n    E_0002[\"E-0002 · fix<br/>accepted +51.0\"]:::ok\n    E_0003[\"E-0003 · fix<br/>no_change \"]:::no\n    E_0004[\"E-0004 · fix<br/>no_change \"]:::no\n    E_0005[\"E-0005 · fix<br/>accepted +26.5\"]:::ok\n    E_0006[\"E-0006 · fix<br/>no_change \"]:::no\n    E_0007[\"E-0007 · fix<br/>accepted +4.0\"]:::ok\n    E_0008[\"E-0008 · fix<br/>accepted +10.0\"]:::ok\n    E_0009[\"E-0009 · fix<br/>no_change \"]:::no\n    E_0010[\"E-0010 · fix<br/>no_change \"]:::no\n    E_0011[\"E-0011 · fix<br/>no_change \"]:::no\n    E_0012[\"E-0012 · fix<br/>no_change \"]:::no\n    E_0013[\"E-0013 · fix<br/>no_change \"]:::no\n    E_0014[\"E-0014 · fix<br/>no_change \"]:::no\n    cause_code_not_printed_vendor_keyed([\"code not printed, vendor-keyed<br/>6 cases\"]):::cause\n    cause_code_not_printed_vendor_keyed --> E_0002\n    cause_vendor_keyed([\"vendor-keyed<br/>5 cases\"]):::cause\n    cause_vendor_keyed --> E_0002\n    cause_letter_in_digit_position([\"letter in digit position<br/>2 cases\"]):::cause\n    cause_letter_in_digit_position --> E_0007\n    cause_abbreviated_name_on_letterhead_label_is_full_legal_name([\"abbreviated name on letterhead, label is full…<br/>2 cases\"]):::cause\n    cause_abbreviated_name_on_letterhead_label_is_full_legal_name --> E_0008\n    cause_letterhead_drops_legal_suffix_label_has_it([\"letterhead drops legal suffix, label has it<br/>1 cases\"]):::cause\n    cause_letterhead_drops_legal_suffix_label_has_it --> E_0008\n    cause_terms_derived_from_dates([\"terms derived from dates<br/>8 cases\"]):::cause\n    cause_terms_derived_from_dates --> E_0005\n    cause_no_code_printed_default_by_vendor([\"no code printed, default by vendor<br/>9 cases\"]):::cause\n    cause_no_code_printed_default_by_vendor --> E_0005\n    cause_letter_in_digit_position_label_lacks_inv([\"letter in digit position, label lacks inv-<br/>1 cases\"]):::cause\n    cause_letter_in_digit_position_label_lacks_inv --> E_0007\n    cause_code_not_printed_vendor_keyed_name_printed_in_short_form([\"code not printed, vendor-keyed, name printed…<br/>3 cases\"]):::cause\n    cause_code_not_printed_vendor_keyed_name_printed_in_short_form --> E_0008\n    wrong_candidate{{\"wrong_candidate\"}}:::etype\n    wrong_candidate --> cause_letter_in_digit_position_label_lacks_inv\n    label_not_in_docs{{\"label_not_in_docs\"}}:::etype\n    label_not_in_docs --> cause_code_not_printed_vendor_keyed_name_printed_in_short_form\n    label_not_in_docs --> cause_no_code_printed_default_by_vendor\n    label_not_in_docs --> cause_terms_derived_from_dates\n    label_not_in_docs --> cause_letterhead_drops_legal_suffix_label_has_it\n    label_not_in_docs --> cause_abbreviated_name_on_letterhead_label_is_full_legal_name\n    label_not_in_docs --> cause_letter_in_digit_position\n    label_not_in_docs --> cause_vendor_keyed\n    label_not_in_docs --> cause_code_not_printed_vendor_keyed\n    v001[(\"v001\")]:::bundle\n    E_0001 --> v001\n    v002[(\"v002\")]:::bundle\n    E_0002 --> v002\n    v003[(\"v003\")]:::bundle\n    E_0005 --> v003\n    v004[(\"v004\")]:::bundle\n    E_0007 --> v004\n    v005[(\"v005\")]:::bundle\n    E_0008 --> v005\n    classDef ok fill:#d8f5e9,stroke:#00b894,color:#191919\n    classDef no fill:#f3f3f3,stroke:#9a9a9a,color:#191919\n    classDef cause fill:#e3effd,stroke:#257de0,color:#191919\n    classDef etype fill:#fff3d6,stroke:#f2a600,color:#191919\n    classDef sol fill:#fde8de,stroke:#f47230,color:#191919\n    classDef senior fill:#fbe6ef,stroke:#ee7fac,color:#191919\n    classDef bundle fill:#ffffff,stroke:#666666,color:#191919",
+        "nodes": 263,
+        "reads_by_the_trainer": {},
+        "relations_between_causes": 0,
+        "relationships": 731,
+        "rivals": 0,
+        "solutions": 0
+      },
       "groups_in_shipped_bundle": 1,
       "lessons_by_author": {
         "senior: candidate": 8,
@@ -143,9 +284,521 @@
         "open": 76,
         "resolved": 33
       },
+      "patterns": {
+        "low_bar": 3,
+        "one_offs": [
+          {
+            "case": "c0016",
+            "cause": "code not printed, vendor-keyed",
+            "field": "vendor_code",
+            "instance": "",
+            "note": "N-0006",
+            "pattern": "empty_answer"
+          },
+          {
+            "case": "c0025",
+            "cause": "vendor-keyed",
+            "field": "vendor_code",
+            "instance": "",
+            "note": "N-0008",
+            "pattern": "empty_answer"
+          },
+          {
+            "case": "c0032",
+            "cause": "no due date; vendor default",
+            "field": "payment_terms",
+            "instance": "",
+            "note": "N-0040",
+            "pattern": "empty_answer"
+          },
+          {
+            "case": "c0055",
+            "cause": "no due date",
+            "field": "payment_terms",
+            "instance": "",
+            "note": "N-0045",
+            "pattern": "empty_answer"
+          },
+          {
+            "case": "c0061",
+            "cause": "vendor default",
+            "field": "payment_terms",
+            "instance": "",
+            "note": "N-0047",
+            "pattern": "empty_answer"
+          },
+          {
+            "case": "c0062",
+            "cause": "no code printed, default by vendor",
+            "field": "currency",
+            "instance": "",
+            "note": "N-0057",
+            "pattern": "empty_answer"
+          },
+          {
+            "case": "c0095",
+            "cause": "email only, no invoice doc",
+            "field": "invoice_date",
+            "instance": "",
+            "note": "N-0061",
+            "pattern": "empty_answer"
+          },
+          {
+            "case": "c0032",
+            "cause": "silent due date, vendor default terms",
+            "field": "due_date",
+            "instance": "",
+            "note": "N-0086",
+            "pattern": "empty_answer"
+          },
+          {
+            "case": "c0055",
+            "cause": "silent due date, vendor default terms",
+            "field": "due_date",
+            "instance": "",
+            "note": "N-0087",
+            "pattern": "empty_answer"
+          }
+        ],
+        "one_offs_recorded": 0,
+        "pooled": [
+          {
+            "field": "invoice_number",
+            "instances": {
+              "B→8": 1,
+              "S→5": 1
+            },
+            "pattern": "letter_for_digit"
+          }
+        ],
+        "rows": [
+          {
+            "cases": 16,
+            "causes": [
+              "code not printed, vendor-keyed",
+              "vendor-keyed",
+              "code not printed",
+              "code not printed, vendor-keyed, name printed in short form",
+              "code not printed, vendor not in memory, code shared with another vendor"
+            ],
+            "cited_by_an_accepted_fix": 11,
+            "field": "vendor_code",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 2,
+            "pattern": "empty_answer",
+            "reading": "one-off: 2 case, left alone",
+            "specific": false,
+            "still_open": 3,
+            "turned_right": 13
+          },
+          {
+            "cases": 14,
+            "causes": [
+              "label vendor absent from documents",
+              "abbreviated name on letterhead, label is full legal name"
+            ],
+            "cited_by_an_accepted_fix": 2,
+            "field": "vendor_name",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "another_value",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 12,
+            "turned_right": 2
+          },
+          {
+            "cases": 11,
+            "causes": [
+              "no code printed, default by vendor",
+              "label conflicts with vendor pattern"
+            ],
+            "cited_by_an_accepted_fix": 9,
+            "field": "currency",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 1,
+            "pattern": "empty_answer",
+            "reading": "one-off: 1 case, left alone",
+            "specific": false,
+            "still_open": 3,
+            "turned_right": 8
+          },
+          {
+            "cases": 11,
+            "causes": [
+              "terms derived from dates",
+              "no due date; vendor default",
+              "no due date",
+              "vendor default"
+            ],
+            "cited_by_an_accepted_fix": 7,
+            "field": "payment_terms",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 3,
+            "pattern": "empty_answer",
+            "reading": "open: 3 cases a fix could turn right",
+            "specific": false,
+            "still_open": 4,
+            "turned_right": 7
+          },
+          {
+            "cases": 8,
+            "causes": [
+              "label drops inv- prefix",
+              "letter in digit position, label lacks inv-"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "invoice_number",
+            "instances": {
+              "INV-": 8
+            },
+            "instances_still_open": {
+              "INV-": 6
+            },
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 6,
+            "pattern": "extra_at_start",
+            "reading": "open: 6 cases a fix could turn right",
+            "specific": true,
+            "still_open": 8,
+            "turned_right": 0
+          },
+          {
+            "cases": 7,
+            "causes": [
+              "po_absent_from_docs"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "po_number",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "empty_answer",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 7,
+            "turned_right": 0
+          },
+          {
+            "cases": 6,
+            "causes": [
+              "label unsupported by documents"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "due_date",
+            "instances": {
+              "+12 days": 1,
+              "+128 days": 1,
+              "-14 days": 1,
+              "-252 days": 1,
+              "-6 days": 1,
+              "-83 days": 1
+            },
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "date_differs",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 6,
+            "turned_right": 0
+          },
+          {
+            "cases": 6,
+            "causes": [
+              "label day/month swapped",
+              "label not derivable"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "invoice_date",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "day_month_exchanged",
+            "reading": "left as labels in doubt",
+            "specific": true,
+            "still_open": 6,
+            "turned_right": 0
+          },
+          {
+            "cases": 6,
+            "causes": [
+              "label_not_sum_of_qty"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "total_quantity",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "number_differs",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 6,
+            "turned_right": 0
+          },
+          {
+            "cases": 5,
+            "causes": [
+              "label not derivable"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "invoice_date",
+            "instances": {
+              "+143 days": 1,
+              "+2 days": 1,
+              "+46 days": 1,
+              "+77 days": 1,
+              "-19 days": 1
+            },
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "date_differs",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 5,
+            "turned_right": 0
+          },
+          {
+            "cases": 4,
+            "causes": [
+              "label equals gross total"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "net_amount",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "number_differs",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 4,
+            "turned_right": 0
+          },
+          {
+            "cases": 2,
+            "causes": [
+              "silent due date, vendor default terms"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "due_date",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 2,
+            "pattern": "empty_answer",
+            "reading": "one-off: 2 case, left alone",
+            "specific": false,
+            "still_open": 2,
+            "turned_right": 0
+          },
+          {
+            "cases": 2,
+            "causes": [
+              "email only, no invoice doc",
+              "email only, label differs from sent date"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "invoice_date",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 1,
+            "pattern": "empty_answer",
+            "reading": "one-off: 1 case, left alone",
+            "specific": false,
+            "still_open": 2,
+            "turned_right": 0
+          },
+          {
+            "cases": 2,
+            "causes": [
+              "letter in digit position, other digits differ",
+              "label lacks inv- and differs from printed"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "invoice_number",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "another_value",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 2,
+            "turned_right": 0
+          },
+          {
+            "cases": 2,
+            "causes": [
+              "letter in digit position"
+            ],
+            "cited_by_an_accepted_fix": 2,
+            "field": "invoice_number",
+            "instances": {
+              "B→8": 1,
+              "S→5": 1
+            },
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {
+              "B→8": 1,
+              "S→5": 1
+            },
+            "open_fixable": 0,
+            "pattern": "letter_for_digit",
+            "reading": "all turned right",
+            "specific": true,
+            "still_open": 0,
+            "turned_right": 2
+          },
+          {
+            "cases": 2,
+            "causes": [
+              "no_line_items_in_docs"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "total_quantity",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "empty_answer",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 2,
+            "turned_right": 0
+          },
+          {
+            "cases": 1,
+            "causes": [
+              "label contradicts printed code"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "currency",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "another_value",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 1,
+            "turned_right": 0
+          },
+          {
+            "cases": 1,
+            "causes": [
+              "letter in digit position, other digits differ"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "invoice_number",
+            "instances": {
+              "9→1": 1,
+              "l→0": 1
+            },
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "characters_differ",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 1,
+            "turned_right": 0
+          },
+          {
+            "cases": 1,
+            "causes": [
+              "vendor default"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "payment_terms",
+            "instances": {
+              "0→4": 1,
+              "6→1": 1
+            },
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "characters_differ",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 1,
+            "turned_right": 0
+          },
+          {
+            "cases": 1,
+            "causes": [
+              "label_is_account_number"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "po_number",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "another_value",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 1,
+            "turned_right": 0
+          },
+          {
+            "cases": 1,
+            "causes": [
+              "code not printed, label conflicts with vendor memory"
+            ],
+            "cited_by_an_accepted_fix": 0,
+            "field": "vendor_code",
+            "instances": {},
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {},
+            "open_fixable": 0,
+            "pattern": "another_value",
+            "reading": "left as labels in doubt",
+            "specific": false,
+            "still_open": 1,
+            "turned_right": 0
+          },
+          {
+            "cases": 1,
+            "causes": [
+              "letterhead drops legal suffix, label has it"
+            ],
+            "cited_by_an_accepted_fix": 1,
+            "field": "vendor_name",
+            "instances": {
+              "Inc": 1
+            },
+            "instances_still_open": {},
+            "instances_under_an_accepted_fix": {
+              "Inc": 1
+            },
+            "open_fixable": 0,
+            "pattern": "missing_at_end",
+            "reading": "all turned right",
+            "specific": true,
+            "still_open": 0,
+            "turned_right": 1
+          }
+        ],
+        "rule_on": false
+      },
       "plan": [],
       "regroupings": 0,
-      "test_runs": 0
+      "test_runs": 0,
+      "test_runs_by": {}
     },
     "models": {
       "extractor": "haiku",
@@ -406,6 +1059,14 @@
           "vs_truth": 0.9386
         }
       },
+      "fate": {
+        "label right -> something else": 22.7,
+        "label right -> true value": 268.3,
+        "label wrong -> something else": 3.3,
+        "label wrong -> true value": 44.7,
+        "no document can answer -> something else": 18.0,
+        "no document can answer -> true value": 3.0
+      },
       "mapped_code_seen_keys": 0.852,
       "mapped_code_unseen_keys": 0.0,
       "on_reachable_cells": 0.9221,
@@ -461,6 +1122,14 @@
           "cells": 18,
           "vs_truth": 0.963
         }
+      },
+      "fate": {
+        "label right -> something else": 28.3,
+        "label right -> true value": 262.7,
+        "label wrong -> something else": 4.0,
+        "label wrong -> true value": 59.0,
+        "no document can answer -> something else": 5.0,
+        "no document can answer -> true value": 1.0
       },
       "mapped_code_seen_keys": 0.815,
       "mapped_code_unseen_keys": 0.0,
