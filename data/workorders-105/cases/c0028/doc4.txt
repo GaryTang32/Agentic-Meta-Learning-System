@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40480
+Date raised: 24.04.2026
+Asset: AT-09431  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 01.05.2026
+Warranty: No
+Requested by: Kenji Morita

@@ -1,0 +1,9 @@
+From: marcus@birchfield.example
+To: maintenance desk
+Subject: WO-40772
+
+The fault on AT-02766 was reported on 04.05.2026.
+We were told to expect about 4 hours of work.
+
+Regards,
+Marcus Oyelaran

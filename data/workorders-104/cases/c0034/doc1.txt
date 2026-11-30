@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40579
+Reported on: 02/23/2026
+Asset: AT-00805  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 02/24/2026
+Requested by: Aoife Brennan

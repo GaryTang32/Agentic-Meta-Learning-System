@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40485
+Raised: 02.03.2026
+Asset: AT-08474  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 04.03.2026
+Requested by: Kenji Morita

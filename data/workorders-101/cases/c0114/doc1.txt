@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41940
+Reported on: 23 April 2026
+Asset: AT-06097  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 1 May 2026
+Warranty: Yes
+Requested by: Helena Duarte

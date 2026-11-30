@@ -75,3 +75,11 @@ def clip(text: str, limit: int) -> str:
 
 def tokens(text: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", text.casefold())
+
+
+def without_case_ids(text: str, case_ids) -> str:
+    """Text carried to another problem must not name a case of the problem it came from. Every problem numbers its
+    cases the same way, so an identifier that meant a training case there can name a validation case here: it would
+    point the reader at the wrong case, and it trips the check that no prompt names a validation or test case."""
+    ids = set(case_ids)
+    return re.sub(r"\b[cC]\d{3,6}\b", lambda m: "a case of that problem" if m.group(0).lower() in ids else m.group(0), text or "")

@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41381
+Date raised: 06/20/2026
+Asset: AT-02232  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 24 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 06/23/2026
+Warranty: No
+Requested by: Samuel Achterberg

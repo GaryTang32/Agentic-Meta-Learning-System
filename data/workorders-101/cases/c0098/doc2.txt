@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41666
+Date raised: 29.05.2026
+Asset: AT-05336  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 72 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 29.05.2026
+Requested by: Kenji Morita

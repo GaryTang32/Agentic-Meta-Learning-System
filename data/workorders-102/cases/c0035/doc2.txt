@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40596
+Reported on: 23.05.2026
+Asset: AT-00850  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 01.06.2026
+Requested by: Helena Duarte

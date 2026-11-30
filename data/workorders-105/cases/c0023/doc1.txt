@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40397
+Raised: 05/07/2026
+Asset: AT-05793  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 6.5 h
+Planned completion: 05/13/2026
+Requested by: Ingrid Solberg

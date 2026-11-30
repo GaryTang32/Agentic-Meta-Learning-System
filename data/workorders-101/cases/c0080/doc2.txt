@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41363
+Site: Hollins Feed Mill
+Technician: Rhys Calloway
+Work completed on: 05/21/2026
+Time on site: 1.25 h
+Rate: 68.50 per hour
+Downtime: 0.5 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  1 x Solenoid valve at 119.00
+Total charge: 242.53
+Follow-up required: [ ]
+Remarks: Work carried out as described.

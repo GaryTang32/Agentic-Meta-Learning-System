@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41718
+Reported on: 02/04/2026
+Asset: AT-06067  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 02/10/2026
+Warranty: No
+Requested by: Aoife Brennan

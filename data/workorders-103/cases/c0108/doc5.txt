@@ -1,0 +1,9 @@
+From: aoife@birchfield.example
+To: maintenance desk
+Subject: WO-41843
+
+The fault on AT-05969 was reported on 10.02.2026.
+We were told to expect about 3 hours of work.
+
+Regards,
+Aoife Brennan

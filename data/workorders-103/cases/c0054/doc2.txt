@@ -1,0 +1,15 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40919
+Date raised: 20.04.2026
+Asset: AT-09498  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 48 hours
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 29.04.2026
+Warranty: No
+Requested by: Kenji Morita

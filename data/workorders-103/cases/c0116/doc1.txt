@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41976
+Date raised: 06.02.2026
+Asset: AT-01609  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 09.02.2026
+Requested by: Kenji Morita

@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40907
+Date raised: 12.07.2026
+Asset: AT-03133  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 8 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 19.07.2026
+Requested by: Tomasz Wieczorek

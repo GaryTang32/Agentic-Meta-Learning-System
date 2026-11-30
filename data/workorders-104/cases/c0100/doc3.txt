@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41700
+Site: Garrow Hill Quarry
+Technician: Nadia Okafor
+Work completed on: 13 May 2026
+Time on site: 1:15
+Rate: 110.00 per hour
+Downtime: 45 min
+Parts used: see the parts list
+Parts total: 147.30
+Follow-up required: [ ]
+Remarks: Work carried out as described.

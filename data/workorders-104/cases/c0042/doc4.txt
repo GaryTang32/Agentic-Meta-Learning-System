@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40717
+Date raised: 18 June 2026
+Asset: AT-01003  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Normal
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 23 June 2026
+Requested by: Lucia Ferrante

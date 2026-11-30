@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40263
+Site: Juniper Lane Bakery
+Technician: Goran Petrovic
+Work completed on: 16.05.2026
+Time on site: 3:00
+Rate: 96.50 per hour
+Downtime: 0.75 h
+Parts used: see the parts list
+Total charge: 452.80
+Follow-up required: [ ]
+Remarks: Work carried out as described.

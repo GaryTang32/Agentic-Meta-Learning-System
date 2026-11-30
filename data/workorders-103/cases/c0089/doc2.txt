@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41515
+Date raised: 06/27/2026
+Asset: AT-01728  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 07/02/2026
+Requested by: Tomasz Wieczorek

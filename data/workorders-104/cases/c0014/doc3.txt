@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40242
+Date raised: 10 March 2026
+Asset: AT-00819  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 48 hours
+Assigned to: Felix Aubert (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 19 March 2026
+Requested by: Lucia Ferrante

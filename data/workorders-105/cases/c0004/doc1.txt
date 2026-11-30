@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40073
+Raised: 18 June 2026
+Asset: AT-09189  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Urgent
+Assigned to: Callum Reyes (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 27 June 2026
+Requested by: Marcus Oyelaran

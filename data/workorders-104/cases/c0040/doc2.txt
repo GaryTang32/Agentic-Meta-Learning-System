@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40680
+Date raised: 25 March 2026
+Asset: AT-02367  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: High
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 1 April 2026
+Requested by: Ingrid Solberg

@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40313
+Raised: 17.04.2026
+Asset: AT-07925  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 24 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 26.04.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

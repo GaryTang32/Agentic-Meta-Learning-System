@@ -1,0 +1,1 @@
+- E-0002 (round 1, rejected): changed while repairing site_code, fault_code, technician_id

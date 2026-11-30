@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41889
+Date raised: 02.04.2026
+Asset: AT-09213  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 48 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 05.04.2026
+Requested by: Priya Raman

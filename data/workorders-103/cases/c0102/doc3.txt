@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41742
+Date raised: 03/09/2026
+Asset: AT-08018  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 03/10/2026
+Requested by: Priya Raman

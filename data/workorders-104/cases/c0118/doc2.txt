@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-42006
+Site: Aldgate Bottling Plant
+Technician: Joanna Meszaros
+Work completed on: 2 June 2026
+Time on site: 0.75 h
+Rate: 85.00 per hour
+Downtime: 3 h
+Parts used:
+  2 x Seal kit SK-12 at 37.90
+  2 x Fuse set 32A at 9.75
+Parts total: 95.30
+Total charge: 159.05
+Remarks: Part on order, a second visit is needed to fit it.

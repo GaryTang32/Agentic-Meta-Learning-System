@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40043
+Raised: 19 June 2026
+Asset: AT-01591  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: High
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 6.5 h
+Planned completion: 20 June 2026
+Warranty: No
+Requested by: Lucia Ferrante

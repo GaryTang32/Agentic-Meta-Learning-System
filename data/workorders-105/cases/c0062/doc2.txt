@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41063
+Site: Northgate Press Shop
+Technician: Callum Reyes
+Work completed on: 28 April 2026
+Time on site: 2 h 30 min
+Rate: 110.00 per hour
+Downtime: 5 h
+Parts used:
+  4 x Proximity sensor M18 at 41.25
+Parts total: 165.00
+Total charge: 440.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

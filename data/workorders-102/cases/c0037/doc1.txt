@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40630
+Raised: 10.05.2026
+Asset: AT-04896  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 2 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 11.05.2026
+Warranty: No
+Requested by: Marcus Oyelaran

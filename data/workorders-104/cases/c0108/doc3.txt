@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41843
+Reported on: 05/21/2026
+Asset: AT-08795  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 8 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 05/25/2026
+Requested by: Tomasz Wieczorek

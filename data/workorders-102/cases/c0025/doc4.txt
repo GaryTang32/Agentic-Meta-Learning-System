@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40434
+Raised: 11.08.2026
+Asset: AT-01871  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 14.08.2026
+Warranty: Yes
+Requested by: Ingrid Solberg

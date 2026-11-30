@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40225
+Date raised: 20.08.2026
+Asset: AT-06472  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 24 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 21.08.2026
+Warranty: No
+Requested by: Priya Raman

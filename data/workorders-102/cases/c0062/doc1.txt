@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41056
+Date raised: 19.05.2026
+Asset: AT-06820  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 8 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 26.05.2026
+Requested by: Kenji Morita

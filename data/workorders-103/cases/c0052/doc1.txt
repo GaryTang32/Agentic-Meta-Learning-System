@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40891
+Reported on: 05/04/2026
+Asset: AT-00968  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 4 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 5 h
+Planned completion: 05/06/2026
+Requested by: Aoife Brennan

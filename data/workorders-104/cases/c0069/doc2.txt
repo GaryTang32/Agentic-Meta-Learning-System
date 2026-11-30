@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41182
+Date raised: 05/05/2026
+Asset: AT-02176  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: High
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 6.5 h
+Planned completion: 05/06/2026
+Requested by: Ingrid Solberg

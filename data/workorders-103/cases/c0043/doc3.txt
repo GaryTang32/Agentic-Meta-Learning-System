@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40735
+Date raised: 07.08.2026
+Asset: AT-02858  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Urgent
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 13.08.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

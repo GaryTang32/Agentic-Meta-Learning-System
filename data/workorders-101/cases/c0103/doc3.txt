@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41752
+Site: Hollins Feed Mill
+Technician: Joanna Meszaros
+Work completed on: 02/13/2026
+Time on site: 5:00
+Rate: 85.00 per hour
+Downtime: 4 h
+Parts used: see the parts list
+Parts total: 146.60
+Total charge: 571.60
+Follow-up required: [x]
+Remarks: Work carried out as described.

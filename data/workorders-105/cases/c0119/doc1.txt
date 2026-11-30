@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-42026
+Reported on: 11 July 2026
+Asset: AT-05742  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 17 July 2026
+Requested by: Priya Raman

@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41109
+Site: Fenwick Cold Store
+Technician: Elsie Thornbury
+Work completed on: 11 March 2026
+Time on site: 0:45
+Rate: 96.50 per hour
+Downtime: 4 h
+Parts used: see the parts list
+Total charge: 328.77
+Remarks: Part on order, a second visit is needed to fit it.

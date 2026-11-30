@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41314
+Date raised: 02/19/2026
+Asset: AT-04210  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Normal
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 02/24/2026
+Warranty: No
+Requested by: Kenji Morita

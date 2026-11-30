@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41211
+Raised: 24 February 2026
+Asset: AT-04272  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 48 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 4 March 2026
+Warranty: Yes
+Requested by: Priya Raman

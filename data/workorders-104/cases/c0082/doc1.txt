@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41402
+Site: Hollins Feed Mill
+Technician: Elsie Thornbury
+Work completed on: 02/11/2026
+Time on site: 2 h 00 min
+Rate: 96.50 per hour
+Downtime: 1.5 h
+Parts used:
+  4 x Bearing 6205-2RS at 14.80
+  1 x Contactor 24V 40A at 88.00
+Total charge: 340.20
+Remarks: Fault cleared and the job is closed.

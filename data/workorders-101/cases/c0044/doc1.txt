@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40748
+Raised: 30.06.2026
+Asset: AT-03222  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 08.07.2026
+Requested by: Lucia Ferrante

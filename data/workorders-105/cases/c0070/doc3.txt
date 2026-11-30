@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41193
+Site: Juniper Lane Bakery
+Technician: Felix Aubert
+Work completed on: 10 August 2026
+Time on site: 1.25 h
+Rate: 96.50 per hour
+Downtime: 5 h
+Parts used: see the parts list
+Remarks: No further action required.

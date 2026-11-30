@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-42041
+Site: Hollins Feed Mill
+Technician: Goran Petrovic
+Work completed on: 06/26/2026
+Time on site: 1.25 h
+Rate: 68.50 per hour
+Downtime: 1 h
+Parts used: see the parts list
+Total charge: 204.62
+Remarks: Part on order, a second visit is needed to fit it.

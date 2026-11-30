@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41123
+Site: Corran Bay Terminal
+Technician: Bram Vandersteen
+Work completed on: 05/18/2026
+Time on site: 3:00
+Rate: 74.00 per hour
+Downtime: 7 h
+Parts used:
+  1 x Contactor 24V 40A at 88.00
+  4 x Coupling insert 95A at 28.30
+Parts total: 201.20
+Remarks: Part on order, a second visit is needed to fit it.

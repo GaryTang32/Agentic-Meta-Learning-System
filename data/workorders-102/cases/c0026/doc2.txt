@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40449
+Raised: 10.02.2026
+Asset: AT-08094  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 5 h
+Planned completion: 17.02.2026
+Requested by: Marcus Oyelaran

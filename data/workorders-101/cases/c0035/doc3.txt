@@ -1,0 +1,9 @@
+From: dmitri@aldgate.example
+To: maintenance desk
+Subject: WO-40602
+
+The fault on AT-08671 was reported on 15.03.2026.
+We were told to expect about 2 hours of work.
+
+Regards,
+Dmitri Volkov

@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-40365
+Reported on: 03/25/2026
+Asset: AT-01264  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 2 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 04/02/2026
+Warranty: Yes
+Requested by: Dmitri Volkov

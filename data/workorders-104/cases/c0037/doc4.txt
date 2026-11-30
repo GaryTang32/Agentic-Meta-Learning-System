@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40636
+Raised: 7 July 2026
+Asset: AT-06003  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 8 hours
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 16 July 2026
+Requested by: Lucia Ferrante

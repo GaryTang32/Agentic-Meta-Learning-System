@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40836
+Date raised: 27.04.2026
+Asset: AT-03942  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 72 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 29.04.2026
+Requested by: Ingrid Solberg

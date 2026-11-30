@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41907
+Raised: 15 June 2026
+Asset: AT-08927  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 8 hours
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 20 June 2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

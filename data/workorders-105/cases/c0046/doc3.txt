@@ -1,0 +1,9 @@
+From: lucia@corran.example
+To: maintenance desk
+Subject: WO-40786
+
+The fault on AT-05824 was reported on 02/09/2026.
+The job took 2 hours and was finished on 02/13/2026.
+
+Regards,
+Lucia Ferrante

@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41755
+Raised: 27.06.2026
+Asset: AT-05423  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 1.25 h
+Planned completion: 27.06.2026
+Requested by: Helena Duarte

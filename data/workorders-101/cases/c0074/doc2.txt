@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41266
+Date raised: 29.05.2026
+Asset: AT-03880  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 30.05.2026
+Warranty: No
+Requested by: Marcus Oyelaran

@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41027
+Raised: 01.04.2026
+Asset: AT-01809  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 2 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 05.04.2026
+Requested by: Marcus Oyelaran

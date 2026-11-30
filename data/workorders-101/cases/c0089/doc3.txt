@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41519
+Date raised: 27.05.2026
+Asset: AT-07580  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Normal
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 28.05.2026
+Requested by: Ingrid Solberg

@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40125
+Date raised: 14 April 2026
+Asset: AT-09109  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 14 April 2026
+Warranty: No
+Requested by: Lucia Ferrante

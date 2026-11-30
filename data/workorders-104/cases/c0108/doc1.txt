@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-41843
+Reported on: 05/21/2026
+Asset: AT-08795  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 05/23/2026
+Requested by: Tomasz Wieczorek

@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41464
+Site: Northgate Press Shop
+Technician: Nadia Okafor
+Work completed on: 06/11/2026
+Time on site: 5:00
+Rate: 110.00 per hour
+Downtime: 60 min
+Parts used: none
+Remarks: Part on order, a second visit is needed to fit it.

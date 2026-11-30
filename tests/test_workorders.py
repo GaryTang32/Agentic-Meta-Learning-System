@@ -77,3 +77,31 @@ def test_the_loop_runs_on_it_and_passes_every_check(tmp_path):
     assert all(ok for _, ok, _ in verify.run(ctx))
     t = ctx.ws.read("tests")[-1]
     assert t["test_raw"] > t["test_raw_v000"] and is_correct("yes", "YES")
+
+
+def test_what_is_carried_to_another_problem_names_no_case_of_the_one_it_came_from(full, tmp_path):
+    """Found by the pilot of the registered test: text carried over from the earlier run named four of its cases, and
+    one of those identifiers names a validation case in the new problem."""
+    import re
+
+    from amls import graph
+    from amls.util import without_case_ids
+    assert without_case_ids("Opened c0042 and C0060, not c9999 or abc0042.", {"c0042", "c0060"}) == \
+        "Opened a case of that problem and a case of that problem, not c9999 or abc0042."
+    src = full
+    some = src.ds.splits["train"][0]
+    kept = (src.ws.root / "log" / "journey.jsonl").read_text()
+    j = src.ws.read("journey")[0]
+    src.ws.append("journey", {**j, "rivals": [{"for": j["causes"][0]["name"] if j.get("causes") else "x", "text": f"Seen in {some}.",
+                                              "ruled_out": f"Opened {some}: not so."}]})
+    item = next(iter(src.kb.items()))
+    saved = dict(item)
+    src.kb.save({**item, "scope": "universal", "status": "candidate", "general": f"Check a case like {some} first.", "applies_when": f"as in {some}"})
+    try:
+        datagen.generate("workorders", tmp_path / "p", seed=6, n_train=24, n_val=12, n_test=12)
+        ctx = loop.init(str(tmp_path / "p"), str(tmp_path / "ws"), backend="sim", flow="full", kb_from=str(src.ws.root))
+        carried = (ctx.ws.root / "kb" / graph.PRIOR).read_text() + " ".join(p.read_text() for p in (ctx.ws.root / "kb" / "items").glob("K-*.md"))
+        assert "a case of that problem" in carried and not re.search(r"\bc\d{4}\b", carried)
+    finally:
+        (src.ws.root / "log" / "journey.jsonl").write_text(kept)
+        src.kb.save(saved)

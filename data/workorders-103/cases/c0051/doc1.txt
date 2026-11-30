@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40876
+Site: Eskdale Pumping Station
+Technician: Elsie Thornbury
+Work completed on: 08/10/2026
+Time on site: 8 h
+Rate: 68.50 per hour
+Downtime: 4 h
+Parts used: see the parts list
+Parts total: 194.80
+Total charge: 742.80
+Follow-up required: [ ]
+Remarks: Work carried out as described.

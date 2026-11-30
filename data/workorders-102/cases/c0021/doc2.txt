@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40362
+Site: Eskdale Pumping Station
+Technician: Goran Petrovic
+Work completed on: 01.06.2026
+Time on site: 8:00
+Rate: 96.50 per hour
+Downtime: 5 h
+Parts used: see the parts list
+Parts total: 23.60
+Follow-up required: [x]
+Remarks: Work carried out as described.

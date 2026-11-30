@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40974
+Site: Aldgate Bottling Plant
+Technician: Elsie Thornbury
+Work completed on: 31.07.2026
+Time on site: 2 h 30 min
+Rate: 74.00 per hour
+Downtime: 150 min
+Parts used:
+  1 x Bearing 6205-2RS at 14.80
+Parts total: 14.80
+Remarks: No further action required.

@@ -1,0 +1,15 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41700
+Date raised: 08/21/2026
+Asset: AT-06037  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 8 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 08/29/2026
+Warranty: No
+Requested by: Lucia Ferrante

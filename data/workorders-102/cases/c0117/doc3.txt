@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41994
+Reported on: 05.03.2026
+Asset: AT-08307  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 13.03.2026
+Requested by: Ingrid Solberg

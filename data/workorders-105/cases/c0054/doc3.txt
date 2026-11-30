@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40923
+Date raised: 6 May 2026
+Asset: AT-09718  Tannhauser Pumps TP 55
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 4 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 9 May 2026
+Warranty: No
+Requested by: Marcus Oyelaran

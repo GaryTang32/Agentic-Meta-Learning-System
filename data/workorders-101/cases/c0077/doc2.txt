@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41314
+Site: Hollins Feed Mill
+Technician: Goran Petrovic
+Work completed on: 03/29/2026
+Time on site: 2 h
+Rate: 68.50 per hour
+Downtime: 1 h
+Parts used:
+  4 x Bearing 6205-2RS at 14.80
+Parts total: 59.20
+Total charge: 196.20
+Remarks: Temporary repair only, a return visit is needed.

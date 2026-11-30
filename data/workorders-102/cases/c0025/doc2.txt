@@ -1,0 +1,9 @@
+From: ingrid@corran.example
+To: maintenance desk
+Subject: WO-40434
+
+The fault on AT-01871 was reported on 11.08.2026.
+The job took 2 hours and was finished on 14.08.2026.
+
+Regards,
+Ingrid Solberg

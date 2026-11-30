@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40836
+Reported on: 03/13/2026
+Asset: AT-08335  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Felix Aubert (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 03/13/2026
+Warranty: No
+Requested by: Dmitri Volkov

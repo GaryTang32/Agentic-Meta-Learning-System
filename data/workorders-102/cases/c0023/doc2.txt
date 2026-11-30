@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40391
+Date raised: 03/18/2026
+Asset: AT-04835  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: High
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 1.5 h
+Planned completion: 03/19/2026
+Warranty: No
+Requested by: Lucia Ferrante

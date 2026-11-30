@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40122
+Raised: 02/05/2026
+Asset: AT-09564  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Normal
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 02/10/2026
+Requested by: Priya Raman

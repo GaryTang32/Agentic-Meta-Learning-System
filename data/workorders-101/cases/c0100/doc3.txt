@@ -1,0 +1,10 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41700
+Site: Lowther Glassworks
+Technician: Yusuf Demir
+Work completed on: 11 February 2026
+Time on site: 5 h 00 min
+Rate: 74.00 per hour
+Downtime: 0.75 h
+Parts used: see the parts list
+Remarks: Temporary repair only, a return visit is needed.

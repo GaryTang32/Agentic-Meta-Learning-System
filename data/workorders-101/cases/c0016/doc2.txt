@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40274
+Date raised: 06.03.2026
+Asset: AT-03600  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 12.03.2026
+Requested by: Helena Duarte

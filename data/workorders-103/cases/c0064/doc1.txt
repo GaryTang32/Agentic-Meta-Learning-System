@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41088
+Site: Fenwick Cold Store
+Technician: Bram Vandersteen
+Work completed on: 04/01/2026
+Time on site: 3:30
+Rate: 74.00 per hour
+Downtime: 300 min
+Parts used:
+  4 x V-belt SPB 2000 at 23.60
+Parts total: 94.40
+Remarks: Recommend replacing the coupling at the next shutdown.

@@ -1,0 +1,15 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40463
+Raised: 10 June 2026
+Asset: AT-02944  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 8 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 18 June 2026
+Warranty: Yes
+Requested by: Kenji Morita

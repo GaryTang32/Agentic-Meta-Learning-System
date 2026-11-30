@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40362
+Reported on: 26.05.2026
+Asset: AT-09782  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 24 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 04.06.2026
+Warranty: Yes
+Requested by: Priya Raman

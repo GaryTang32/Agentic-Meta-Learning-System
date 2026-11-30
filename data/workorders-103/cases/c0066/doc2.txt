@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41123
+Raised: 05/15/2026
+Asset: AT-03994  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Bram Vandersteen (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 05/17/2026
+Warranty: No
+Requested by: Tomasz Wieczorek

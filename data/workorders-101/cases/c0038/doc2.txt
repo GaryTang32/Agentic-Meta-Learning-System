@@ -1,0 +1,15 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40654
+Reported on: 23 May 2026
+Asset: AT-02193  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 48 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 1 June 2026
+Warranty: Yes
+Requested by: Lucia Ferrante

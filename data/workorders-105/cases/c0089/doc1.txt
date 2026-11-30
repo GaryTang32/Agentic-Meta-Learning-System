@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41515
+Reported on: 05/27/2026
+Asset: AT-00505  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Callum Reyes (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 05/30/2026
+Requested by: Aoife Brennan

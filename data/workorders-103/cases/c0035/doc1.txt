@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40601
+Raised: 02/22/2026
+Asset: AT-01248  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 72 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 0.75 h
+Planned completion: 02/23/2026
+Warranty: Yes
+Requested by: Priya Raman

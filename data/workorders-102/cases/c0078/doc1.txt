@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-41327
+Reported on: 21 April 2026
+Asset: AT-02030  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 28 April 2026
+Requested by: Samuel Achterberg

@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41160
+Site: Fenwick Cold Store
+Technician: Rhys Calloway
+Work completed on: 10.03.2026
+Time on site: 2 h
+Rate: 68.50 per hour
+Downtime: 1 h
+Parts used: see the parts list
+Parts total: 175.20
+Remarks: Tested under load, all in order.

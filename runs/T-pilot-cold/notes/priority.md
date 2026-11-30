@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): Asset tag zero stripping is keyed on site, not global. Next, check which sites the remaining asset_tag errors belong to, for example Fenwick or Birchfield. Keep example values out of keyed rules, because the lint counts them as answer lists. The priority Normal and Urgent labels look inconsistent and are left alone.

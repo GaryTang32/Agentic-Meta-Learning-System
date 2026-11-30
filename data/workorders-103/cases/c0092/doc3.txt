@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41572
+Site: Inverloch Distillery
+Technician: Nadia Okafor
+Work completed on: 05/25/2026
+Time on site: 4 h
+Rate: 68.50 per hour
+Downtime: 7 h
+Parts used:
+  1 x Proximity sensor M18 at 41.25
+Follow-up required: [ ]
+Remarks: Work carried out as described.

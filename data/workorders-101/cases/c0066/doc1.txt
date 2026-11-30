@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41124
+Reported on: 12 February 2026
+Asset: AT-09621  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 72 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 12 February 2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

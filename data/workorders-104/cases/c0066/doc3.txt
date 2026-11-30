@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-41123
+Reported on: 03/30/2026
+Asset: AT-09666  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 04/01/2026
+Requested by: Tomasz Wieczorek

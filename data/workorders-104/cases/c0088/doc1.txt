@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41502
+Site: Northgate Press Shop
+Technician: Maeve Lindqvist
+Work completed on: 02/16/2026
+Time on site: 1 h 30 min
+Rate: 96.50 per hour
+Downtime: 30 min
+Parts used:
+  2 x Proximity sensor M18 at 41.25
+  4 x Seal kit SK-12 at 37.90
+Parts total: 234.10
+Follow-up required: [ ]
+Remarks: Work carried out as described.

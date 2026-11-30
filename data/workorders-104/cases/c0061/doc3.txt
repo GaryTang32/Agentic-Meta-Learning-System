@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41042
+Raised: 19 June 2026
+Asset: AT-02300  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 22 June 2026
+Requested by: Kenji Morita

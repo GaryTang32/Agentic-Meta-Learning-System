@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40631
+Site: Garrow Hill Quarry
+Technician: Joanna Meszaros
+Work completed on: 05/25/2026
+Time on site: 2:00
+Rate: 74.00 per hour
+Downtime: 5 h
+Parts used:
+  1 x Grease cartridge EP2 at 6.40
+Remarks: Unit returned to service, nothing outstanding.

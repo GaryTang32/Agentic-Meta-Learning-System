@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41298
+Reported on: 04/09/2026
+Asset: AT-09658  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Normal
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 04/14/2026
+Requested by: Helena Duarte

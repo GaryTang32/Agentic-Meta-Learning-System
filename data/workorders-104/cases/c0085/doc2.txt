@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41453
+Site: Eskdale Pumping Station
+Technician: Nadia Okafor
+Work completed on: 05/26/2026
+Time on site: 5:00
+Rate: 110.00 per hour
+Downtime: 240 min
+Parts used:
+  4 x Contactor 24V 40A at 88.00
+Parts total: 352.00
+Total charge: 902.00
+Remarks: Fault cleared and the job is closed.

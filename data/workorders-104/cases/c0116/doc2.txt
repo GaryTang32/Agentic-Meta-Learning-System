@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41981
+Site: Eskdale Pumping Station
+Technician: Joanna Meszaros
+Work completed on: 05/27/2026
+Time on site: 8 h
+Rate: 85.00 per hour
+Downtime: 180 min
+Parts used:
+  2 x Hydraulic hose 2m at 62.50
+  4 x Fuse set 32A at 9.75
+Remarks: Tested under load, all in order.

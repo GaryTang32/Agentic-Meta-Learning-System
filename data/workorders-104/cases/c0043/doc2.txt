@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40734
+Site: Corran Bay Terminal
+Technician: Felix Aubert
+Work completed on: 08/19/2026
+Time on site: 6.5 h
+Rate: 85.00 per hour
+Downtime: 1.5 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+Parts total: 37.90
+Remarks: Monitor for a week and inspect again.

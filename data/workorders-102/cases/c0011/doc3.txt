@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40194
+Raised: 01.06.2026
+Asset: AT-05662  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 07.06.2026
+Warranty: No
+Requested by: Lucia Ferrante

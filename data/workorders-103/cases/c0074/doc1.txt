@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41267
+Raised: 06/16/2026
+Asset: AT-07654  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 06/22/2026
+Requested by: Ingrid Solberg

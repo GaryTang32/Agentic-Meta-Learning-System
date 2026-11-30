@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40072
+Date raised: 13.02.2026
+Asset: AT-07619  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 8 hours
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 22.02.2026
+Requested by: Tomasz Wieczorek

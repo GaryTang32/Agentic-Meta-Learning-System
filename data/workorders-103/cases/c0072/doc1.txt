@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41227
+Site: Eskdale Pumping Station
+Technician: Yusuf Demir
+Work completed on: 02/21/2026
+Time on site: 3.5 h
+Rate: 68.50 per hour
+Downtime: 7 h
+Parts used:
+  2 x V-belt SPB 2000 at 23.60
+  4 x Proximity sensor M18 at 41.25
+  2 x Hydraulic hose 2m at 62.50
+Parts total: 337.20
+Remarks: Unit returned to service, nothing outstanding.

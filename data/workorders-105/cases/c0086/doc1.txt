@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41470
+Date raised: 10.02.2026
+Asset: AT-01282  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Callum Reyes (Ashgrove Maintenance)
+Estimated labour: 1.5 h
+Planned completion: 16.02.2026
+Warranty: No
+Requested by: Marcus Oyelaran

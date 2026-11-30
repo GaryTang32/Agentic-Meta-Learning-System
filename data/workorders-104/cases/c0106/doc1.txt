@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41807
+Site: Inverloch Distillery
+Technician: Oksana Bilyk
+Work completed on: 27 February 2026
+Time on site: 1:30
+Rate: 110.00 per hour
+Downtime: 45 min
+Parts used: see the parts list
+Parts total: 9.75
+Total charge: 174.75
+Remarks: Temporary repair only, a return visit is needed.

@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41027
+Site: Birchfield Foundry
+Technician: Joanna Meszaros
+Work completed on: 04.04.2026
+Time on site: 1:15
+Rate: 74.00 per hour
+Downtime: 0.75 h
+Parts used: none
+Follow-up required: [x]
+Remarks: Work carried out as described.

@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41028
+Site: Aldgate Bottling Plant
+Technician: Elsie Thornbury
+Work completed on: 18 February 2026
+Time on site: 0 h 30 min
+Rate: 110.00 per hour
+Downtime: 4 h
+Parts used: none
+Remarks: Part on order, a second visit is needed to fit it.

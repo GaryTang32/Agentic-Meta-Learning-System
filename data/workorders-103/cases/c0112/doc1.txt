@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41909
+Reported on: 04/11/2026
+Asset: AT-04883  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 04/15/2026
+Requested by: Samuel Achterberg

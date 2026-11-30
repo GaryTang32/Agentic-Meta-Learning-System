@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41854
+Reported on: 09.08.2026
+Asset: AT-08792  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Urgent
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 0.5 h
+Planned completion: 14.08.2026
+Warranty: Yes
+Requested by: Kenji Morita

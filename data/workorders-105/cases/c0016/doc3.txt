@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-40272
+Reported on: 06/11/2026
+Asset: AT-01061  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 06/17/2026
+Warranty: No
+Requested by: Tomasz Wieczorek

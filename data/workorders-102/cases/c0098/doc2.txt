@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41668
+Raised: 18 April 2026
+Asset: AT-07398  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 24 hours
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 23 April 2026
+Requested by: Kenji Morita

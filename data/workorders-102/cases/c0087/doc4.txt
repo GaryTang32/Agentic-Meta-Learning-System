@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41479
+Date raised: 03/27/2026
+Asset: AT-01034  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 04/01/2026
+Requested by: Helena Duarte

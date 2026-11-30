@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41486
+Date raised: 06.08.2026
+Asset: AT-06255  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: High
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 08.08.2026
+Warranty: No
+Requested by: Helena Duarte

@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40323
+Site: Aldgate Bottling Plant
+Technician: Nadia Okafor
+Work completed on: 24.02.2026
+Time on site: 0:45
+Rate: 85.00 per hour
+Downtime: 150 min
+Parts used:
+  1 x Proximity sensor M18 at 41.25
+Total charge: 105.00
+Follow-up required: [x]
+Remarks: Work carried out as described.

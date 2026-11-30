@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40122
+Date raised: 16.02.2026
+Asset: AT-05606  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Normal
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 19.02.2026
+Requested by: Helena Duarte

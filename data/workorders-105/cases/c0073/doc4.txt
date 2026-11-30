@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41242
+Site: Northgate Press Shop
+Technician: Maeve Lindqvist
+Work completed on: 22 August 2026
+Time on site: 1.5 h
+Rate: 96.50 per hour
+Downtime: 4 h
+Parts used: see the parts list
+Parts total: 156.90
+Total charge: 301.65
+Follow-up required: [ ]
+Remarks: Work carried out as described.

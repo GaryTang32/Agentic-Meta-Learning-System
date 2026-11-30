@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40058
+Date raised: 05/16/2026
+Asset: AT-06814  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 4 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 05/20/2026
+Warranty: No
+Requested by: Lucia Ferrante

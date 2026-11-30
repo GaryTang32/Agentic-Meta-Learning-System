@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40122
+Site: Inverloch Distillery
+Technician: Elsie Thornbury
+Work completed on: 19.02.2026
+Time on site: 3:30
+Rate: 96.50 per hour
+Downtime: 420 min
+Parts used:
+  2 x Contactor 24V 40A at 88.00
+Parts total: 176.00
+Total charge: 513.75
+Remarks: Part on order, a second visit is needed to fit it.

@@ -1,0 +1,15 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40431
+Reported on: 02/07/2026
+Asset: AT-04973  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 6.5 h
+Planned completion: 02/14/2026
+Warranty: No
+Requested by: Aoife Brennan

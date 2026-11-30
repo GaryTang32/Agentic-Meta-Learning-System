@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40145
+Date raised: 23.06.2026
+Asset: AT-02833  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 4 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 27.06.2026
+Requested by: Tomasz Wieczorek

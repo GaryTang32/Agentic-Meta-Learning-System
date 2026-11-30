@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41652
+Date raised: 21.04.2026
+Asset: AT-01727  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 3.5 h
+Planned completion: 27.04.2026
+Requested by: Aoife Brennan

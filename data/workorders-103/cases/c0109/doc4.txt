@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41853
+Site: Inverloch Distillery
+Technician: Joanna Meszaros
+Work completed on: 08/22/2026
+Time on site: 4:00
+Rate: 74.00 per hour
+Downtime: 4 h
+Parts used: see the parts list
+Remarks: Fault cleared and the job is closed.

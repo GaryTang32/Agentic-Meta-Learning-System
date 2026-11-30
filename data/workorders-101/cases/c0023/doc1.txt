@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40395
+Date raised: 08.06.2026
+Asset: AT-07415  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 12.06.2026
+Requested by: Helena Duarte

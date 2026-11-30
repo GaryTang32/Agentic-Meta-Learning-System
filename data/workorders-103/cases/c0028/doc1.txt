@@ -1,0 +1,15 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40480
+Raised: 12.03.2026
+Asset: AT-02461  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 13.03.2026
+Warranty: No
+Requested by: Aoife Brennan

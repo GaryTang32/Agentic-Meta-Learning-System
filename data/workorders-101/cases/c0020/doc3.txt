@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-40346
+Reported on: 2 August 2026
+Asset: AT-05842  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 48 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 7 August 2026
+Warranty: No
+Requested by: Dmitri Volkov

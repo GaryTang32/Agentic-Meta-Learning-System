@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41828
+Date raised: 5 February 2026
+Asset: AT-06149  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 8 February 2026
+Warranty: Yes
+Requested by: Helena Duarte

@@ -1,0 +1,9 @@
+From: ingrid@juniper.example
+To: maintenance desk
+Subject: WO-40535
+
+The fault on AT-01558 was reported on 25 April 2026.
+We were told to expect about 0.75 hours of work.
+
+Regards,
+Ingrid Solberg

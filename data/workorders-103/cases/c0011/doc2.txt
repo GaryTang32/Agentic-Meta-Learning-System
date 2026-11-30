@@ -1,0 +1,15 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40195
+Raised: 18.04.2026
+Asset: AT-00577  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Bram Vandersteen (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 19.04.2026
+Warranty: No
+Requested by: Kenji Morita

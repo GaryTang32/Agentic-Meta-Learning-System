@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40076
+Site: Aldgate Bottling Plant
+Technician: Felix Aubert
+Work completed on: 6 February 2026
+Time on site: 1.5 h
+Rate: 85.00 per hour
+Downtime: 7 h
+Parts used:
+  2 x Contactor 24V 40A at 88.00
+Remarks: Recommend replacing the coupling at the next shutdown.

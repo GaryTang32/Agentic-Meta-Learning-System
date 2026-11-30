@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-40734
+Reported on: 08/13/2026
+Asset: AT-02783  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Urgent
+Assigned to: Felix Aubert (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 08/14/2026
+Requested by: Kenji Morita

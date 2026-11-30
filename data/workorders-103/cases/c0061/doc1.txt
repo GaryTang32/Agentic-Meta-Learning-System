@@ -1,0 +1,15 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41040
+Site: Hollins Feed Mill
+Technician: Yusuf Demir
+Work completed on: 23.04.2026
+Time on site: 1.5 h
+Rate: 68.50 per hour
+Downtime: 0.5 h
+Parts used:
+  4 x Proximity sensor M18 at 41.25
+  2 x Bearing 6205-2RS at 14.80
+  4 x Fuse set 32A at 9.75
+Total charge: 336.35
+Follow-up required: [ ]
+Remarks: Work carried out as described.

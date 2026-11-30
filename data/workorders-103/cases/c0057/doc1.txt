@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40978
+Date raised: 20.03.2026
+Asset: AT-09539  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 24.03.2026
+Requested by: Marcus Oyelaran

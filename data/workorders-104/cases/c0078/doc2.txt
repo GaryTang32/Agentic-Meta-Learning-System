@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41329
+Date raised: 11 March 2026
+Asset: AT-01236  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Urgent
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 15 March 2026
+Requested by: Ingrid Solberg

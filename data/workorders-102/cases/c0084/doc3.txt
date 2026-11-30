@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41432
+Date raised: 05.07.2026
+Asset: AT-06889  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 08.07.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

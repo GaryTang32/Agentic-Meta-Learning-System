@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40144
+Date raised: 10.06.2026
+Asset: AT-09713  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 12.06.2026
+Requested by: Dmitri Volkov

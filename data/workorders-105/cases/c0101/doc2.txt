@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41718
+Date raised: 26.03.2026
+Asset: AT-03768  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Callum Reyes (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 31.03.2026
+Requested by: Kenji Morita

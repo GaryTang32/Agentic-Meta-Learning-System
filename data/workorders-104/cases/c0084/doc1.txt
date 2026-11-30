@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41437
+Date raised: 21 June 2026
+Asset: AT-05184  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 48 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 22 June 2026
+Requested by: Marcus Oyelaran

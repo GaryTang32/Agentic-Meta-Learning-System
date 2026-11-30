@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41229
+Raised: 03/18/2026
+Asset: AT-04404  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 03/19/2026
+Warranty: No
+Requested by: Kenji Morita

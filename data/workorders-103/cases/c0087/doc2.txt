@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-41484
+Reported on: 07.06.2026
+Asset: AT-02517  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 09.06.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

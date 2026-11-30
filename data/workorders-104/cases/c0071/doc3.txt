@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41213
+Date raised: 7 June 2026
+Asset: AT-06125  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 24 hours
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 13 June 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

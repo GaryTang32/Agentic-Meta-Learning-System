@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41060
+Date raised: 9 April 2026
+Asset: AT-00919  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 2 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 5 h
+Planned completion: 11 April 2026
+Warranty: No
+Requested by: Kenji Morita

@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41428
+Site: Aldgate Bottling Plant
+Technician: Nadia Okafor
+Work completed on: 17.07.2026
+Time on site: 6:30
+Rate: 85.00 per hour
+Downtime: 30 min
+Parts used:
+  2 x Grease cartridge EP2 at 6.40
+Parts total: 12.80
+Total charge: 565.30
+Follow-up required: [ ]
+Remarks: Work carried out as described.

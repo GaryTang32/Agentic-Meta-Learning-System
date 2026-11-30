@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40397
+Site: Kirkstead Sawmill
+Technician: Tariq Haddad
+Work completed on: 05/13/2026
+Time on site: 6:30
+Rate: 74.00 per hour
+Downtime: 45 min
+Parts used:
+  1 x Bearing 6205-2RS at 14.80
+Parts total: 14.80
+Total charge: 495.80
+Remarks: Temporary repair only, a return visit is needed.

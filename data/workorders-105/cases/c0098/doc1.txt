@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41672
+Site: Corran Bay Terminal
+Technician: Callum Reyes
+Work completed on: 06/01/2026
+Time on site: 1 h 00 min
+Rate: 110.00 per hour
+Downtime: 60 min
+Parts used: see the parts list
+Remarks: Fault cleared and the job is closed.

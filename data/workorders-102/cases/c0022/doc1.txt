@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40383
+Raised: 11.06.2026
+Asset: AT-04483  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 4 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 18.06.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

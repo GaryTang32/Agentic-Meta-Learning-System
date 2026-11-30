@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40460
+Date raised: 02/02/2026
+Asset: AT-04420  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 4 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 02/04/2026
+Requested by: Ingrid Solberg

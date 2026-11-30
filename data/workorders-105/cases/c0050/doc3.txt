@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-40853
+Reported on: 02/24/2026
+Asset: AT-04933  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 2.5 h
+Planned completion: 03/02/2026
+Requested by: Dmitri Volkov

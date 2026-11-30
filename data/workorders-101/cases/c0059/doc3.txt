@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41008
+Raised: 08.05.2026
+Asset: AT-05537  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 24 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 10.05.2026
+Requested by: Kenji Morita

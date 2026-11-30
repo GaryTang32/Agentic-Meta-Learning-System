@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41692
+Date raised: 18.04.2026
+Asset: AT-01904  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Urgent
+Assigned to: Bram Vandersteen (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 24.04.2026
+Warranty: Yes
+Requested by: Kenji Morita

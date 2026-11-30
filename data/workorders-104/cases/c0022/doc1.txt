@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40374
+Site: Inverloch Distillery
+Technician: Joanna Meszaros
+Work completed on: 26 February 2026
+Time on site: 2 h
+Rate: 85.00 per hour
+Downtime: 300 min
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  4 x Bearing 6205-2RS at 14.80
+Follow-up required: [x]
+Remarks: Work carried out as described.

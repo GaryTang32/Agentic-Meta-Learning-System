@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41533
+Raised: 9 June 2026
+Asset: AT-03673  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 8 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 12 June 2026
+Warranty: No
+Requested by: Priya Raman

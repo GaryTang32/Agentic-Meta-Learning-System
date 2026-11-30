@@ -1,0 +1,15 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40581
+Date raised: 07/08/2026
+Asset: AT-02799  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 07/08/2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

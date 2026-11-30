@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41990
+Date raised: 05.07.2026
+Asset: AT-00231  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 48 hours
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 09.07.2026
+Warranty: No
+Requested by: Helena Duarte

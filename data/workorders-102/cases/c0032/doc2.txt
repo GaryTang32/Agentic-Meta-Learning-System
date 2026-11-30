@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40550
+Date raised: 02.04.2026
+Asset: AT-02471  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 3.5 h
+Planned completion: 07.04.2026
+Requested by: Kenji Morita

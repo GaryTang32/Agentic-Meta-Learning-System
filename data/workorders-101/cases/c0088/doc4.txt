@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41499
+Site: Fenwick Cold Store
+Technician: Yusuf Demir
+Work completed on: 13.04.2026
+Time on site: 1 h 30 min
+Rate: 74.00 per hour
+Downtime: 2.5 h
+Parts used:
+  1 x Proximity sensor M18 at 41.25
+Follow-up required: [x]
+Remarks: Work carried out as described.

@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40954
+Raised: 02/22/2026
+Asset: AT-02040  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 02/26/2026
+Requested by: Priya Raman

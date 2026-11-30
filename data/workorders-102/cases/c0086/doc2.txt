@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41468
+Reported on: 14.04.2026
+Asset: AT-07799  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 48 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 17.04.2026
+Warranty: Yes
+Requested by: Dmitri Volkov

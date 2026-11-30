@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41179
+Date raised: 18.06.2026
+Asset: AT-09150  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Urgent
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 25.06.2026
+Requested by: Ingrid Solberg

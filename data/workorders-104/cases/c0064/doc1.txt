@@ -1,0 +1,9 @@
+From: marcus@inverloch.example
+To: maintenance desk
+Subject: WO-41094
+
+The fault on AT-08085 was reported on 19 July 2026.
+We were told to expect about 1 hours of work.
+
+Regards,
+Marcus Oyelaran

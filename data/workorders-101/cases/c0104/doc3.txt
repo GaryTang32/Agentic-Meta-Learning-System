@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41771
+Site: Marlow Creek Dairy
+Technician: Nadia Okafor
+Work completed on: 13.02.2026
+Time on site: 1:30
+Rate: 85.00 per hour
+Downtime: 3 h
+Parts used:
+  1 x Hydraulic hose 2m at 62.50
+Parts total: 62.50
+Remarks: Unit returned to service, nothing outstanding.

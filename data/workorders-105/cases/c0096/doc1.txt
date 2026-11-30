@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41636
+Reported on: 06/28/2026
+Asset: AT-07450  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 07/01/2026
+Warranty: No
+Requested by: Ingrid Solberg

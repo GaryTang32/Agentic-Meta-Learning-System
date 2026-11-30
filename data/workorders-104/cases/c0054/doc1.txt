@@ -1,0 +1,9 @@
+From: ingrid@marlow.example
+To: maintenance desk
+Subject: WO-40921
+
+The fault on AT-07109 was reported on 15.08.2026.
+We were told to expect about 3 hours of work.
+
+Regards,
+Ingrid Solberg

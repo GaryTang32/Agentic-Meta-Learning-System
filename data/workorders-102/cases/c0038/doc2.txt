@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40651
+Date raised: 06/11/2026
+Asset: AT-01861  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: High
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 3.5 h
+Planned completion: 06/16/2026
+Warranty: No
+Requested by: Samuel Achterberg

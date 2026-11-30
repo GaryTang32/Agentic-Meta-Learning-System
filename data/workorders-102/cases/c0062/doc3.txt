@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41056
+Site: Juniper Lane Bakery
+Technician: Bram Vandersteen
+Work completed on: 22.05.2026
+Time on site: 8 h
+Rate: 68.50 per hour
+Downtime: 4 h
+Parts used:
+  4 x V-belt SPB 2000 at 23.60
+  4 x Bearing 6205-2RS at 14.80
+  2 x Seal kit SK-12 at 37.90
+Remarks: No further action required.

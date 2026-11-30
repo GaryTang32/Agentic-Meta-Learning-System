@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41010
+Site: Marlow Creek Dairy
+Technician: Tariq Haddad
+Work completed on: 25.05.2026
+Time on site: 1:00
+Rate: 74.00 per hour
+Downtime: 420 min
+Parts used: see the parts list
+Parts total: 213.40
+Total charge: 287.40
+Follow-up required: [ ]
+Remarks: Work carried out as described.

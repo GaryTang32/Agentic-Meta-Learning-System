@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41809
+Raised: 05/12/2026
+Asset: AT-09152  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 2 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 3.5 h
+Planned completion: 05/12/2026
+Requested by: Kenji Morita

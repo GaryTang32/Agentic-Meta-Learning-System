@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41570
+Site: Lowther Glassworks
+Technician: Goran Petrovic
+Work completed on: 2 August 2026
+Time on site: 8 h
+Rate: 68.50 per hour
+Downtime: 4 h
+Parts used:
+  1 x Bearing 6205-2RS at 14.80
+  2 x Coupling insert 95A at 28.30
+Follow-up required: [ ]
+Remarks: Work carried out as described.

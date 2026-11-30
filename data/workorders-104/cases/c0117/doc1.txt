@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41998
+Date raised: 13 April 2026
+Asset: AT-00573  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Normal
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 18 April 2026
+Requested by: Aoife Brennan

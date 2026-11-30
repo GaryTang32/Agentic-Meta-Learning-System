@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40857
+Reported on: 21 April 2026
+Asset: AT-03199  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 26 April 2026
+Warranty: No
+Requested by: Priya Raman

@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41046
+Raised: 03/12/2026
+Asset: AT-03482  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 8 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 03/14/2026
+Requested by: Aoife Brennan

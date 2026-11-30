@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40586
+Site: Garrow Hill Quarry
+Technician: Elsie Thornbury
+Work completed on: 02/28/2026
+Time on site: 1 h
+Rate: 68.50 per hour
+Downtime: 5 h
+Parts used:
+  1 x Bearing 6205-2RS at 14.80
+Total charge: 83.30
+Follow-up required: [x]
+Remarks: Work carried out as described.

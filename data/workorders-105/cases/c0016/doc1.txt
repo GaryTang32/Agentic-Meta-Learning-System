@@ -1,0 +1,10 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40272
+Site: Corran Bay Terminal
+Technician: Tariq Haddad
+Work completed on: 06/17/2026
+Time on site: 6:30
+Rate: 74.00 per hour
+Downtime: 30 min
+Parts used: see the parts list
+Remarks: Temporary repair only, a return visit is needed.

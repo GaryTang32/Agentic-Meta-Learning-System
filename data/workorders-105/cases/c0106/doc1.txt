@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41809
+Reported on: 07/07/2026
+Asset: AT-02098  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 07/10/2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

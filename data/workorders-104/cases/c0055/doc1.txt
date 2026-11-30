@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40939
+Date raised: 4 July 2026
+Asset: AT-09641  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 5 July 2026
+Warranty: No
+Requested by: Helena Duarte

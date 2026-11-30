@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41940
+Site: Kirkstead Sawmill
+Technician: Callum Reyes
+Work completed on: 06/10/2026
+Time on site: 1 h 00 min
+Rate: 110.00 per hour
+Downtime: 30 min
+Parts used: see the parts list
+Remarks: Monitor for a week and inspect again.

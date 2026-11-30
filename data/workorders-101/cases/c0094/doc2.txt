@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41605
+Reported on: 17 February 2026
+Asset: AT-00233  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 6.5 h
+Planned completion: 26 February 2026
+Warranty: No
+Requested by: Kenji Morita

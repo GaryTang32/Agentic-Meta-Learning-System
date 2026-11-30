@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-41386
+Reported on: 06/12/2026
+Asset: AT-03667  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 06/15/2026
+Requested by: Dmitri Volkov

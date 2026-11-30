@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40602
+Site: Inverloch Distillery
+Technician: Joanna Meszaros
+Work completed on: 20 February 2026
+Time on site: 0.75 h
+Rate: 85.00 per hour
+Downtime: 60 min
+Parts used:
+  4 x Grease cartridge EP2 at 6.40
+  4 x Coupling insert 95A at 28.30
+  1 x Bearing 6205-2RS at 14.80
+Parts total: 153.60
+Remarks: Unit returned to service, nothing outstanding.

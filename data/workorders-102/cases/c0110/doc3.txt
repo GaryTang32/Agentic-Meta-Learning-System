@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41872
+Date raised: 07.02.2026
+Asset: AT-08991  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Urgent
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 13.02.2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

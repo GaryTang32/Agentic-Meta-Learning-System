@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41654
+Site: Juniper Lane Bakery
+Technician: Tariq Haddad
+Work completed on: 02.04.2026
+Time on site: 2 h 00 min
+Rate: 85.00 per hour
+Downtime: 1 h
+Parts used: see the parts list
+Parts total: 82.00
+Remarks: No further action required.

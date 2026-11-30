@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41259
+Date raised: 6 June 2026
+Asset: AT-07693  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 11 June 2026
+Warranty: Yes
+Requested by: Helena Duarte

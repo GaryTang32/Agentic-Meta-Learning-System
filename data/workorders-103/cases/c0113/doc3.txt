@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41924
+Date raised: 02/07/2026
+Asset: AT-00927  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 8 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 3.5 h
+Planned completion: 02/08/2026
+Requested by: Tomasz Wieczorek

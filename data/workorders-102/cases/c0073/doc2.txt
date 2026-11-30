@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41244
+Date raised: 12.02.2026
+Asset: AT-08447  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 24 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 1.25 h
+Planned completion: 18.02.2026
+Warranty: Yes
+Requested by: Ingrid Solberg

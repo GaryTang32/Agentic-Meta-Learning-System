@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40943
+Reported on: 20.03.2026
+Asset: AT-02857  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 4 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 23.03.2026
+Requested by: Aoife Brennan

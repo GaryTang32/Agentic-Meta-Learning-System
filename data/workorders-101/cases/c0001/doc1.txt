@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40024
+Date raised: 12.03.2026
+Asset: AT-01513  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 2 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 14.03.2026
+Warranty: No
+Requested by: Helena Duarte

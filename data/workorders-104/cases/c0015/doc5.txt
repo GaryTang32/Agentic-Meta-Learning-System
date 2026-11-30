@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40260
+Date raised: 03/29/2026
+Asset: AT-05649  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 8 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 03/31/2026
+Warranty: No
+Requested by: Ingrid Solberg

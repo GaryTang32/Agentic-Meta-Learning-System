@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41092
+Date raised: 4 June 2026
+Asset: AT-01745  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 48 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 8 June 2026
+Requested by: Helena Duarte

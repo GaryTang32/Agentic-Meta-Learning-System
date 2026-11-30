@@ -21,7 +21,7 @@ from collections import Counter
 from pathlib import Path
 
 from . import audit
-from .util import clip, tokens
+from .util import clip, tokens, without_case_ids
 
 KINDS = ["data", "extractor", "fixing", "generalising", "behaviour"]
 SCOPES = ["problem", "domain", "universal"]
@@ -185,12 +185,15 @@ class KB:
         from .dataset import Dataset
         src_root = Path(src_root)
         cfg = json.loads((src_root / "config.json").read_text())
-        src_train = Dataset(cfg["problem_root"]).view("train")
+        src = Dataset(cfg["problem_root"])
+        src_train = src.view("train")
+        src_cases = {c for cs in src.splits.values() for c in cs}
         src_keys = json.loads((src_root / "state" / "ledger.json").read_text()).get("keys", [])
         ids = []
         for p in sorted((src_root / "kb" / "items").glob("K-*.md")):
             it = md_to_item(p.read_text(encoding="utf-8"))
-            general = it.get("general", "").strip()
+            general = without_case_ids(it.get("general", "").strip(), src_cases)      # a case named there is another case here
+            it["applies_when"] = without_case_ids(it.get("applies_when", ""), src_cases)
             if it["status"] in ("retired", "note", "failed") or not general:
                 continue
             if it["scope"] not in scopes and general_form_problems(general, src_train, src_keys):

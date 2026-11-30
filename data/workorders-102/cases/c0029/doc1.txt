@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40500
+Site: Garrow Hill Quarry
+Technician: Nadia Okafor
+Work completed on: 04/12/2026
+Time on site: 8 h
+Rate: 68.50 per hour
+Downtime: 3 h
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+Total charge: 571.60
+Follow-up required: [ ]
+Remarks: Work carried out as described.

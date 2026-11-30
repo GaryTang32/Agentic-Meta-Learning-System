@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41861
+Site: Hollins Feed Mill
+Technician: Elsie Thornbury
+Work completed on: 18.08.2026
+Time on site: 1 h 15 min
+Rate: 110.00 per hour
+Downtime: 180 min
+Parts used:
+  1 x Hydraulic hose 2m at 62.50
+  1 x Fuse set 32A at 9.75
+Parts total: 72.25
+Remarks: Monitor for a week and inspect again.

@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41871
+Raised: 02/25/2026
+Asset: AT-00893  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 24 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 02/28/2026
+Warranty: Yes
+Requested by: Samuel Achterberg

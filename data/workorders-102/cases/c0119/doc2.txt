@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-42031
+Date raised: 21.05.2026
+Asset: AT-02803  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 2.5 h
+Planned completion: 23.05.2026
+Warranty: No
+Requested by: Priya Raman

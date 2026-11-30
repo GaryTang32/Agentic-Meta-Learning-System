@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-40921
+Reported on: 15.08.2026
+Asset: AT-07109  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Felix Aubert (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 15.08.2026
+Warranty: No
+Requested by: Ingrid Solberg

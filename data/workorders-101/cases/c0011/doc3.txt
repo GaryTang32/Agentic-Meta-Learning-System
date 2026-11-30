@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40190
+Date raised: 06.08.2026
+Asset: AT-06776  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 06.08.2026
+Requested by: Kenji Morita

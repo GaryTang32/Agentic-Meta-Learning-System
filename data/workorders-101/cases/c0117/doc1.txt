@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41998
+Date raised: 20 August 2026
+Asset: AT-00105  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 48 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 23 August 2026
+Warranty: Yes
+Requested by: Dmitri Volkov

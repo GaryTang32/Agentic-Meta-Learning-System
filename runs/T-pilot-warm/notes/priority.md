@@ -1,0 +1,2 @@
+- E-0004 (round 2, lint_failed): The asset_tag zero stripping is site-keyed: Northgate keeps its zeros, while Kirkstead and Inverloch strip them. Next, find the sites of the other stripped cases (c0025, c0040, c0045, c0063, c0067, c0075, c0083) with doc_search and extend the keyed rules. The Normal priority labels have no separating key.
+- E-0005 (round 3, accepted): The hours bands and Normal=P3 are the only visible rules for priority. c0004, c0012 and c0019 have no visible key and are left alone. If anything breaks, check live hours lines above 24.

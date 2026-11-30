@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40109
+Date raised: 8 May 2026
+Asset: AT-02875  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: High
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 0.75 h
+Planned completion: 9 May 2026
+Warranty: No
+Requested by: Kenji Morita

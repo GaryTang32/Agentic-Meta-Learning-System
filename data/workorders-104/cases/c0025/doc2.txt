@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40431
+Reported on: 03/05/2026
+Asset: AT-01737  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 24 hours
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 03/08/2026
+Requested by: Dmitri Volkov

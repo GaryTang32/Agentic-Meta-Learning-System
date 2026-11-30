@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41821
+Site: Eskdale Pumping Station
+Technician: Maeve Lindqvist
+Work completed on: 02/15/2026
+Time on site: 1 h 30 min
+Rate: 96.50 per hour
+Downtime: 30 min
+Parts used:
+  2 x Contactor 24V 40A at 88.00
+  1 x Bearing 6205-2RS at 14.80
+Parts total: 190.80
+Follow-up required: [x]
+Remarks: Work carried out as described.

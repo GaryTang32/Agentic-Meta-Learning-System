@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41129
+Raised: 25.02.2026
+Asset: AT-01477  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 27.02.2026
+Warranty: Yes
+Requested by: Helena Duarte

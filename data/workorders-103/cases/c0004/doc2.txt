@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40070
+Date raised: 15.03.2026
+Asset: AT-01959  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Normal
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 21.03.2026
+Requested by: Samuel Achterberg

@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41701
+Date raised: 10.03.2026
+Asset: AT-04998  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 17.03.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41056
+Date raised: 19.05.2026
+Asset: AT-06820  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 2 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 22.05.2026
+Requested by: Kenji Morita

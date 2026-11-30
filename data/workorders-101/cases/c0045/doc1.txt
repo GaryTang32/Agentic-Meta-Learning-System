@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40771
+Reported on: 29 May 2026
+Asset: AT-03010  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 4 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 2 June 2026
+Warranty: No
+Requested by: Lucia Ferrante

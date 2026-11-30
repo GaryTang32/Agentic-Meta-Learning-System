@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40857
+Date raised: 19 February 2026
+Asset: AT-06295  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 48 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 20 February 2026
+Requested by: Priya Raman

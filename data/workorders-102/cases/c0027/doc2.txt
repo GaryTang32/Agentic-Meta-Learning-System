@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40462
+Date raised: 05.05.2026
+Asset: AT-01338  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 3.5 h
+Planned completion: 10.05.2026
+Requested by: Priya Raman

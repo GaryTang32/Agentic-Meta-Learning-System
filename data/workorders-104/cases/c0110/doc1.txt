@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41878
+Reported on: 03/15/2026
+Asset: AT-03982  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 03/20/2026
+Warranty: Yes
+Requested by: Lucia Ferrante

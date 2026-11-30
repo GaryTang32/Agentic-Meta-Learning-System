@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41996
+Site: Aldgate Bottling Plant
+Technician: Callum Reyes
+Work completed on: 20 February 2026
+Time on site: 3 h 00 min
+Rate: 110.00 per hour
+Downtime: 5 h
+Parts used: see the parts list
+Parts total: 680.30
+Total charge: 1010.30
+Remarks: Part on order, a second visit is needed to fit it.

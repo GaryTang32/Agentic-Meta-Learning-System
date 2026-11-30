@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40602
+Site: Aldgate Bottling Plant
+Technician: Yusuf Demir
+Work completed on: 16.03.2026
+Time on site: 2 h 00 min
+Rate: 74.00 per hour
+Downtime: 60 min
+Parts used:
+  4 x Fuse set 32A at 9.75
+  4 x Grease cartridge EP2 at 6.40
+  2 x Hydraulic hose 2m at 62.50
+Remarks: Fault cleared and the job is closed.

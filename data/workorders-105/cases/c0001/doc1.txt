@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40018
+Raised: 21 August 2026
+Asset: AT-02451  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 24 August 2026
+Warranty: Yes
+Requested by: Ingrid Solberg

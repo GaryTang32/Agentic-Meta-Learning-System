@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41838
+Date raised: 06/01/2026
+Asset: AT-05113  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 8 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 06/01/2026
+Warranty: No
+Requested by: Ingrid Solberg

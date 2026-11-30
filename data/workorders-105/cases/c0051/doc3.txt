@@ -1,0 +1,9 @@
+From: lucia@aldgate.example
+To: maintenance desk
+Subject: WO-40871
+
+The fault on AT-02594 was reported on 21 May 2026.
+The job took 2 hours and was finished on 21 May 2026.
+
+Regards,
+Lucia Ferrante

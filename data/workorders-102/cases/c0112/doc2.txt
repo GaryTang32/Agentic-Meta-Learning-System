@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41909
+Site: Aldgate Bottling Plant
+Technician: Felix Aubert
+Work completed on: 05.08.2026
+Time on site: 1 h 15 min
+Rate: 85.00 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Parts total: 250.00
+Remarks: Part on order, a second visit is needed to fit it.

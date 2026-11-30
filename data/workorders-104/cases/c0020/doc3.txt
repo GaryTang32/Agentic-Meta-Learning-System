@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40344
+Raised: 6 June 2026
+Asset: AT-00546  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 72 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 13 June 2026
+Requested by: Marcus Oyelaran

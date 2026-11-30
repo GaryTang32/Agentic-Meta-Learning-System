@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40127
+Site: Hollins Feed Mill
+Technician: Oksana Bilyk
+Work completed on: 06/19/2026
+Time on site: 5:00
+Rate: 110.00 per hour
+Downtime: 3 h
+Parts used:
+  1 x Coupling insert 95A at 28.30
+Parts total: 28.30
+Total charge: 578.30
+Remarks: Recommend replacing the coupling at the next shutdown.

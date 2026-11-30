@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40511
+Reported on: 04/05/2026
+Asset: AT-08080  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 48 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 04/10/2026
+Warranty: Yes
+Requested by: Samuel Achterberg

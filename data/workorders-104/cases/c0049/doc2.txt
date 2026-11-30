@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40836
+Site: Eskdale Pumping Station
+Technician: Felix Aubert
+Work completed on: 03/19/2026
+Time on site: 1 h
+Rate: 85.00 per hour
+Downtime: 180 min
+Parts used:
+  1 x Fuse set 32A at 9.75
+  1 x Seal kit SK-12 at 37.90
+Parts total: 47.65
+Remarks: Fault cleared and the job is closed.

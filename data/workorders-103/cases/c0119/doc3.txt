@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-42032
+Raised: 15.05.2026
+Asset: AT-01238  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 4 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 21.05.2026
+Warranty: Yes
+Requested by: Aoife Brennan

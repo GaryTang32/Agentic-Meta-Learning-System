@@ -1,0 +1,15 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41809
+Site: Eskdale Pumping Station
+Technician: Maeve Lindqvist
+Work completed on: 29.03.2026
+Time on site: 1 h 15 min
+Rate: 74.00 per hour
+Downtime: 0.5 h
+Parts used:
+  1 x Proximity sensor M18 at 41.25
+  1 x Solenoid valve at 119.00
+  4 x Contactor 24V 40A at 88.00
+Parts total: 512.25
+Total charge: 604.75
+Remarks: Recommend replacing the coupling at the next shutdown.

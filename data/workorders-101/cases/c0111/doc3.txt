@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41889
+Date raised: 02.04.2026
+Asset: AT-09213  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 02.04.2026
+Requested by: Priya Raman

@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40701
+Site: Marlow Creek Dairy
+Technician: Yusuf Demir
+Work completed on: 06.02.2026
+Time on site: 1 h 15 min
+Rate: 74.00 per hour
+Downtime: 1 h
+Parts used: none
+Total charge: 92.50
+Remarks: Recommend replacing the coupling at the next shutdown.

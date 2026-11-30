@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40788
+Date raised: 09.07.2026
+Asset: AT-01344  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 24 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 18.07.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

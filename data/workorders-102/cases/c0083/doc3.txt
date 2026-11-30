@@ -1,0 +1,15 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41418
+Raised: 25.05.2026
+Asset: AT-08624  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 26.05.2026
+Warranty: No
+Requested by: Dmitri Volkov

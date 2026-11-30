@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40076
+Date raised: 4 February 2026
+Asset: AT-00972  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Felix Aubert (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 6 February 2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

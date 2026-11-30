@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40801
+Date raised: 20.04.2026
+Asset: AT-01235  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 72 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 21.04.2026
+Warranty: No
+Requested by: Priya Raman

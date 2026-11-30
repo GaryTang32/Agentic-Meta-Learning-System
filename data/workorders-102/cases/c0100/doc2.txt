@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41701
+Site: Inverloch Distillery
+Technician: Felix Aubert
+Work completed on: 14.03.2026
+Time on site: 8 h 00 min
+Rate: 85.00 per hour
+Downtime: 30 min
+Parts used:
+  2 x V-belt SPB 2000 at 23.60
+  1 x Fuse set 32A at 9.75
+Follow-up required: [x]
+Remarks: Work carried out as described.

@@ -1,0 +1,29 @@
+round 0: baseline train raw 50.0% · val raw 48.3% · 11 training cells flipped between identical runs · 59.4% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · These three fields fail on almost every clean cell, and every error is flagged label_not_in_docs. That points 
+round 1: 2 experiments · working v001 · train raw 72.8% clean 78.2% · val raw 70.1% · coverage 92.8%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +245.5 (threshold 4.7) 
+          first try gained +210.5 but damaged total_cost; repair: accepted after repair
+   E-0002 fix       site_code,fault_code,technician_id rejected    gain +163.0 (threshold 2.0) · another field total_cost lost 3.0 cells (allowed 2.5, noise ±1.0) [36 notes · 1 test run(s)]
+          first try gained +163.0 but damaged total_cost; repair: lint failed: tool compute_total_cost: test failed on case c0020: output '' does not contain '536.55'
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix site_code (trainer) · The `site_code` labels are not in the documents, but the crosstab shows `site_name` leads to one code 75-100% 
+   move  step 1: fix asset_tag,priority (trainer) · Both fields have many stable errors that are all `label_not_in_docs`, so the answer is probably a code or conv
+   suspect labels: the trainer named 4, the senior's blind check agreed on 1
+round 2: 2 experiments · working v003 · train raw 80.8% clean 87.3% · val raw 78.6% · coverage 91.9%
+   E-0003 fix       site_code                          accepted    gain +53.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       asset_tag,priority                 accepted    gain +34.0 (threshold 2.4)  [23 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix fault_code,technician_id (trainer) · Retry the E-0002 lookups (fault_class to fault_code, technician_name to technician_id) as mappings only, witho
+   move  step 1: fix fault_code (trainer) · fault_code has the most stable errors left (5 of 40 clean cells, all hinted label_not_in_docs). E-0005 fixed m
+   asked the senior C-0001 while fixing fault_code, technician_id (round 3): 'fault_code labels look underivable' · 1 round(s) · closed by the trainer's step ending · $0.15
+   asked the senior C-0002 while fixing fault_code (round 3): 'fault_code leftovers: noise or no edit' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 3, the senior's blind check agreed on 0
+round 3: 2 experiments · working v004 · train raw 91.2% clean 98.5% · val raw 88.9% · coverage 91.8%
+   E-0005 fix       fault_code,technician_id           accepted    gain +110.0 (threshold 2.0)  [24 notes · 1 test run(s) · 2 groups]
+   E-0006 fix       fault_code                         no_change    · the trainer proposed no edits [2 groups]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Training accuracy is 98%, and the remaining errors are one-offs: one stable error each in fault_class, complet
+round 4: 0 experiments · working v004 · train raw 91.2% clean 98.5% · val raw 88.9% · coverage 91.8%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 89.1% · empty bundle 50.0%
+spent $5.33

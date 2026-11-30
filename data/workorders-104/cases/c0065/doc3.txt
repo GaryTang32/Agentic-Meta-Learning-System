@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-41107
+Reported on: 06/21/2026
+Asset: AT-04062  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 3.5 h
+Planned completion: 06/21/2026
+Warranty: Yes
+Requested by: Kenji Morita

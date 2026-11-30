@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40920
+Reported on: 07.02.2026
+Asset: AT-06642  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Urgent
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 10.02.2026
+Requested by: Priya Raman

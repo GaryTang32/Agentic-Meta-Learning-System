@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40323
+Date raised: 04/06/2026
+Asset: AT-08852  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Normal
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 1.25 h
+Planned completion: 04/08/2026
+Warranty: No
+Requested by: Lucia Ferrante

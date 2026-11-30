@@ -1,0 +1,15 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41879
+Raised: 03/16/2026
+Asset: AT-05887  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Bram Vandersteen (Ashgrove Maintenance)
+Estimated labour: 0.5 h
+Planned completion: 03/19/2026
+Warranty: Yes
+Requested by: Kenji Morita

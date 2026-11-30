@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40816
+Site: Fenwick Cold Store
+Technician: Joanna Meszaros
+Work completed on: 08/03/2026
+Time on site: 2:00
+Rate: 74.00 per hour
+Downtime: 30 min
+Parts used: see the parts list
+Total charge: 223.80
+Remarks: Unit returned to service, nothing outstanding.

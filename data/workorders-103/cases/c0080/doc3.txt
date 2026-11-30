@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41368
+Date raised: 03.04.2026
+Asset: AT-04886  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 11.04.2026
+Requested by: Ingrid Solberg

@@ -1,0 +1,9 @@
+From: kenji@aldgate.example
+To: maintenance desk
+Subject: WO-41909
+
+The fault on AT-09206 was reported on 01.08.2026.
+The job took 1.25 hours and was finished on 09.08.2026.
+
+Regards,
+Kenji Morita

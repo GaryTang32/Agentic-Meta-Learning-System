@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41998
+Site: Birchfield Foundry
+Technician: Rhys Calloway
+Work completed on: 24 August 2026
+Time on site: 1.5 h
+Rate: 68.50 per hour
+Downtime: 5 h
+Parts used:
+  1 x Proximity sensor M18 at 41.25
+  1 x V-belt SPB 2000 at 23.60
+  4 x Contactor 24V 40A at 88.00
+Remarks: Unit returned to service, nothing outstanding.

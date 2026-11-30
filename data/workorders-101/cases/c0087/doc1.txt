@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41486
+Site: Dunmore Paper Mill
+Technician: Nadia Okafor
+Work completed on: 08.08.2026
+Time on site: 8:00
+Rate: 85.00 per hour
+Downtime: 2.5 h
+Parts used:
+  1 x Coupling insert 95A at 28.30
+Total charge: 708.30
+Follow-up required: [ ]
+Remarks: Work carried out as described.

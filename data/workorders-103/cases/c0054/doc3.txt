@@ -1,0 +1,9 @@
+From: kenji@hollins.example
+To: maintenance desk
+Subject: WO-40919
+
+The fault on AT-09498 was reported on 20.04.2026.
+We were told to expect about 4 hours of work.
+
+Regards,
+Kenji Morita

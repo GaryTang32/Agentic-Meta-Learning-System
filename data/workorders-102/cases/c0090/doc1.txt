@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41533
+Site: Hollins Feed Mill
+Technician: Goran Petrovic
+Work completed on: 12 June 2026
+Time on site: 3:00
+Rate: 96.50 per hour
+Downtime: 240 min
+Parts used:
+  2 x Bearing 6205-2RS at 14.80
+  1 x Fuse set 32A at 9.75
+  1 x V-belt SPB 2000 at 23.60
+Follow-up required: [ ]
+Remarks: Work carried out as described.

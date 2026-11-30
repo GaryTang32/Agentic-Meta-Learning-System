@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41298
+Site: Inverloch Distillery
+Technician: Tariq Haddad
+Work completed on: 4 April 2026
+Time on site: 2:30
+Rate: 110.00 per hour
+Downtime: 90 min
+Parts used: see the parts list
+Parts total: 12.80
+Total charge: 287.80
+Remarks: Monitor for a week and inspect again.

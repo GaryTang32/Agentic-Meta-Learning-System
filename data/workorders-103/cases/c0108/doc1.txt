@@ -1,0 +1,15 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41843
+Raised: 10.02.2026
+Asset: AT-05969  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 2 hours
+Assigned to: Bram Vandersteen (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 14.02.2026
+Warranty: No
+Requested by: Aoife Brennan

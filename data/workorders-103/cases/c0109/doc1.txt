@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41853
+Reported on: 08/19/2026
+Asset: AT-08987  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 08/22/2026
+Warranty: No
+Requested by: Aoife Brennan

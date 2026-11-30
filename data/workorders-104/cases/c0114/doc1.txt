@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41946
+Site: Hollins Feed Mill
+Technician: Joanna Meszaros
+Work completed on: 03/15/2026
+Time on site: 0.75 h
+Rate: 85.00 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Parts total: 19.50
+Total charge: 83.25
+Remarks: No further action required.

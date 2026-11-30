@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41190
+Raised: 02/16/2026
+Asset: AT-00401  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 02/24/2026
+Warranty: No
+Requested by: Helena Duarte

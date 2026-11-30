@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40263
+Date raised: 10.05.2026
+Asset: AT-00444  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 2 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 16.05.2026
+Warranty: No
+Requested by: Lucia Ferrante

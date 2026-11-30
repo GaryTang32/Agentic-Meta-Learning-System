@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40022
+Site: Aldgate Bottling Plant
+Technician: Maeve Lindqvist
+Work completed on: 16 June 2026
+Time on site: 4 h 00 min
+Rate: 96.50 per hour
+Downtime: 7 h
+Parts used: see the parts list
+Follow-up required: [ ]
+Remarks: Work carried out as described.

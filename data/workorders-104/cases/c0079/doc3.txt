@@ -1,0 +1,9 @@
+From: samuel@aldgate.example
+To: maintenance desk
+Subject: WO-41344
+
+The fault on AT-07548 was reported on 15 May 2026.
+The job took 8 hours and was finished on 18 May 2026.
+
+Regards,
+Samuel Achterberg

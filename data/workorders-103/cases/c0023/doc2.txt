@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40399
+Raised: 02/03/2026
+Asset: AT-06523  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 02/03/2026
+Warranty: Yes
+Requested by: Dmitri Volkov

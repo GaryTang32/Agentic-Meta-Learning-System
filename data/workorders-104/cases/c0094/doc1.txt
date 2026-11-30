@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41599
+Date raised: 19 July 2026
+Asset: AT-01449  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Normal
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 28 July 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40889
+Raised: 01.07.2026
+Asset: AT-01375  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 72 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 05.07.2026
+Warranty: No
+Requested by: Marcus Oyelaran

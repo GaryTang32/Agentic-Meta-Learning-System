@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+Work request
+Reference: WO-40056
+Reported on: 06/05/2026
+Asset: AT-08218  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 48 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 06/13/2026
+Warranty: No
+Requested by: Samuel Achterberg

@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40773
+Date raised: 26 March 2026
+Asset: AT-07895  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Urgent
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 29 March 2026
+Warranty: Yes
+Requested by: Ingrid Solberg

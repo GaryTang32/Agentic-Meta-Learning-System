@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41533
+Date raised: 16 June 2026
+Asset: AT-02190  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 21 June 2026
+Warranty: No
+Requested by: Dmitri Volkov

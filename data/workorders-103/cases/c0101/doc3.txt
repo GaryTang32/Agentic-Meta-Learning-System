@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41725
+Site: Birchfield Foundry
+Technician: Elsie Thornbury
+Work completed on: 30.04.2026
+Time on site: 4 h
+Rate: 68.50 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Parts total: 29.60
+Remarks: Fault cleared and the job is closed.

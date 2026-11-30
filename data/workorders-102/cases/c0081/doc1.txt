@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-41385
+Reported on: 03.08.2026
+Asset: AT-02180  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 03.08.2026
+Requested by: Marcus Oyelaran

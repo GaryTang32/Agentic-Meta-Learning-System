@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41922
+Site: Hollins Feed Mill
+Technician: Joanna Meszaros
+Work completed on: 08/05/2026
+Time on site: 1.5 h
+Rate: 85.00 per hour
+Downtime: 2.5 h
+Parts used:
+  4 x V-belt SPB 2000 at 23.60
+  1 x Hydraulic hose 2m at 62.50
+  4 x Bearing 6205-2RS at 14.80
+Total charge: 343.60
+Remarks: Fault cleared and the job is closed.

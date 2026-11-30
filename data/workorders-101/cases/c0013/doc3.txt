@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40225
+Site: Dunmore Paper Mill
+Technician: Goran Petrovic
+Work completed on: 25.08.2026
+Time on site: 3 h
+Rate: 68.50 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Parts total: 6.40
+Total charge: 211.90
+Remarks: No further action required.

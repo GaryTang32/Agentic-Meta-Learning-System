@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41726
+Site: Marlow Creek Dairy
+Technician: Joanna Meszaros
+Work completed on: 04.07.2026
+Time on site: 3:30
+Rate: 85.00 per hour
+Downtime: 0.75 h
+Parts used: none
+Follow-up required: [ ]
+Remarks: Work carried out as described.

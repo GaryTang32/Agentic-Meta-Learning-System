@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40943
+Site: Lowther Glassworks
+Technician: Goran Petrovic
+Work completed on: 25.03.2026
+Time on site: 6:30
+Rate: 96.50 per hour
+Downtime: 180 min
+Parts used: none
+Remarks: Unit returned to service, nothing outstanding.

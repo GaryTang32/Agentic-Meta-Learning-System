@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41453
+Date raised: 15.02.2026
+Asset: AT-05462  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 0.5 h
+Planned completion: 24.02.2026
+Warranty: Yes
+Requested by: Kenji Morita

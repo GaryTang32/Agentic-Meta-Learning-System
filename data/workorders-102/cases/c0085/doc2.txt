@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41445
+Site: Northgate Press Shop
+Technician: Felix Aubert
+Work completed on: 04.08.2026
+Time on site: 1 h 00 min
+Rate: 85.00 per hour
+Downtime: 240 min
+Parts used: none
+Follow-up required: [x]
+Remarks: Work carried out as described.

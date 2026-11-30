@@ -1,0 +1,15 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41853
+Reported on: 08/19/2026
+Asset: AT-08987  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 08/24/2026
+Warranty: No
+Requested by: Aoife Brennan

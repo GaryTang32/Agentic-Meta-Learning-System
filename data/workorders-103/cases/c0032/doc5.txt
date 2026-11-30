@@ -1,0 +1,15 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40546
+Date raised: 06/20/2026
+Asset: AT-06749  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 2 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 06/23/2026
+Warranty: Yes
+Requested by: Lucia Ferrante

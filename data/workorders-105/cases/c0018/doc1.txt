@@ -1,0 +1,9 @@
+From: kenji@garrow.example
+To: maintenance desk
+Subject: WO-40314
+
+The fault on AT-05032 was reported on 06/06/2026.
+The job took 1 hours and was finished on 06/13/2026.
+
+Regards,
+Kenji Morita

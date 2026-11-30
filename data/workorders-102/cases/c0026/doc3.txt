@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40449
+Raised: 10.02.2026
+Asset: AT-08094  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 5 h
+Planned completion: 13.02.2026
+Requested by: Marcus Oyelaran

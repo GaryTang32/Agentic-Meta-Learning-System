@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-40535
+Reported on: 25 April 2026
+Asset: AT-01558  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 4 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 0.75 h
+Planned completion: 2 May 2026
+Warranty: No
+Requested by: Ingrid Solberg

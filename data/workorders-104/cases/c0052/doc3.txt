@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40890
+Date raised: 12 July 2026
+Asset: AT-06729  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 3.5 h
+Planned completion: 17 July 2026
+Requested by: Samuel Achterberg

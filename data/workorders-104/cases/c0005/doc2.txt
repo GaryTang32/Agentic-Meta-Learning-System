@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40093
+Raised: 04.06.2026
+Asset: AT-04349  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Urgent
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 06.06.2026
+Warranty: No
+Requested by: Lucia Ferrante

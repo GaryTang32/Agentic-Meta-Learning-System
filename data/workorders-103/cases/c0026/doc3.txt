@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40449
+Date raised: 16.02.2026
+Asset: AT-07939  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 21.02.2026
+Warranty: No
+Requested by: Samuel Achterberg

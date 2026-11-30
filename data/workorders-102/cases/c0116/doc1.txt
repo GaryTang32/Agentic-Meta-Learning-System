@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-41975
+Reported on: 30 July 2026
+Asset: AT-08988  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: High
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 1.5 h
+Planned completion: 5 August 2026
+Requested by: Priya Raman

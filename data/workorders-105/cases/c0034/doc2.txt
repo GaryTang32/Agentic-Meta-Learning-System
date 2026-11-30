@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-40580
+Reported on: 26 May 2026
+Asset: AT-07301  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Normal
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 3 June 2026
+Warranty: No
+Requested by: Aoife Brennan

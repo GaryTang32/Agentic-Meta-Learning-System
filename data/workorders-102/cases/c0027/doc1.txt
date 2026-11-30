@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40462
+Site: Juniper Lane Bakery
+Technician: Bram Vandersteen
+Work completed on: 10.05.2026
+Time on site: 3.5 h
+Rate: 68.50 per hour
+Downtime: 2 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+Parts total: 37.90
+Follow-up required: [ ]
+Remarks: Work carried out as described.

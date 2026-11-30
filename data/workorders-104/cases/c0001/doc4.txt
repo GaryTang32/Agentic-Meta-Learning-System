@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40022
+Date raised: 16 June 2026
+Asset: AT-07230  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 72 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 24 June 2026
+Requested by: Lucia Ferrante

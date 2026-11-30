@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41623
+Raised: 13 March 2026
+Asset: AT-09644  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 15 March 2026
+Requested by: Helena Duarte

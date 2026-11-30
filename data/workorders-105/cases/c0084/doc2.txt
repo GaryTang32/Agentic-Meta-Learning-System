@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41428
+Site: Hollins Feed Mill
+Technician: Elsie Thornbury
+Work completed on: 26.07.2026
+Time on site: 2 h 00 min
+Rate: 110.00 per hour
+Downtime: 45 min
+Parts used:
+  4 x Proximity sensor M18 at 41.25
+  4 x Coupling insert 95A at 28.30
+  2 x Bearing 6205-2RS at 14.80
+Total charge: 527.80
+Remarks: Tested under load, all in order.

@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41351
+Site: Birchfield Foundry
+Technician: Elsie Thornbury
+Work completed on: 09.05.2026
+Time on site: 3 h
+Rate: 68.50 per hour
+Downtime: 7 h
+Parts used:
+  2 x Proximity sensor M18 at 41.25
+  1 x Contactor 24V 40A at 88.00
+  2 x Bearing 6205-2RS at 14.80
+Follow-up required: [x]
+Remarks: Work carried out as described.

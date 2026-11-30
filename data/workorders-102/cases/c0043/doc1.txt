@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-40733
+Reported on: 17 May 2026
+Asset: AT-08969  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 24 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 19 May 2026
+Requested by: Tomasz Wieczorek

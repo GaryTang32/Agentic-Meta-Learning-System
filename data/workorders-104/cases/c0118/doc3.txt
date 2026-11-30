@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-42006
+Date raised: 27 May 2026
+Asset: AT-03294  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 2 hours
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 2 June 2026
+Warranty: No
+Requested by: Kenji Morita

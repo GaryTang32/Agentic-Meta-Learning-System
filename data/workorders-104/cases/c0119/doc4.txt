@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-42032
+Site: Aldgate Bottling Plant
+Technician: Felix Aubert
+Work completed on: 18 March 2026
+Time on site: 1.5 h
+Rate: 85.00 per hour
+Downtime: 2 h
+Parts used: see the parts list
+Parts total: 29.60
+Total charge: 157.10
+Remarks: No further action required.

@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41266
+Site: Garrow Hill Quarry
+Technician: Tariq Haddad
+Work completed on: 03/21/2026
+Time on site: 4:00
+Rate: 74.00 per hour
+Downtime: 45 min
+Parts used: see the parts list
+Parts total: 182.50
+Total charge: 478.50
+Remarks: Recommend replacing the coupling at the next shutdown.

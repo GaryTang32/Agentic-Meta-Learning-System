@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40224
+Site: Garrow Hill Quarry
+Technician: Maeve Lindqvist
+Work completed on: 2 April 2026
+Time on site: 3 h 30 min
+Rate: 96.50 per hour
+Downtime: 180 min
+Parts used: see the parts list
+Parts total: 60.75
+Remarks: Recommend replacing the coupling at the next shutdown.

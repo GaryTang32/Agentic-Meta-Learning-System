@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40720
+Date raised: 04.07.2026
+Asset: AT-01034  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 24 hours
+Assigned to: Callum Reyes (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 10.07.2026
+Requested by: Helena Duarte

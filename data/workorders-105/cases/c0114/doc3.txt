@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41940
+Raised: 06/09/2026
+Asset: AT-01527  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 8 hours
+Assigned to: Callum Reyes (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 06/10/2026
+Requested by: Lucia Ferrante

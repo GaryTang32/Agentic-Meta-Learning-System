@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41484
+Site: Northgate Press Shop
+Technician: Joanna Meszaros
+Work completed on: 12.06.2026
+Time on site: 3:00
+Rate: 74.00 per hour
+Downtime: 30 min
+Parts used: see the parts list
+Parts total: 113.90
+Remarks: Unit returned to service, nothing outstanding.

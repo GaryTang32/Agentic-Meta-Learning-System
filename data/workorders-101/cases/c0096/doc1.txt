@@ -1,0 +1,15 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41634
+Site: Fenwick Cold Store
+Technician: Elsie Thornbury
+Work completed on: 06.08.2026
+Time on site: 1 h 30 min
+Rate: 74.00 per hour
+Downtime: 2 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  2 x Bearing 6205-2RS at 14.80
+  2 x Grease cartridge EP2 at 6.40
+Parts total: 80.30
+Total charge: 191.30
+Remarks: Tested under load, all in order.

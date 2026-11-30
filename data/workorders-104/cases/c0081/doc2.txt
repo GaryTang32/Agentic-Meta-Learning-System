@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41386
+Site: Eskdale Pumping Station
+Technician: Oksana Bilyk
+Work completed on: 06/15/2026
+Time on site: 8:00
+Rate: 110.00 per hour
+Downtime: 150 min
+Parts used: see the parts list
+Parts total: 14.80
+Total charge: 894.80
+Follow-up required: [ ]
+Remarks: Work carried out as described.

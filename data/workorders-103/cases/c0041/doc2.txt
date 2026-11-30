@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40703
+Date raised: 26.07.2026
+Asset: AT-07559  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 1.5 h
+Planned completion: 27.07.2026
+Warranty: No
+Requested by: Priya Raman

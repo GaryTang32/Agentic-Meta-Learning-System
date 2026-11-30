@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40754
+Date raised: 12.08.2026
+Asset: AT-03089  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 0.75 h
+Planned completion: 13.08.2026
+Requested by: Priya Raman

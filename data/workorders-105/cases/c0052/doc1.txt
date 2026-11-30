@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40887
+Site: Corran Bay Terminal
+Technician: Elsie Thornbury
+Work completed on: 06/13/2026
+Time on site: 5 h 00 min
+Rate: 110.00 per hour
+Downtime: 90 min
+Parts used:
+  1 x Contactor 24V 40A at 88.00
+  1 x Grease cartridge EP2 at 6.40
+Parts total: 94.40
+Follow-up required: [ ]
+Remarks: Work carried out as described.

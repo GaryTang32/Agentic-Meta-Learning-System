@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41654
+Date raised: 29.03.2026
+Asset: AT-06368  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: High
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 02.04.2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

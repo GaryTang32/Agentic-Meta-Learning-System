@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41129
+Site: Kirkstead Sawmill
+Technician: Bram Vandersteen
+Work completed on: 03/19/2026
+Time on site: 8:00
+Rate: 74.00 per hour
+Downtime: 420 min
+Parts used:
+  1 x Bearing 6205-2RS at 14.80
+  1 x V-belt SPB 2000 at 23.60
+Parts total: 38.40
+Follow-up required: [ ]
+Remarks: Work carried out as described.

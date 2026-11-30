@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41602
+Date raised: 21.03.2026
+Asset: AT-09385  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 4 hours
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 22.03.2026
+Warranty: No
+Requested by: Priya Raman

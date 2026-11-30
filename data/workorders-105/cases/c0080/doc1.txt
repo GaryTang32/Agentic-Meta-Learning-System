@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41366
+Site: Kirkstead Sawmill
+Technician: Bram Vandersteen
+Work completed on: 07/29/2026
+Time on site: 3:00
+Rate: 74.00 per hour
+Downtime: 90 min
+Parts used:
+  4 x Proximity sensor M18 at 41.25
+Total charge: 387.00
+Follow-up required: [x]
+Remarks: Work carried out as described.

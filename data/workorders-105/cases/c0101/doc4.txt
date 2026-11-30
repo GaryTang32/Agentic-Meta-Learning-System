@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41718
+Site: Hollins Feed Mill
+Technician: Callum Reyes
+Work completed on: 31.03.2026
+Time on site: 2 h 00 min
+Rate: 110.00 per hour
+Downtime: 420 min
+Parts used: see the parts list
+Total charge: 385.00
+Remarks: No further action required.

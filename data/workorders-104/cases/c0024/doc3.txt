@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40413
+Raised: 8 June 2026
+Asset: AT-06413  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Urgent
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 8 June 2026
+Warranty: Yes
+Requested by: Lucia Ferrante

@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41990
+Site: Juniper Lane Bakery
+Technician: Nadia Okafor
+Work completed on: 05.07.2026
+Time on site: 2 h
+Rate: 68.50 per hour
+Downtime: 0.5 h
+Parts used:
+  4 x V-belt SPB 2000 at 23.60
+  4 x Grease cartridge EP2 at 6.40
+  2 x Coupling insert 95A at 28.30
+Follow-up required: [x]
+Remarks: Work carried out as described.

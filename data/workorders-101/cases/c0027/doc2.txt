@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40465
+Reported on: 17 June 2026
+Asset: AT-05269  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Normal
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 22 June 2026
+Requested by: Priya Raman

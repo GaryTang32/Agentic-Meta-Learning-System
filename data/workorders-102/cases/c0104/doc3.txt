@@ -1,0 +1,9 @@
+From: kenji@juniper.example
+To: maintenance desk
+Subject: WO-41773
+
+The fault on AT-05131 was reported on 29.05.2026.
+We were told to expect about 6 hours of work.
+
+Regards,
+Kenji Morita

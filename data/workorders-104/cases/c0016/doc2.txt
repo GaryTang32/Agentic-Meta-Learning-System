@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40278
+Reported on: 06/07/2026
+Asset: AT-07737  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 06/12/2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

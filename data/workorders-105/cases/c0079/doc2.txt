@@ -1,0 +1,10 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41349
+Site: Aldgate Bottling Plant
+Technician: Yusuf Demir
+Work completed on: 23 April 2026
+Time on site: 4:00
+Rate: 74.00 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Remarks: Monitor for a week and inspect again.

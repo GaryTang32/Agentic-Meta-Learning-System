@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41590
+Site: Northgate Press Shop
+Technician: Elsie Thornbury
+Work completed on: 13.05.2026
+Time on site: 3:30
+Rate: 96.50 per hour
+Downtime: 300 min
+Parts used: none
+Remarks: Monitor for a week and inspect again.

@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40714
+Date raised: 30.05.2026
+Asset: AT-06306  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Bram Vandersteen (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 31.05.2026
+Warranty: No
+Requested by: Lucia Ferrante

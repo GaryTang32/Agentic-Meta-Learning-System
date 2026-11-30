@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41281
+Date raised: 24.04.2026
+Asset: AT-09784  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Urgent
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 26.04.2026
+Requested by: Priya Raman

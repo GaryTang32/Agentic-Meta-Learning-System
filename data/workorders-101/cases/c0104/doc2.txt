@@ -1,0 +1,15 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41771
+Raised: 13.02.2026
+Asset: AT-07709  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 2 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 21.02.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

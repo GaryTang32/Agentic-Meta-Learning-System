@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40978
+Site: Marlow Creek Dairy
+Technician: Oksana Bilyk
+Work completed on: 13.04.2026
+Time on site: 5:00
+Rate: 110.00 per hour
+Downtime: 420 min
+Parts used: none
+Follow-up required: [ ]
+Remarks: Work carried out as described.

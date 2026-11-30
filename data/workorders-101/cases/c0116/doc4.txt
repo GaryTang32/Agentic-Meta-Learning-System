@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41978
+Site: Dunmore Paper Mill
+Technician: Joanna Meszaros
+Work completed on: 12.02.2026
+Time on site: 5:00
+Rate: 85.00 per hour
+Downtime: 4 h
+Parts used: see the parts list
+Parts total: 257.50
+Remarks: Tested under load, all in order.

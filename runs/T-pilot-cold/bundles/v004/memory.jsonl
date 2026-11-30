@@ -1,0 +1,24 @@
+{"field": "site_code", "key": "Northgate Press Shop", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-6178", "when": "always"}
+{"field": "site_code", "key": "Kirkstead Sawmill", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-7678", "when": "always"}
+{"field": "site_code", "key": "Birchfield Foundry", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-8342", "when": "always"}
+{"field": "site_code", "key": "Inverloch Distillery", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-8999", "when": "always"}
+{"field": "site_code", "key": "Fenwick Cold Store", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-3785", "when": "always"}
+{"field": "site_code", "key": "Marlow Creek Dairy", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-8074", "when": "always"}
+{"field": "site_code", "key": "Hollins Feed Mill", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-1413", "when": "always"}
+{"field": "site_code", "key": "Juniper Lane Bakery", "key_field": "site_name", "note": "Site code follows the printed site name.", "value": "S-2787", "when": "always"}
+{"field": "asset_tag", "key": "Kirkstead Sawmill", "key_field": "site_name", "note": "", "rule": "Write the asset tag as AT- followed by the printed number with all leading zeros removed.", "value": "", "when": "always"}
+{"field": "asset_tag", "key": "Inverloch Distillery", "key_field": "site_name", "note": "", "rule": "Write the asset tag as AT- followed by the printed number with all leading zeros removed.", "value": "", "when": "always"}
+{"field": "technician_id", "key": "Goran Petrovic", "key_field": "technician_name", "note": "Name printed on the job card or service report gives the id.", "value": "T-913", "when": "always"}
+{"field": "technician_id", "key": "Yusuf Demir", "key_field": "technician_name", "note": "Name printed on the job card or service report gives the id.", "value": "T-868", "when": "always"}
+{"field": "technician_id", "key": "Tariq Haddad", "key_field": "technician_name", "note": "Name printed on the job card or service report gives the id.", "value": "T-152", "when": "always"}
+{"field": "technician_id", "key": "Felix Aubert", "key_field": "technician_name", "note": "Name printed on the job card or service report gives the id.", "value": "T-760", "when": "always"}
+{"field": "technician_id", "key": "Elsie Thornbury", "key_field": "technician_name", "note": "Name printed on the job card or service report gives the id.", "value": "T-169", "when": "always"}
+{"field": "technician_id", "key": "Rhys Calloway", "key_field": "technician_name", "note": "Name printed on the job card or service report gives the id.", "value": "T-312", "when": "always"}
+{"field": "technician_id", "key": "Oksana Bilyk", "key_field": "technician_name", "note": "Name printed on the job card or service report gives the id.", "value": "T-707", "when": "always"}
+{"field": "technician_id", "key": "Maeve Lindqvist", "key_field": "technician_name", "note": "Name printed on the job card or service report gives the id.", "value": "T-282", "when": "always"}
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "Fault class on the active job card gives the code.", "value": "F-68", "when": "always"}
+{"field": "fault_code", "key": "Mechanical", "key_field": "fault_class", "note": "Fault class on the active job card gives the code.", "value": "F-15", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "Fault class on the active job card gives the code.", "value": "F-18", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "Fault class on the active job card gives the code.", "value": "F-56", "when": "always"}
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "Fault class on the active job card gives the code.", "value": "F-39", "when": "always"}
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "Fault class on the active job card gives the code.", "value": "F-53", "when": "always"}

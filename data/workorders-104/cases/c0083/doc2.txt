@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41411
+Date raised: 2 February 2026
+Asset: AT-09633  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 8 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 8 February 2026
+Warranty: No
+Requested by: Kenji Morita

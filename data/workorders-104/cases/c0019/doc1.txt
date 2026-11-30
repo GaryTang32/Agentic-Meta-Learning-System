@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40330
+Site: Garrow Hill Quarry
+Technician: Elsie Thornbury
+Work completed on: 16 August 2026
+Time on site: 1 h 15 min
+Rate: 96.50 per hour
+Downtime: 150 min
+Parts used: none
+Remarks: Fault cleared and the job is closed.

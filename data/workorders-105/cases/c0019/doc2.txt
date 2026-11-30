@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40332
+Date raised: 12.07.2026
+Asset: AT-03400  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 2 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 17.07.2026
+Requested by: Aoife Brennan

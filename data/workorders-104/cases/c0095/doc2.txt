@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41620
+Date raised: 5 March 2026
+Asset: AT-06264  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 4 hours
+Assigned to: Felix Aubert (Corbel Engineering Ltd)
+Estimated labour: 2.5 h
+Planned completion: 9 March 2026
+Warranty: No
+Requested by: Kenji Morita

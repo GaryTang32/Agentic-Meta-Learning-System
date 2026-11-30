@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41181
+Site: Garrow Hill Quarry
+Technician: Maeve Lindqvist
+Work completed on: 07/13/2026
+Time on site: 4 h 00 min
+Rate: 85.00 per hour
+Downtime: 1 h
+Parts used:
+  1 x Hydraulic hose 2m at 62.50
+  4 x Contactor 24V 40A at 88.00
+Remarks: Unit returned to service, nothing outstanding.

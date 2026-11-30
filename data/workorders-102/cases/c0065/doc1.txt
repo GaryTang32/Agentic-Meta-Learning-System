@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-41109
+Reported on: 5 March 2026
+Asset: AT-04570  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: High
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 0.75 h
+Planned completion: 14 March 2026
+Warranty: No
+Requested by: Priya Raman

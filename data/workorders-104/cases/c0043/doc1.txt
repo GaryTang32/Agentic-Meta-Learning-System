@@ -1,0 +1,9 @@
+From: kenji@corran.example
+To: maintenance desk
+Subject: WO-40734
+
+The fault on AT-02783 was reported on 08/13/2026.
+We were told to expect about 6 hours of work.
+
+Regards,
+Kenji Morita

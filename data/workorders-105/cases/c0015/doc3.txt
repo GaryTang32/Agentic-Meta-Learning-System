@@ -1,0 +1,15 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40261
+Date raised: 06.08.2026
+Asset: AT-03585  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 07.08.2026
+Warranty: Yes
+Requested by: Samuel Achterberg

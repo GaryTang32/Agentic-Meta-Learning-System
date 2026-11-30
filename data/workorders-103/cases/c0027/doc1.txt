@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40467
+Raised: 04/18/2026
+Asset: AT-00051  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 8 hours
+Assigned to: Bram Vandersteen (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 04/27/2026
+Warranty: No
+Requested by: Helena Duarte

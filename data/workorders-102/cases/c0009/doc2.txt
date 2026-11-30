@@ -1,0 +1,15 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40160
+Date raised: 04/21/2026
+Asset: AT-06468  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 1.25 h
+Planned completion: 04/28/2026
+Warranty: Yes
+Requested by: Kenji Morita

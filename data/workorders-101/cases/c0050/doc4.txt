@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40857
+Reported on: 21 April 2026
+Asset: AT-03199  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 26 April 2026
+Warranty: No
+Requested by: Priya Raman

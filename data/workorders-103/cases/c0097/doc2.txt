@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+Work request
+Reference: WO-41651
+Reported on: 06/09/2026
+Asset: AT-03438  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Urgent
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 06/10/2026
+Requested by: Marcus Oyelaran

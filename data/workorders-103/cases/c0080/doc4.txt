@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41368
+Date raised: 03.04.2026
+Asset: AT-04886  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 09.04.2026
+Requested by: Ingrid Solberg

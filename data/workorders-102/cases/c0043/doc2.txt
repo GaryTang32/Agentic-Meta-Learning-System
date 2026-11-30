@@ -1,0 +1,15 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40733
+Site: Fenwick Cold Store
+Technician: Goran Petrovic
+Work completed on: 19 May 2026
+Time on site: 1:15
+Rate: 96.50 per hour
+Downtime: 5 h
+Parts used:
+  4 x Contactor 24V 40A at 88.00
+  2 x Grease cartridge EP2 at 6.40
+  1 x V-belt SPB 2000 at 23.60
+Total charge: 509.02
+Follow-up required: [ ]
+Remarks: Work carried out as described.

@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41655
+Raised: 4 July 2026
+Asset: AT-08850  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: High
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 7 July 2026
+Warranty: No
+Requested by: Ingrid Solberg

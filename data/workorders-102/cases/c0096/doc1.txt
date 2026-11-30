@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41635
+Date raised: 20.02.2026
+Asset: AT-07386  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 23.02.2026
+Requested by: Marcus Oyelaran

@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40519
+Site: Aldgate Bottling Plant
+Technician: Elsie Thornbury
+Work completed on: 16.03.2026
+Time on site: 3 h 00 min
+Rate: 74.00 per hour
+Downtime: 420 min
+Parts used: see the parts list
+Parts total: 21.20
+Remarks: No further action required.

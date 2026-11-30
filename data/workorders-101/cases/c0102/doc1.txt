@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41743
+Reported on: 23 April 2026
+Asset: AT-09423  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 29 April 2026
+Requested by: Lucia Ferrante

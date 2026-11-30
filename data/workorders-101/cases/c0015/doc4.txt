@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40258
+Raised: 08/17/2026
+Asset: AT-07550  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Normal
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 0.75 h
+Planned completion: 08/22/2026
+Requested by: Dmitri Volkov

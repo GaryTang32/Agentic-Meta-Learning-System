@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-40223
+Reported on: 1 July 2026
+Asset: AT-06001  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 24 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 7 July 2026
+Warranty: No
+Requested by: Helena Duarte

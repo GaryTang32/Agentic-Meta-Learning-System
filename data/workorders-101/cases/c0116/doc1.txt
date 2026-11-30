@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41978
+Date raised: 10.02.2026
+Asset: AT-09154  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Normal
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 5 h
+Planned completion: 12.02.2026
+Requested by: Samuel Achterberg

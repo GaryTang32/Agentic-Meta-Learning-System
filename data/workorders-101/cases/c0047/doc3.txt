@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-40799
+Reported on: 20 July 2026
+Asset: AT-07763  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: High
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 28 July 2026
+Warranty: Yes
+Requested by: Lucia Ferrante

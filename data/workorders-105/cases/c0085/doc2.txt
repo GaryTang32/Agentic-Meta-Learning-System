@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41453
+Date raised: 28 July 2026
+Asset: AT-07582  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 2 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 5 August 2026
+Warranty: No
+Requested by: Dmitri Volkov

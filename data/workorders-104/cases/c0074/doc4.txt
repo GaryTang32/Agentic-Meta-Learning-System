@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41259
+Site: Aldgate Bottling Plant
+Technician: Tariq Haddad
+Work completed on: 11 June 2026
+Time on site: 1:15
+Rate: 110.00 per hour
+Downtime: 2 h
+Parts used: see the parts list
+Parts total: 59.20
+Remarks: Unit returned to service, nothing outstanding.

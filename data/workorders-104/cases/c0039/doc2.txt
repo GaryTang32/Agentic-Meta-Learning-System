@@ -1,0 +1,9 @@
+From: samuel@corran.example
+To: maintenance desk
+Subject: WO-40666
+
+The fault on AT-07647 was reported on 04/25/2026.
+We were told to expect about 5 hours of work.
+
+Regards,
+Samuel Achterberg

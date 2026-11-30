@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41385
+Site: Eskdale Pumping Station
+Technician: Tariq Haddad
+Work completed on: 03.08.2026
+Time on site: 1 h 30 min
+Rate: 85.00 per hour
+Downtime: 5 h
+Parts used: none
+Total charge: 127.50
+Remarks: Recommend replacing the coupling at the next shutdown.

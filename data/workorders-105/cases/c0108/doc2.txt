@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41841
+Site: Kirkstead Sawmill
+Technician: Bram Vandersteen
+Work completed on: 06/17/2026
+Time on site: 1:15
+Rate: 74.00 per hour
+Downtime: 30 min
+Parts used:
+  1 x Solenoid valve at 119.00
+  4 x Proximity sensor M18 at 41.25
+Parts total: 284.00
+Total charge: 376.50
+Remarks: Tested under load, all in order.

@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40241
+Site: Fenwick Cold Store
+Technician: Elsie Thornbury
+Work completed on: 05/30/2026
+Time on site: 6.5 h
+Rate: 68.50 per hour
+Downtime: 90 min
+Parts used:
+  2 x Fuse set 32A at 9.75
+Parts total: 19.50
+Total charge: 464.75
+Remarks: Temporary repair only, a return visit is needed.

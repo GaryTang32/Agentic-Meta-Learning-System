@@ -1,0 +1,36 @@
+round 0: baseline train raw 50.0% · val raw 48.4% · 6 training cells flipped between identical runs · 59.4% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · All three fail on every clean cell with the hint label_not_in_docs. The labels look like codes that map from a
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 1: 2 experiments · working v001 · train raw 73.7% clean 78.0% · val raw 70.4% · coverage 93.6%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +256.0 (threshold 3.5) 
+          first try gained +214.5 but damaged total_cost; repair: accepted after repair
+   E-0002 fix       site_code,fault_code,technician_id rejected    gain +153.0 (threshold 2.0) · target field total_cost lost 10.0 cells (allowed 2.5, noise ±1.0) [36 notes · 1 test run(s)]
+          first try gained +163.0 but damaged total_cost; repair: still rejected after repair
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix site_code,fault_code,technician_id (trainer) · These three fields are wrong in every clean cell, and the board says the label is not in the documents. E-0002
+   move  step 1: fix priority,asset_tag (trainer) · These two fields have the most stable errors left (19 and 11 on clean cells), and all of them are `label_not_i
+   asked the senior C-0001 while fixing site_code, fault_code, technician_id (round 2): 'minority fault_code labels' · 1 round(s) · closed by the trainer's step ending · $0.27
+   asked the senior C-0002 while fixing priority, asset_tag (round 2): 'Normal priority labels' · 1 round(s) · closed by the trainer's step ending · $0.13
+   suspect labels: the trainer named 8, the senior's blind check agreed on 4
+round 2: 2 experiments · working v002 · train raw 89.2% clean 94.2% · val raw 85.4% · coverage 93.3%
+   E-0003 fix       site_code,fault_code,technician_id accepted    gain +163.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   E-0004 fix       priority,asset_tag                 lint_failed  · keyed rule site_name=Kirkstead Sawmill|asset_tag: contains 2 values that are each the answ [23 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority has the most stable errors (19), and E-0004 never tested it because the asset_tag lint failed. I'm fi
+   move  step 1: fix asset_tag (trainer) · asset_tag has the most stable errors left (11 of 40 clean cells), and all of them are labels that are not in t
+   asked the senior C-0003 while fixing priority (round 3): 'priority hours bands and 48h' · 1 round(s) · closed by the trainer's step ending · $0.17
+round 3: 2 experiments · working v004 · train raw 91.6% clean 97.6% · val raw 89.8% · coverage 92.5%
+   E-0005 fix       priority                           accepted    gain +20.0 (threshold 2.0)  [7 notes · 1 test run(s)]
+   E-0006 fix       asset_tag                          accepted    gain +15.0 (threshold 2.4)  [1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix fault_code (trainer) · fault_code has the most stable errors left (5 on 40 clean cells, all hinted "label_not_in_docs"). That suggest
+   move  step 1: stop  (trainer) · Training accuracy is 98%. fault_code, the only field with several stable errors (5), was closed after the seni
+   asked the senior C-0004 while fixing fault_code (round 4): 'fault_code: no edit, minority labels as noise' · 1 round(s) · closed by the trainer's step ending · $0.13
+round 4: 1 experiments · working v004 · train raw 91.6% clean 97.6% · val raw 89.8% · coverage 92.5%
+   E-0007 fix       fault_code                         no_change    · the trainer proposed no edits
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Remaining errors are label_not_in_docs cells or one-offs, and fault_code is closed after the senior's check, s
+round 5: 0 experiments · working v004 · train raw 91.6% clean 97.6% · val raw 89.8% · coverage 92.5%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 88.9% · empty bundle 49.6%
+spent $7.09

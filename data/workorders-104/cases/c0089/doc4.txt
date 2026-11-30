@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41516
+Site: Eskdale Pumping Station
+Technician: Elsie Thornbury
+Work completed on: 05/08/2026
+Time on site: 2 h 30 min
+Rate: 96.50 per hour
+Downtime: 300 min
+Parts used: see the parts list
+Parts total: 37.90
+Total charge: 279.15
+Remarks: Unit returned to service, nothing outstanding.

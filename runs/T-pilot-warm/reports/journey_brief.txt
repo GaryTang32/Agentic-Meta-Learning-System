@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 5 · working bundle v004 · shipped bundle v004
+
+Accuracy by sealed bundle (training clean / validation raw): v000 50% / 48% → v001 78% / 70% → v002 94% / 85% → v004 98% / 90% → v004 98% / 90% → v004 98% / 90%
+Stable errors per field now (of clean training cells): asset_tag 0/57 · completed_date 1/56 · downtime_minutes 0/56 · fault_class 1/56 · fault_code 7/60 · follow_up 1/58 · labour_hours 2/58 · manufacturer 0/59 · parts_cost 0/55 · priority 0/55 · reported_date 0/54 · site_code 0/53 · site_name 0/57 · technician_id 0/57 · technician_name 0/57 · total_cost 0/56 · warranty 1/48 · work_order_number 0/58
+Noise: 23 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0004 priority,asset_tag: lint_failed (keyed rule site_name=Kirkstead Sawmill|asset_tag: contains 2 values that are each the answer to a single training case ()
+  E-0005 priority: predicted 15 fixed, measured 22 fixed / 2 broken, gain +20.0 → accepted
+  E-0006 asset_tag: predicted 6 fixed, measured 12 fixed / 0 broken, gain +15.0 → accepted
+  E-0007 fault_code: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -46.4 cells over 5 experiments; 4 of 5 proposals passed the gate.
+Bundle: 64 card lines · 0 tools · 24 memory entries · 6271 characters
+Knowledge base: 22 items (0 proven, 9 transferred and unverified here)
+Coaching from the senior after round 4: Before you close a field as noise, pull its current errors list and name every cell your explanation covers. A count carried over from an earlier round does not count. · When a cell flips between repeats, open both repeats' transcripts and compare which memory entries were loaded before you file it as run noise. · Your predictions are still about half of what is measured. Compute prediction_fixed as class size × key consistency, then check that number against the size of the class you counted from.
+Budget: $6.86 of $10.00 spent

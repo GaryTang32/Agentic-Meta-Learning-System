@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41161
+Reported on: 02/04/2026
+Asset: AT-07678  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Urgent
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 02/06/2026
+Requested by: Samuel Achterberg

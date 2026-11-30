@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-42031
+Site: Juniper Lane Bakery
+Technician: Joanna Meszaros
+Work completed on: 23.05.2026
+Time on site: 2 h 30 min
+Rate: 85.00 per hour
+Downtime: 2 h
+Parts used: see the parts list
+Remarks: Fault cleared and the job is closed.

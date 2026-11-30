@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41445
+Raised: 29.07.2026
+Asset: AT-07669  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Normal
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 06.08.2026
+Requested by: Lucia Ferrante

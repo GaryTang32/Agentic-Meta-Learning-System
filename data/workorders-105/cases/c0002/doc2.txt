@@ -1,0 +1,15 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40036
+Reported on: 03/29/2026
+Asset: AT-05528  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 04/03/2026
+Warranty: No
+Requested by: Helena Duarte

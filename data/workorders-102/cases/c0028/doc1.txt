@@ -1,0 +1,15 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40480
+Raised: 25.04.2026
+Asset: AT-00367  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 48 hours
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 02.05.2026
+Warranty: No
+Requested by: Priya Raman

@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-41398
+Reported on: 05.02.2026
+Asset: AT-06748  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 11.02.2026
+Warranty: No
+Requested by: Marcus Oyelaran

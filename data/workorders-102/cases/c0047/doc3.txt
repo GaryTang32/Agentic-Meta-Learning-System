@@ -1,0 +1,10 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40805
+Site: Aldgate Bottling Plant
+Technician: Bram Vandersteen
+Work completed on: 24.03.2026
+Time on site: 0.5 h
+Rate: 68.50 per hour
+Downtime: 2.5 h
+Parts used: see the parts list
+Remarks: Fault cleared and the job is closed.

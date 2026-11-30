@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41787
+Site: Marlow Creek Dairy
+Technician: Yusuf Demir
+Work completed on: 01.04.2026
+Time on site: 3:30
+Rate: 74.00 per hour
+Downtime: 30 min
+Parts used: see the parts list
+Total charge: 331.60
+Remarks: Fault cleared and the job is closed.

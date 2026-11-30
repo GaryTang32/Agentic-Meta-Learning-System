@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40144
+Site: Juniper Lane Bakery
+Technician: Rhys Calloway
+Work completed on: 11.06.2026
+Time on site: 8 h
+Rate: 68.50 per hour
+Downtime: 2.5 h
+Parts used:
+  4 x Solenoid valve at 119.00
+Parts total: 476.00
+Remarks: Unit returned to service, nothing outstanding.

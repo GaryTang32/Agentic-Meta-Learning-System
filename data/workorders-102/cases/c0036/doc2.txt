@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40612
+Site: Northgate Press Shop
+Technician: Goran Petrovic
+Work completed on: 18.03.2026
+Time on site: 3:30
+Rate: 96.50 per hour
+Downtime: 300 min
+Parts used: none
+Follow-up required: [ ]
+Remarks: Work carried out as described.

@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41283
+Site: Hollins Feed Mill
+Technician: Nadia Okafor
+Work completed on: 04.07.2026
+Time on site: 3 h
+Rate: 68.50 per hour
+Downtime: 5 h
+Parts used: see the parts list
+Parts total: 238.00
+Total charge: 443.50
+Remarks: Recommend replacing the coupling at the next shutdown.

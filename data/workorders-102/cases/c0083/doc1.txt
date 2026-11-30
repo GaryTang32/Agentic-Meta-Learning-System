@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41418
+Site: Corran Bay Terminal
+Technician: Felix Aubert
+Work completed on: 30.05.2026
+Time on site: 6 h 30 min
+Rate: 85.00 per hour
+Downtime: 420 min
+Parts used:
+  4 x Grease cartridge EP2 at 6.40
+Remarks: No further action required.

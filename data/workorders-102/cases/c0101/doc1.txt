@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41723
+Date raised: 04.04.2026
+Asset: AT-07389  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 05.04.2026
+Requested by: Dmitri Volkov

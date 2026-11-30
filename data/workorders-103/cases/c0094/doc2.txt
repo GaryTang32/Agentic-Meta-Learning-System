@@ -1,0 +1,15 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41602
+Date raised: 21.03.2026
+Asset: AT-09385  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 25.03.2026
+Warranty: No
+Requested by: Priya Raman

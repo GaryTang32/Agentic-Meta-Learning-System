@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40952
+Date raised: 30 April 2026
+Asset: AT-00822  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 48 hours
+Assigned to: Callum Reyes (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 30 April 2026
+Requested by: Helena Duarte

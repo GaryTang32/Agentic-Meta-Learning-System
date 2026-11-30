@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41417
+Site: Garrow Hill Quarry
+Technician: Yusuf Demir
+Work completed on: 05/13/2026
+Time on site: 0.5 h
+Rate: 68.50 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Parts total: 499.30
+Total charge: 533.55
+Follow-up required: [x]
+Remarks: Work carried out as described.

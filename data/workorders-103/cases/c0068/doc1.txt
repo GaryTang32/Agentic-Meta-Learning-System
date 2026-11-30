@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41162
+Site: Garrow Hill Quarry
+Technician: Elsie Thornbury
+Work completed on: 04/21/2026
+Time on site: 1.5 h
+Rate: 68.50 per hour
+Downtime: 3 h
+Parts used:
+  4 x Contactor 24V 40A at 88.00
+Parts total: 352.00
+Total charge: 454.75
+Follow-up required: [ ]
+Remarks: Work carried out as described.

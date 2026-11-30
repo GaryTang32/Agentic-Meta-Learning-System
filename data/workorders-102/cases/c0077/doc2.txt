@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41314
+Site: Garrow Hill Quarry
+Technician: Tariq Haddad
+Work completed on: 02/24/2026
+Time on site: 5 h 00 min
+Rate: 85.00 per hour
+Downtime: 3 h
+Parts used:
+  1 x Grease cartridge EP2 at 6.40
+  4 x Seal kit SK-12 at 37.90
+Remarks: Tested under load, all in order.

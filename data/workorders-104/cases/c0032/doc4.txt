@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40548
+Site: Inverloch Distillery
+Technician: Maeve Lindqvist
+Work completed on: 20 April 2026
+Time on site: 3 h 00 min
+Rate: 96.50 per hour
+Downtime: 300 min
+Parts used: see the parts list
+Follow-up required: [x]
+Remarks: Work carried out as described.

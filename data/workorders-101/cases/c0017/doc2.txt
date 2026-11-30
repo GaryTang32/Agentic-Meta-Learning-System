@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40290
+Reported on: 18 April 2026
+Asset: AT-07917  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 24 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 19 April 2026
+Requested by: Marcus Oyelaran

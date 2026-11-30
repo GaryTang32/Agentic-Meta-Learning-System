@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40467
+Site: Fenwick Cold Store
+Technician: Bram Vandersteen
+Work completed on: 04/20/2026
+Time on site: 4:00
+Rate: 74.00 per hour
+Downtime: 60 min
+Parts used: see the parts list
+Parts total: 260.70
+Total charge: 556.70
+Remarks: Monitor for a week and inspect again.

@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40663
+Reported on: 30 June 2026
+Asset: AT-04803  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 3 July 2026
+Requested by: Lucia Ferrante

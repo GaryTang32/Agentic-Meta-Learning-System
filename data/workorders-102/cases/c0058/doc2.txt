@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40995
+Site: Juniper Lane Bakery
+Technician: Joanna Meszaros
+Work completed on: 28.02.2026
+Time on site: 3 h 00 min
+Rate: 85.00 per hour
+Downtime: 4 h
+Parts used:
+  4 x Proximity sensor M18 at 41.25
+  1 x Seal kit SK-12 at 37.90
+  2 x Fuse set 32A at 9.75
+Parts total: 222.40
+Remarks: Unit returned to service, nothing outstanding.

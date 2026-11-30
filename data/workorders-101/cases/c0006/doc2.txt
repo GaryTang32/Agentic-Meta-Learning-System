@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40103
+Site: Hollins Feed Mill
+Technician: Yusuf Demir
+Work completed on: 08/22/2026
+Time on site: 8 h 00 min
+Rate: 74.00 per hour
+Downtime: 7 h
+Parts used:
+  1 x Coupling insert 95A at 28.30
+Total charge: 620.30
+Remarks: Part on order, a second visit is needed to fit it.

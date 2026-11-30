@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-40243
+Reported on: 30 May 2026
+Asset: AT-04179  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 5 June 2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

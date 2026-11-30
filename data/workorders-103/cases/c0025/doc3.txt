@@ -1,0 +1,9 @@
+From: aoife@inverloch.example
+To: maintenance desk
+Subject: WO-40426
+
+The fault on AT-02122 was reported on 03/13/2026.
+The job took 8 hours and was finished on 03/16/2026.
+
+Regards,
+Aoife Brennan

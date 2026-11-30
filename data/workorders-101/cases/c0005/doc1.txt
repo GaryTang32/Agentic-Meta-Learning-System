@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40093
+Raised: 05.06.2026
+Asset: AT-01557  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 2 hours
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 06.06.2026
+Requested by: Samuel Achterberg

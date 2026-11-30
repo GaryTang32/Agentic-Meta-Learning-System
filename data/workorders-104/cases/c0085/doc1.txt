@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-41453
+Reported on: 05/26/2026
+Asset: AT-00631  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 5 h
+Planned completion: 05/26/2026
+Warranty: Yes
+Requested by: Samuel Achterberg

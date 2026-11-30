@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41312
+Site: Hollins Feed Mill
+Technician: Bram Vandersteen
+Work completed on: 23.03.2026
+Time on site: 6:30
+Rate: 74.00 per hour
+Downtime: 2.5 h
+Parts used: see the parts list
+Parts total: 167.15
+Total charge: 648.15
+Follow-up required: [x]
+Remarks: Work carried out as described.

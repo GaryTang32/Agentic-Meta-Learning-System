@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41453
+Site: Fenwick Cold Store
+Technician: Nadia Okafor
+Work completed on: 16.02.2026
+Time on site: 0:30
+Rate: 85.00 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Parts total: 589.20
+Remarks: Tested under load, all in order.

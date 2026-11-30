@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40704
+Date raised: 21.08.2026
+Asset: AT-09397  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 1.25 h
+Planned completion: 23.08.2026
+Warranty: No
+Requested by: Helena Duarte

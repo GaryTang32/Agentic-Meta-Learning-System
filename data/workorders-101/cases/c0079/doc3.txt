@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41350
+Date raised: 10.02.2026
+Asset: AT-08923  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Normal
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 18.02.2026
+Warranty: Yes
+Requested by: Priya Raman

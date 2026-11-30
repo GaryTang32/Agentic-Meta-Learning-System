@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41700
+Reported on: 6 February 2026
+Asset: AT-06637  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 2 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 14 February 2026
+Requested by: Ingrid Solberg

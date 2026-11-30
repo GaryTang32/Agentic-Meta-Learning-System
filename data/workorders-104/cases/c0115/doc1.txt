@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41962
+Date raised: 13 April 2026
+Asset: AT-00209  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 2 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 13 April 2026
+Requested by: Kenji Morita

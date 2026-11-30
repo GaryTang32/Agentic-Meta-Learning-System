@@ -1,0 +1,9 @@
+From: kenji@eskdale.example
+To: maintenance desk
+Subject: WO-40379
+
+The fault on AT-07272 was reported on 06/02/2026.
+The job took 6 hours and was finished on 06/09/2026.
+
+Regards,
+Kenji Morita

@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41246
+Site: Hollins Feed Mill
+Technician: Felix Aubert
+Work completed on: 27.06.2026
+Time on site: 4 h 00 min
+Rate: 85.00 per hour
+Downtime: 1 h
+Parts used: see the parts list
+Parts total: 62.50
+Total charge: 402.50
+Remarks: Fault cleared and the job is closed.

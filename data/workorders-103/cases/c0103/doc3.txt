@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41753
+Reported on: 04/28/2026
+Asset: AT-08084  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 05/07/2026
+Requested by: Marcus Oyelaran

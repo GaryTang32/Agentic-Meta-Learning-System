@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41735
+Site: Garrow Hill Quarry
+Technician: Bram Vandersteen
+Work completed on: 08/11/2026
+Time on site: 1.5 h
+Rate: 68.50 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Total charge: 109.15
+Remarks: Recommend replacing the coupling at the next shutdown.

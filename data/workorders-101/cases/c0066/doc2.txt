@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41124
+Site: Lowther Glassworks
+Technician: Joanna Meszaros
+Work completed on: 13 February 2026
+Time on site: 3:00
+Rate: 85.00 per hour
+Downtime: 3 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  4 x Fuse set 32A at 9.75
+Remarks: Unit returned to service, nothing outstanding.

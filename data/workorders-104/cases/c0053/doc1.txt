@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40906
+Raised: 16 February 2026
+Asset: AT-00883  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 2 hours
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 5 h
+Planned completion: 18 February 2026
+Requested by: Kenji Morita

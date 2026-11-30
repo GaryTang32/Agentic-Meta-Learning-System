@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41263
+Site: Fenwick Cold Store
+Technician: Bram Vandersteen
+Work completed on: 28 May 2026
+Time on site: 3.5 h
+Rate: 68.50 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Parts total: 151.10
+Total charge: 390.85
+Follow-up required: [x]
+Remarks: Work carried out as described.

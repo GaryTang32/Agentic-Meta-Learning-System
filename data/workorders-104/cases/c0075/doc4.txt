@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41282
+Raised: 2 May 2026
+Asset: AT-00078  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 4 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 2.5 h
+Planned completion: 6 May 2026
+Warranty: Yes
+Requested by: Samuel Achterberg

@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41890
+Raised: 04/28/2026
+Asset: AT-03577  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 24 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 05/04/2026
+Requested by: Helena Duarte

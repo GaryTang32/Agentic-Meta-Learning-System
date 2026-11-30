@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41063
+Date raised: 22 April 2026
+Asset: AT-05076  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 2 hours
+Assigned to: Callum Reyes (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 28 April 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

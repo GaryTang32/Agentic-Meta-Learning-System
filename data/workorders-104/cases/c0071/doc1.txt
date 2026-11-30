@@ -1,0 +1,15 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41213
+Date raised: 7 June 2026
+Asset: AT-06125  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 7 June 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41570
+Reported on: 28 July 2026
+Asset: AT-01934  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 48 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 2 August 2026
+Warranty: No
+Requested by: Helena Duarte

@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41414
+Date raised: 15.04.2026
+Asset: AT-08963  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 18.04.2026
+Warranty: Yes
+Requested by: Priya Raman

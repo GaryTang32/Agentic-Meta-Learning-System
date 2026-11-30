@@ -1,0 +1,15 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40773
+Date raised: 26 March 2026
+Asset: AT-07895  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Normal
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 28 March 2026
+Warranty: Yes
+Requested by: Ingrid Solberg

@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40365
+Date raised: 12.05.2026
+Asset: AT-07753  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 17.05.2026
+Requested by: Dmitri Volkov

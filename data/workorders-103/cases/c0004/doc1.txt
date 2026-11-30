@@ -1,0 +1,10 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40070
+Site: Juniper Lane Bakery
+Technician: Nadia Okafor
+Work completed on: 21.03.2026
+Time on site: 1 h
+Rate: 68.50 per hour
+Downtime: 2.5 h
+Parts used: none
+Remarks: Fault cleared and the job is closed.

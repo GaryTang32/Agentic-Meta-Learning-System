@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40875
+Reported on: 06/22/2026
+Asset: AT-04037  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 48 hours
+Assigned to: Felix Aubert (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 06/22/2026
+Requested by: Lucia Ferrante

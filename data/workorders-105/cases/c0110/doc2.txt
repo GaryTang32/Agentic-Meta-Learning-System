@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41874
+Site: Kirkstead Sawmill
+Technician: Felix Aubert
+Work completed on: 02/14/2026
+Time on site: 2 h
+Rate: 96.50 per hour
+Downtime: 30 min
+Parts used: see the parts list
+Parts total: 113.20
+Remarks: Tested under load, all in order.

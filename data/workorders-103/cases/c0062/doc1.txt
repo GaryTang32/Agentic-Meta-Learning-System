@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41054
+Raised: 08.05.2026
+Asset: AT-00848  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Normal
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 12.05.2026
+Requested by: Lucia Ferrante

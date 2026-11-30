@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40023
+Site: Hollins Feed Mill
+Technician: Elsie Thornbury
+Work completed on: 25.04.2026
+Time on site: 1.25 h
+Rate: 68.50 per hour
+Downtime: 0.75 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+Parts total: 37.90
+Total charge: 123.53
+Remarks: Part on order, a second visit is needed to fit it.

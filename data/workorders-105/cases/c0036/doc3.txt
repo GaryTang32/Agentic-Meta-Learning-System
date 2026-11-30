@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40618
+Site: Marlow Creek Dairy
+Technician: Callum Reyes
+Work completed on: 11.05.2026
+Time on site: 1 h 15 min
+Rate: 110.00 per hour
+Downtime: 90 min
+Parts used: see the parts list
+Remarks: Monitor for a week and inspect again.

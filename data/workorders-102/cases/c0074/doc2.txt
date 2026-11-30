@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-41263
+Reported on: 26 May 2026
+Asset: AT-07644  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 3.5 h
+Planned completion: 27 May 2026
+Requested by: Aoife Brennan

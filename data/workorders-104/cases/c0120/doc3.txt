@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-42044
+Reported on: 07/07/2026
+Asset: AT-04045  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 48 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 07/09/2026
+Requested by: Kenji Morita

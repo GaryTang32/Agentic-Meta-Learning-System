@@ -1,0 +1,15 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41182
+Site: Hollins Feed Mill
+Technician: Maeve Lindqvist
+Work completed on: 05/06/2026
+Time on site: 6 h 30 min
+Rate: 96.50 per hour
+Downtime: 5 h
+Parts used:
+  1 x Proximity sensor M18 at 41.25
+  2 x Seal kit SK-12 at 37.90
+  1 x Coupling insert 95A at 28.30
+Total charge: 772.60
+Follow-up required: [ ]
+Remarks: Work carried out as described.

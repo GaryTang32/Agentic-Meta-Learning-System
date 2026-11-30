@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40247
+Reported on: 22 June 2026
+Asset: AT-09396  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 2 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 0.75 h
+Planned completion: 23 June 2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

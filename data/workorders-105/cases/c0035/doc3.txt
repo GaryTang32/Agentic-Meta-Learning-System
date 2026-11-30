@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40595
+Raised: 23 June 2026
+Asset: AT-04992  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 72 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 24 June 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

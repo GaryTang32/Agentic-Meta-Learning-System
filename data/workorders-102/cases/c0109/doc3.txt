@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41854
+Reported on: 09.08.2026
+Asset: AT-08792  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: High
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 0.5 h
+Planned completion: 09.08.2026
+Warranty: Yes
+Requested by: Kenji Morita

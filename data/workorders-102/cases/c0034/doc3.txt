@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40581
+Date raised: 07/08/2026
+Asset: AT-02799  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 07/10/2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

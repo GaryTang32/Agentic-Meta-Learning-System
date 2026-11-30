@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40444
+Date raised: 5 March 2026
+Asset: AT-01496  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 10 March 2026
+Requested by: Lucia Ferrante

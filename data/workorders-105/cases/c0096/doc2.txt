@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41636
+Site: Corran Bay Terminal
+Technician: Goran Petrovic
+Work completed on: 06/29/2026
+Time on site: 2 h
+Rate: 96.50 per hour
+Downtime: 300 min
+Parts used:
+  2 x Hydraulic hose 2m at 62.50
+  1 x Contactor 24V 40A at 88.00
+  2 x Solenoid valve at 119.00
+Follow-up required: [x]
+Remarks: Work carried out as described.

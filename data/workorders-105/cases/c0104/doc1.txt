@@ -1,0 +1,10 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41774
+Site: Northgate Press Shop
+Technician: Yusuf Demir
+Work completed on: 25 June 2026
+Time on site: 8:00
+Rate: 74.00 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Remarks: Tested under load, all in order.

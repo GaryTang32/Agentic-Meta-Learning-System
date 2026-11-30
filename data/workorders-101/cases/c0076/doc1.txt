@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41293
+Date raised: 23.03.2026
+Asset: AT-07378  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 4 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 28.03.2026
+Warranty: No
+Requested by: Marcus Oyelaran

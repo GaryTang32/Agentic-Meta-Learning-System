@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+Work request
+Reference: WO-40344
+Reported on: 03/23/2026
+Asset: AT-06130  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 48 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 03/23/2026
+Requested by: Kenji Morita

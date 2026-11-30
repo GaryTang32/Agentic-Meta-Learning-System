@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41843
+Site: Birchfield Foundry
+Technician: Bram Vandersteen
+Work completed on: 11.02.2026
+Time on site: 8:00
+Rate: 74.00 per hour
+Downtime: 0.75 h
+Parts used: see the parts list
+Parts total: 273.60
+Total charge: 865.60
+Remarks: Unit returned to service, nothing outstanding.

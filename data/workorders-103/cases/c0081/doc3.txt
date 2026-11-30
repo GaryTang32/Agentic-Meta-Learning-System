@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41386
+Site: Fenwick Cold Store
+Technician: Yusuf Demir
+Work completed on: 04/30/2026
+Time on site: 1.5 h
+Rate: 68.50 per hour
+Downtime: 420 min
+Parts used:
+  1 x Bearing 6205-2RS at 14.80
+Remarks: Fault cleared and the job is closed.

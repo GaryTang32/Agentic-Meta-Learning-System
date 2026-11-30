@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41822
+Raised: 27.02.2026
+Asset: AT-09587  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 04.03.2026
+Requested by: Dmitri Volkov

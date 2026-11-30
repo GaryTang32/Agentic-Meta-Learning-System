@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41075
+Date raised: 02/23/2026
+Asset: AT-03123  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: High
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 5 h
+Planned completion: 02/23/2026
+Requested by: Samuel Achterberg

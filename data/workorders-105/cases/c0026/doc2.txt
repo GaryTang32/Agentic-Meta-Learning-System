@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40442
+Site: Lowther Glassworks
+Technician: Bram Vandersteen
+Work completed on: 9 June 2026
+Time on site: 1:15
+Rate: 74.00 per hour
+Downtime: 0.75 h
+Parts used: see the parts list
+Parts total: 25.60
+Total charge: 118.10
+Remarks: Temporary repair only, a return visit is needed.

@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41139
+Site: Aldgate Bottling Plant
+Technician: Rhys Calloway
+Work completed on: 07.03.2026
+Time on site: 1.25 h
+Rate: 68.50 per hour
+Downtime: 30 min
+Parts used: see the parts list
+Parts total: 28.30
+Total charge: 113.92
+Remarks: Part on order, a second visit is needed to fit it.

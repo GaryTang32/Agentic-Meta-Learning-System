@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41074
+Date raised: 05.08.2026
+Asset: AT-00100  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 72 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 09.08.2026
+Requested by: Marcus Oyelaran

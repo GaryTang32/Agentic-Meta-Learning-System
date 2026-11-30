@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41598
+Site: Hollins Feed Mill
+Technician: Yusuf Demir
+Work completed on: 16.03.2026
+Time on site: 3:00
+Rate: 74.00 per hour
+Downtime: 180 min
+Parts used:
+  1 x Fuse set 32A at 9.75
+  1 x V-belt SPB 2000 at 23.60
+Parts total: 33.35
+Total charge: 255.35
+Remarks: Monitor for a week and inspect again.

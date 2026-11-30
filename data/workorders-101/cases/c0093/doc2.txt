@@ -1,0 +1,15 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41584
+Reported on: 24 April 2026
+Asset: AT-07874  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 1.25 h
+Planned completion: 3 May 2026
+Warranty: No
+Requested by: Lucia Ferrante

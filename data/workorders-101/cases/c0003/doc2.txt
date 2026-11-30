@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40060
+Date raised: 20 February 2026
+Asset: AT-01910  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 22 February 2026
+Warranty: No
+Requested by: Aoife Brennan

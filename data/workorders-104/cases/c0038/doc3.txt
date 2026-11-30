@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40652
+Raised: 25.05.2026
+Asset: AT-05706  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 31.05.2026
+Warranty: No
+Requested by: Marcus Oyelaran

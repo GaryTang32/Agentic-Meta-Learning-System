@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40481
+Raised: 23 March 2026
+Asset: AT-07078  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Urgent
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 6.5 h
+Planned completion: 26 March 2026
+Warranty: Yes
+Requested by: Priya Raman

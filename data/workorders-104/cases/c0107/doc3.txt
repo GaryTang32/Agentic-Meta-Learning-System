@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-41821
+Reported on: 02/15/2026
+Asset: AT-04320  Tannhauser Pumps TP 55
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 4 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 02/15/2026
+Requested by: Tomasz Wieczorek

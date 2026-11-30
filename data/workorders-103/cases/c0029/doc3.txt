@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40497
+Reported on: 06/11/2026
+Asset: AT-01777  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 4 hours
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 1.25 h
+Planned completion: 06/11/2026
+Requested by: Priya Raman

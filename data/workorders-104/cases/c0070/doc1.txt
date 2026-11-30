@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41196
+Site: Hollins Feed Mill
+Technician: Felix Aubert
+Work completed on: 02/23/2026
+Time on site: 6.5 h
+Rate: 85.00 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Parts total: 352.00
+Total charge: 904.50
+Remarks: Monitor for a week and inspect again.

@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41330
+Site: Kirkstead Sawmill
+Technician: Goran Petrovic
+Work completed on: 06/15/2026
+Time on site: 0.75 h
+Rate: 96.50 per hour
+Downtime: 300 min
+Parts used: see the parts list
+Parts total: 119.00
+Total charge: 191.38
+Remarks: No further action required.

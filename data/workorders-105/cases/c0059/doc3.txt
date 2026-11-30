@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41010
+Raised: 22.05.2026
+Asset: AT-04200  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: High
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 25.05.2026
+Requested by: Samuel Achterberg

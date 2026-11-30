@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40243
+Raised: 9 April 2026
+Asset: AT-04674  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 72 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 15 April 2026
+Requested by: Marcus Oyelaran

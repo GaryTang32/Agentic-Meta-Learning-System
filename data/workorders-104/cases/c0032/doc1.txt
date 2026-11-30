@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40548
+Raised: 14 April 2026
+Asset: AT-06668  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 16 April 2026
+Requested by: Ingrid Solberg

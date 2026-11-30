@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40715
+Site: Lowther Glassworks
+Technician: Elsie Thornbury
+Work completed on: 06.06.2026
+Time on site: 1:30
+Rate: 96.50 per hour
+Downtime: 300 min
+Parts used: none
+Follow-up required: [x]
+Remarks: Work carried out as described.

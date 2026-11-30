@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40570
+Site: Hollins Feed Mill
+Technician: Yusuf Demir
+Work completed on: 19.06.2026
+Time on site: 2.5 h
+Rate: 68.50 per hour
+Downtime: 7 h
+Parts used:
+  4 x Solenoid valve at 119.00
+Remarks: Part on order, a second visit is needed to fit it.

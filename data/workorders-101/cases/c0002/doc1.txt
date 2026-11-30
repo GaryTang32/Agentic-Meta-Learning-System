@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-40035
+Reported on: 27 May 2026
+Asset: AT-07348  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 8 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 31 May 2026
+Requested by: Priya Raman

@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40919
+Date raised: 20.04.2026
+Asset: AT-09498  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 4 hours
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 20.04.2026
+Warranty: No
+Requested by: Kenji Morita

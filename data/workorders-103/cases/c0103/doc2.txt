@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+Work request
+Reference: WO-41753
+Reported on: 04/28/2026
+Asset: AT-08084  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 04/29/2026
+Requested by: Marcus Oyelaran

@@ -1,0 +1,9 @@
+From: priya@fenwick.example
+To: maintenance desk
+Subject: WO-40954
+
+The fault on AT-02040 was reported on 02/22/2026.
+The job took 1 hours and was finished on 02/27/2026.
+
+Regards,
+Priya Raman

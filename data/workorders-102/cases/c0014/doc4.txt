@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40243
+Site: Hollins Feed Mill
+Technician: Rhys Calloway
+Work completed on: 9 April 2026
+Time on site: 1.25 h
+Rate: 68.50 per hour
+Downtime: 60 min
+Parts used: see the parts list
+Parts total: 62.50
+Follow-up required: [x]
+Remarks: Work carried out as described.

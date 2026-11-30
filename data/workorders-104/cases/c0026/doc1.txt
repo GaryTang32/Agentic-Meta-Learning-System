@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40444
+Date raised: 5 March 2026
+Asset: AT-01496  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 24 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 7 March 2026
+Requested by: Lucia Ferrante

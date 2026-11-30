@@ -1,0 +1,15 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41039
+Site: Aldgate Bottling Plant
+Technician: Felix Aubert
+Work completed on: 26.04.2026
+Time on site: 3 h 00 min
+Rate: 85.00 per hour
+Downtime: 3 h
+Parts used:
+  4 x Grease cartridge EP2 at 6.40
+  2 x Contactor 24V 40A at 88.00
+  4 x Proximity sensor M18 at 41.25
+Parts total: 366.60
+Follow-up required: [x]
+Remarks: Work carried out as described.

@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40413
+Date raised: 05/11/2026
+Asset: AT-07658  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 05/14/2026
+Requested by: Aoife Brennan

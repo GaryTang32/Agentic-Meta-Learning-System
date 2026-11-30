@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41879
+Raised: 03/16/2026
+Asset: AT-05887  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Normal
+Assigned to: Bram Vandersteen (Ashgrove Maintenance)
+Estimated labour: 0.5 h
+Planned completion: 03/17/2026
+Warranty: Yes
+Requested by: Kenji Morita

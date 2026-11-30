@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40374
+Date raised: 30 July 2026
+Asset: AT-08117  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 8 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 5 August 2026
+Warranty: No
+Requested by: Lucia Ferrante

@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40986
+Date raised: 12 August 2026
+Asset: AT-09479  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 18 August 2026
+Warranty: No
+Requested by: Ingrid Solberg

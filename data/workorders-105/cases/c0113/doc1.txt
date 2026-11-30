@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41929
+Site: Kirkstead Sawmill
+Technician: Elsie Thornbury
+Work completed on: 05/13/2026
+Time on site: 4 h 00 min
+Rate: 110.00 per hour
+Downtime: 60 min
+Parts used: none
+Follow-up required: [ ]
+Remarks: Work carried out as described.

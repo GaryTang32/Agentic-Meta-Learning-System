@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40943
+Reported on: 11 May 2026
+Asset: AT-08037  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 16 May 2026
+Warranty: No
+Requested by: Lucia Ferrante

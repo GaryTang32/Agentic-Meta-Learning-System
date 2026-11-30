@@ -1,0 +1,9 @@
+From: kenji@juniper.example
+To: maintenance desk
+Subject: WO-40550
+
+The fault on AT-02471 was reported on 02.04.2026.
+The job took 3.5 hours and was finished on 07.04.2026.
+
+Regards,
+Kenji Morita

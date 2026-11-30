@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41502
+Reported on: 06/13/2026
+Asset: AT-04306  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 8 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 06/13/2026
+Warranty: Yes
+Requested by: Lucia Ferrante

@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40143
+Site: Aldgate Bottling Plant
+Technician: Maeve Lindqvist
+Work completed on: 16 May 2026
+Time on site: 3.5 h
+Rate: 96.50 per hour
+Downtime: 1 h
+Parts used:
+  4 x Seal kit SK-12 at 37.90
+  4 x Proximity sensor M18 at 41.25
+Remarks: Tested under load, all in order.

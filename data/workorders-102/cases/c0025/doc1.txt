@@ -1,0 +1,10 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40434
+Site: Corran Bay Terminal
+Technician: Rhys Calloway
+Work completed on: 14.08.2026
+Time on site: 0.75 h
+Rate: 68.50 per hour
+Downtime: 420 min
+Parts used: see the parts list
+Remarks: Fault cleared and the job is closed.

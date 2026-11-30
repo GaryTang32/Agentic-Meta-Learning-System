@@ -1,0 +1,9 @@
+From: priya@lowther.example
+To: maintenance desk
+Subject: WO-40857
+
+The fault on AT-03199 was reported on 21 April 2026.
+The job took 0.5 hours and was finished on 26 April 2026.
+
+Regards,
+Priya Raman

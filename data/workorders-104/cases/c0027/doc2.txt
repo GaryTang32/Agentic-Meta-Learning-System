@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40460
+Site: Hollins Feed Mill
+Technician: Maeve Lindqvist
+Work completed on: 02/02/2026
+Time on site: 3 h 00 min
+Rate: 96.50 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Parts total: 119.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

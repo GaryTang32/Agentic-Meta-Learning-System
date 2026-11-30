@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41590
+Site: Fenwick Cold Store
+Technician: Elsie Thornbury
+Work completed on: 07/05/2026
+Time on site: 2 h
+Rate: 68.50 per hour
+Downtime: 45 min
+Parts used: see the parts list
+Total charge: 489.00
+Remarks: Tested under load, all in order.

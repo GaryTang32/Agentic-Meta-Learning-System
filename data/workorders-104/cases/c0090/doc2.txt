@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41535
+Raised: 05/07/2026
+Asset: AT-00339  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 05/16/2026
+Requested by: Samuel Achterberg

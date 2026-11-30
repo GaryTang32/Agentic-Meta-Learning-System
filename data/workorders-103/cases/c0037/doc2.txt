@@ -1,0 +1,15 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40631
+Date raised: 05/25/2026
+Asset: AT-04777  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 8 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 06/02/2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

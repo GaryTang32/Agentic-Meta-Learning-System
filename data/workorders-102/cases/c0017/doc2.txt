@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40297
+Date raised: 09.07.2026
+Asset: AT-04743  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: High
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 15.07.2026
+Requested by: Priya Raman

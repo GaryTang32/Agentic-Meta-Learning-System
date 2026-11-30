@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41636
+Site: Aldgate Bottling Plant
+Technician: Joanna Meszaros
+Work completed on: 16 May 2026
+Time on site: 2.5 h
+Rate: 85.00 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Total charge: 589.05
+Remarks: Fault cleared and the job is closed.

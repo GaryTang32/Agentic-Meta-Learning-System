@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41956
+Reported on: 28 May 2026
+Asset: AT-01700  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 72 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 4 June 2026
+Warranty: Yes
+Requested by: Samuel Achterberg

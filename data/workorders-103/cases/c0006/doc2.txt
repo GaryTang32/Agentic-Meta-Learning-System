@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40109
+Reported on: 04/08/2026
+Asset: AT-02818  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 3.5 h
+Planned completion: 04/11/2026
+Warranty: No
+Requested by: Priya Raman

@@ -1,0 +1,30 @@
+{
+  "description": "Each case is the paperwork for one maintenance job on a piece of plant equipment.",
+  "fields": [
+    "work_order_number",
+    "site_name",
+    "site_code",
+    "asset_tag",
+    "manufacturer",
+    "fault_class",
+    "fault_code",
+    "priority",
+    "reported_date",
+    "completed_date",
+    "technician_name",
+    "technician_id",
+    "labour_hours",
+    "downtime_minutes",
+    "parts_cost",
+    "total_cost",
+    "warranty",
+    "follow_up"
+  ],
+  "name": "workorders",
+  "seed": 104,
+  "sizes": {
+    "test": 30,
+    "train": 60,
+    "val": 30
+  }
+}

@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-42013
+Reported on: 03/13/2026
+Asset: AT-00658  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 24 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 2.5 h
+Planned completion: 03/14/2026
+Warranty: No
+Requested by: Helena Duarte

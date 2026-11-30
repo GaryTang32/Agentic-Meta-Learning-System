@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41803
+Date raised: 30.03.2026
+Asset: AT-09428  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 3.5 h
+Planned completion: 01.04.2026
+Warranty: No
+Requested by: Lucia Ferrante

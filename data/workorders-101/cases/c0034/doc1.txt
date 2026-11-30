@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40578
+Date raised: 8 June 2026
+Asset: AT-09565  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 11 June 2026
+Warranty: No
+Requested by: Ingrid Solberg

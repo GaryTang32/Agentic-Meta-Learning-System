@@ -25,7 +25,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from . import audit
-from .util import clip, read_json, write_json
+from .util import clip, read_json, without_case_ids, write_json
 
 SCHEMA_VERSION = 2
 FILE, META, PRIOR = "graph.lbug", "graph.meta.json", "prior_graph.json"
@@ -332,11 +332,16 @@ def export_method(ctx) -> dict:
     def new(table: str, id_: str) -> str:
         return id_ if table in _GLOBAL or "/" in id_ else f"{P}/{id_}"
 
+    ids = {c for cs in ctx.ds.splits.values() for c in cs}
+
+    def clean(props: dict) -> dict:           # the words travel; the cases they point at do not
+        return {k: without_case_ids(v, ids) if isinstance(v, str) and k != "id" else v for k, v in props.items()}
+
     out = {"nodes": {}, "rels": {}}
     for t in _TRANSFER_NODES:
-        out["nodes"][t] = [{**row, "id": new(t, row["id"])} for row in d.nodes[t].values()]
+        out["nodes"][t] = [{**clean(row), "id": new(t, row["id"])} for row in d.nodes[t].values()]
     for r in _TRANSFER_RELS:
-        out["rels"][r] = [[ta, new(ta, a), tb, new(tb, b), props] for (ta, a, tb, b), props in d.rels[r].items()]
+        out["rels"][r] = [[ta, new(ta, a), tb, new(tb, b), clean(props)] for (ta, a, tb, b), props in d.rels[r].items()]
     return out
 
 

@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41843
+Raised: 10.02.2026
+Asset: AT-05969  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 24 hours
+Assigned to: Bram Vandersteen (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 11.02.2026
+Warranty: No
+Requested by: Aoife Brennan

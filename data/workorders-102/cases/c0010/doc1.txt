@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-40170
+Reported on: 5 June 2026
+Asset: AT-03925  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 8 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 14 June 2026
+Warranty: No
+Requested by: Marcus Oyelaran

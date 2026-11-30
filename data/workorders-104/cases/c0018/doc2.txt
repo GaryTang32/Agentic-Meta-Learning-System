@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40311
+Reported on: 06/04/2026
+Asset: AT-08668  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 06/10/2026
+Requested by: Samuel Achterberg

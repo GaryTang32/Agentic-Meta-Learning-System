@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40578
+Site: Birchfield Foundry
+Technician: Yusuf Demir
+Work completed on: 10 June 2026
+Time on site: 3 h 00 min
+Rate: 74.00 per hour
+Downtime: 1 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  4 x Grease cartridge EP2 at 6.40
+Total charge: 285.50
+Remarks: Temporary repair only, a return visit is needed.

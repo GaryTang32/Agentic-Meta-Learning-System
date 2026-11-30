@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41432
+Site: Juniper Lane Bakery
+Technician: Rhys Calloway
+Work completed on: 08.07.2026
+Time on site: 1.25 h
+Rate: 68.50 per hour
+Downtime: 4 h
+Parts used:
+  2 x Coupling insert 95A at 28.30
+  1 x Proximity sensor M18 at 41.25
+  4 x V-belt SPB 2000 at 23.60
+Remarks: Temporary repair only, a return visit is needed.

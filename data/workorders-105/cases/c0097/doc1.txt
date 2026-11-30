@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41653
+Date raised: 24.07.2026
+Asset: AT-07927  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 24 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 25.07.2026
+Requested by: Lucia Ferrante

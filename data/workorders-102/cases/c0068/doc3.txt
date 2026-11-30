@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41157
+Date raised: 07.03.2026
+Asset: AT-02964  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Urgent
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 09.03.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

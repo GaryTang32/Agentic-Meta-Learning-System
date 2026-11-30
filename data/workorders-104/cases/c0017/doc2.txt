@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40292
+Date raised: 22 February 2026
+Asset: AT-09146  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 23 February 2026
+Requested by: Lucia Ferrante

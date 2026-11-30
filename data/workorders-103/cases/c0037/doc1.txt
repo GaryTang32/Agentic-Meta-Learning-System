@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40631
+Date raised: 05/25/2026
+Asset: AT-04777  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 05/28/2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

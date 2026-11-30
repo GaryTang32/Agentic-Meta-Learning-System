@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41227
+Raised: 31 March 2026
+Asset: AT-09183  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: High
+Assigned to: Felix Aubert (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 1 April 2026
+Requested by: Helena Duarte

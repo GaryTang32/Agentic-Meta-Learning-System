@@ -1,0 +1,15 @@
+Inverloch Distillery
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41157
+Date raised: 07.03.2026
+Asset: AT-02964  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 12.03.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

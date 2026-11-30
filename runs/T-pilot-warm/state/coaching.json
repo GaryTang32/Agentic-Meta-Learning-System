@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before you close a field as noise, pull its current errors list and name every cell your explanation covers. A count carried over from an earlier round does not count.",
+    "When a cell flips between repeats, open both repeats' transcripts and compare which memory entries were loaded before you file it as run noise.",
+    "Your predictions are still about half of what is measured. Compute prediction_fixed as class size × key consistency, then check that number against the size of the class you counted from."
+  ],
+  "round": 4
+}

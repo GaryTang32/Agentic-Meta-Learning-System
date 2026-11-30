@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41211
+Site: Hollins Feed Mill
+Technician: Maeve Lindqvist
+Work completed on: 08/06/2026
+Time on site: 0 h 30 min
+Rate: 74.00 per hour
+Downtime: 2.5 h
+Parts used: see the parts list
+Parts total: 726.00
+Total charge: 763.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

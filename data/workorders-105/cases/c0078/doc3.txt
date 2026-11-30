@@ -1,0 +1,9 @@
+From: kenji@kirkstead.example
+To: maintenance desk
+Subject: WO-41330
+
+The fault on AT-01400 was reported on 06/14/2026.
+We were told to expect about 0.75 hours of work.
+
+Regards,
+Kenji Morita

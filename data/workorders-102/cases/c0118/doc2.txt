@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-42006
+Site: Lowther Glassworks
+Technician: Joanna Meszaros
+Work completed on: 07.08.2026
+Time on site: 8 h 00 min
+Rate: 85.00 per hour
+Downtime: 150 min
+Parts used:
+  4 x Fuse set 32A at 9.75
+Total charge: 719.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

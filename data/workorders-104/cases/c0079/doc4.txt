@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41344
+Site: Aldgate Bottling Plant
+Technician: Goran Petrovic
+Work completed on: 18 May 2026
+Time on site: 0.75 h
+Rate: 85.00 per hour
+Downtime: 7 h
+Parts used: see the parts list
+Parts total: 94.40
+Total charge: 158.15
+Remarks: No further action required.

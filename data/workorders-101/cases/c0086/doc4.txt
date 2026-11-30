@@ -1,0 +1,9 @@
+From: tomasz@juniper.example
+To: maintenance desk
+Subject: WO-41471
+
+The fault on AT-02970 was reported on 9 February 2026.
+We were told to expect about 2.5 hours of work.
+
+Regards,
+Tomasz Wieczorek

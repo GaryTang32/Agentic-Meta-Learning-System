@@ -1,0 +1,15 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41879
+Site: Fenwick Cold Store
+Technician: Bram Vandersteen
+Work completed on: 03/17/2026
+Time on site: 0:30
+Rate: 74.00 per hour
+Downtime: 30 min
+Parts used:
+  1 x Solenoid valve at 119.00
+  2 x V-belt SPB 2000 at 23.60
+  1 x Fuse set 32A at 9.75
+Total charge: 212.95
+Follow-up required: [x]
+Remarks: Work carried out as described.

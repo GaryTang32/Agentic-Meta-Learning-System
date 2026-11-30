@@ -1,0 +1,15 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40179
+Raised: 07/28/2026
+Asset: AT-01323  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 08/01/2026
+Warranty: No
+Requested by: Helena Duarte

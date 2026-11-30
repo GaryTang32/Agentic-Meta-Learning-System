@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40449
+Site: Juniper Lane Bakery
+Technician: Joanna Meszaros
+Work completed on: 21.02.2026
+Time on site: 4:00
+Rate: 74.00 per hour
+Downtime: 5 h
+Parts used:
+  4 x Proximity sensor M18 at 41.25
+Follow-up required: [x]
+Remarks: Work carried out as described.
