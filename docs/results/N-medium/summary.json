@@ -1,0 +1,458 @@
+{
+  "summary": {
+    "bundle": {
+      "card_lines": 50,
+      "chars": 6059,
+      "groups": 1,
+      "memory": 8,
+      "tools": 0
+    },
+    "config": {
+      "backend": "claude-cli",
+      "kb": "on",
+      "min_gain": 2.0,
+      "noise_mult": 2.0,
+      "repeats_train": 2,
+      "repeats_val": 3,
+      "seed": 1,
+      "senior": true,
+      "steps_per_round": 3
+    },
+    "consults": {
+      "accepted_after_a_consult": 0,
+      "cost": 0,
+      "edits_removed": 0,
+      "experiments_after_a_consult": 0,
+      "n": 0,
+      "rounds": 0
+    },
+    "cost": {
+      "by_role": {
+        "extractor": {
+          "calls": 840,
+          "cost": 0.8658,
+          "seconds": 7652.2
+        },
+        "senior": {
+          "calls": 4,
+          "cost": 0.4722,
+          "seconds": 86.4
+        },
+        "trainer": {
+          "calls": 30,
+          "cost": 1.1195,
+          "seconds": 351.2
+        }
+      },
+      "calls": 874,
+      "total": 2.459
+    },
+    "experiments": {
+      "accepted": 2,
+      "lint_failed": 1,
+      "no_change": 2,
+      "total": 5
+    },
+    "flow": {
+      "consult": true,
+      "name": "full",
+      "planner": "trainer",
+      "versions_run": 1
+    },
+    "kb": {
+      "by_kind": {
+        "behaviour": 1,
+        "data": 4,
+        "fixing": 3
+      },
+      "by_status": {
+        "candidate": 4,
+        "retired": 1,
+        "unverified": 3
+      },
+      "ever_cited_by_trainer": 2,
+      "ever_opened": 0,
+      "found_false_by_trainer": [],
+      "items": 8,
+      "ops": {
+        "applied": 7
+      }
+    },
+    "kb_arms_fix_steps": {
+      "off": {
+        "accepted": 0,
+        "mean_gain_accepted": null,
+        "steps": 0,
+        "used_an_item": 0
+      },
+      "on": {
+        "accepted": 1,
+        "mean_gain_accepted": 64.0,
+        "steps": 4,
+        "used_an_item": 1
+      }
+    },
+    "ledger": {
+      "status": {
+        "conflicting": 60,
+        "ok": 1355,
+        "unsupported": 25
+      },
+      "support": {
+        "direct": 374,
+        "empty": 24,
+        "mapped": 142,
+        "normalised": 404,
+        "unexplained": 496
+      },
+      "version": 2
+    },
+    "method": {
+      "blind_opinions": 0,
+      "coaching": [
+        "Before proposing a memory or mapping entry, read the crosstab consistency for that key and field; if the label value itself does not repeat under the key (here 11%), a stored entry cannot pass, so write a conditional rule instead.",
+        "Set the predicted fix count to the full size of the error class your mechanism explains, minus the suspect labels, not to the number of cases you inspected; your forecasts have run about 38 cells low.",
+        "When the same field gets no_change or lint_failed twice, move to another field and record what printed cue you would need to see before returning."
+      ],
+      "consults_opened_by": {},
+      "directions": 0,
+      "directions_followed": [],
+      "edits_dropped_below_the_bar": 0,
+      "escalations": 0,
+      "groups_in_shipped_bundle": 1,
+      "lessons_by_author": {
+        "senior: candidate": 2,
+        "trainer: retired": 1
+      },
+      "notes": 44,
+      "notes_by_fix": {
+        "mapping": 12,
+        "memory": 2,
+        "none": 12,
+        "rule": 7,
+        "tool": 11
+      },
+      "notes_by_status": {
+        "open": 27,
+        "resolved": 17
+      },
+      "plan": [],
+      "regroupings": 0,
+      "test_runs": 0
+    },
+    "models": {
+      "extractor": "haiku",
+      "senior": "opus",
+      "trainer": "sonnet"
+    },
+    "moves": {
+      "bootstrap by code": 1,
+      "fix by trainer": 4,
+      "stop by trainer": 1,
+      "survey by trainer": 1
+    },
+    "moves_overruled": 0,
+    "noise": {
+      "flips": {
+        "currency": 2,
+        "due_date": 8,
+        "gross_amount": 26,
+        "invoice_date": 6,
+        "invoice_number": 1,
+        "net_amount": 27,
+        "payment_terms": 0,
+        "po_number": 1,
+        "tax_amount": 22,
+        "total_quantity": 2,
+        "vendor_code": 0,
+        "vendor_name": 0
+      },
+      "floor": {
+        "__all__": 6.89,
+        "currency": 1.0,
+        "due_date": 2.0,
+        "gross_amount": 3.61,
+        "invoice_date": 1.73,
+        "invoice_number": 0.71,
+        "net_amount": 3.67,
+        "payment_terms": 0.0,
+        "po_number": 0.71,
+        "tax_amount": 3.32,
+        "total_quantity": 1.0,
+        "vendor_code": 0.0,
+        "vendor_name": 0.0
+      },
+      "net_spread": 17,
+      "repeats": 2
+    },
+    "pointers": {
+      "champion": "v002",
+      "working": "v002"
+    },
+    "prediction": {
+      "mean_predicted_minus_measured": -38.0,
+      "n": 2
+    },
+    "problem": "invoices-medium",
+    "repairs": {
+      "accepted": 1,
+      "offered": 1
+    },
+    "rethinks": {
+      "accepted_after_a_rethink": 0,
+      "required": 1,
+      "written": 1
+    },
+    "round0": {
+      "baseline": {
+        "train_flips": 95,
+        "train_raw": 0.4493,
+        "val_flips": 67,
+        "val_raw": 0.4231
+      },
+      "ceiling": {
+        "cells": 720,
+        "explained_share": 0.6444,
+        "support": {
+          "direct": 188,
+          "empty": 14,
+          "mapped": 71,
+          "normalised": 191,
+          "unexplained": 256
+        }
+      },
+      "flips_per_field": {
+        "currency": 2,
+        "due_date": 8,
+        "gross_amount": 26,
+        "invoice_date": 6,
+        "invoice_number": 1,
+        "net_amount": 27,
+        "payment_terms": 0,
+        "po_number": 1,
+        "tax_amount": 22,
+        "total_quantity": 2,
+        "vendor_code": 0,
+        "vendor_name": 0
+      },
+      "noise_floor_cells": {
+        "__all__": 6.89,
+        "currency": 1.0,
+        "due_date": 2.0,
+        "gross_amount": 3.61,
+        "invoice_date": 1.73,
+        "invoice_number": 0.71,
+        "net_amount": 3.67,
+        "payment_terms": 0.0,
+        "po_number": 0.71,
+        "tax_amount": 3.32,
+        "total_quantity": 1.0,
+        "vendor_code": 0.0,
+        "vendor_name": 0.0
+      }
+    },
+    "seals": [
+      {
+        "cost_so_far": 0.2239,
+        "coverage": 0.9889,
+        "round": 0,
+        "train_clean": 0.4537,
+        "train_flips": 95,
+        "train_raw": 0.4493,
+        "val_clean": 0.4235,
+        "val_raw": 0.4231,
+        "version": "v000"
+      },
+      {
+        "cost_so_far": 1.6581,
+        "coverage": 0.9269,
+        "round": 1,
+        "train_clean": 0.925,
+        "train_flips": 13,
+        "train_raw": 0.8646,
+        "val_clean": 0.9187,
+        "val_raw": 0.8454,
+        "version": "v002"
+      },
+      {
+        "cost_so_far": 2.275,
+        "coverage": 0.9269,
+        "round": 2,
+        "train_clean": 0.925,
+        "train_flips": 13,
+        "train_raw": 0.8646,
+        "val_clean": 0.9187,
+        "val_raw": 0.8454,
+        "version": "v002"
+      }
+    ],
+    "skills_loaded": {},
+    "tests": [
+      {
+        "cells": 360,
+        "coverage": 0.9833,
+        "fields": {
+          "currency": 0.8667,
+          "due_date": 0.9222,
+          "gross_amount": 0.9,
+          "invoice_date": 0.8333,
+          "invoice_number": 0.7,
+          "net_amount": 0.8667,
+          "payment_terms": 0.8,
+          "po_number": 0.8333,
+          "tax_amount": 0.8667,
+          "total_quantity": 0.8333,
+          "vendor_code": 0.8,
+          "vendor_name": 0.8333
+        },
+        "test_raw": 0.838,
+        "test_raw_v000": 0.4306,
+        "test_totals": [
+          302,
+          301,
+          302
+        ],
+        "ts": "2026-11-30T02:14:31Z",
+        "use": 1,
+        "version": "v002"
+      }
+    ]
+  },
+  "truth_audit": {
+    "caught_by_kind": {
+      "corrupt": 53,
+      "systematic": 4,
+      "unseen_key": 3
+    },
+    "cells": 1080,
+    "corrupt_answered_with_truth": 58,
+    "corrupt_cells": 61,
+    "corrupt_reproduced": 0,
+    "flag_precision": 0.759,
+    "flag_recall": 0.606,
+    "flagged": 79,
+    "flagged_planted": 60,
+    "label_error_rate": 0.0833,
+    "planted": {
+      "corrupt": 79,
+      "systematic": 12,
+      "unseen_key": 5,
+      "unsupported": 3
+    },
+    "shipped": "v002",
+    "suspects": {
+      "checked": 8,
+      "marked": 6,
+      "truly_wrong": 6
+    },
+    "test": {
+      "answerable_share": 0.9528,
+      "by_scenario": {
+        "alias": {
+          "cells": 14,
+          "vs_truth": 0.7857
+        },
+        "conflict": {
+          "cells": 6,
+          "vs_truth": 0.9444
+        },
+        "corrected": {
+          "cells": 42,
+          "vs_truth": 0.9762
+        },
+        "keyed": {
+          "cells": 6,
+          "vs_truth": 0.0
+        },
+        "label corrupt": {
+          "cells": 27,
+          "vs_truth": 0.963
+        },
+        "label systematic": {
+          "cells": 2,
+          "vs_truth": 1.0
+        },
+        "locale": {
+          "cells": 84,
+          "vs_truth": 0.9722
+        },
+        "missing_doc": {
+          "cells": 12,
+          "vs_truth": 1.0
+        },
+        "ocr": {
+          "cells": 3,
+          "vs_truth": 0.6667
+        },
+        "void": {
+          "cells": 30,
+          "vs_truth": 1.0
+        }
+      },
+      "mapped_code_seen_keys": 0.963,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9575,
+      "reachable_share": 0.8722,
+      "vs_labels": 0.838,
+      "vs_truth": 0.9157,
+      "wrong_labels": 29,
+      "wrong_labels_reproduced": 0
+    },
+    "train": {
+      "answerable_share": 1.0,
+      "on_reachable_cells": 0.9446,
+      "reachable_share": 0.9153,
+      "vs_labels": 0.8646,
+      "vs_truth": 0.9451
+    },
+    "val": {
+      "answerable_share": 0.9778,
+      "by_scenario": {
+        "alias": {
+          "cells": 8,
+          "vs_truth": 1.0
+        },
+        "conflict": {
+          "cells": 8,
+          "vs_truth": 0.75
+        },
+        "corrected": {
+          "cells": 54,
+          "vs_truth": 0.9691
+        },
+        "keyed": {
+          "cells": 9,
+          "vs_truth": 0.0
+        },
+        "label corrupt": {
+          "cells": 25,
+          "vs_truth": 0.96
+        },
+        "label systematic": {
+          "cells": 5,
+          "vs_truth": 1.0
+        },
+        "locale": {
+          "cells": 89,
+          "vs_truth": 0.97
+        },
+        "ocr": {
+          "cells": 6,
+          "vs_truth": 0.6667
+        },
+        "void": {
+          "cells": 18,
+          "vs_truth": 0.9815
+        }
+      },
+      "mapped_code_seen_keys": 1.0,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9389,
+      "reachable_share": 0.8944,
+      "vs_labels": 0.8454,
+      "vs_truth": 0.9259,
+      "wrong_labels": 30,
+      "wrong_labels_reproduced": 0
+    }
+  }
+}

@@ -538,8 +538,10 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
         for split in ("val", "test"):
             if split in t:
                 v = t[split]
-                out.append(f"- {split}: {v['vs_labels']:.1%} against the labels, {v['vs_truth']:.1%} against the truth; "
-                           f"{v['reachable_share']:.1%} of cells are reachable, and on those the bundle scores {v['on_reachable_cells']:.1%}. "
+                out.append(f"- {split}: {v['vs_labels']:.1%} against the labels (the most an honest bundle could score is "
+                           f"{v['reachable_share']:.1%}: the cells whose label is right and can be reached), "
+                           f"{v['vs_truth']:.1%} against the truth (ceiling {v.get('answerable_share', 1.0):.1%}: the cells some document can answer). "
+                           f"On cells with nothing planted the bundle scores {v['on_reachable_cells']:.1%}. "
                            f"Mapped code: {v['mapped_code_seen_keys']} on seen keys, {v['mapped_code_unseen_keys']} on unseen keys. "
                            f"Wrong labels in this split: {v.get('wrong_labels', 0)}, reproduced by the bundle: {v.get('wrong_labels_reproduced', 0)}.")
         sus = t.get("suspects", {})
