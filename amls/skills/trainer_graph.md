@@ -3,7 +3,7 @@
 Everything this run has learned is kept in one graph database. It is rebuilt from the records whenever they change, so it is current every time you read it. It joins what you wrote to what was measured:
 
 - **Error types** (code's classification of each error) and **kinds of fix**, with how each kind fared on each error type, in this run and on earlier problems.
-- **Patterns**: the form of the difference between the extractor's answer and the label, counted by code, with the instances seen (`O→0`, `l→1`). Causes that share a pattern are one cause with several faces. A fix written for the pattern covers them all.
+- **Patterns**: the form of the difference between the extractor's answer and the label, counted by code, with the instances seen. Causes that share a pattern are one cause with several faces. A fix written for the pattern covers them all.
 - The **causes** you named in your notes, the cases that show them, the **solutions** proposed for each cause, and what the gate measured for them.
 - How each fix was **approached**: the checks that were made, in order.
 - **Rival** explanations that were ruled out, how causes relate to each other, consultations, lessons and bundle versions.
@@ -39,7 +39,7 @@ When your step asks for it, end your final answer with a `<journey>` block, afte
 
 - Write one `<cause>` for each cause you acted on or decided to leave alone, and one `<solution>` for each cause.
 - Use `kind="none"` when you leave a cause alone, and say why in the text: for example that the labels look wrong, or that it is a one-off that a single case shows.
-- When you pool several instances into one cause, name the cause for the pattern ("a letter printed for a digit"), not for one instance ("O printed for 0"), and say in the `<solution>` what the fix covers beyond the cases you saw.
+- When you pool several instances into one cause, name the cause for what the instances share, not for one of them, and say in the `<solution>` what the fix covers beyond the cases you saw.
 - Reuse a cause's name exactly when it is the same cause, also in another field. The names are what join the graph.
 - `expect` is the number of cells you expect that solution to turn right. Leave it out for `kind="none"`.
 - `<rival>` and `<related>` are optional. Write them when they are true, not to fill the block.

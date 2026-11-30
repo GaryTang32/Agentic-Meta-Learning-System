@@ -22,7 +22,7 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | | |
 | --- | --- |
 | **Design** | The blueprint in [`docs/blueprint.md`](docs/blueprint.md), merged with what the runs taught. This page explains the merged design; [section 13](#13-what-changed-since-the-blueprint) lists every difference. |
-| **Proof of concept** | Built and run with real models on four synthetic problems, 16 complete runs. See [Proof of concept](#12-proof-of-concept). |
+| **Proof of concept** | Built and run with real models on four synthetic problems, 17 complete runs. See [Proof of concept](#12-proof-of-concept). |
 | **Noisy data** | The fourth problem has noise planted on purpose. With 15% of labels wrong the shipped bundle scores 88.8% against the true values and reproduces none of the wrong labels. See [The noisy problem](#the-noisy-problem). |
 | **Not built yet** | Reading PDFs, scans and Excel files; the Bedrock runtime; the real dataset. |
 
@@ -46,7 +46,7 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | One fix step from start to finish | [One fix step, end to end](#one-fix-step-end-to-end) |
 | A real conversation between trainer and senior | [A real conversation](#a-real-conversation) |
 | A real run's journey graph, drawn | [The journey graph](#the-journey-graph) |
-| The same run four ways: accuracy, cost, who was asked | [Graph and asking, measured](#graph-and-asking-measured) |
+| The same problem run five times as the design changed: accuracy, cost, who was asked | [Graph and asking, measured](#graph-and-asking-measured) |
 | What the gate checks | [The gate](#the-gate) |
 | A real bundle's history, version by version | [Section 7](#7-the-bundle-what-the-extractor-loads) |
 | What every tested proposal came to | [Results](#results) |
@@ -1168,7 +1168,7 @@ timeline
 
 ## 11. How it is built
 
-The proof of concept is one Python package, `amls`: about 9,000 lines of Python, 500 lines of written instructions for the agents, and 2,000 lines of tests. It needs Python 3.11 and one package, the embedded graph database. Charts need `matplotlib`. Real models are reached through the `claude` command line; without it a simulator stands in for the three models, which is how the 155 tests run.
+The proof of concept is one Python package, `amls`: about 9,000 lines of Python, 500 lines of written instructions for the agents, and 2,000 lines of tests. It needs Python 3.11 and one package, the embedded graph database. Charts need `matplotlib`. Real models are reached through the `claude` command line; without it a simulator stands in for the three models, which is how the 156 tests run.
 
 ### Four layers
 
@@ -1377,7 +1377,7 @@ The whole design was built and run end to end on synthetic data, with real model
 
 | | |
 | --- | --- |
-| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 155 tests, the run records and the reports. The same content is on `main` |
+| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 156 tests, the run records and the reports. The same content is on `main` |
 | **Data** | Four synthetic problems with a sealed ground truth, so planted label errors and conventions can be checked |
 | **Models** | Extractor on Haiku, trainer on Sonnet (Haiku in some runs), senior on Opus, through the `claude` command line |
 | **Out of scope** | PDFs and scans (documents are text), Bedrock, the operator queue |
@@ -1551,7 +1551,7 @@ No link runs from "label is wrong" to "bundle repeats the wrong label": that cou
 
 ### Graph and asking, measured
 
-The same invoices, noise level and seed were run again each time the design changed, so the runs can be set side by side: (1) the merged design as first run, (2) after the fixes that run pointed to, (3) with the journey graph and with the trainer asking when in doubt, (4) a re-run of 3 after the evidence bar was changed.
+The same invoices, noise level and seed were run again each time the design changed, so the runs can be set side by side: (1) the merged design as first run, (2) after the fixes that run pointed to, (3) with the journey graph and with the trainer asking when in doubt, (4) a re-run of 3 after the evidence bar was changed, (5) with errors counted by pattern, described in [the next section](#one-fix-for-a-pattern-none-for-one-label).
 
 ![The same problem as the design changed](docs/img/asking.png)
 
@@ -1583,15 +1583,15 @@ The write-up is in [`docs/results.md`](docs/results.md), section 15.
 
 ### One fix for a pattern, none for one label
 
-This step is built and tested by code. No model run has been made with it yet. What follows is a count over the eight earlier runs on the noisy problem, made by reading their notes and stored answers again. It costs nothing and is not a result of the learning system.
+There are two pieces of evidence here, and neither is yet a test of the step. The first is a count over the eight earlier runs on the noisy problem, made by reading their notes and stored answers again. It costs nothing and is not a result of the learning system. The second is one run with the step on, which turned out not to test it.
 
 **The run that raised the question.** In `G2-medium` the trainer had three notes in round 1, with two letters, and named the cause in general words: "letter in place of digit". The tool it wrote matched `[0-9OB]` and replaced those two letters. The cause was general. The fix was not. A fourth case, with `l`, arrived in round 2.
 
-**How each run wrote this fix, and what a fix for the pattern would add.** A tool for every letter commonly printed for a digit was applied on top of each shipped bundle's stored answers:
+**How each run wrote this fix, and what a fix for the pattern would add.** A tool for every letter commonly printed for a digit was applied on top of each shipped bundle's stored answers. The last row is the run made with the step on:
 
 ![Listing the letters seen, against writing the fix for the pattern](docs/img/generalise.png)
 
-- **Safe.** Over eight runs and three splits the general tool changed 12 answers. Eleven became right. None that was right became wrong.
+- **Safe.** Over the eight earlier runs and three splits the general tool changed 12 answers. Eleven became right. None that was right became wrong.
 - **The trainer can generalise, and does not always.** Five of the six runs that wrote this fix wrote it for a class of letters, unprompted. One listed the two letters it had seen and missed three cells.
 - **The single case was not alone.** The trainer saw one case with `l`. A second was among the training cases held back from it, and a third in validation. One case cannot show that, so leaving it was the right rule. Writing the first fix for the pattern would have caught all three.
 - **Out of reach of any rule.** At the lowest noise level the pattern is in one training case, and that case is held back to test the trainer's changes. The trainer never sees it.
@@ -1604,7 +1604,25 @@ pie showData
     "No fix: no case shown to the trainer" : 2
 ```
 
-The write-up is in [`docs/results.md`](docs/results.md), section 15.6.
+**One run with the step on, `G3-medium`.** Same invoices, noise level and seed as the four runs before it.
+
+| | Before · `G2-medium` | With the step · `G3-medium` |
+| --- | --- | --- |
+| Locked test, against the truth | 91.9% | 91.3% |
+| Wrong test labels reproduced | 0 of 29 | 0 of 29 |
+| Fix steps shown the pattern rows | Not built yet | 6 of 6 |
+| Calls of the `patterns` tool | | Trainer 0, senior 8 |
+| Consultations, rounds in each | 4, one round each | 5, one round each |
+| Cost | $5.59 | $5.10 |
+
+The step ran at every fix and broke nothing. But the run does not show whether the trainer now writes a fix for the pattern, for two reasons:
+
+- **The pattern never reached the notes.** The first bundle already told the extractor to read `l`, `I`, `O`, `B` and `S` as digits in the invoice number. The first bundle is written before any note, so the step had no letter error left to pool.
+- **The instructions had named the pattern.** My first wording of the step used "a letter printed for a digit" as its example, and that is a pattern planted in this problem. So the general rule in the first bundle cannot be credited to the trainer. The wording is fixed: the instructions now name no pattern, and a test fails if an example from a problem returns.
+
+What the run does add: the senior used the pattern rows eight times while the trainer never asked for them, and the gate rejected a small fix at the margin for the first time in any run (+3 cells against a threshold of 6, nothing on the held-back cases).
+
+A real test needs a pattern that arrives in pieces after the first bundle, with the same evidence put to the old and the new instructions several times. The write-up is in [`docs/results.md`](docs/results.md), sections 15.6 and 15.7.
 
 ### Scenarios
 
@@ -1614,7 +1632,7 @@ The write-up is in [`docs/results.md`](docs/results.md), section 15.6.
 | 2 | Learning from zero | **Pass**, on four problems |
 | 3 | Unclean labels | **Pass.** 80–92% of the cells set aside are planted problems; no shipped bundle reproduces a planted wrong label |
 | 4 | The gate holds | **Pass.** 5 of 5 planted bad changes caught, four by lint and one by measurement |
-| 5 | The hard rules hold | **Pass.** `amls verify`: 16 checks on 16 runs, no failure |
+| 5 | The hard rules hold | **Pass.** `amls verify`: 16 checks on 17 runs, no failure |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference. The problems are solved in one or two rounds without lessons |
 | 7 | A misleading lesson | **Pass.** The trainer contradicted one planted lesson from the evidence and ignored the other. It exposed a flaw in how lesson use was counted, now fixed |
 | 8 | Everything is recorded | **Pass.** Scores recompute from stored outputs; the event log is hash-chained |
@@ -1633,7 +1651,7 @@ The write-up is in [`docs/results.md`](docs/results.md), section 15.6.
 | 21 | The trainer asks the senior when in doubt and does not guess | **Pass, after a correction.** With only a doubt line the trainer wrote "none" every time. With code reading the proposal, 10 of the 11 fix proposals that needed the senior went to it over two runs, 8 of them before the trainer was told to; one had no consultation left. Conversations took 1 or 2 rounds of a limit of 3 |
 | 22 | The senior's guidance changes the outcome | **Shown in one case.** The trainer was about to dismiss a vendor's convention as label noise; the senior's question turned it round and the fix was accepted. Five of its six predictions matched what followed. Three more fixes it named, each resting on one or two cases, were not tested: two stopped by the evidence bar and one for want of a tool. The total is no higher than in runs where the trainer found the convention alone, and these runs cost about 40% more |
 
-| 23 | One fix for a pattern, none for a single label | **Built and tested by code; no model run yet.** Over the eight earlier runs, a fix written for the pattern would have turned 11 more cells right and broken none. Five of six trainers had written it that way unprompted |
+| 23 | One fix for a pattern, none for a single label | **Built; not yet tested.** Over the eight earlier runs, a fix written for the pattern would have turned 11 more cells right and broken none. Five of six trainers had written it that way unprompted. One run with the step on kept the same accuracy for $0.49 less, but could not test it: the first bundle had already handled the pattern, and the instructions had named it. The wording is fixed |
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
 

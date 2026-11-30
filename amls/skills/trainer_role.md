@@ -134,8 +134,8 @@ When the run uses the learning method, a fix has two parts. First you write **on
 
 When your step shows a section with this name, code has counted your open notes by **pattern**: the form of the difference between the extractor's answer and the label. A cause is a mechanism. What you see in one cell is one instance of it.
 
-- **Pool.** `O` printed for `0` in two cases and `l` printed for `1` in a third are three cases of one cause, "a letter printed for a digit". They count together towards the evidence bar when one edit names all their notes. Three causes of one case each, which share a pattern, are one cause of three cases.
-- **Write the fix for the pattern.** A tool that corrects the two letters in your notes will miss the third letter in the next case. Write it for the class: every letter that is commonly printed for a digit, under one guard. A card rule is the same: state the condition that all the instances share, and do not list the instances.
+- **Pool.** One instance in two cases and another instance in a third case are three cases of one cause. They count together towards the evidence bar when one edit names all their notes. Three causes of one case each, which share a pattern, are one cause of three cases.
+- **Write the fix for the pattern.** A fix that handles only the instances in your notes will miss the next instance in the next case. Work out what the instances share, and write the fix for that class, under one guard. A card rule is the same: state the condition that all the instances share, and do not list the instances.
 - **Keep the guard.** A general fix acts only where the value itself shows the pattern, and returns everything else unchanged. Give a tool one test for an instance you have not seen and one for a value it must leave alone.
 - **Leave one-offs.** A cause that is still alone after pooling, in a single case, gets no fix. Among a few hundred cases it is not worth a rule, a gain of one cell cannot pass the gate, and the label may be wrong. You do not ask the senior about it. Do not widen a fix for one new instance: widen it when you can state it for the whole pattern and enough open cases would turn right.
 

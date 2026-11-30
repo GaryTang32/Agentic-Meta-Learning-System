@@ -1,0 +1,32 @@
+round 0: baseline train raw 42.7% · val raw 44.6% · 79 training cells flipped between identical runs · 64.4% of training labels have a known path from the documents
+   move  step 1: fix vendor_code,payment_terms (trainer) · Both fields fail with the label not in the documents (vendor_code 37 of 37 cells, payment_terms 15 of 40). Tha
+   move  step 2: fix invoice_number (trainer) · invoice_number has the most stable errors (11 of 40 clean cells), and 7 of them are wrong_candidate. That is a
+   move  step 3: survey  (trainer) · Nine fields still have stable errors, mostly "label_not_in_docs", and no field except invoice_number, vendor_c
+   move  step 4: fix invoice_date,due_date (trainer) · Both date fields show day/month swaps, and their cards have not been touched yet. One date-format procedure, o
+   move  step 5: fix net_amount,tax_amount,gross_amount (trainer) · These three fields fail for a shared reason (choosing among net, tax and gross candidates, with the net + tax 
+   asked the senior C-0001 while fixing vendor_code, payment_terms (round 1): 'payment_terms labels unsupported' · 1 round(s) · closed by the trainer's step ending · $0.22
+   asked the senior C-0002 while fixing invoice_number (round 1): 'label-not-in-docs invoice_number' · 1 round(s) · closed by the trainer's step ending · $0.23
+   asked the senior C-0003 while fixing invoice_date, due_date (round 1): 'invoice_date day/month swapped labels' · 1 round(s) · closed by the trainer's step ending · $0.31
+   suspect labels: the trainer named 8, the senior's blind check agreed on 7
+round 1: 5 experiments · working v003 · train raw 87.8% clean 94.5% · val raw 85.4% · coverage 92.8%
+   E-0001 bootstrap invoice_number,vendor_name,vendor_ accepted    gain +249.0 (threshold 12.6) 
+          first try gained +245.0 but damaged invoice_number; repair: accepted after repair
+   E-0002 fix       vendor_code,payment_terms          accepted    gain +64.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0003 fix       invoice_number                     accepted    gain +7.0 (threshold 2.0)  [11 notes · 1 test run(s)]
+   E-0004 fix       invoice_date,due_date              rejected    gain +3.0 (threshold 6.0) · target gain +3.0 cells is below the threshold 6.0 (noise ±3.0 cells) [10 notes · 1 test run(s)]
+   E-0005 fix       net_amount,tax_amount,gross_amount no_change    · the trainer proposed no edits [12 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix invoice_date (trainer) · invoice_date has the most stable errors left (6 of 40 clean cells). Most of them swap day and month, and due_d
+   move  step 1: fix payment_terms,vendor_code (trainer) · Both fields have errors where the label is not in the documents (6 of 6 for payment_terms, 7 of 7 for vendor_c
+   move  step 2: stop  (trainer) · Every open field has 4 or fewer stable errors, mostly labels absent from the documents, and the two fields wit
+   asked the senior C-0004 while fixing invoice_date (round 2): 'invoice_date swaps: noise or rule?' · 1 round(s) · closed by the trainer's step ending · $0.17
+   asked the senior C-0005 while fixing payment_terms, vendor_code (round 2): 'pre tool for vendor name variants' · 1 round(s) · closed by the trainer's step ending · $0.21
+round 2: 2 experiments · working v003 · train raw 87.8% clean 94.5% · val raw 85.4% · coverage 92.8%
+   E-0006 fix       invoice_date                       no_change    · the trainer proposed no edits
+   E-0007 fix       payment_terms,vendor_code          no_change    · the trainer proposed no edits [2 notes]
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Training accuracy is 95%, and the remaining errors are mostly `label_not_in_docs` or open mechanisms of 1-5 ce
+round 3: 0 experiments · working v003 · train raw 87.8% clean 94.5% · val raw 85.4% · coverage 92.8%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v003 raw 83.2% · empty bundle 41.9%
+spent $5.10

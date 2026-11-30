@@ -24,5 +24,8 @@
 | G2-medium | tool: B O | train | 60 | 2 | l→1 ×2 | 56 → 58 | 51 → 53 | 0 |
 | G2-medium | tool: B O | val | 30 | 1 | l→1 ×1 | 25 → 26 | 24 → 25 | 0 |
 | G2-medium | tool: B O | test | 30 | 0 | - | 26 → 26 | 23 → 23 | 0 |
+| G3-medium | card rule: B I O S l | train | 60 | 0 | - | 56 → 56 | 51 → 51 | 0 |
+| G3-medium | card rule: B I O S l | val | 30 | 0 | - | 26 → 26 | 25 → 25 | 0 |
+| G3-medium | card rule: B I O S l | test | 30 | 0 | - | 27 → 27 | 23 → 23 | 0 |
 
 All runs and splits together: 12 answers changed, +11 cells right against the truth, +11 against the labels, 0 right answers broken.

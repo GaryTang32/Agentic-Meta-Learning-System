@@ -878,15 +878,15 @@ def _generalise_section(ctx, notes: list[dict], fields: list[str], hidden: set[s
             "Your cause names are yours. The rows below are code's: every open note of this step, sorted by how the extractor's "
             "answer differs from the label. Two causes you worded differently, and two instances of one mechanism, land in one row."] + lines + [
             "", "Use the rows in this order:",
-            "1. **Pool.** A row with several instances is one cause with several faces. `O` printed for `0` in two cases and `l` "
-            "printed for `1` in a third are three cases of one cause. Their notes count together towards the evidence bar when one "
+            "1. **Pool.** A row with several instances is one cause with several faces. One instance in two cases and another "
+            "instance in a third case are three cases of one cause. Their notes count together towards the evidence bar when one "
             "edit names them all.",
-            "2. **Write the fix for the pattern, not for the instances you happened to see.** If letters are printed for digits, "
-            "the fix handles the letters that are commonly printed for digits. It does not list the two letters in your notes. "
+            "2. **Write the fix for the pattern, not for the instances you happened to see.** A fix that lists the instances in "
+            "your notes will miss the next instance. Work out what the instances share, and write the fix for that. "
             "Say in the diagnosis what the fix covers beyond the cases you saw. Give a tool one test for an instance you have "
             "not seen, and one for a value it must leave unchanged.",
-            "3. **Keep the guard.** A general fix acts only where the value itself shows the pattern, for example a letter inside a "
-            "run of digits. Everything else it returns unchanged. The gate counts what it breaks.",
+            "3. **Keep the guard.** A general fix acts only where the value itself shows the pattern. Everything else it returns "
+            "unchanged. The gate counts what it breaks.",
             f"4. **Leave one-offs.** A cause that is still alone after pooling, in fewer than {low} cases, gets no fix, and it is "
             "not a question for the senior. One error among a few hundred cases is not worth a rule and may be a wrong label. Do "
             "not widen an existing fix for one new instance either: widen it only when you can state it for the whole pattern "

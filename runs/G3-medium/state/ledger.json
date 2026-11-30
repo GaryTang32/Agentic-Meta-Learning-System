@@ -1,0 +1,7674 @@
+{
+  "cells": {
+    "c0001|currency": {
+      "reason": "disagrees with the consistent mapping vendor_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0001|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0001|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0001|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0001|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0001|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0001|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0002|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0002|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0002|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0002|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0003|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0003|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0003|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0003|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0003|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0003|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0003|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0003|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0004|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0004|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0004|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0004|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0004|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0005|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0005|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0005|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0005|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0005|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0005|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|currency": {
+      "reason": "disagrees with the consistent mapping vendor_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0007|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0007|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0007|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0007|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0007|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained",
+      "suspect": {
+        "note": "N-0016",
+        "round": 1,
+        "senior": "doc1 \"Invoice date: 05/12/2026\" (12 May, the email being sent 14 May 2026) with doc2 \"due by 07/11/2026\" (11 July) gives 60 days; no reading gives 14",
+        "trainer": "No terms are printed. Read as mm/dd, the invoice is dated 12 May and due 11 July, which is 60 days. The label is NET14, so the date gap does not give the label. The same vendor (Brightwater) has NET60 in c0012 and c0032. This …[truncated]"
+      },
+      "suspect_checked": 1
+    },
+    "c0007|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0007|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0007|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0008|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0008|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0008|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0008|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0008|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0008|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0008|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0008|vendor_code": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0008|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0009|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0009|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0009|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0009|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0009|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0009|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0009|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0009|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0009|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0010|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0010|gross_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0010|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0010|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0010|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0010|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0010|total_quantity": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0010|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0010|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0011|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0011|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0011|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0011|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0011|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0011|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0011|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0011|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0012|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0012|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0012|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0012|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0012|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0012|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0012|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0013|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0013|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0013|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0013|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0013|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0013|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0013|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0013|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0013|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0013|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0014|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0014|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0014|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0014|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0014|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0015|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0015|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0015|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0015|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0015|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0015|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0015|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0015|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0016|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0016|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0016|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0016|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0016|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0016|vendor_code": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0016|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0017|currency": {
+      "reason": "disagrees with the consistent mapping vendor_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0017|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0017|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0018|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0018|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0018|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0018|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0018|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0018|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0018|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0018|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0018|vendor_code": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0018|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0019|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0019|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0019|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0019|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|currency": {
+      "reason": "disagrees with the consistent mapping vendor_name -> currency",
+      "status": "conflicting",
+      "support": "direct"
+    },
+    "c0020|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0020|vendor_code": {
+      "reason": "disagrees with the consistent mapping vendor_name -> vendor_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0020|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0021|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0021|gross_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0021|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0021|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0021|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0021|po_number": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0021|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0021|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0021|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0021|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|due_date": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0022|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0022|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0022|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0022|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0022|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0022|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0022|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0022|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0023|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0023|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0023|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0023|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0023|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0023|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0023|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0023|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0024|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0024|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0024|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0024|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0024|po_number": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0024|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0024|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0024|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0025|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0025|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0025|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0025|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0025|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0025|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0025|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0025|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0026|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0026|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0026|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0026|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0026|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0026|vendor_code": {
+      "reason": "disagrees with the consistent mapping vendor_name -> vendor_code",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0026|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0027|gross_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0027|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0027|invoice_number": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained",
+      "suspect": {
+        "note": "N-0025",
+        "round": 1,
+        "senior": "doc1 \"Invoice no.: INV-20353\"; INV-21212 appears nowhere",
+        "trainer": "The document prints Invoice no.: INV-20353. The label INV-21212 appears nowhere in the documents. The extractor copied the only printed number, so I treat the label as unsupported."
+      },
+      "suspect_checked": 1
+    },
+    "c0027|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0027|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0027|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0027|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0027|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0027|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0028|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0028|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0028|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0028|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0028|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0028|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0028|total_quantity": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0028|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0028|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0029|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0029|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0029|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0029|invoice_number": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained",
+      "suspect": {
+        "note": "N-0026",
+        "round": 1,
+        "senior": "doc1 \"Invoice number: INV-20379\" and doc2 subject \"Invoice INV-20379\"; 20874 appears nowhere",
+        "trainer": "Both documents print INV-20379. The label 20874 appears nowhere in the documents and also has no prefix. Nothing in the documents leads to it."
+      },
+      "suspect_checked": 1
+    },
+    "c0029|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0029|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0029|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|tax_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0029|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0029|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0029|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0030|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0030|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0030|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0030|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0030|payment_terms": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0030|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0030|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0030|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0030|vendor_code": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0030|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0031|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0031|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0031|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0031|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0031|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0031|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0031|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0031|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0032|due_date": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0032|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0032|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0032|invoice_number": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained",
+      "suspect": {
+        "note": "N-0027",
+        "round": 1,
+        "senior": "doc1 and doc2 \"Invoice no.: INV-20423\"; INV-20892 appears nowhere",
+        "trainer": "Both documents print INV-20423, one of them a corrected invoice. The label INV-20892 appears nowhere in the documents. No candidate leads to it."
+      },
+      "suspect_checked": 1
+    },
+    "c0032|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0032|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0032|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0032|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0032|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0032|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0032|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|due_date": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0033|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0033|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0033|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0033|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0033|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0033|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0033|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0033|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0034|currency": {
+      "reason": "disagrees with the consistent mapping vendor_name -> currency",
+      "status": "conflicting",
+      "support": "direct"
+    },
+    "c0034|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0034|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0034|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0034|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0034|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0034|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0034|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0034|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0034|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0034|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0034|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0035|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0035|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0035|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0035|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0035|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0035|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0036|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0036|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0036|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0036|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0036|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0036|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0036|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0036|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0037|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0037|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0037|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0037|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0037|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0037|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0037|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0037|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0037|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0037|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0038|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0038|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0038|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0038|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0038|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0038|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0038|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0038|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0038|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0039|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0039|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0039|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0039|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0039|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0039|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0039|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0039|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0039|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0039|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0039|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0039|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0040|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0040|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0040|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0040|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0040|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0040|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0040|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0040|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0041|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0041|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0041|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0041|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0041|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0041|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0041|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0041|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0041|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0042|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0042|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0042|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0042|payment_terms": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained",
+      "suspect": {
+        "note": "N-0018",
+        "round": 1,
+        "senior": "doc1 and doc2 \"Terms: Net 30\"; doc3 \"due by 27.08.2026\" from invoice date 28.07.2026 is 30 days",
+        "trainer": "\"Terms: Net 30\" is printed on both documents, and the extractor correctly gave NET30. The invoice date is 28.07 and the email says due 27.08, which is 30 days. The label is NET45, which the documents do not support. This look …[truncated]"
+      },
+      "suspect_checked": 1
+    },
+    "c0042|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0042|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0042|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0042|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0043|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0043|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0043|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0043|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0043|po_number": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0043|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0043|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0043|vendor_code": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0043|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0044|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0044|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0044|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0044|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0044|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0044|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0044|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0044|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0045|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0045|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0045|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0045|invoice_number": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0045|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0045|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained",
+      "suspect": {
+        "note": "N-0022",
+        "round": 1,
+        "senior": "doc3 \"Invoice date: 08.03.2026\" and \"Due date: 22.03.2026\" are 14 days apart, not 60",
+        "trainer": "No terms are printed. Invoice date 08.03.2026 and due date 22.03.2026 are 14 days apart, but the label is NET60. The dates give NET14, so the label does not follow the date rule used in c0044, c0048 and c0056. This is a one-o …[truncated]"
+      },
+      "suspect_checked": 1
+    },
+    "c0045|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0045|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0045|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0045|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0046|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0046|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0046|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0046|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0046|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0046|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0046|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0047|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0047|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0047|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0047|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0047|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0047|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0047|vendor_code": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0047|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0048|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0048|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0048|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0048|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|net_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0048|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0048|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0048|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0048|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0049|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0049|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0049|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0049|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0050|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0050|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0050|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0050|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0050|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0050|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0050|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0050|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0051|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0051|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0051|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0051|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|vendor_code": {
+      "reason": "disagrees with the consistent mapping vendor_name -> vendor_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0051|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0052|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|payment_terms": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0052|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0052|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0052|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0053|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0053|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0053|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0053|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0053|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0053|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0053|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0053|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0054|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0054|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0054|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0054|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0054|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|due_date": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0055|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0055|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0055|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0055|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained",
+      "suspect_checked": 1
+    },
+    "c0055|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0055|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0055|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0055|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0056|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0056|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0056|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0056|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0056|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0056|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0056|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0056|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0056|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0057|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0057|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0057|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0057|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0057|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0057|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0057|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0058|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0058|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0058|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0058|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0058|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0058|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0058|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0058|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0058|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0059|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0059|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0059|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0059|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0059|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|vendor_code": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0059|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0060|currency": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0060|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0060|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0060|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0060|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0060|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0060|payment_terms": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained",
+      "suspect": {
+        "note": "N-0024",
+        "round": 1,
+        "senior": "doc3 (the valid invoice) \"Terms: Net 14\"; date 02.07.2026 to doc1 \"due by 16.07.2026\" is 14 days",
+        "trainer": "doc3, the valid invoice, prints \"Terms: Net 14\" (the void draft doc4 prints the same), and the dates 02.07 to 16.07 are also 14 days. The extractor answered NET14, which agrees with every visible source. The label NET30 is un …[truncated]"
+      },
+      "suspect_checked": 1
+    },
+    "c0060|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0060|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0060|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0060|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0060|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0061|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0061|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0061|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|tax_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0061|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|vendor_code": {
+      "reason": "disagrees with the consistent mapping vendor_name -> vendor_code",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0061|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0062|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0062|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0062|tax_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0062|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0062|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0062|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0063|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0063|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0063|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0063|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|total_quantity": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0063|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0063|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0064|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0064|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0064|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0064|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0064|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0064|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0064|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0064|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0064|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0064|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0065|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0065|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0065|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0065|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0065|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|due_date": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0066|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0066|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0066|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0066|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0066|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0066|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0066|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0066|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0067|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0067|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0067|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0067|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0067|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0067|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0068|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0068|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0068|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0068|invoice_number": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0068|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0068|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0068|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0068|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0068|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0069|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0069|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0069|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0069|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0069|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0069|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0070|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0070|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0070|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0070|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0070|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0070|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0070|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0070|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0071|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0071|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0071|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0071|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0071|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0071|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0071|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0071|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0071|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0071|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0071|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0072|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0072|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0072|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0072|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0072|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0072|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0072|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0072|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0072|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0073|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0073|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0073|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0073|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0073|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0073|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0073|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0073|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0074|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0074|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0074|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0074|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0074|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0074|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0074|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0074|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0074|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|currency": {
+      "reason": "disagrees with the consistent mapping vendor_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0075|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0075|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0075|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0075|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0075|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0075|po_number": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0075|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0075|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0075|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0075|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0076|gross_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0076|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0076|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0076|payment_terms": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0076|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0076|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0076|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0076|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0077|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0077|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0077|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0077|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0077|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0077|tax_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0077|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0077|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0077|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0078|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0078|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0078|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0078|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0078|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0078|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0078|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0078|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0078|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0079|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0079|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0079|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0079|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0079|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0079|payment_terms": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0079|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0079|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0079|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0079|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0079|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0080|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0080|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0080|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0080|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0080|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0080|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0080|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0080|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0080|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0080|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0080|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0080|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0081|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0081|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0081|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0081|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0081|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0081|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0081|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0081|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0081|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0082|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0082|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0082|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0082|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0082|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0083|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0083|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0083|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0083|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0083|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0083|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0083|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|tax_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0083|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0083|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0083|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0084|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0084|gross_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0084|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0084|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|net_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0084|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0084|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0084|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0084|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0084|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|currency": {
+      "reason": "disagrees with the consistent mapping vendor_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0085|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0085|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0085|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0085|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0085|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0085|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0085|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0085|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0085|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0086|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0086|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0086|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0086|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0087|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0087|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0087|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0087|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0087|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0087|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0087|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0087|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0087|tax_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0087|total_quantity": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0087|vendor_code": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0087|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|due_date": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0088|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0088|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0088|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0088|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0089|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0089|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0089|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0089|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0089|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0089|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0090|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0090|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0090|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0090|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0090|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0090|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0091|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0091|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0091|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0091|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0091|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0091|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0092|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0092|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0092|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0092|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0093|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0093|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0093|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0093|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0093|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0093|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0093|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0093|vendor_code": {
+      "reason": "disagrees with the consistent mapping vendor_name -> vendor_code",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0093|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0095|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0095|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0095|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0095|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0095|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0095|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0095|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0095|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0095|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0096|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0096|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0096|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0096|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0096|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0096|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0096|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0096|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0096|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0097|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0097|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0097|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0097|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0097|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0097|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0097|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0097|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|currency": {
+      "reason": "disagrees with the consistent mapping vendor_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0098|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0098|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0098|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0098|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0098|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0098|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0098|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0098|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0098|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0098|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0099|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0099|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0099|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0099|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0099|payment_terms": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0099|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0099|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0099|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0099|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0099|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0100|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0100|gross_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0100|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0100|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0100|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0101|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0101|gross_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0101|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0101|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0101|payment_terms": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0101|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0101|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0101|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0101|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0101|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0102|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0102|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0102|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0102|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0102|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0102|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0103|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0103|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0103|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0104|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0104|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0104|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0104|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|net_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0104|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0104|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0104|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0104|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0104|vendor_code": {
+      "reason": "disagrees with the consistent mapping vendor_name -> vendor_code",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0104|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0105|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0105|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0105|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0105|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0105|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|total_quantity": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0105|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0105|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0106|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0106|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0106|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0107|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0107|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0107|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0107|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|currency": {
+      "reason": "disagrees with the consistent mapping vendor_name -> currency",
+      "status": "conflicting",
+      "support": "direct"
+    },
+    "c0108|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0108|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0108|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0108|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0108|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0108|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0108|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0108|vendor_code": {
+      "reason": "disagrees with the consistent mapping vendor_name -> vendor_code",
+      "status": "conflicting",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0108|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0109|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0109|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0109|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0109|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0109|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0109|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0109|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0109|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0109|vendor_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0110|currency": {
+      "reason": "disagrees with the consistent mapping vendor_name -> currency",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0110|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0110|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0110|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0110|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0111|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0111|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0111|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0111|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0111|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0111|po_number": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0111|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0111|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0111|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0112|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0112|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0112|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0112|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0112|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0112|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0112|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped",
+      "support0": "unexplained"
+    },
+    "c0112|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0113|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0113|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0113|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0113|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0113|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|vendor_code": {
+      "reason": "disagrees with the consistent mapping vendor_name -> vendor_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0113|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0114|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0114|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0114|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0114|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0114|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0115|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0115|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0115|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0115|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0115|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0115|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0115|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0115|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0116|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0116|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0116|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0116|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0116|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0116|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0116|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0116|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0116|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0117|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0117|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0117|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0118|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0118|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0118|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0118|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0118|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0118|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0119|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0119|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0119|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0119|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0119|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|currency": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|due_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0120|gross_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0120|invoice_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0120|invoice_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|net_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0120|payment_terms": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0120|po_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0120|tax_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0120|total_quantity": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained",
+      "support0": "unexplained"
+    },
+    "c0120|vendor_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0120|vendor_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    }
+  },
+  "keys": [
+    "vendor_name"
+  ],
+  "mapped_fields": {
+    "currency": {
+      "key": "vendor_name",
+      "keys": {
+        "Brightwater Polymers LLC": "USD",
+        "Halvorsen Industrial Supply AS": "EUR",
+        "Kestrel Hydraulics Inc": "USD",
+        "Meridian Fasteners GmbH": "EUR",
+        "Orchard Valley Packaging Ltd": "GBP",
+        "Quillon Aerospace Parts SAS": "EUR"
+      }
+    },
+    "vendor_code": {
+      "key": "vendor_name",
+      "keys": {
+        "Brightwater Polymers LLC": "V-69742",
+        "Halvorsen Industrial Supply AS": "V-22537",
+        "Kestrel Hydraulics Inc": "V-26114",
+        "Meridian Fasteners GmbH": "V-25093",
+        "Orchard Valley Packaging Ltd": "V-23081"
+      }
+    }
+  },
+  "version": 2
+}

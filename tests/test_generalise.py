@@ -140,6 +140,20 @@ def test_the_report_reads_what_is_open_as_one_off_open_or_labels_in_doubt(full):
     assert "## Patterns behind the errors" in md and "Reading of what is open" in md
 
 
+def test_the_instructions_name_no_pattern_that_a_test_problem_contains(full):
+    """The first wording of this step used a pattern planted in the invoices problem as its example. A run on that
+    problem then cannot show whether the trainer generalised or was told. The agents' pages describe the step without
+    an example taken from a problem; the instances a trainer sees are the ones code counted in its own notes."""
+    from amls.trainer import skill
+    pages = [skill(n) for n in ("trainer_role", "trainer_consult", "trainer_graph", "senior_consult_role")]
+    f = full.ds.fields[0]
+    pages.append("\n".join(_generalise_section(full, [note(1, "c1", "ab", "ba", field=f), note(2, "c2", "cd", "dc", field=f)], [f], set())))
+    for text in pages:
+        for leak in ("printed for", "O→0", "l→1", "B→8", "letter that is commonly", "run of digits"):
+            assert leak not in text, leak
+    assert "Write the fix for the pattern" in pages[0] and "what the instances share" in pages[-1]
+
+
 @pytest.mark.skipif(not graph.available(), reason="the graph database package is not installed")
 def test_the_graph_joins_notes_and_causes_to_patterns(full):
     ctx = full

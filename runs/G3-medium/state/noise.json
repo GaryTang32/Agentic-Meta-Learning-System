@@ -1,0 +1,33 @@
+{
+  "flips": {
+    "currency": 1,
+    "due_date": 10,
+    "gross_amount": 19,
+    "invoice_date": 8,
+    "invoice_number": 2,
+    "net_amount": 21,
+    "payment_terms": 0,
+    "po_number": 0,
+    "tax_amount": 18,
+    "total_quantity": 0,
+    "vendor_code": 0,
+    "vendor_name": 0
+  },
+  "floor": {
+    "__all__": 6.28,
+    "currency": 0.71,
+    "due_date": 2.24,
+    "gross_amount": 3.08,
+    "invoice_date": 2.0,
+    "invoice_number": 1.0,
+    "net_amount": 3.24,
+    "payment_terms": 0.0,
+    "po_number": 0.0,
+    "tax_amount": 3.0,
+    "total_quantity": 0.0,
+    "vendor_code": 0.0,
+    "vendor_name": 0.0
+  },
+  "net_spread": 9,
+  "repeats": 2
+}

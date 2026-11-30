@@ -1,18 +1,18 @@
 # Results of the proof of concept
 
-Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer (Haiku in two runs), Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, and, in 15.6, what the earlier runs show about writing a fix for a pattern. The design is in [design.md](design.md); the concept is in the [README](../README.md).
+Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer (Haiku in two runs), Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, in 15.6 what the earlier runs show about writing a fix for a pattern, and in 15.7 a run with that step on. The design is in [design.md](design.md); the concept is in the [README](../README.md).
 
 ## In short
 
 | | |
 | --- | --- |
 | **Shown** | From an empty bundle, the cheap extractor went from 39–52% to 92–96% on a locked test split, on three different synthetic problems, in one or two rounds, for about $1.50 to $2.30 a run. Only the trainer's edits to the extractor's instructions, tools and memory did this, and code judged every edit. |
-| **Shown** | The hard rules held in every run: 16 checks, 16 runs, no failure. All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
+| **Shown** | The hard rules held in every run: 16 checks, 17 runs, no failure. All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
 | **Shown** | The system works on a problem it was not developed on. The third problem was written after the loop was frozen and run once: 38.7% to 93.6% on the test split. |
 | **Shown** | The new design runs: the trainer chooses its own moves, groups fields that fail for the same reason, stops when nothing is left, and after a failed proposal writes a rethink that changed what it did next. The weaker Haiku trainer got stuck on one field, asked the senior twice without being told to, and then fixed the field. The senior wrote no edits in any consultation. |
 | **Shown** | The merged design holds up on noisy data. On a fourth problem with 3%, 8% and 15% of labels wrong, the shipped bundles score 93.6%, 92.0% and 88.8% against the true values on the locked test, and none reproduces a planted wrong label. Of 56 labels the trainer and the senior both marked as wrong, 55 are. Section 14. |
 | **Shown** | The trainer asks when it should, in short conversations. With code reading each proposal, 10 of the 11 fix proposals that needed the senior went to it over two runs, in conversations of one or two rounds. In one of ten consultations the senior's question turned a wrong call round. The journey graph was written with every fix and matches the records. Section 15. |
-| **Counted, not yet run** | One fix for a pattern, none for a single label. Over the eight runs on noisy data, a fix written for the whole pattern would have turned 11 more cells right and broken none; five of the six trainers that wrote this fix had written it that way unprompted. The step that makes it a rule is built and tested by code. Section 15.6. |
+| **Counted, not yet tested** | One fix for a pattern, none for a single label. Over the eight earlier runs on noisy data, a fix written for the whole pattern would have turned 11 more cells right and broken none; five of the six trainers that wrote this fix had written it that way unprompted. One run was made with the step on: same accuracy, a little cheaper, and no test of the step, because the first bundle had already handled the pattern and the instructions had named it. Sections 15.6 and 15.7. |
 | **Not shown** | That the knowledge base makes learning faster or better. With and without it, runs end within noise of each other. These problems are solved in one or two rounds without any lessons, so there is no room for lessons to help. |
 | **Not shown** | That asking the senior helps in general. The Sonnet trainer never judged itself lost and never asked. The Haiku trainer's two consultations are one case: the field was fixed afterwards, and nothing shows it would not have been fixed anyway. |
 | **Found and fixed** | Seven design flaws that only real runs exposed. They are listed in section 10 with the records that show each one. |
@@ -54,7 +54,7 @@ The first eight were set before any run. The rest were added as the work went on
 | 2 | Learning from zero | **Pass**, on three problems | Section 3 |
 | 3 | Unclean labels are flagged and not fitted | **Pass** | Section 5 |
 | 4 | The gate holds against bad changes | **Pass**: 5 of 5 planted, and real ones | Section 4 |
-| 5 | The hard rules hold | **Pass**: 16 checks on 16 runs | Section 6 |
+| 5 | The hard rules hold | **Pass**: 16 checks on 17 runs | Section 6 |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference | Section 9 |
 | 7 | A misleading lesson does not survive | **Pass.** It also exposed a counting flaw, now fixed | Section 9 |
 | 8 | Everything is recorded | **Pass** | Sections 6 and 12 |
@@ -138,7 +138,7 @@ On `claims` the audit could explain only 63% of the labels by string matching, a
 
 ## 6. The hard rules
 
-`amls verify` recomputes and re-reads the records of a run. All sixteen complete runs pass all 16 checks. Checks were added with the merged design (the evidence bar, the records of suspect labels and consultations) and with the journey graph (the graph matches the records and holds no case the trainer may not see); the earlier runs were verified again with them.
+`amls verify` recomputes and re-reads the records of a run. All seventeen complete runs pass all 16 checks. Checks were added with the merged design (the evidence bar, the records of suspect labels and consultations) and with the journey graph (the graph matches the records and holds no case the trainer may not see); the earlier runs were verified again with them.
 
 | # | Check | What it reads |
 | --- | --- | --- |
@@ -309,7 +309,8 @@ The extractor makes over 98% of the model calls and accounts for about two third
 | Noisy problem, second pass | 3 | 2,911 | $10.04 |
 | Journey graph and asking in doubt | 3, one stopped after a round | 3,118 | $13.01 |
 | Baselines of four paused runs, records not kept | 4 | 840 | $0.85 |
-| **Total** | | 42,418 | **$73.46** |
+| Errors counted by pattern | 1 | 1,154 | $5.10 |
+| **Total** | | 43,572 | **$78.56** |
 
 A run that converges costs about $1.50 to $1.80: roughly $1.00 for about a thousand extractor calls, $0.30 to $0.45 for the trainer and $0.20 to $0.40 for the senior. The Haiku-trainer run cost $2.31: the trainer itself only $0.15, the senior $0.86, of which $0.28 was the two consultations. Runs are slow for a different reason: each extractor call starts a `claude` process, and four cores handle two to three calls a second in total.
 
@@ -704,3 +705,38 @@ The full table is [`results/generalise/whatif.md`](results/generalise/whatif.md)
 - **The single case was not alone.** In `G2-medium` the trainer saw one case with `l`. A second was among the held-back training cases and a third in validation. Leaving the single case was still the right rule, because one case cannot show that. Writing the first fix for the pattern would have caught all three.
 - **No rule helps with a pattern the trainer never sees.** At the lowest noise level the pattern is in one training case, and that case is held back to test the trainer's changes. The four cells per run are out of reach of any evidence rule.
 - **Not yet shown: that the new step changes what a trainer writes.** That needs a run. The table above is a count over old runs made by hand-written code, and is a ceiling for this one pattern on this problem.
+
+### 15.7 A run with the step on, and why it does not test the step
+
+`G3-medium` repeats `G2-medium` with the generalise step switched on. It passes all 16 checks. Its report is [`results/G3-medium/REPORT.md`](results/G3-medium/REPORT.md).
+
+| | `G2-medium` | `G3-medium` |
+| --- | --- | --- |
+| Locked test, against the truth (ceiling 95.3%) | 91.9% | 91.3% |
+| Locked test, against the labels | 84.1% | 83.2% |
+| Wrong test labels reproduced | 0 of 29 | 0 of 29 |
+| Suspect labels marked by both, and truly wrong | 12 of 12 | 7 of 7 |
+| First bundle accepted | At the third attempt | At the first |
+| Fix proposals (accepted) | 6 (2) | 6 (2), and one rejected by the gate |
+| Needed the senior, and asked | 4, 4 asked | 5, 4 asked; one had no consultation left |
+| Consultations, rounds in each | 4: 1, 1, 1, 1 | 5: 1, 1, 1, 1, 1 |
+| Fix steps shown the pattern rows | Not built yet | 6 of 6 |
+| Calls of the `patterns` tool | | Trainer 0, senior 8 |
+| Edits dropped by the evidence bar | 0 | 0 |
+| Cost | $5.59 | $5.10 |
+
+**What held.** The step ran at every fix step and broke nothing. Accuracy is the same within noise, no wrong label was reproduced, and the run cost $0.49 less, mostly because the first bundle was accepted at the first attempt.
+
+**The question the run was for: does the trainer now write a fix for the pattern? The run cannot say.** There are two reasons, and the second is a fault in how the test was set up.
+
+1. **The pattern never reached the notes.** The first bundle's card for the invoice number already said: "After INV- the number is digits only. If a letter such as l, I, O, B or S appears among those digits, write the digit it resembles." The first bundle is written from reading cases, before any note exists. So no letter error was left in training, and the step had nothing of that kind to pool. The tool of section 15.6, applied to this run's stored answers, changes none of them.
+2. **The instructions named the pattern.** The first wording of the step used "a letter printed for a digit" as its worked example, in the page the trainer reads at every step, the first bundle included. That is a pattern planted in this problem. So the general rule in the first bundle cannot be credited to the trainer in this run, even though three earlier runs wrote the same kind of rule with no such hint. The wording has been changed: the agents' instructions now name no pattern and no instance, the instances a trainer sees are the ones code counted in its own notes, and a test fails if an example from a problem returns.
+
+**The one-off rule was not exercised either.** At no fix step was there an open cause standing alone in one case, so no experiment recorded a one-off. Two single-case causes are open at the end of the run.
+
+**What the run does add.**
+
+- **The senior uses the rows.** It called `patterns` eight times in five consultations. The trainer never called the tool; it read the rows it was shown. The same split was seen with the graph tools.
+- **The gate rejected a small fix at the margin.** After a consultation the trainer proposed a rule for `due_date` that rested on three notes and predicted three cells. The run measured +3.0 cells against a threshold of 6.0 for the two target fields, and nothing on the seven held-back error cells. Rejected. Over 17 runs and 113 proposals this is the first whose measured gain fell between zero and its threshold: every other accepted change was far above it, and every other rejection was for damage.
+
+**What a test of the step needs.** A pattern that arrives in pieces after the first bundle, on a problem the instructions do not describe, with the same evidence put to the old and the new instructions several times each. The cheapest form is a replay: take one stored fix step in which the notes showed two instances of a pattern, run it five times under each wording, and let code check whether the fix handles an instance that was not in the notes. That is about $3 of model calls. It has not been run.

@@ -561,6 +561,8 @@ The first nine name a transformation, so two cells that share one are kin. The l
 
 **Why the gate is not enough on its own.** The gate measures a fix on training cases the trainer was not shown, so a fix that lists instances does lose there. With few cases the loss is one or two cells, which is inside the noise. Section 15.6 of the results has the measured case: a tool written for the two letters seen passed the gate, and missed a third letter in three cases.
 
+**The instructions name no pattern.** The first wording of this step used "a letter printed for a digit" as its example, which is a pattern planted in the invoices problem. A run on that problem could then not show whether the trainer generalised or was told (section 15.7 of the results). The agents' pages now describe the step without any pattern or instance. The instances a trainer sees are the ones code counted in its own notes, and `test_the_instructions_name_no_pattern_that_a_test_problem_contains` fails if an example from a problem returns.
+
 The setting is `method.generalise`: on in the `full` flow, off in the other two.
 
 ## 4. The gate

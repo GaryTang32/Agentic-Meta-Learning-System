@@ -1,0 +1,1 @@
+- E-0004 (round 1, rejected): invoice_date errors are all day/month swaps with no visible key and look like label noise. I left them alone. due_date is derived by a day count from the invoice date. A post tool for date addition could be added later if the extractor miscounts days. Check due_date and payment_terms together next.

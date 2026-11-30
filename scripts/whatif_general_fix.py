@@ -27,7 +27,7 @@ from amls.scoring import is_correct        # noqa: E402
 from amls.trainer import reserve           # noqa: E402
 from amls.util import read_jsonl           # noqa: E402
 
-RUNS = ["N-low", "N-medium", "N-high", "N2-low", "N2-medium", "N2-high", "G-medium", "G2-medium"]
+RUNS = ["N-low", "N-medium", "N-high", "N2-low", "N2-medium", "N2-high", "G-medium", "G2-medium", "G3-medium"]
 FIELD = "invoice_number"
 # Letters commonly printed for digits. The class, not the instances of any one run.
 LOOKALIKE = {"O": "0", "o": "0", "Q": "0", "D": "0", "l": "1", "I": "1", "i": "1", "|": "1", "Z": "2", "z": "2",

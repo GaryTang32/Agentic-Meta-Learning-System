@@ -359,5 +359,48 @@
    }
   },
   "changed_training_cases_the_trainer_was_shown": 1
+ },
+ {
+  "run": "G3-medium",
+  "problem": "invoices-medium",
+  "shipped": "v003",
+  "form_of_the_shipped_fix": "card rule",
+  "letters_it_names": "BIOSl",
+  "splits": {
+   "train": {
+    "cases": 60,
+    "changed": 0,
+    "right_before_label": 51,
+    "right_after_label": 51,
+    "right_before_truth": 56,
+    "right_after_truth": 56,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "val": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 25,
+    "right_after_label": 25,
+    "right_before_truth": 26,
+    "right_after_truth": 26,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   },
+   "test": {
+    "cases": 30,
+    "changed": 0,
+    "right_before_label": 23,
+    "right_after_label": 23,
+    "right_before_truth": 27,
+    "right_after_truth": 27,
+    "broken_label": 0,
+    "broken_truth": 0,
+    "instances": {}
+   }
+  },
+  "changed_training_cases_the_trainer_was_shown": 0
  }
 ]

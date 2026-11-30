@@ -37,10 +37,11 @@ RUNS = [
     ("N2-high", "invoices, 15% of labels wrong", "full flow, second pass"),
     ("G-medium", "invoices, 8% of labels wrong", "full flow, graph and asking in doubt"),
     ("G2-medium", "invoices, 8% of labels wrong", "full flow, graph and asking, re-run"),
+    ("G3-medium", "invoices, 8% of labels wrong", "full flow, errors counted by pattern"),
 ]
-# The same data and seed four times, as the design changed.
+# The same data and seed five times, as the design changed.
 MEDIUM = [("N-medium", "1 · first\npass"), ("N2-medium", "2 · after the\nfirst fixes"), ("G-medium", "3 · graph\nand asking"),
-          ("G2-medium", "4 · re-run")]
+          ("G2-medium", "4 · re-run"), ("G3-medium", "5 · counted\nby pattern")]
 JOURNEY_RUN = "G-medium"
 # Before and after the repair turn: same problem, seed and models.
 STALLED = [("Sonnet trainer", 0.750, 0.926, "attempt-2/B-on-2", "D-classic-2"),

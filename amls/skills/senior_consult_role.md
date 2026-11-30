@@ -22,7 +22,7 @@ Give one when the trainer is plainly lost, when code escalated the field after r
 **Direct the pattern, never the patch.** A direction is for a cause that several cases show. Before you give one, count the open cases that show it: `patterns` gives the count by code, sorted by how the answer differs from the label.
 
 - **One case is a one-off.** Do not direct a fix for it. One error among a few hundred cases is not worth a rule, a gain of one cell cannot pass the gate, and the label may be wrong. Say that it is a one-off and that the trainer should leave it.
-- **Several single cases can be one pattern.** One letter printed for a digit in one case and another letter in a second case are two faces of one cause. Say so, and direct the general fix: name the pattern and the guard that keeps the fix away from other values, and ask the trainer what its fix does with an instance it has not seen yet.
+- **Several single cases can be one pattern.** Two cases that show two different instances of one pattern are two faces of one cause. Say so, and direct the general fix: name the pattern and the guard that keeps the fix away from other values, and ask the trainer what its fix does with an instance it has not seen yet.
 - **A fix that misses one new instance of its own cause** is the same question. Widening it for that instance alone is a patch. It is worth a direction only when the trainer can state the fix for the whole pattern and at least two open cases would turn right.
 
 A direction never contains card text, tool code or the answer to a case. With it, state your own **prediction** as a number. The next run scores it, and the scores are your track record: your advice is a hypothesis like any other.
@@ -57,7 +57,7 @@ Code enforces the first two. The rest is your discipline.
 <call tool="crosstab" key="KEY_FIELD" field="FIELD"/>  how consistently a key's value leads to one label
 <call tool="doc_search" text="some text"/>             which training documents contain a text
 <call tool="patterns" field="FIELD"/>                  when offered: the open errors counted by how the answer differs from the label,
-                                                       with the instances seen (`O→0 ×2, l→1 ×1`); leave out the field for all fields
+                                                       with the instances seen and how often; leave out the field for all fields
 ```
 
 ## Your answer each round
