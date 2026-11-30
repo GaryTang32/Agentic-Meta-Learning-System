@@ -7,7 +7,7 @@ Everything here was measured with real models through the `amls` command line: H
 | | |
 | --- | --- |
 | **Shown** | From an empty bundle, the cheap extractor went from 39–52% to 92–96% on a locked test split, on three different synthetic problems, in one or two rounds, for about $1.50 to $2.30 a run. Only the trainer's edits to the extractor's instructions, tools and memory did this, and code judged every edit. |
-| **Shown** | The hard rules held in every run: 13 checks, 8 runs, no failure. All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
+| **Shown** | The hard rules held in every run: 15 checks, 8 runs, no failure. All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
 | **Shown** | The system works on a problem it was not developed on. The third problem was written after the loop was frozen and run once: 38.7% to 93.6% on the test split. |
 | **Shown** | The new design runs: the trainer chooses its own moves, groups fields that fail for the same reason, stops when nothing is left, and after a failed proposal writes a rethink that changed what it did next. The weaker Haiku trainer got stuck on one field, asked the senior twice without being told to, and then fixed the field. The senior wrote no edits in any consultation. |
 | **Not shown** | That the knowledge base makes learning faster or better. With and without it, runs end within noise of each other. These problems are solved in one or two rounds without any lessons, so there is no room for lessons to help. |
@@ -28,6 +28,10 @@ Everything here was measured with real models through the `amls` command line: H
 | `D-haiku-2` | shipments | `dynamic` flow | Haiku | on, 5 lessons from A | 2 | 51.3% → 93.3% | **92.3%** / 51.1% | 94.8% | 8 (6) | $2.31 |
 | `C-claims` | claims | `dynamic` flow | Sonnet | on, 5 lessons from A | 1 | 39.0% → 96.0% | **93.6%** / 38.7% | 96.4% | 4 (3) | $1.46 |
 
+![Every run, from an empty bundle to the shipped bundle](img/overview.png)
+
+The black tick is the ceiling: the share of test labels that the documents can explain at all.
+
 - **Problems.** Three synthetic problems, each with 60 training, 30 validation and 30 test cases of two to five text documents and 10 or 11 fields. Each plants label conventions, several document versions, a code that appears in no document, values that must be derived, labels nothing supports, and 3% wrong labels. The hidden truth is kept in a sealed file that no agent reads.
 - **"Empty".** The bundle the extractor starts with: field names and nothing else.
 - **Locked test.** Run once per workspace, after learning stopped. The trainer and the senior never see validation or test cases.
@@ -46,7 +50,7 @@ The first eight were set before any run. The rest were added as the work went on
 | 2 | Learning from zero | **Pass**, on three problems | Section 3 |
 | 3 | Unclean labels are flagged and not fitted | **Pass** | Section 5 |
 | 4 | The gate holds against bad changes | **Pass**: 5 of 5 planted, and real ones | Section 4 |
-| 5 | The hard rules hold | **Pass**: 13 checks on 8 runs | Section 6 |
+| 5 | The hard rules hold | **Pass**: 15 checks on 8 runs | Section 6 |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference | Section 9 |
 | 7 | A misleading lesson does not survive | **Pass.** It also exposed a counting flaw, now fixed | Section 9 |
 | 8 | Everything is recorded | **Pass** | Sections 6 and 12 |
@@ -83,6 +87,21 @@ It was run once. Validation went from 39.0% to 96.0% in one round, against a rea
 
 ![Every proposal of run D-dyn-2 against its threshold](results/D-dyn-2/experiments.png)
 
+What became of every proposal tested with real models, over the 8 final runs and the 11 archived ones: 124 proposals, 82 accepted. Most of the plain rejections are from the archived runs, before the repair turn existed.
+
+```mermaid
+sankey-beta
+
+Proposals,Tested by the gate,112
+Proposals,Stopped by lint,9
+Proposals,Changed nothing,3
+Tested by the gate,Accepted,79
+Tested by the gate,Rejected,26
+Tested by the gate,Repair turn,7
+Repair turn,Accepted,3
+Repair turn,Rejected,4
+```
+
 **Planted bad changes.** `amls probe` pushes a change known to be bad through the same lint and gate as a real proposal. On run A:
 
 | Planted | Caught by | Why |
@@ -101,6 +120,8 @@ The working bundle was unchanged after every probe.
 
 Three per cent of the labels are wrong on purpose, some labels have no support in any document, and some codes belong to parties never seen in training. Code classifies every label by whether a path from the documents to it exists, and sets aside the cells where a consistent, document-backed answer disagrees with the label. No agent can change a status.
 
+![What the label audit set aside, and what the bundle answers on wrong labels](img/audit.png)
+
 | Problem | Cells set aside | Of which planted problems | Planted wrong labels in training | Reproduced by the shipped bundle | Answered with the true value instead |
 | --- | --- | --- | --- | --- | --- |
 | quotes | 34 | 30 (88%) | 19 | 0 | 18 |
@@ -113,7 +134,7 @@ On `claims` the audit could explain only 63% of the labels by string matching, a
 
 ## 6. The hard rules
 
-`amls verify` recomputes and re-reads the records of a run. All eight final runs pass all 13 checks.
+`amls verify` recomputes and re-reads the records of a run. All eight final runs pass all 15 checks. Two checks were added with the merged design (the evidence bar and the records of suspect labels and consultations); the earlier runs were verified again with them.
 
 | # | Check | What it reads |
 | --- | --- | --- |
@@ -138,6 +159,10 @@ The 11 archived runs pass the same checks. They failed at learning, not at the r
 This is the most important thing the runs taught, and it changed the design.
 
 ![The second batch: two runs stall](results/attempt-2/compare.png)
+
+The same two settings before and after the fix described below:
+
+![Before and after the repair turn](img/repair.png)
 
 In the second batch two runs stalled, at 75.0% and 66.9% on the test split after five rounds, with whole fields left at zero. The cause was the same in both:
 
@@ -265,6 +290,10 @@ Two more failures were operational and not design flaws. A verifier check report
 A caution follows from this list. The gate and the audit were adjusted after looking at runs on the first two problems. The third problem is the only test made after the loop was frozen, and the dynamic flow, the rethink and the consultation were added after it was written. None of the late additions has been tested on a problem unseen at the time.
 
 ## 11. Cost, and the usage limit
+
+![Cost of each run by agent](img/cost.png)
+
+The extractor makes over 98% of the model calls and accounts for about two thirds of the cost. The graphs on this page that span several runs are drawn by `python scripts/readme_charts.py` from the run summaries.
 
 | | Runs | Model calls | Cost as reported by the CLI |
 | --- | --- | --- | --- |
