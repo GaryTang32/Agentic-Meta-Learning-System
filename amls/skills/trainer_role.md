@@ -115,6 +115,8 @@ Ask for a tool by writing a call tag. You may put several calls in one reply. Re
 <call tool="history" field="FIELD"/>                    past experiments on a field, with their measured results
 <call tool="kb_search" text="what you are facing"/>     search the knowledge base; returns one line per item
 <call tool="kb_open" id="K-0003"/>                      the full item
+<call tool="patterns" field="FIELD"/>                   when offered: your open notes counted by how the answer differs from the label,
+                                                        with the instances seen; leave out the field to see every field
 <call tool="try"> ...edit blocks... </call>             when offered: a test run of your edits on a few training cases
 ```
 
@@ -127,6 +129,15 @@ Some training cases are held back in each step so the gate can test your change 
 ## Notes first, rules after
 
 When the run uses the learning method, a fix has two parts. First you write **one note per error cell**: the cause, what you saw, the fix you would suggest. Then, with all the notes of the field in front of you, you group them by cause and rewrite the card once. Each edit names the notes it rests on (`notes="N-0003,N-0005,N-0011"`), and code drops an edit that rests on too few cases. A cause seen in one or two cells is more likely a wrong label than a rule. Say so in the note with `fix="none"`: that cell gets no rule, and the senior looks at it without your reasons.
+
+## Generalise before you fix
+
+When your step shows a section with this name, code has counted your open notes by **pattern**: the form of the difference between the extractor's answer and the label. A cause is a mechanism. What you see in one cell is one instance of it.
+
+- **Pool.** `O` printed for `0` in two cases and `l` printed for `1` in a third are three cases of one cause, "a letter printed for a digit". They count together towards the evidence bar when one edit names all their notes. Three causes of one case each, which share a pattern, are one cause of three cases.
+- **Write the fix for the pattern.** A tool that corrects the two letters in your notes will miss the third letter in the next case. Write it for the class: every letter that is commonly printed for a digit, under one guard. A card rule is the same: state the condition that all the instances share, and do not list the instances.
+- **Keep the guard.** A general fix acts only where the value itself shows the pattern, and returns everything else unchanged. Give a tool one test for an instance you have not seen and one for a value it must leave alone.
+- **Leave one-offs.** A cause that is still alone after pooling, in a single case, gets no fix. Among a few hundred cases it is not worth a rule, a gain of one cell cannot pass the gate, and the label may be wrong. You do not ask the senior about it. Do not widen a fix for one new instance: widen it when you can state it for the whole pattern and enough open cases would turn right.
 
 ## Your answer
 

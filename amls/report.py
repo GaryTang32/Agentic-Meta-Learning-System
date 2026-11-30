@@ -166,7 +166,52 @@ def _method_stats(ctx, exps: list[dict]) -> dict:
             "blind_opinions": sum(1 for c in consults if c.get("blind_opinion")),
             "directions": sum(1 for c in consults if c.get("direction")), "directions_followed": followed,
             "escalations": sum(1 for e in exps if e.get("escalated")), "coaching": ws.state("coaching", {}).get("lines", []),
-            "doubt": _doubt_stats(ctx, exps, consults), "graph": _graph_stats(ctx, exps)}
+            "doubt": _doubt_stats(ctx, exps, consults), "graph": _graph_stats(ctx, exps),
+            "patterns": _pattern_stats(ctx, exps)}
+
+
+def _pattern_stats(ctx, exps: list[dict]) -> dict:
+    """Generalising: every note of the run counted by how the answer differs from the label. For each pattern, the
+    instances seen, how many cells an accepted fix turned right, what is still open, and how to read what is open."""
+    from . import audit
+    from .trainer import SPECIFIC, low_bar, one_offs
+    notes, status = ctx.ws.read("notes"), ctx.ws.state("note_status", {})
+    if not notes:
+        return {}
+    latest = {}
+    for n in notes:                                             # one note per cell: the last one written
+        latest[(n["case"], n["field"])] = n
+    notes = list(latest.values())
+    low = low_bar(ctx)
+    accepted = {i for e in exps if e["verdict"] == "accepted" for i in e.get("notes_cited") or []}
+    open_notes = [n for n in notes if status.get(n["id"], "open") != "resolved"]
+    alone = one_offs(open_notes, set(), low)
+    rows = []
+    for r in audit.pattern_rows(notes):
+        mine = [n for n in notes if n["id"] in r["notes"]]
+        still = [n for n in mine if status.get(n["id"], "open") != "resolved"]
+        fixable = {n["case"] for n in still if n["fix"] != "none"}
+        missed = Counter(i for n in still if n["fix"] != "none" for p, inst in audit.note_patterns(n) if p == r["pattern"]
+                         for i in inst.split(", ") if i)
+        if not still:
+            reading = "all turned right"
+        elif not fixable:
+            reading = "left as labels in doubt"
+        elif len(fixable) < low:
+            reading = f"one-off: {len(fixable)} case, left alone"
+        else:
+            reading = f"open: {len(fixable)} cases a fix could turn right"
+        covered = Counter(i for n in mine if n["id"] in accepted for p, inst in audit.note_patterns(n) if p == r["pattern"]
+                          for i in inst.split(", ") if i)
+        rows.append({"field": r["field"], "pattern": r["pattern"], "specific": r["pattern"] in SPECIFIC, "cases": len(r["cases"]),
+                     "instances_under_an_accepted_fix": dict(covered),
+                     "instances": dict(r["instances"]), "causes": list(r["causes"]), "turned_right": len(mine) - len(still),
+                     "cited_by_an_accepted_fix": sum(1 for n in mine if n["id"] in accepted), "still_open": len(still),
+                     "open_fixable": len(fixable), "instances_still_open": dict(missed), "reading": reading})
+    return {"rule_on": bool(ctx.flow["method"]["notes"] and ctx.flow["method"]["generalise"]), "low_bar": low, "rows": rows,
+            "one_offs": alone, "one_offs_recorded": sum(len(e.get("one_offs") or []) for e in exps),
+            "pooled": [{"field": r["field"], "pattern": r["pattern"], "instances": r["instances_under_an_accepted_fix"]}
+                       for r in rows if r["specific"] and len(r["instances_under_an_accepted_fix"]) > 1]}
 
 
 def _doubt_stats(ctx, exps: list[dict], consults: list[dict]) -> dict:
@@ -595,6 +640,27 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
                 f"Fields left as they are after the senior checked: {', '.join(d.get('fields_settled_with_the_senior') or []) or 'none'}.",
                 f"{d['consultations']} consultation(s), rounds in each: {d['rounds'] or '-'} (limit {ctx.flow['consult']['max_rounds']}); "
                 f"the longest message was {d['longest_message_chars']} characters.", ""]
+    pt = (m or {}).get("patterns") or {}
+    if pt.get("rows"):
+        out += ["## Patterns behind the errors", "",
+                "Every note of the run, counted by code by how the extractor's answer differs from the label. A pattern is the general "
+                "form; the instances are what was seen. "
+                + ("In this run the trainer was shown these rows before each fix and told to write the fix for the pattern, to count "
+                   f"several instances together, and to leave a cause that fewer than {pt['low_bar']} open cases show."
+                   if pt["rule_on"] else "This run was made before the trainer was shown these rows; they are worked out from its notes."), "",
+                _table(["Field", "Pattern", "Cases", "Instances seen", "Turned right", "Still open", "Reading of what is open"],
+                       [[r["field"], r["pattern"], r["cases"], ", ".join(f"{k} ×{v}" for k, v in r["instances"].items()) or "-",
+                         r["turned_right"], r["still_open"],
+                         r["reading"] + (" (" + ", ".join(r["instances_still_open"]) + ")" if r["instances_still_open"] and r["still_open"] else "")]
+                        for r in pt["rows"][:18]]), ""]
+        if pt["pooled"]:
+            out += ["Accepted fixes that rest on several instances of one pattern: "
+                    + "; ".join(f"`{r['field']}` {r['pattern']} ({', '.join(f'{k} ×{v}' for k, v in r['instances'].items())})" for r in pt["pooled"]) + ".", ""]
+        if pt["one_offs"]:
+            out += [("One-offs at the end of the run, left alone by rule" if pt["rule_on"] else "Causes that a single open case shows at the end "
+                     "of the run") + f" ({len(pt['one_offs'])}): "
+                    + "; ".join(f"`{o['field']}` {o['case']} {o['pattern']}" + (f" ({o['instance']})" if o["instance"] else "")
+                                + f", cause \"{o['cause']}\"" for o in pt["one_offs"][:8]) + ".", ""]
     if g.get("available") and (g.get("kept_during_the_run") or g.get("journey_entries")):
         out += ["## The journey graph", "",
                 f"{g['nodes']} nodes and {g['relationships']} relationships ({g['engine']}), rebuilt from the records. "

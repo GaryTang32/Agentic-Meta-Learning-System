@@ -27,7 +27,7 @@ from pathlib import Path
 from . import audit
 from .util import clip, read_json, write_json
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 FILE, META, PRIOR = "graph.lbug", "graph.meta.json", "prior_graph.json"
 
 # Node tables: every one has a string `id` as its key.
@@ -35,6 +35,7 @@ NODES = {
     "Problem": {},
     "Field": {"problem": "STRING"},
     "ErrorType": {"meaning": "STRING"},
+    "Pattern": {"meaning": "STRING"},
     "FixKind": {},
     "Skill": {},
     "TrainCase": {"problem": "STRING"},
@@ -61,6 +62,8 @@ RELS = {
     "IN_CASE": ([("Note", "TrainCase")], {}),
     "SHOWS": ([("Note", "Cause")], {}),
     "OF_TYPE": ([("Cause", "ErrorType")], {"n": "INT64"}),
+    "MATCHES": ([("Note", "Pattern")], {"instance": "STRING"}),
+    "HAS_PATTERN": ([("Cause", "Pattern")], {"n": "INT64"}),
     "TARGETS": ([("Experiment", "Field")], {"fixed": "INT64", "broken": "INT64"}),
     "AIMED_AT": ([("Experiment", "ErrorType")], {"cells": "INT64"}),
     "USED_FIX": ([("Experiment", "FixKind")], {}),
@@ -85,10 +88,10 @@ RELS = {
 }
 FIX_KINDS = ("rule", "tool", "memory", "keyed rule", "mapping", "group", "none", "other")
 # What carries over to a later problem: the method, not the cases.
-_TRANSFER_NODES = ("Problem", "Field", "ErrorType", "FixKind", "Skill", "Cause", "Experiment", "Approach", "Solution", "Rival")
-_TRANSFER_RELS = ("OF_TYPE", "TARGETS", "AIMED_AT", "USED_FIX", "ADDRESSED", "APPROACHED_BY", "PROPOSED", "ANSWERS", "OF_KIND",
+_TRANSFER_NODES = ("Problem", "Field", "ErrorType", "Pattern", "FixKind", "Skill", "Cause", "Experiment", "Approach", "Solution", "Rival")
+_TRANSFER_RELS = ("OF_TYPE", "HAS_PATTERN", "TARGETS", "AIMED_AT", "USED_FIX", "ADDRESSED", "APPROACHED_BY", "PROPOSED", "ANSWERS", "OF_KIND",
                   "CONSIDERED", "RIVAL_OF", "RELATED", "USED_SKILL")
-_GLOBAL = ("ErrorType", "FixKind", "Skill")
+_GLOBAL = ("ErrorType", "Pattern", "FixKind", "Skill")
 
 
 class GraphError(RuntimeError):
@@ -161,6 +164,8 @@ def collect(ctx) -> _Data:
             d.node("ErrorType", k, meaning=v)
     for k in FIX_KINDS:
         d.node("FixKind", k)
+    for k, v in audit.PATTERNS.items():
+        d.node("Pattern", k, meaning=v)
 
     # Notes, the cases they are about, and the causes they name.
     status = ws.state("note_status", {})
@@ -172,6 +177,8 @@ def collect(ctx) -> _Data:
                error_type=n.get("hint", ""), round=n.get("round", 0), senior_verdict=verdicts.get(n["id"], ""), problem=P)
         d.rel("ABOUT", ("Note", n["id"]), ("Field", n["field"]))
         d.rel("IN_CASE", ("Note", n["id"]), ("TrainCase", n["case"]))
+        for pat, inst in audit.note_patterns(n):        # how the answer differs from the label, by code
+            d.rel("MATCHES", ("Note", n["id"]), ("Pattern", pat), instance=inst)
         by_cause[cause_id(n.get("cause", ""))].append(n)
     for cid, ns in by_cause.items():
         d.node("Cause", cid, name=ns[0].get("cause", ""), cases=len({n["case"] for n in ns}), notes=len(ns),
@@ -182,6 +189,8 @@ def collect(ctx) -> _Data:
         for hint, k in Counter(n.get("hint", "") for n in ns).items():
             if hint in d.nodes["ErrorType"]:
                 d.rel("OF_TYPE", ("Cause", cid), ("ErrorType", hint), n=k)
+        for pat, k in Counter(p for n in ns for p, _ in audit.note_patterns(n)).items():
+            d.rel("HAS_PATTERN", ("Cause", cid), ("Pattern", pat), n=k)
     note_cause = {n["id"]: cause_id(n.get("cause", "")) for n in ws.read("notes")}
 
     # Bundle versions.
@@ -562,7 +571,9 @@ def playbook(ctx, error: str = "", field: str = "") -> str:
         lines += ["", "Causes named under this error type" + (f" for `{field}`" if field else "") + ":"]
     for cid, name, cases, suggested, prob, text in causes:
         tag = "" if "/" not in cid else f" [earlier, on `{prob}`]"
-        lines.append(f"- \"{name}\"{tag} · {cases} case(s)" + (f" · notes suggest: {suggested}" if suggested else "") + (f" · {text}" if text else ""))
+        _, pats = run(ctx, "MATCH (c:Cause {id: $c})-[h:HAS_PATTERN]->(p:Pattern) RETURN p.id, h.n ORDER BY h.n DESC LIMIT 3", {"c": cid})
+        shape = " · pattern: " + ", ".join(f"{p} ×{k}" for p, k in pats) if pats else ""
+        lines.append(f"- \"{name}\"{tag} · {cases} case(s)" + shape + (f" · notes suggest: {suggested}" if suggested else "") + (f" · {text}" if text else ""))
         _, sols = run(ctx, "MATCH (e:Experiment)-[:PROPOSED]->(s:Solution)-[:ANSWERS]->(c:Cause {id: $c}) "
                            "RETURN s.kind, s.text, s.outcome, e.id, e.gain ORDER BY e.id", {"c": cid})
         for kind, stext, outcome, eid, gain in sols:
@@ -577,6 +588,27 @@ def playbook(ctx, error: str = "", field: str = "") -> str:
         _, riv = run(ctx, "MATCH (r:Rival)-[:RIVAL_OF]->(c:Cause {id: $c}) RETURN r.text, r.ruled_out LIMIT 2", {"c": cid})
         for rtext, ruled in riv:
             lines.append(f"    rival ruled out: {rtext}" + (f" (by: {ruled})" if ruled else ""))
+
+    # 2b. the patterns those causes share: the general form, the instances seen, and what was accepted against it
+    _, prow = run(ctx, "MATCH (c:Cause)-[:OF_TYPE]->(t:ErrorType {id: $t}), (c)-[h:HAS_PATTERN]->(p:Pattern) "
+                       "RETURN p.id, p.meaning, sum(h.n) AS n, count(DISTINCT c) AS causes ORDER BY n DESC LIMIT 6", {"t": error})
+    if prow:
+        lines += ["", "Patterns those causes share (how the answer differs from the label, counted by code). Causes with one "
+                      "pattern are one cause with several faces: a fix written for the pattern covers them all."]
+    for pat, meaning, n, ncauses in prow:
+        _, inst = run(ctx, "MATCH (n:Note)-[m:MATCHES]->(p:Pattern {id: $p}) WHERE m.instance <> '' RETURN m.instance, count(*) AS k "
+                           "ORDER BY k DESC LIMIT 6", {"p": pat})
+        _, fx = run(ctx, "MATCH (e:Experiment)-[:ADDRESSED]->(c:Cause)-[:HAS_PATTERN]->(p:Pattern {id: $p}), (e)-[:USED_FIX]->(k:FixKind) "
+                         "WHERE e.kind = 'fix' RETURN k.id, e.verdict, e.id", {"p": pat})
+        tried: dict[str, list[int]] = {}
+        for kind, verdict, eid in {(k, v, i) for k, v, i in fx}:
+            a = tried.setdefault(kind, [0, 0])
+            a[1] += 1
+            a[0] += verdict == "accepted"
+        lines.append(f"- {pat} ({meaning}) · {n} note(s) in {ncauses} cause(s)"
+                     + (" · instances: " + ", ".join(f"{i} ×{k}" for i, k in inst) if inst else "")
+                     + (" · fixes on its causes: " + "; ".join(f"{'no edit' if k == 'none' else k} accepted {a} of {t}"
+                                                               for k, (a, t) in sorted(tried.items())) if tried else ""))
 
     # 3. how accepted fixes were approached
     _, apps = run(ctx, "MATCH (e:Experiment)-[:AIMED_AT]->(t:ErrorType {id: $t}), (e)-[:APPROACHED_BY]->(a:Approach) "
@@ -620,13 +652,14 @@ def push(ctx, hints: dict, fields: list[str]) -> list[str]:
 
 
 SCHEMA_HINT = (
-    "Nodes (each has `id`): Field, ErrorType(meaning), FixKind, TrainCase, Note(text, fix, status, error_type, senior_verdict), "
+    "Nodes (each has `id`): Field, ErrorType(meaning), Pattern(meaning), FixKind, TrainCase, Note(text, fix, status, error_type, senior_verdict), "
     "Cause(name, text, cases, notes, suggested, problem), Experiment(round, kind, verdict, gain, unseen_gain, predicted, fixed, broken, "
     "claim, reason, repair, rethought, escalated, problem), Approach(text, tools, asked_senior, rethought), "
     "Solution(kind, text, expect, outcome), Rival(text, ruled_out), Lesson(kind, status, author, applies_when, statement, general), "
     "Consultation(opened_by, direction, prediction), Bundle(val_raw, shipped), Skill, Problem. "
     "Relationships: (Note)-[:ABOUT]->(Field), (Note)-[:IN_CASE]->(TrainCase), (Note)-[:SHOWS]->(Cause), (Cause)-[:ABOUT]->(Field), "
-    "(Cause)-[:OF_TYPE {n}]->(ErrorType), (Cause)-[:RELATED {how}]->(Cause), (Experiment)-[:TARGETS {fixed, broken}]->(Field), "
+    "(Cause)-[:OF_TYPE {n}]->(ErrorType), (Note)-[:MATCHES {instance}]->(Pattern), (Cause)-[:HAS_PATTERN {n}]->(Pattern), "
+    "(Cause)-[:RELATED {how}]->(Cause), (Experiment)-[:TARGETS {fixed, broken}]->(Field), "
     "(Experiment)-[:AIMED_AT {cells}]->(ErrorType), (Experiment)-[:USED_FIX]->(FixKind), (Experiment)-[:RESTS_ON {edit}]->(Note), "
     "(Experiment)-[:ADDRESSED]->(Cause), (Experiment)-[:APPROACHED_BY]->(Approach), (Experiment)-[:PROPOSED]->(Solution), "
     "(Solution)-[:ANSWERS]->(Cause), (Solution)-[:OF_KIND]->(FixKind), (Experiment)-[:CONSIDERED]->(Rival), (Rival)-[:RIVAL_OF]->(Cause), "

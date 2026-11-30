@@ -174,6 +174,122 @@ def hint(label: str, output: str, text: str) -> str:
     return "label_not_in_docs"
 
 
+# How an answer differs from its label. The hint above says where the two values are found in the documents; a
+# pattern says what the difference looks like. It is the general form: `O` printed for `0` and `l` printed for `1`
+# are two instances of one pattern, and are counted in one row.
+PATTERNS = {
+    "letter_for_digit": "a letter stands where the label has a digit",
+    "digit_for_letter": "a digit stands where the label has a letter",
+    "characters_differ": "the same length, with one or two other characters",
+    "case_or_spacing": "differs only in upper and lower case, spaces or punctuation",
+    "extra_at_start": "the answer is the label with something in front of it",
+    "missing_at_start": "the answer is the label without its beginning",
+    "extra_at_end": "the answer is the label with something after it",
+    "missing_at_end": "the answer is the label without its end",
+    "day_month_exchanged": "both are dates, with day and month exchanged",
+    "date_differs": "both are dates, and they differ",
+    "number_differs": "both are numbers, and they differ",
+    "parts_reordered": "the same parts in another order",
+    "empty_answer": "the answer is empty",
+    "answer_not_expected": "the label is empty and the answer is not",
+    "another_value": "a different value altogether",
+}
+
+
+def _plain(value) -> str:
+    return " ".join(str(value if value is not None else "").split())
+
+
+def _class_swap(lab: str, out: str) -> tuple[str, str] | None:
+    """Two values of the same length that differ only where a letter stands for a digit, or a digit for a letter."""
+    pairs = [(o, l) for o, l in zip(out, lab) if o != l]
+    if pairs and all(o.isalpha() and l.isdigit() for o, l in pairs):
+        return "letter_for_digit", ", ".join(sorted({f"{o}→{l}" for o, l in pairs}))
+    if pairs and all(o.isdigit() and l.isalpha() for o, l in pairs):
+        return "digit_for_letter", ", ".join(sorted({f"{o}→{l}" for o, l in pairs}))
+    return None
+
+
+def diff_patterns(label: str, output: str) -> list[tuple[str, str]]:
+    """[(pattern, instance)] for one wrong cell, by string comparison only. A pattern is a key of PATTERNS; the
+    instance is the piece of this cell that shows it (`O→0`, a prefix, a number of days), or "" when there is none.
+    One cell can show two patterns at once: an answer with a prefix the label lacks and a letter printed for a digit."""
+    lab, out = _plain(label), _plain(output)
+    if not clean_value(out):
+        return [("empty_answer", "")]
+    if not clean_value(lab):
+        return [("answer_not_expected", "")]
+    if compact(lab) == compact(out):
+        return [("case_or_spacing", "")]
+    d1, d2 = parse_date(lab), parse_date(out)
+    if d1 and d2 and d1 != d2:
+        if d1.year == d2.year and d1.day == d2.month and d1.month == d2.day:
+            return [("day_month_exchanged", "")]
+        return [("date_differs", f"{(d2 - d1).days:+d} days")]
+    n1, n2 = parse_number(lab), parse_number(out)
+    if n1 is not None and n2 is not None and n1 != n2:
+        ratio = n2 / n1 if n1 else 0
+        known = {-1: "sign", 10: "×10", 100: "×100", 1000: "×1000", 0.1: "÷10", 0.01: "÷100", 0.001: "÷1000"}
+        return [("number_differs", next((v for k, v in known.items() if abs(ratio - k) < 1e-9), ""))]
+    a, b, k = lab.lower(), out.lower(), abs(len(lab) - len(out))
+    if len(out) > len(lab):
+        cuts = (("extra_at_start", out[:k], out[k:]), ("extra_at_end", out[len(lab):], out[:len(lab)]))
+    else:
+        cuts = (("missing_at_start", lab[:k], lab[k:]), ("missing_at_end", lab[len(out):], lab[:len(out)]))
+    if k:
+        short = lab if len(out) > len(lab) else out
+        for name, piece, rest in cuts:                       # the longer value, cut to the length of the shorter
+            if rest.lower() == short.lower():
+                return [(name, _plain(piece)[:16])]
+        for name, piece, rest in cuts:
+            swap = _class_swap(lab, rest) if len(out) > len(lab) else _class_swap(rest, out)
+            if swap:
+                return [(name, _plain(piece)[:16]), swap]
+    else:
+        swap = _class_swap(lab, out)
+        if swap:
+            return [swap]
+        if sorted(a) == sorted(b):
+            return [("parts_reordered", "")]
+        pairs = [(o, l) for o, l in zip(out, lab) if o != l]
+        if len(pairs) <= 2:
+            return [("characters_differ", ", ".join(sorted({f"{o}→{l}" for o, l in pairs})))]
+    if sorted(re.findall(r"[a-z0-9]+", a)) == sorted(re.findall(r"[a-z0-9]+", b)):
+        return [("parts_reordered", "")]
+    return [("another_value", "")]
+
+
+def diff_pattern(label: str, output: str) -> tuple[str, str]:
+    """The first pattern of a cell."""
+    return diff_patterns(label, output)[0]
+
+
+def note_patterns(note: dict) -> list[tuple[str, str]]:
+    """The patterns of the cell a note is about. Notes written before patterns were recorded hold the label and the
+    answer, so theirs are worked out here."""
+    if note.get("patterns"):
+        return [(p, i) for p, i in note["patterns"] if p in PATTERNS]
+    return diff_patterns(note.get("label", ""), note.get("output", ""))
+
+
+def pattern_rows(notes: list[dict]) -> list[dict]:
+    """Notes counted by field and pattern: the cases behind each pattern, how many of them a fix could turn right,
+    the instances seen, and the causes the trainer named. One row per (field, pattern), widest first."""
+    rows: dict[tuple, dict] = {}
+    for n in notes:
+        for pat, inst in note_patterns(n):
+            r = rows.setdefault((n["field"], pat), {"field": n["field"], "pattern": pat, "cases": set(), "fixable": set(),
+                                                    "instances": Counter(), "causes": Counter(), "notes": []})
+            r["cases"].add(n["case"])
+            if n.get("fix") != "none":
+                r["fixable"].add(n["case"])
+            for piece in [x for x in inst.split(", ") if x]:
+                r["instances"][piece] += 1
+            r["causes"][n.get("cause", "")] += 1
+            r["notes"].append(n["id"])
+    return sorted(rows.values(), key=lambda r: (-len(r["cases"]), r["field"], r["pattern"]))
+
+
 def shape(value: str) -> str:
     s = re.sub(r"[0-9]", "9", str(value))
     s = re.sub(r"[A-Z]", "A", s)

@@ -27,7 +27,7 @@ from __future__ import annotations
 import json
 import random
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from importlib import resources
 
 from . import audit, brief, flow as flowmod, gate, kb as kbmod
@@ -102,7 +102,10 @@ def error_rows(ctx, field: str, values: list[dict], cases: list[str], limit: int
         h = audit.hint(lab, outs[0], audit.docs_text(ctx.train.docs(c)))
         hints[h] += 1
         flag = "" if status["status"] == "ok" else f" · label marked {status['status']}"
-        rows.append(f"{c}: label {json.dumps(lab)} · extractor {json.dumps(outs[0])} · hint {h} · label support {status['support']}{flag}")
+        differs = ""
+        if ctx.flow["method"]["generalise"]:
+            differs = " · differs: " + " + ".join(p + (f" ({i})" if i else "") for p, i in audit.diff_patterns(lab, outs[0]))
+        rows.append(f"{c}: label {json.dumps(lab)} · extractor {json.dumps(outs[0])} · hint {h}{differs} · label support {status['support']}{flag}")
     return rows[:limit], hints
 
 
@@ -328,6 +331,13 @@ class TrainerTools:
                          + ("\n" + "\n".join(rows[:14]) if rows else "\nNothing broke on this sample.")))
         return out
 
+    def patterns(self, a, body):
+        """How the wrong answers differ from their labels, counted by code over the open notes."""
+        f = a.get("field", "").strip()
+        fields = [self._field(a)] if f else list(self.ctx.ds.fields)
+        lines = _pattern_lines(self.ctx, live_notes(self.ctx, fields, self.held_out), others=[])
+        return "\n".join(lines) if lines else "no open notes" + (f" for {f}" if f else "") + " among the cases you may see"
+
     # ---- the journey graph: read-only, and always rebuilt from the records before it is read --------------
     def playbook(self, a, body):
         err, f = a.get("error", "").strip(), a.get("field", "").strip()
@@ -357,6 +367,8 @@ class TrainerTools:
         g = self.ctx.flow["graph"]
         if g["enabled"] and g["tools"]:
             t.update(playbook=self.playbook, trace=self.trace, graph=self.graph)
+        if self.ctx.flow["method"]["notes"] and self.ctx.flow["method"]["generalise"]:
+            t["patterns"] = self.patterns
         if self.trial_cfg is not None:
             t["try"] = self.trial
         if self.ctx.flow["skills"]["trainer"]:
@@ -496,7 +508,10 @@ def _consult_note(ctx, tools: TrainerTools, fields: list[str]) -> list[str]:
                    f"errors, and leaving alone, as wrong labels, a cause that {ctx.flow['method']['evidence_min_cases']} or more cases show. "
                    "Those are judgements about the labels, and you do not make them alone. Ask before you give your final answer; "
                    "if you do not, code sends your answer back once and tells you to. A field the senior has already been asked about "
-                   "is not asked about again.")
+                   "is not asked about again."
+                   + (f" The exception is a one-off: a field whose open notes come from fewer than {low_bar(ctx)} cases. Leaving a "
+                      "single error alone is the rule, not a judgement, so nobody is asked."
+                      if ctx.flow["method"]["notes"] and ctx.flow["method"]["generalise"] else ""))
     if failed and ctx.flow["consult"]["suggest_after_rejections"]:
         out.append("Proposals for " + ", ".join(f"`{f}` ({n} in a row)" for f, n in failed.items())
                    + " have failed. This is a moment to ask before you propose again.")
@@ -766,7 +781,11 @@ def judged_alone(ctx, text: str, kind: str, fields: list[str], notes: list[dict]
         return []
     out = []
     edits = [e for e in parse_edits(text) if in_scope(e, kind, set(fields), groups=can_group)]
-    if not edits:
+    m = ctx.flow["method"]
+    if m["notes"] and m["generalise"]:
+        # A single open error is a one-off. Leaving it alone is the rule, so it is no judgement to send to the senior.
+        open_fields = [f for f in open_fields if len({n["case"] for n in notes if n["field"] == f}) >= low_bar(ctx)]
+    if not edits and open_fields:
         out.append("it makes no edit for " + ", ".join(f"`{f}`" for f in open_fields) + ", so the errors of "
                    + ("that field" if len(open_fields) == 1 else "those fields") + " stay as they are")
     left: dict[tuple, set] = {}
@@ -792,6 +811,87 @@ def stated_doubt(form: dict) -> str:
     d = (form.get("doubt") or "").strip()
     return "" if d.lower().strip(" .") in ("", "none", "no", "n/a", "na", "-", "nothing", "no doubt") else d
 
+
+
+# ---- generalising: one fix for a pattern, none for a one-off ------------------------------------------------
+
+# Patterns that name a transformation. Two cells that share one are kin. The other patterns only say that the
+# values differ (a wrong label with two other digits "differs in two characters" too), so sharing one means nothing.
+SPECIFIC = ("letter_for_digit", "digit_for_letter", "case_or_spacing", "extra_at_start", "missing_at_start",
+            "extra_at_end", "missing_at_end", "day_month_exchanged", "parts_reordered")
+
+
+def low_bar(ctx) -> int:
+    """The fewest cases any fix can rest on in this flow. Fewer open cases than this cannot become a rule."""
+    m = ctx.flow["method"]
+    return min(m["evidence_min_cases"], m["evidence_min_cases_after_direction"])
+
+
+def one_offs(notes: list[dict], cited: set[str], low: int) -> list[dict]:
+    """Open notes that stand alone: a cell a fix could turn right that no edit rests on, whose cause and whose
+    pattern are each shown by fewer than `low` open cases of its field. Such a cell gets no fix and no question:
+    one error among a few hundred cases is not worth a rule, and it may be a wrong label."""
+    by_cause, by_pattern = defaultdict(set), defaultdict(set)
+    for n in notes:
+        by_cause[(n["field"], n.get("cause", ""))].add(n["case"])
+        for p, _ in audit.note_patterns(n):
+            if p in SPECIFIC:
+                by_pattern[(n["field"], p)].add(n["case"])
+    out = []
+    for n in notes:
+        if n.get("fix") == "none" or n["id"] in cited or len(by_cause[(n["field"], n.get("cause", ""))]) >= low:
+            continue
+        pats = audit.note_patterns(n)
+        if any(len(by_pattern[(n["field"], p)]) >= low for p, _ in pats if p in SPECIFIC):
+            continue
+        out.append({"note": n["id"], "field": n["field"], "case": n["case"], "cause": n.get("cause", ""),
+                    "pattern": pats[0][0], "instance": pats[0][1]})
+    return out
+
+
+def _pattern_lines(ctx, notes: list[dict], others: list[dict]) -> list[str]:
+    """The open notes of a step as rows of (field, pattern), with what code can count: cases, cells a fix could turn
+    right, the instances seen and the causes the trainer named. `others` are open notes of fields outside the step."""
+    out = []
+    for r in audit.pattern_rows(notes):
+        inst = " · instances: " + ", ".join(f"{k} ×{v}" for k, v in r["instances"].most_common(8)) if r["instances"] else ""
+        causes = "; ".join(f"\"{c}\"" + (f" ×{k}" if k > 1 else "") for c, k in r["causes"].most_common(4))
+        out.append(f"- `{r['field']}` · {r['pattern']} ({audit.PATTERNS[r['pattern']]}) · {len(r['cases'])} case(s), "
+                   f"{len(r['fixable'])} a fix could turn right{inst} · your causes: {causes} · notes {', '.join(r['notes'][:10])}")
+    mine = {p for n in notes for p, _ in audit.note_patterns(n)} & set(SPECIFIC)
+    kin = [r for r in audit.pattern_rows(others) if r["pattern"] in mine]
+    if kin:
+        out.append("The same patterns among the open notes of other fields: "
+                   + "; ".join(f"{r['pattern']} in `{r['field']}` ({len(r['cases'])} case(s)"
+                               + (": " + ", ".join(r["instances"]) if r["instances"] else "") + ")" for r in kin[:6]))
+    return out
+
+
+def _generalise_section(ctx, notes: list[dict], fields: list[str], hidden: set[str]) -> list[str]:
+    """The step between the notes and the fix: what the errors have in common, counted by code, and the rule that a
+    fix is written for the pattern and not for the instances seen."""
+    lines = _pattern_lines(ctx, notes, live_notes(ctx, [f for f in ctx.ds.fields if f not in fields], hidden))
+    if not lines:
+        return []
+    low = low_bar(ctx)
+    return ["", "## Generalise before you fix",
+            "Your cause names are yours. The rows below are code's: every open note of this step, sorted by how the extractor's "
+            "answer differs from the label. Two causes you worded differently, and two instances of one mechanism, land in one row."] + lines + [
+            "", "Use the rows in this order:",
+            "1. **Pool.** A row with several instances is one cause with several faces. `O` printed for `0` in two cases and `l` "
+            "printed for `1` in a third are three cases of one cause. Their notes count together towards the evidence bar when one "
+            "edit names them all.",
+            "2. **Write the fix for the pattern, not for the instances you happened to see.** If letters are printed for digits, "
+            "the fix handles the letters that are commonly printed for digits. It does not list the two letters in your notes. "
+            "Say in the diagnosis what the fix covers beyond the cases you saw. Give a tool one test for an instance you have "
+            "not seen, and one for a value it must leave unchanged.",
+            "3. **Keep the guard.** A general fix acts only where the value itself shows the pattern, for example a letter inside a "
+            "run of digits. Everything else it returns unchanged. The gate counts what it breaks.",
+            f"4. **Leave one-offs.** A cause that is still alone after pooling, in fewer than {low} cases, gets no fix, and it is "
+            "not a question for the senior. One error among a few hundred cases is not worth a rule and may be a wrong label. Do "
+            "not widen an existing fix for one new instance either: widen it only when you can state it for the whole pattern "
+            f"and at least {low} open cases would turn right.",
+            "If a pattern spans fields outside this step, say so in your `<note>`: a later move can take those fields together."]
 
 
 # ---- the learning method: one note per error cell, then one consolidated rewrite ---------------------------
@@ -889,6 +989,7 @@ def write_notes(ctx, round_no: int, field: str, tools: TrainerTools, visible: li
                 "id": ctx.ws.next_id("N"), "round": round_no, "field": field, "case": c, "cause": clip(" ".join(a["cause"].split()).lower(), 90),
                 "fix": fix if fix in ("rule", "tool", "memory", "mapping", "none") else "rule", "text": clip(body.strip(), 600),
                 "hint": h, "label": ctx.train.labels(c).get(field, ""), "output": values[0][c].get(field, ""),
+                "patterns": [list(x) for x in audit.diff_patterns(ctx.train.labels(c).get(field, ""), values[0][c].get(field, ""))],
                 "bundle": (tools.bundle or ctx.working()).version, "replaces": old["id"] if old else None, "calls": agent["call_ids"]})
             status[rec["id"]] = "open"
             written.append(rec)
@@ -1014,6 +1115,8 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
         pack += ["", "### Past experiments on this field", tools.history({"field": f}, "")]
         if mine.exists():
             pack += ["", "### Your earlier remarks on this field", clip(mine.read_text(encoding="utf-8"), 1500)]
+    if method["notes"] and method["generalise"]:
+        pack += _generalise_section(ctx, notes, list(fields), held_out)
     hint_text = " ".join(audit.HINTS[h] for h, _ in all_hints.most_common(3))
     pack += ["", _hit_list(ctx, tools, f"{hint_text} {' '.join(f.replace('_', ' ') for f in fields)}", 5)]
     if not method["notes"]:
@@ -1094,6 +1197,10 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
         kept, below = evidence_bar(kept, notes, fields, out["evidence_bar"])
         out["dropped_edits"] += below
         out["notes_cited"] = sorted({i for e in kept for i in e.get("note_ids", [])})
+        if method["generalise"]:
+            out["one_offs"] = one_offs(notes, set(out["notes_cited"]), low_bar(ctx))
+            out["patterns"] = [{"field": r["field"], "pattern": r["pattern"], "cases": len(r["cases"]), "fixable": len(r["fixable"]),
+                                "instances": dict(r["instances"])} for r in audit.pattern_rows(notes)]
     out["edits"] = kept
     return out
 

@@ -196,6 +196,7 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
            "groups": len(base.groups),
            "fix_types": sorted({fix_type(e) for e in prop["edits"]}),
            "graph_calls": list(prop.get("graph_calls", [])), "doubt": prop.get("doubt"),
+           "one_offs": prop.get("one_offs"), "patterns": prop.get("patterns"),
            "applied": [], "problems": [], "reasons": [], "result": None, "verdict": "", "new_version": None}
     working, runs = base, base_runs
     try:

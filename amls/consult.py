@@ -177,6 +177,9 @@ class Consult:
         g = self.ctx.flow["graph"]
         if g["enabled"] and g["tools"]:        # the same journey graph the trainer reads
             out.update(playbook=t.playbook, trace=t.trace, graph=t.graph)
+        m = self.ctx.flow["method"]
+        if m["notes"] and m["generalise"]:     # the same count of patterns the trainer is shown
+            out["patterns"] = t.patterns
         return out
 
     def _senior_turn(self) -> str:
