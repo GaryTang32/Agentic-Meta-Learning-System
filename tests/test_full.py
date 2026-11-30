@@ -256,22 +256,74 @@ def test_a_stated_doubt_that_was_not_taken_to_the_senior_is_sent_back_once(full)
         t.consult = consult
         return t
 
-    unsure = "<form>\nclaim: x\ndoubt: I cannot tell whether the swap is a rule or label noise\n</form>\n<edits></edits>"
+    edit = '<edits><edit op="set_card" field="quote_number"><limits>Keep the prefix.</limits></edit></edits>'
+    unsure = "<form>\nclaim: x\ndoubt: I cannot tell whether the swap is a rule or label noise\n</form>\n" + edit
     sure = unsure.replace("I cannot tell whether the swap is a rule or label noise", "none")
+    keep = ctx.ws.state("judged", {})
+    ctx.ws.save_state("judged", {})
     t = tools(FakeConsult(left=2))
     check = proposal_check(ctx, t, "fix", ["quote_number"], [], False)
     note = check(unsure)
-    assert "Do not settle a doubt by guessing" in note and "ask_senior" in note and "at most 3 rounds" in note and "1500 characters" in note
-    assert t.doubt["sent_back"] and check(unsure) is None                    # sent back once only; the next answer goes on to the edits
+    assert "You state a doubt" in note and "Do not settle this by yourself" in note and "ask_senior" in note
+    assert "at most 3 rounds" in note and "1500 characters" in note
+    assert t.doubt["sent_back"] and "doubt" not in (check(unsure) or "")     # sent back once only; the next answer goes on to the edits
     rec = _doubt_record(t, {"doubt": "none"}, ["C-0009"])
     assert rec["sent_back_by_code"] and rec["asked_senior"] and rec["still_open"] == ""
     t = tools(FakeConsult(left=2))
-    assert proposal_check(ctx, t, "fix", ["quote_number"], [], False)(sure) is None and t.doubt["text"] == ""    # no doubt: nothing to ask
+    check = proposal_check(ctx, t, "fix", ["quote_number"], [], False)
+    assert "doubt" not in (check(sure) or "") and t.doubt["text"] == "" and not t.doubt["sent_back"]             # no doubt, an edit: nothing to ask
     t = tools(FakeConsult(left=2, ids=["C-0001"]))
-    assert proposal_check(ctx, t, "fix", ["quote_number"], [], False)(unsure) is None and t.doubt["asked"]       # it already asked in this step
+    check = proposal_check(ctx, t, "fix", ["quote_number"], [], False)
+    assert "doubt" not in (check(unsure) or "") and t.doubt["asked"] and not t.doubt["sent_back"]                # it already asked in this step
     t = tools(FakeConsult(left=0))
-    assert proposal_check(ctx, t, "fix", ["quote_number"], [], False)(unsure) is None and t.doubt["no_allowance"]
+    check = proposal_check(ctx, t, "fix", ["quote_number"], [], False)
+    assert "doubt" not in (check(unsure) or "") and t.doubt["no_allowance"]
     assert _doubt_record(t, {"doubt": "still unsure"}, [])["no_consultation_left"]
+    ctx.ws.save_state("judged", keep)
+
+
+def test_leaving_errors_unfixed_goes_to_the_senior_whatever_the_trainer_says_about_its_doubt(full):
+    from amls.trainer import judged_alone, proposal_check
+    ctx = full
+    runs = ctx.runner.ensure(ctx.working(), ctx.train.case_ids, 2)
+    keep = (ctx.ws.state("judged", {}), ctx.ws.state("stall", {}), ctx.ws.state("escalated", {}))
+    ctx.ws.save_state("judged", {})
+    cases = ctx.train.case_ids
+    noise = [{"id": f"N-090{i}", "field": "quote_date", "case": cases[i], "cause": "day and month swapped in label", "fix": "none"} for i in range(4)]
+    few = [{"id": f"N-091{i}", "field": "quote_date", "case": cases[i], "cause": "label not in documents", "fix": "none"} for i in range(2)]
+    sure_no_edit = "<form>\nclaim: label noise\ndoubt: none\n</form>\n<edits>\n</edits>"
+    said = judged_alone(ctx, sure_no_edit, "fix", ["quote_date"], noise + few, False, 3)
+    assert len(said) == 2 and "makes no edit for `quote_date`" in said[0]
+    assert "day and month swapped in label" in said[1] and "4 cases" in said[1]              # the cause two cases show is not listed
+    with_edit = sure_no_edit.replace("<edits>\n</edits>", '<edits><edit op="set_card" field="quote_date"><limits>x</limits></edit></edits>')
+    assert judged_alone(ctx, with_edit, "fix", ["quote_date"], few, False, 3) == []           # an edit, and nothing dismissed that enough cases show
+    assert len(judged_alone(ctx, with_edit, "fix", ["quote_date"], noise, False, 3)) == 1    # an edit, but a real pattern is dismissed as noise
+    assert judged_alone(ctx, sure_no_edit, "bootstrap", ["quote_date"], noise, False, 3) == []
+
+    class FakeConsult:
+        ids: list = []
+
+        def left(self):
+            return 2
+
+    t = TrainerTools(ctx, runs, reserve(ctx), "t-alone")
+    t.consult = FakeConsult()
+    note = proposal_check(ctx, t, "fix", ["quote_date"], noise, False)(sure_no_edit)       # "doubt: none" does not excuse it
+    assert "you do not decide alone" in note and "makes no edit" in note and "Ask the senior" in note and t.doubt["sent_back"]
+    assert t.doubt["text"] == "" and len(t.doubt["judged_alone"]) == 2
+
+    # Once the senior has been asked about a field, the same judgement is not taken to it again, and a step that still
+    # ends with no edit closes the field.
+    rec = {"id": "E-9001", "consults": ["C-0042"], "verdict": "no_change"}
+    loop._note_judged(ctx, 5, ["quote_date"], rec)
+    assert ctx.ws.state("judged")["quote_date"] == "C-0042" and ctx.ws.state("stall")["quote_date"] >= ctx.flow["round"]["stall_after"]
+    assert ctx.ws.state("escalated")["quote_date"] == 5 and ctx.ws.read("events")[-1]["type"] == "field_settled"
+    assert judged_alone(ctx, sure_no_edit, "fix", ["quote_date"], noise, False, 3) == []
+    loop._note_judged(ctx, 5, ["currency"], {"id": "E-9002", "consults": [], "verdict": "no_change"})
+    assert "currency" not in ctx.ws.state("judged")                                         # nobody was asked: nothing is settled
+    ctx.ws.save_state("judged", keep[0])
+    ctx.ws.save_state("stall", keep[1])
+    ctx.ws.save_state("escalated", keep[2])
 
 
 def test_a_consultation_is_kept_short_by_a_round_limit_and_a_cap_on_each_message(full):

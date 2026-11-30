@@ -11,6 +11,13 @@ You are in doubt when one of these is true:
 - A proposal of yours was rejected and you do not know why, or you are about to try the same idea again.
 - The number you are about to predict is a guess.
 
+Two decisions always go to the senior, whether or not you feel any doubt:
+
+- **Proposing no edit** for a field that has errors.
+- **Leaving a cause alone as wrong labels** when three or more cases show it.
+
+Both say "these labels are wrong and I will not learn from them". You may be right, and you often will be. It is still a judgement about the labels, and a trainer does not make that judgement alone. Tell the senior what you concluded and the evidence, and let it check. If it agrees, your answer stands and the field is closed. A field the senior has already been asked about is not asked about again.
+
 First try to settle the doubt with your own tools. A doubt that one `crosstab`, one `transcript` or one `playbook` call answers is not a question for the senior. What is left after that, ask. When you have no doubt, do not ask: go on with your step.
 
 A conversation is short by design. It has a fixed number of rounds and each message is cut at a fixed length; both limits are shown in your step. So ask one precise question at a time, and give the evidence that makes it a question: the cases, the counts, what you checked.

@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before ending a fix with no edits, account for every stable error of the field, not just the inspected sample. E-0004 explained 6 cases while the field has 11 stable errors.",
+    "Before calling a field \"at ceiling\" on suspect labels, crosstab the suspect labels against the other records' values. Misattributed values point to noise; a repeated new value points to a convention.",
+    "Set the predicted count from the field's whole error class under the named cause, not from the notes you read. Your last 3 predictions averaged 29 cells too low."
+  ],
+  "round": 1
+}

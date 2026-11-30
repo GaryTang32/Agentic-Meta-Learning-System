@@ -1,0 +1,1 @@
+- E-0004 (round 1, no_change): invoice_date: the visible errors are label noise (5 swapped, 1 unsupported). The extractor's reading matches the email send date. Leave this field alone and move on to the due_date and payment_terms check. Do not add a date-order rule: it would only risk the cells that are right now.

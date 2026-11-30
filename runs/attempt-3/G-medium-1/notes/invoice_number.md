@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): Vendor-keyed prefix convention: Meridian is clean at 9/9. Halvorsen and Ironbridge are mixed, so I left them alone. Four labels are not in the documents, so no rule was written for them. Next check: whether the Meridian rule and the tool fire on the held-back cases.

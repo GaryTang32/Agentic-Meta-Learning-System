@@ -388,7 +388,7 @@ The trainer does not guess. When it is in doubt it asks, and code makes sure of 
 
 ```mermaid
 flowchart TD
-    P["The trainer finishes a proposal<br/>and writes its doubt in the form"] --> D{"doubt: none?"}
+    P["The trainer finishes a proposal<br/>and writes its doubt in the form"] --> D{"No doubt stated, and no<br/>errors left unfixed on its own judgement?"}
     D -- "yes" --> C["Code checks the edits<br/>evidence bar · lint · small test"]
     D -- "no, but the senior was asked in this step" --> C
     D -- "no, and nobody was asked" --> A{"A consultation left<br/>this round?"}
@@ -401,6 +401,8 @@ flowchart TD
 ```
 
 What counts as doubt: two explanations that fit, a pattern that may be a rule or label noise, a cause the trainer is about to leave alone, a choice between two fixes, a prediction that is a guess. It is told to settle with its own tools what its own tools can settle, and to take the rest to the senior.
+
+Two decisions go to the senior whatever the trainer writes about its doubt: **proposing no edit** for a field that has errors, and **leaving alone as wrong labels** a cause that three or more cases show. The first real run with the doubt line showed why. The trainer wrote "doubt: none" on every proposal, including two that left all the errors of a field unfixed. It was right both times, but it had decided alone. A field is asked about once: if the senior agrees and the step still ends with no edit, the field closes.
 
 A conversation cannot grow long. It has at most three rounds, each message is cut at a fixed length (1,500 characters for the trainer, 2,000 for the senior), and a round has at most three consultations. This is what one looks like:
 
@@ -431,6 +433,7 @@ sequenceDiagram
 | **Prediction** | The senior states the result it expects, as a number | Its advice is a hypothesis like any other, and this is its track record |
 | **Escalation** | After two failed proposals in a row on a field, code takes the field to the senior at once and gives it one more try | The trainer may not notice that it is stuck, and its board tells it the field is closed |
 | **The doubt line** | Every proposal ends its form with `doubt:`, either `none` or the one thing the trainer is unsure of | A doubt that is written down can be acted on. In the first runs on noisy data no trainer asked of its own accord |
+| **Never alone** | No edit for a field with errors, or a cause in three or more cases dismissed as wrong labels: code sends these to the senior even when the trainer states no doubt | A model does not report its own doubt reliably |
 | **Short by design** | A round limit per conversation and a cap on the length of each message | One consultation must not become the most expensive step of the run |
 | **Skill map** | The senior's record of what the trainer has shown it can do | Kept between consultations, so teaching does not start over |
 

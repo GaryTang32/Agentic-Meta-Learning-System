@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): Vendor_code is an unprinted per-vendor constant, so the mapping is the right form. Next, check whether the vendor_name suffix errors (c0016, c0071) reach 3 cases. The c0060, c0066 and c0081 labels look wrong.

@@ -1,0 +1,14 @@
+round 0: baseline train raw 43.8% · val raw 43.4% · 91 training cells flipped between identical runs · 64.4% of training labels have a known path from the documents
+   move  step 1: fix vendor_code,vendor_name (trainer) · Vendor_code has 37 of 37 clean cells wrong, and its labels are not in the documents. That points to a code tha
+   move  step 2: fix invoice_number (trainer) · invoice_number has the most stable errors, and its dominant hint is wrong_candidate, so the card can say which
+   move  step 3: survey  (trainer) · More than three fields still have stable errors, and most are hinted `label_not_in_docs`. I want to see which 
+   move  step 4: fix invoice_date (trainer) · invoice_date has the most stable errors of the fields with no proposal yet (6 of 40 clean cells), and my surve
+   move  step 5: fix net_amount,tax_amount,gross_amount (trainer) · The three amount fields fail for the same reason, which printed figure maps to net, tax or gross. One set of d
+   suspect labels: the trainer named 8, the senior's blind check agreed on 7
+round 1: 5 experiments · working v003 · train raw 88.3% clean 94.8% · val raw 85.9% · coverage 92.3%
+   E-0001 bootstrap invoice_number,vendor_name,vendor_ accepted    gain +251.5 (threshold 13.5) 
+   E-0002 fix       vendor_code,vendor_name            accepted    gain +50.5 (threshold 2.0)  [18 notes · 1 test run(s)]
+   E-0003 fix       invoice_number                     accepted    gain +15.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       invoice_date                       no_change    · the trainer proposed no edits [6 notes]
+   E-0005 fix       net_amount,tax_amount,gross_amount no_change    · the trainer proposed no edits [12 notes]
+   senior: 3 knowledge operations applied, 0 rejected by code

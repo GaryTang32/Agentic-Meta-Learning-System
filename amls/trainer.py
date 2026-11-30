@@ -443,8 +443,8 @@ def _doubt_record(tools: TrainerTools, form: dict, consults: list[str]) -> dict 
     if first is None and not left:
         return None
     first = first or {"text": left, "asked": bool(consults), "sent_back": False}
-    return {"stated": first["text"], "asked_senior": bool(consults), "sent_back_by_code": first.get("sent_back", False),
-            "no_consultation_left": first.get("no_allowance", False), "still_open": left}
+    return {"stated": first["text"], "judged_alone": list(first.get("judged_alone") or []), "asked_senior": bool(consults),
+            "sent_back_by_code": first.get("sent_back", False), "no_consultation_left": first.get("no_allowance", False), "still_open": left}
 
 
 # ---- shared by every step: tools, the consult, and the agent call --------------------------------------
@@ -490,10 +490,13 @@ def _consult_note(ctx, tools: TrainerTools, fields: list[str]) -> list[str]:
            + (f", each message of yours cut at {cfg['max_question_chars']} characters" if cfg["max_question_chars"] else "")
            + ". Ask one precise question, with the evidence that makes it a question."]
     if cfg["ask_when_in_doubt"]:
-        out.append("Your final answer must state your doubt in the form, on the line `doubt:`. Write `none` only if you would stake the "
-                   "run on the proposal as it stands. If you write a doubt and have not asked the senior about it, your answer is sent "
-                   "back once and you are told to ask. So settle what your own tools can settle, and take what is left to the senior "
-                   "before you answer.")
+        out.append("State your doubt on the `doubt:` line of the form: `none`, or the one thing you are still unsure of. A stated doubt "
+                   "costs you nothing: it gets you a short conversation with the senior before your answer is used.")
+        out.append("Two decisions always go to the senior, whatever you write on that line: proposing no edit for a field that has "
+                   f"errors, and leaving alone, as wrong labels, a cause that {ctx.flow['method']['evidence_min_cases']} or more cases show. "
+                   "Those are judgements about the labels, and you do not make them alone. Ask before you give your final answer; "
+                   "if you do not, code sends your answer back once and tells you to. A field the senior has already been asked about "
+                   "is not asked about again.")
     if failed and ctx.flow["consult"]["suggest_after_rejections"]:
         out.append("Proposals for " + ", ".join(f"`{f}` ({n} in a row)" for f, n in failed.items())
                    + " have failed. This is a moment to ask before you propose again.")
@@ -549,6 +552,7 @@ def board(ctx, values: list[dict], hidden: set[str]) -> tuple[str, dict]:
     """The situation board: one line per field, measured by code. Returns (text, facts per field)."""
     cases = [c for c in ctx.train.case_ids if c not in hidden]
     stall = ctx.ws.state("stall", {})
+    judged = ctx.ws.state("judged", {})
     exps = ctx.ws.read("experiments")
     working = ctx.working()
     lines, facts = [], {}
@@ -563,7 +567,8 @@ def board(ctx, values: list[dict], hidden: set[str]) -> tuple[str, dict]:
         lines.append(f"- {f}: {clean_err} stable errors on {len(clean)} clean cells · hints {dict(hints) or '{}'} · card {card} · "
                      + (f"last proposal {last['id']} {last['verdict']}" + (f" ({clip(last['reasons'][0], 90)})" if last["reasons"] else "")
                         if last else "no proposal yet")
-                     + (f" · CLOSED after {stall.get(f, 0)} failed proposals" if closed else ""))
+                     + (f" · CLOSED: left as it is after the senior checked ({judged[f]})" if f in judged and closed
+                        else f" · CLOSED after {stall.get(f, 0)} failed proposals" if closed else ""))
     return "\n".join(lines), facts
 
 
@@ -702,17 +707,24 @@ def proposal_check(ctx, tools: TrainerTools, kind: str, fields: list[str], notes
         if ask_doubt and not stage["doubt"]:
             stage["doubt"] = True
             doubt = stated_doubt(parse_form(text))
-            tools.doubt = {"text": doubt, "asked": bool(tools.consult and tools.consult.ids), "sent_back": False}
-            if doubt and tools.consult is not None and not tools.consult.ids:
+            alone = judged_alone(ctx, text, kind, fields, notes, can_group, method["evidence_min_cases"])
+            tools.doubt = {"text": doubt, "judged_alone": alone, "asked": bool(tools.consult and tools.consult.ids), "sent_back": False}
+            if (doubt or alone) and tools.consult is not None and not tools.consult.ids:
                 if tools.consult.left() > 0:
                     tools.doubt["sent_back"] = True
                     cap = consult["max_question_chars"]
-                    return ("You state a doubt:\n  " + clip(doubt, 400) + "\n\nDo not settle a doubt by guessing. Ask the senior about it now:\n"
-                            '<call tool="ask_senior" topic="a few words">the doubt, what you think is going on, and what you have checked</call>\n'
+                    why = []
+                    if doubt:
+                        why.append("You state a doubt:\n  " + clip(doubt, 400))
+                    if alone:
+                        why.append("Your proposal decides something on your own judgement that you do not decide alone:\n"
+                                   + "\n".join(f"  - {a}" for a in alone))
+                    return ("\n\n".join(why) + "\n\nDo not settle this by yourself. Ask the senior to check it now:\n"
+                            '<call tool="ask_senior" topic="a few words">what you concluded, the cases and counts behind it, and what you checked</call>\n'
                             f"The conversation is at most {consult['max_rounds']} rounds"
                             + (f", and each message of yours is cut at {cap} characters" if cap else "") + ". Ask one precise question. "
-                            "When it is over, give your whole final answer again, with `doubt: none` if the doubt is settled, or with what "
-                            "is still open.")
+                            "When it is over, give your whole final answer again. If the senior agrees, it may be the same answer. "
+                            "Write on the `doubt:` line what is still open, or `none`.")
                 tools.doubt["no_allowance"] = True
         if not trial["preflight"] or stage["edits"]:
             return None
@@ -739,6 +751,32 @@ def proposal_check(ctx, tools: TrainerTools, kind: str, fields: list[str], notes
                 "or withdraw the edit that causes it. If you judge the check wrong, you may send the same edits; say why in the diagnosis.")
 
     return check if (trial["preflight"] or ask_doubt) else None
+
+
+def judged_alone(ctx, text: str, kind: str, fields: list[str], notes: list[dict], can_group: bool, min_cases: int) -> list[str]:
+    """Decisions a trainer does not take alone, read from the proposal itself and not from what it says about its doubt.
+
+    Leaving errors unfixed is a judgement about the labels: either the proposal makes no edit at all, or it leaves alone
+    a cause that enough cases show. A field whose errors the senior has already been asked about is not asked about again."""
+    if kind != "fix":
+        return []
+    seen = ctx.ws.state("judged", {})
+    open_fields = [f for f in fields if f not in seen]
+    if not open_fields:
+        return []
+    out = []
+    edits = [e for e in parse_edits(text) if in_scope(e, kind, set(fields), groups=can_group)]
+    if not edits:
+        out.append("it makes no edit for " + ", ".join(f"`{f}`" for f in open_fields) + ", so the errors of "
+                   + ("that field" if len(open_fields) == 1 else "those fields") + " stay as they are")
+    left: dict[tuple, set] = {}
+    for n in notes:
+        if n["field"] in open_fields and n.get("fix") == "none":
+            left.setdefault((n["field"], n.get("cause", "")), set()).add(n["case"])
+    for (f, cause), cases in sorted(left.items(), key=lambda kv: -len(kv[1])):
+        if len(cases) >= min_cases:
+            out.append(f"it leaves alone the cause \"{cause}\" in `{f}`, which {len(cases)} cases show, as labels that are wrong")
+    return out[:4]
 
 
 def stated_doubt(form: dict) -> str:

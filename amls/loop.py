@@ -410,6 +410,28 @@ def _note_stall(ctx, fields: list[str], accepted: bool) -> None:
             ctx.ws.save_state("escalated", {f: r for f, r in esc.items() if f not in fields})
 
 
+def _note_judged(ctx, round_no: int, fields: list[str], rec: dict) -> None:
+    """The senior was asked in this step. Its fields are marked, so the same judgement is not taken to it twice. If the
+    step still ended with no edit, the errors are left as they are with the senior's knowledge, and the field closes:
+    proposing nothing for it again would only spend a step."""
+    if not rec.get("consults"):
+        return
+    ws = ctx.ws
+    judged = ws.state("judged", {})
+    for f in fields:
+        judged.setdefault(f, rec["consults"][-1])
+    ws.save_state("judged", judged)
+    if rec["verdict"] == "no_change":
+        stall, esc = ws.state("stall", {}), ws.state("escalated", {})
+        for f in fields:
+            stall[f] = max(stall.get(f, 0), ctx.flow["round"]["stall_after"])
+            esc[f] = round_no
+        ws.save_state("stall", stall)
+        ws.save_state("escalated", esc)
+        ws.event("field_settled", round=round_no, fields=fields, experiment=rec["id"], consult=rec["consults"][-1],
+                 note="no edit after the senior was asked: the remaining errors are left as they are")
+
+
 def forced_escalation(ctx, round_no: int, errors: dict, need: int, open_moves: dict) -> str | None:
     """The blueprint's forced escalation. A field whose proposals have failed several times in a row, and that still
     has errors a proposal could be judged on, is taken to the senior by code, at once: the trainer is not asked whether
@@ -615,6 +637,7 @@ def _steps_chosen(ctx, n: int, st: dict, base: Bundle, runs: list[dict], results
         results.append(rec)
         if d["move"] == "fix":
             _note_stall(ctx, d["fields"], rec["verdict"] == "accepted")
+            _note_judged(ctx, n, d["fields"], rec)
         st["done"].append(label)
         ws.save_state("round", st)
     return base, runs

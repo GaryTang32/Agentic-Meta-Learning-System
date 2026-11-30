@@ -173,10 +173,14 @@ def _doubt_stats(ctx, exps: list[dict], consults: list[dict]) -> dict:
     """Asking in place of guessing: what the proposals said about their own doubt, and what became of each doubt."""
     ds = [e["doubt"] for e in exps if e.get("doubt")]
     stated = [d for d in ds if d["stated"]]
+    alone = [d for d in ds if d.get("judged_alone")]
+    either = [d for d in ds if d["stated"] or d.get("judged_alone")]
     return {"rule_on": bool(ctx.flow["consult"]["enabled"] and ctx.flow["consult"]["ask_when_in_doubt"]),
             "proposals": len([e for e in exps if e["kind"] == "fix"]), "stated_a_doubt": len(stated),
-            "asked_the_senior": sum(1 for d in stated if d["asked_senior"]), "sent_back_by_code": sum(1 for d in stated if d["sent_back_by_code"]),
-            "no_consultation_left": sum(1 for d in stated if d["no_consultation_left"]),
+            "judged_alone": len(alone), "needed_the_senior": len(either),
+            "asked_the_senior": sum(1 for d in either if d["asked_senior"]), "sent_back_by_code": sum(1 for d in either if d["sent_back_by_code"]),
+            "no_consultation_left": sum(1 for d in either if d["no_consultation_left"]),
+            "fields_settled_with_the_senior": sorted({f for e in ctx.ws.read("events") if e["type"] == "field_settled" for f in e["data"]["fields"]}),
             "still_open_at_the_end": sum(1 for d in ds if d["still_open"]),
             "consultations": len(consults), "rounds": [c["rounds"] for c in consults],
             "longest_message_chars": max((len(m["text"]) for c in consults for m in c["messages"]), default=0)}
@@ -582,10 +586,13 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
     d, g = (m or {}).get("doubt") or {}, (m or {}).get("graph") or {}
     if d.get("rule_on"):
         out += ["## Asking in place of guessing", "",
-                f"Every fix proposal states its doubt, or none. Of {d['proposals']} fix proposals, {d['stated_a_doubt']} stated a doubt. "
+                f"Every fix proposal states its doubt, or none. Two decisions go to the senior whatever it states: proposing no edit, "
+                f"and leaving alone a cause that enough cases show. Of {d['proposals']} fix proposals, {d['stated_a_doubt']} stated a doubt and "
+                f"{d.get('judged_alone', 0)} made such a decision; {d.get('needed_the_senior', d['stated_a_doubt'])} needed the senior in all. "
                 f"{d['asked_the_senior']} of those went to the senior, {d['sent_back_by_code']} only after code sent the answer back; "
                 f"{d['no_consultation_left']} could not be asked because the round's allowance was used up. "
-                f"{d['still_open_at_the_end']} proposal(s) were submitted with a doubt still open.",
+                f"{d['still_open_at_the_end']} proposal(s) were submitted with a doubt still open. "
+                f"Fields left as they are after the senior checked: {', '.join(d.get('fields_settled_with_the_senior') or []) or 'none'}.",
                 f"{d['consultations']} consultation(s), rounds in each: {d['rounds'] or '-'} (limit {ctx.flow['consult']['max_rounds']}); "
                 f"the longest message was {d['longest_message_chars']} characters.", ""]
     if g.get("available") and (g.get("kept_during_the_run") or g.get("journey_entries")):

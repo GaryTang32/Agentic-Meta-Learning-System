@@ -320,7 +320,7 @@ A first consultation run with real models is in [results.md](results.md).
 
 ```mermaid
 flowchart TD
-    P["The trainer finishes a proposal<br/>and writes its doubt in the form"] --> D{"doubt: none?"}
+    P["The trainer finishes a proposal<br/>and writes its doubt in the form"] --> D{"No doubt stated, and no<br/>errors left unfixed on its own judgement?"}
     D -- "yes" --> C["Code checks the edits<br/>evidence bar · lint · small test"]
     D -- "no, but the senior was asked in this step" --> C
     D -- "no, and nobody was asked" --> A{"A consultation left<br/>this round?"}
@@ -333,8 +333,10 @@ flowchart TD
 ```
 
 - **The trainer is told to ask instead of guessing**, and what counts as doubt: two explanations that fit, a pattern that may be a rule or noise, a cause it is about to leave alone, a choice between two fixes, a prediction that is a guess. It is also told to settle with its own tools what its own tools can settle.
-- **The form has a `doubt:` line.** `none` means the trainer would stake the run on the proposal as it stands.
-- **Code enforces it once per step.** A stated doubt with no consultation in that step sends the answer back with one instruction: ask. The trainer then holds the conversation and answers again.
+- **The form has a `doubt:` line**: `none`, or the one thing the trainer is still unsure of.
+- **Two decisions go to the senior whatever that line says.** The first real run with the doubt line showed why: the trainer wrote `doubt: none` on every proposal, including two that left all the errors of a field unfixed as label noise. A model does not report its own doubt reliably. So code reads the proposal itself. Proposing no edit for a field with errors, and leaving alone as wrong labels a cause that three or more cases show, are judgements about the labels, and the trainer does not make them alone.
+- **Code enforces it once per step.** A stated doubt or one of those two decisions, with no consultation in that step, sends the answer back with one instruction: ask the senior to check it. The trainer then holds the conversation and answers again. If the senior agrees, the same answer stands.
+- **A field is asked about once.** After the senior has been consulted on a field, the same judgement is not taken to it again. If the step still ends with no edit, the field closes: its remaining errors are left as they are with the senior's knowledge, and no further step is spent proposing nothing for it.
 - **A conversation cannot grow long.** It has a fixed number of rounds (`consult.max_rounds`, three), each message of the trainer is cut at `max_question_chars` and each answer of the senior at `max_answer_chars`, and a round has a fixed number of consultations (`max_per_round`, three). The senior is told to answer the doubt first and to ask at most three questions.
 - **Everything is recorded** with the experiment: the doubt as first stated, whether the senior was asked, whether code had to send the answer back, and what was still open at the end.
 

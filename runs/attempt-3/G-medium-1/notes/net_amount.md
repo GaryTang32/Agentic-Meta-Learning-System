@@ -1,0 +1,1 @@
+- E-0005 (round 1, no_change): The amount fields are at their ceiling: the errors are labels absent from the documents. Do not retry arithmetic tools. Check c0044-style swaps only if 3 or more cases appear with a visible marker.
