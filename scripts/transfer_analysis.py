@@ -5,7 +5,11 @@ what the registration names: for each run the validation learning curve against 
 primary measure), the success criteria of the fresh-problem test, and, for the pairs of runs on the same data, the
 paired difference between the warm and the cold arm with an exact sign-flip test.
 
-    python scripts/transfer_analysis.py --pair 101:runs/T-101-cold:runs/T-101-warm --pair 102:... --out docs/results/T1
+    python scripts/transfer_analysis.py --rounds 5 --pair 101:runs/T-101-cold:runs/T-101-warm --pair 102:... --out docs/results/T1
+
+A run ends when the trainer chooses to stop, so two runs of a pair can have sealed different numbers of rounds. The
+registered number of rounds is therefore given here, and every run is averaged over exactly those rounds: a round
+the run did not make counts with the last bundle it sealed.
 """
 from __future__ import annotations
 
@@ -49,13 +53,13 @@ def _acc(ctx, version: str, ids: list[str], reps: int, truth: dict, cells=None, 
     return right / total if total else None
 
 
-def run_metrics(workspace: str) -> dict:
+def run_metrics(workspace: str, rounds: int) -> dict:
     ctx = Context.open(str(ROOT / workspace) if not Path(workspace).is_absolute() else workspace)
     ds, ws = ctx.ds, ctx.ws
     truth = {r["case_id"]: r["cells"] for r in read_jsonl(Path(ds.root) / "sealed" / "truth.jsonl")}
     reps = ctx.cfg["repeats_val"]
     seals = {s["round"]: s for s in ws.read("seals")}
-    rounds = max(seals)
+    rounds_run = max(seals)
     curve, last = [], None
     for r in range(1, rounds + 1):                     # a round with no seal keeps the bundle of the round before
         if r in seals:
@@ -78,7 +82,7 @@ def run_metrics(workspace: str) -> dict:
     opened = {i for a in ws.read("kb_access") if a.get("action") == "open" for i in a.get("ids", [])}
     imported = {p.stem for p in (ws.root / "kb" / "items").glob("K-*.md") if "origin:" in p.read_text(encoding="utf-8").split("\n\n")[0]}
     return {"workspace": workspace, "problem": ds.name, "data_seed": json.loads((Path(ds.root) / "problem.json").read_text()).get("seed"),
-            "rounds": rounds, "shipped": champ,
+            "rounds": rounds, "rounds_run": rounds_run, "shipped": champ,
             "val_truth_by_round": [round(x, 4) if x is not None else None for x in curve],
             "val_truth_round0": round(start, 4) if start is not None else None,
             "primary_mean_val_truth": round(sum(curve) / len(curve), 4) if all(x is not None for x in curve) else None,
@@ -135,24 +139,25 @@ def transfer(pairs: list[tuple[str, dict, dict]]) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pair", action="append", required=True, help="data-seed:cold-workspace:warm-workspace")
+    ap.add_argument("--rounds", type=int, required=True, help="the registered number of rounds; every run is averaged over these")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     pairs = []
     for spec in a.pair:
         seed, cold, warm = spec.split(":")
-        pairs.append((seed, run_metrics(cold), run_metrics(warm)))
+        pairs.append((seed, run_metrics(cold, a.rounds), run_metrics(warm, a.rounds)))
     result = {"pairs": [{"data_seed": s, "cold": c, "warm": w} for s, c, w in pairs], "fresh_problem": criteria([c for _, c, _ in pairs]),
               "transfer": transfer(pairs)}
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
     (out / "analysis.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     pc = lambda x: "-" if x is None else f"{x:.1%}"
-    head = ["Data seed", "Arm", "Validation against the truth, by round", "Mean over rounds (primary)", "Test, answerable cells", "Test, all cells",
+    head = ["Data seed", "Arm", "Rounds run", "Validation against the truth, by round", "Mean over rounds (primary)", "Test, answerable cells", "Test, all cells",
             "Empty bundle", "Wrong test labels reproduced", "Checks", "Proposals (accepted)", "Consultations", "Carried lessons opened", "Cost"]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for s, c, w in pairs:
         for arm, m in (("cold", c), ("warm", w)):
-            lines.append("| " + " | ".join([s, arm, " → ".join(pc(x) for x in m["val_truth_by_round"]), pc(m["primary_mean_val_truth"]),
+            lines.append("| " + " | ".join([s, arm, str(m["rounds_run"]), " → ".join(pc(x) for x in m["val_truth_by_round"]), pc(m["primary_mean_val_truth"]),
                                            pc(m["test_truth_answerable"]), pc(m["test_truth"]), pc(m["test_truth_empty_bundle"]),
                                            f"{m['test_wrong_labels_reproduced']} of {m['test_wrong_labels']}", f"{m['checks_passed']} of {m['checks']}",
                                            f"{m['proposals']} ({m['accepted']})", str(m["consultations"]),
