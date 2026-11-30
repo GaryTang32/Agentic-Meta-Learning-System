@@ -81,8 +81,10 @@ def truth_audit(ctx) -> dict:
         vs_truth = sum(is_correct(v[c].get(f, ""), truth[c][f]["truth"]) for v in vals for c in ids for f in ds.fields) / n
         reachable = [(c, f) for c in ids for f in ds.fields if truth[c][f]["planted"] == "none"]
         on_reach = sum(is_correct(v[c].get(f, ""), truth[c][f]["truth"]) for v in vals for c, f in reachable) / (len(reachable) * reps)
+        answerable = [(c, f) for c in ids for f in ds.fields if truth[c][f]["planted"] not in ("unsupported", "unseen_key", "missing_doc")]
         out[split] = {"vs_labels": round(vs_label, 4), "vs_truth": round(vs_truth, 4),
                       "reachable_share": round(len(reachable) / (len(ids) * len(ds.fields)), 4),
+                      "answerable_share": round(len(answerable) / (len(ids) * len(ds.fields)), 4),
                       "on_reachable_cells": round(on_reach, 4)}
         if split == "train":
             corrupt = [(c, f) for c in ids for f in ds.fields if truth[c][f]["planted"] in ("corrupt", "systematic")]
@@ -639,21 +641,23 @@ def noise(workspaces: list[str], out_dir: str) -> str:
         te = t["test"]
         d = {"run": Path(ctx.ws.root).name, "problem": ctx.ds.name, "flow": ctx.flow["name"], "label_error_rate": t["label_error_rate"],
              "empty_vs_labels": tests[-1]["test_raw_v000"], "vs_labels": te["vs_labels"], "vs_truth": te["vs_truth"],
-             "reachable": te["reachable_share"], "on_reachable": te["on_reachable_cells"],
+             "label_ceiling": te["reachable_share"], "truth_ceiling": te["answerable_share"], "on_clean_cells": te["on_reachable_cells"],
              "wrong_labels_test": te.get("wrong_labels", 0), "wrong_labels_reproduced_test": te.get("wrong_labels_reproduced", 0),
              "wrong_labels_train": t.get("corrupt_cells", 0), "wrong_labels_reproduced_train": t.get("corrupt_reproduced", 0),
              "flagged": t["flagged"], "flag_precision": t["flag_precision"], "flag_recall": t["flag_recall"], "suspects": t["suspects"],
              "by_scenario": te.get("by_scenario", {}), "rounds": max(s["round"] for s in seals),
              "proposals": len(ctx.ws.read("experiments")), "cost": round(sum(c["cost"] for c in ctx.ws.read("llm_calls")), 2)}
         data.append(d)
-        rows.append([d["run"], f"{d['label_error_rate']:.1%}", f"{d['empty_vs_labels']:.1%}", f"{d['vs_labels']:.1%}", f"{d['vs_truth']:.1%}",
-                     f"{d['reachable']:.1%}", f"{d['on_reachable']:.1%}", f"{d['wrong_labels_reproduced_train']} of {d['wrong_labels_train']}",
+        rows.append([d["run"], f"{d['label_error_rate']:.1%}", f"{d['empty_vs_labels']:.1%}",
+                     f"{d['vs_labels']:.1%} of {d['label_ceiling']:.1%}", f"{d['vs_truth']:.1%} of {d['truth_ceiling']:.1%}",
+                     f"{d['on_clean_cells']:.1%}", f"{d['wrong_labels_reproduced_train']} of {d['wrong_labels_train']}",
                      f"{d['wrong_labels_reproduced_test']} of {d['wrong_labels_test']}",
                      f"{d['flagged']} ({d['flag_precision']:.0%} are planted)", f"{d['suspects']['truly_wrong']} of {d['suspects']['marked']}",
                      d["proposals"], f"${d['cost']:.2f}"])
     if not data:
         return "no finished run with a locked test and a sealed truth file among these workspaces"
-    # One group of bars per run. Three measures of the same test outputs, and the ceiling no bundle could pass.
+    # One group of bars per run. Three measures of the same test outputs. Each shipped-bundle bar has its own ceiling:
+    # against the labels, the cells whose label is right and can be reached; against the truth, the cells a document can answer.
     fig, ax = plt.subplots(figsize=(max(7.6, 2.5 * len(data) + 2.4), 4.6))
     series = [("empty_vs_labels", "Empty bundle, against the labels", INK2), ("vs_labels", "Shipped bundle, against the labels", C["orange"]),
               ("vs_truth", "Shipped bundle, against the hidden truth", C["blue"])]
@@ -662,10 +666,12 @@ def noise(workspaces: list[str], out_dir: str) -> str:
         xs = [k + (i - 1) * (width + 0.02) for k in range(len(data))]
         ax.bar(xs, [d[key] for d in data], width=width, color=col, edgecolor=SURFACE, linewidth=2, label=label)
         for x, d in zip(xs, data):
-            ax.annotate(f"{d[key]:.0%}", (x, d[key]), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=8.5, color=INK)
+            ax.text(x, d[key] - 0.025, f"{d[key]:.0%}", ha="center", va="top", fontsize=9, color=SURFACE, fontweight="bold")
     for k, d in enumerate(data):
-        ax.plot([k - 0.42, k + 0.42], [d["reachable"]] * 2, color=INK, linewidth=1.6,
-                label="Share of cells any document can answer" if k == 0 else None)
+        for i, key in ((1, "label_ceiling"), (2, "truth_ceiling")):
+            x = k + (i - 1) * (width + 0.02)
+            ax.plot([x - width / 2, x + width / 2], [d[key]] * 2, color=INK, linewidth=1.8, solid_capstyle="butt",
+                    label="Ceiling of that measure: the most any bundle could score" if (k, i) == (0, 1) else None)
     ax.set_xticks(range(len(data)))
     ax.set_xticklabels([f"{d['run']}\n{d['label_error_rate']:.0%} of labels wrong" for d in data])
     ax.set_ylim(0, 1.12)
@@ -679,10 +685,14 @@ def noise(workspaces: list[str], out_dir: str) -> str:
     plt.close(fig)
     tags = sorted({k for d in data for k in d["by_scenario"]})
     md = ["# The same problem at rising noise", "", "Built by `amls noise` from the workspace records and the sealed truth file, which no agent reads.", "",
-          _table(["Run", "Labels that are wrong", "Empty bundle vs labels", "Shipped vs labels", "Shipped vs truth", "Cells a document can answer",
-                  "Shipped vs truth on those", "Wrong training labels the bundle reproduces", "Wrong test labels it reproduces",
+          _table(["Run", "Labels that are wrong", "Empty bundle vs labels", "Shipped vs labels, of its ceiling", "Shipped vs truth, of its ceiling",
+                  "Shipped vs truth on cells with nothing planted", "Wrong training labels the bundle reproduces", "Wrong test labels it reproduces",
                   "Cells set aside by code", "Suspects that are truly wrong", "Proposals", "Cost"], rows), "",
-          "![Accuracy by noise level](noise.png)", ""]
+          "![Accuracy by noise level](noise.png)", "",
+          "- **Ceiling against the labels**: the share of test cells whose label is right and can be reached from the documents. "
+          "A bundle that scores above it is reproducing wrong labels.",
+          "- **Ceiling against the truth**: the share of test cells that some document can answer. The rest are values printed "
+          "nowhere, keys never seen in training, and cases whose invoice is missing.", ""]
     if tags:
         md += ["## By planted scenario: accuracy against the truth on the test split", "",
                _table(["Scenario"] + [d["run"] for d in data],
