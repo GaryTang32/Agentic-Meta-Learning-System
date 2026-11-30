@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem invoices-medium · round 3 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v000 44% / 45% → v003 95% / 85% → v003 95% / 85% → v003 95% / 85%
+Stable errors per field now (of clean training cells): currency 0/56 · due_date 0/54 · gross_amount 1/55 · invoice_date 11/60 · invoice_number 2/55 · net_amount 1/57 · payment_terms 8/56 · po_number 4/56 · tax_amount 3/57 · total_quantity 0/57 · vendor_code 4/54 · vendor_name 0/52
+Noise: 0 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0005 invoice_date,due_date: no_change (the trainer proposed no edits)
+  E-0006 invoice_date: no_change (the trainer proposed no edits)
+  E-0007 payment_terms: no_change (the trainer proposed no edits)
+  E-0008 po_number: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -63.3 cells over 3 experiments; 3 of 3 proposals passed the gate.
+Bundle: 55 card lines · 0 tools · 15 memory entries · 6118 characters
+Knowledge base: 10 items (0 proven, 3 transferred and unverified here)
+Coaching from the senior after round 2: Before giving a residual error its own cause, test whether it is the output under the transformation the other residuals share, and report how many cases that transformation covers. · Before you close a field, write the stable-error count you reasoned from next to the count the brief reports. If they differ, name the cases you did not see. · When you call a pattern a convention, find the case where the pattern cannot come from misreading the page. If the pattern holds there too, call it label noise.
+Budget: $5.27 of $7.00 spent

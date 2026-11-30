@@ -1,0 +1,1 @@
+- E-0004 (round 1, no_change): The amount fields are at their ceiling: the extractor reads the printed figures correctly, and the labels that disagree are not in the documents. Do not spend more budget here unless the held-back cells show a vendor-keyed convention. Check vendor_name crosstabs first if I revisit this.

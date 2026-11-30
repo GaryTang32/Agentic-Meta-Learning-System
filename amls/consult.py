@@ -76,6 +76,12 @@ class Consult:
     def left(self) -> int:
         return max(0, self.cfg["max_per_round"] - self.used_this_round()) if self.cfg["enabled"] else 0
 
+    def directed(self) -> bool:
+        """Has the senior given a direction in a consultation of this step?"""
+        if self.session and self.session.get("direction"):
+            return True
+        return any(c["id"] in self.ids and c.get("direction") for c in self.ctx.ws.read("consults"))
+
     # ---- the trainer's tool ----------------------------------------------------------
     def ask(self, a, body) -> str:
         body = (body or "").strip()

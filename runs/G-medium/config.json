@@ -1,0 +1,27 @@
+{
+  "approve_keys": [
+    "vendor_name"
+  ],
+  "backend": "claude-cli",
+  "budget_usd": 7.0,
+  "code_version": "722863a",
+  "concurrency": 8,
+  "effort": {},
+  "flow": "full",
+  "kb": "on",
+  "kb_from": "runs/A-quotes",
+  "min_gain": 2.0,
+  "models": {},
+  "noise_mult": 2.0,
+  "problem_name": "invoices-medium",
+  "problem_root": "data/invoices-medium",
+  "repair": true,
+  "repeats_train": 2,
+  "repeats_val": 3,
+  "seed": 1,
+  "senior": true,
+  "senior_turns": 4,
+  "shown_cases": 3,
+  "steps_per_round": 3,
+  "trainer_turns": 5
+}

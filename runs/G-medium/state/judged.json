@@ -1,0 +1,11 @@
+{
+  "currency": "C-0001",
+  "gross_amount": "C-0003",
+  "invoice_date": "C-0004",
+  "invoice_number": "C-0002",
+  "net_amount": "C-0003",
+  "payment_terms": "C-0001",
+  "po_number": "C-0006",
+  "tax_amount": "C-0003",
+  "vendor_code": "C-0001"
+}

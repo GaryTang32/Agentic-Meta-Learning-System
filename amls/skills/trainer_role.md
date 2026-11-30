@@ -81,6 +81,8 @@ A memory key counts as visible when it is printed in the documents, or when a `p
 <edit op="add_memory" key_field="KEY_FIELD" key="the key's value" field="FIELD" value="..." when="always">optional note</edit>
 <edit op="add_memory" key_field="KEY_FIELD" key="the key's value" field="FIELD" rule="how FIELD is recorded when this key is visible">optional note</edit>
 ```
+The bar for memory is counted by code from the labels, so `learn_mapping` and a memory **value** do not need three notes behind them: they need two training cases with the key that agree. A keyed **rule**, like a card rule or a tool, needs notes from three cases. In a step where the senior gave you a direction, two cases are enough for those too: the senior formed its own view first, and that counts as a confirmation. The gate still decides.
+
 A single memory entry holds one of two things, never both:
 
 - A **value** is the answer itself: "when the vendor is X, the vendor code is V-1". Code counts the training cases with that key whose label equals the value.

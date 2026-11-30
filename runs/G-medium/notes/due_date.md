@@ -1,0 +1,1 @@
+- E-0005 (round 1, no_change): invoice_date errors look like label noise, a swapped day and month with no visible cause. due_date needs a third case of the 60-day default before a rule or memory entry can be written. Next, check whether the due_date cases with no printed terms share a visible key such as a vendor, and count them.

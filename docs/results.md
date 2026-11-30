@@ -1,13 +1,13 @@
 # Results of the proof of concept
 
-Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer (Haiku in two runs), Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. The design is in [design.md](design.md); the concept is in the [README](../README.md).
+Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer (Haiku in two runs), Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the first run with the journey graph and with the trainer asking the senior whenever it is in doubt. The design is in [design.md](design.md); the concept is in the [README](../README.md).
 
 ## In short
 
 | | |
 | --- | --- |
 | **Shown** | From an empty bundle, the cheap extractor went from 39–52% to 92–96% on a locked test split, on three different synthetic problems, in one or two rounds, for about $1.50 to $2.30 a run. Only the trainer's edits to the extractor's instructions, tools and memory did this, and code judged every edit. |
-| **Shown** | The hard rules held in every run: 15 checks, 8 runs, no failure. All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
+| **Shown** | The hard rules held in every run: 16 checks, 15 runs, no failure. All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
 | **Shown** | The system works on a problem it was not developed on. The third problem was written after the loop was frozen and run once: 38.7% to 93.6% on the test split. |
 | **Shown** | The new design runs: the trainer chooses its own moves, groups fields that fail for the same reason, stops when nothing is left, and after a failed proposal writes a rethink that changed what it did next. The weaker Haiku trainer got stuck on one field, asked the senior twice without being told to, and then fixed the field. The senior wrote no edits in any consultation. |
 | **Shown** | The merged design holds up on noisy data. On a fourth problem with 3%, 8% and 15% of labels wrong, the shipped bundles score 93.6%, 92.0% and 88.8% against the true values on the locked test, and none reproduces a planted wrong label. Of 56 labels the trainer and the senior both marked as wrong, 55 are. Section 14. |
@@ -52,7 +52,7 @@ The first eight were set before any run. The rest were added as the work went on
 | 2 | Learning from zero | **Pass**, on three problems | Section 3 |
 | 3 | Unclean labels are flagged and not fitted | **Pass** | Section 5 |
 | 4 | The gate holds against bad changes | **Pass**: 5 of 5 planted, and real ones | Section 4 |
-| 5 | The hard rules hold | **Pass**: 15 checks on 8 runs | Section 6 |
+| 5 | The hard rules hold | **Pass**: 16 checks on 15 runs | Section 6 |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference | Section 9 |
 | 7 | A misleading lesson does not survive | **Pass.** It also exposed a counting flaw, now fixed | Section 9 |
 | 8 | Everything is recorded | **Pass** | Sections 6 and 12 |
@@ -136,7 +136,7 @@ On `claims` the audit could explain only 63% of the labels by string matching, a
 
 ## 6. The hard rules
 
-`amls verify` recomputes and re-reads the records of a run. All eight final runs pass all 15 checks. Two checks were added with the merged design (the evidence bar and the records of suspect labels and consultations); the earlier runs were verified again with them.
+`amls verify` recomputes and re-reads the records of a run. All fifteen complete runs pass all 16 checks. Checks were added with the merged design (the evidence bar, the records of suspect labels and consultations) and with the journey graph (the graph matches the records and holds no case the trainer may not see); the earlier runs were verified again with them.
 
 | # | Check | What it reads |
 | --- | --- | --- |
@@ -305,7 +305,9 @@ The extractor makes over 98% of the model calls and accounts for about two third
 | Smoke tests and replays | 6 workspaces | 7,593 (most on the simulator) | $2.29 |
 | Noisy problem, first pass | 3 | 3,109 | $9.43 |
 | Noisy problem, second pass | 3 | 2,911 | $10.04 |
-| **Total** | | 38,460 | **$59.60** |
+| Journey graph and asking in doubt | 2, one stopped after a round | 1,730 | $7.42 |
+| Baselines of four paused runs, records not kept | 4 | 840 | $0.85 |
+| **Total** | | 41,030 | **$67.87** |
 
 A run that converges costs about $1.50 to $1.80: roughly $1.00 for about a thousand extractor calls, $0.30 to $0.45 for the trainer and $0.20 to $0.40 for the senior. The Haiku-trainer run cost $2.31: the trainer itself only $0.15, the senior $0.86, of which $0.28 was the two consultations. Runs are slow for a different reason: each extractor call starts a `claude` process, and four cores handle two to three calls a second in total.
 
@@ -472,3 +474,140 @@ Two smaller changes went with these: the crosstab tool can compare the form of l
 
 - **Established, on this problem:** with up to 15% of labels wrong and inconsistent documents, the system reaches 89 to 94% against the true values from a start of 41 to 48%, reproduces no wrong label, and correctly identifies the labels it distrusts. The mechanism is visible in the records: notes before rules, an evidence bar counted by code, cases held back at the gate, and a blind second reading.
 - **Not established:** that the second-pass fixes raise accuracy in general, since the totals are within noise and the problem was not unseen. That the trainer will ask for help or test its edits unprompted: it did neither. That extraction groups are useful: no run needed one. And nothing here is real data: the noise is of the kinds the generator plants.
+
+## 15. The journey graph, and asking the senior when in doubt
+
+Two changes were made after section 14, and one run tested them with real models: `G-medium`, on the same problem, noise level and seed as `N-medium` and `N2-medium`.
+
+- **The journey graph.** A graph database in the workspace that the trainer writes its account of each step into and reads from, joined by code to what was measured. Design in [design.md](design.md), section 3.9.
+- **Asking when in doubt.** The trainer is to ask the senior and not guess. Every proposal states its doubt, and two decisions go to the senior whatever it states: proposing no edit for a field with errors, and dismissing as wrong labels a cause that three or more cases show. A conversation has at most three rounds and each message is cut at a fixed length.
+
+### 15.1 The result
+
+| | `N-medium` | `N2-medium` | `G-medium` |
+| --- | --- | --- | --- |
+| Locked test, against the labels (ceiling 87.2%) | 83.8% | 84.1% | 84.4% |
+| Locked test, against the truth (ceiling 95.3%) | 91.6% | 92.0% | 92.4% |
+| Wrong test labels reproduced | 0 of 29 | 0 of 29 | 0 of 29 |
+| Suspect labels marked by both, and truly wrong | 6 of 6 | 9 of 9 | 7 of 7 |
+| Fix proposals (accepted) | 4 (1) | 11 (2) | 7 (2) |
+| Consultations | 0 | 2, opened by code | 6, opened by the trainer |
+| Cost | $2.46 | $3.98 | $5.45 |
+| of which the senior | $0.47 | $1.55 | $2.18 |
+
+Accuracy is the same within noise, as it must be: the three runs stop at the same errors, which are label noise. What changed is how the run got there and what it leaves behind. The run passes all 16 checks. Its report is [`results/G-medium/REPORT.md`](results/G-medium/REPORT.md).
+
+### 15.2 Asking in place of guessing
+
+**The doubt line alone failed, and the record shows it.** A first run, kept as [`runs/attempt-3/G-medium-1`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/main/runs/attempt-3), was stopped after one round. Its trainer wrote `doubt: none` on all four fix proposals, including two that left every error of a field unfixed as label noise. It was told that a stated doubt would get its answer "sent back", which read as a penalty. So the rule was changed to read the proposal and not the line, and the wording was changed to say what a stated doubt gets: a conversation.
+
+**With the rule reading the proposal, the trainer asked.**
+
+| Of the 7 fix proposals in `G-medium` | |
+| --- | --- |
+| Stated a doubt | 4 |
+| Made a decision that is not made alone (no edit, or a cause in three cases dismissed as wrong labels) | 5 |
+| Needed the senior on either count | 7 |
+| Asked the senior | 6 |
+| of which only after code sent the answer back | 1 |
+| Could not ask: the round's three consultations were used | 1 |
+
+Five times the trainer asked before giving its answer, without being sent back. In its own words, from `C-0005`: "I am thinking of proposing no edit for payment_terms. Is that the right call?"
+
+**The conversations stayed short.** Six consultations of 1, 2, 1, 1, 1 and 1 rounds, against a limit of three. The trainer's messages were 850 to 1,090 characters. The senior's were cut near 2,000; one reached 2,233 because its direction was added after the cut, which is now fixed. Together they cost $1.48.
+
+**What each one did.**
+
+| | About | The senior's prediction | What followed |
+| --- | --- | --- | --- |
+| `C-0001` | Whether the small model can do date arithmetic for payment terms | 3 of 6 cases have both dates right with a matching gap | Proposal accepted, +80 cells |
+| `C-0002` | Four invoice-number labels that are in no document | The experiment fixes 6 of 8 targeted cells, at most 1 broken | Proposal accepted, +13 over two repeats: 6.5 cells |
+| `C-0003` | Leaving three tax labels alone as wrong | Expected gain 0 cells | No edit. Field closed |
+| `C-0004` | Day and month swapped: rule or noise? | 0 of 6 fixable without breaking right cells | No edit. Field closed |
+| `C-0005` | Proposing no edit for payment terms | A vendor default would fix 2 cells and break none | **No edit. The trainer withdrew the fix the senior named** |
+| `C-0006` | Proposing no edit for the purchase-order number | Expected gain 0 | No edit. Field closed |
+
+Five of six predictions agree with what followed. The sixth is the one that matters.
+
+**Where the senior's guidance was blocked.** In `C-0005` the senior named a fix: a default payment term for one vendor, used when the documents print none, resting on two cases. The trainer proposed it, code's check reported it under the three-case evidence bar, and the trainer withdrew it. The same pattern appeared in two consultations of section 14. Each time the senior saw a small real pattern, and the bar meant for the trainer's own guesses stopped the trainer from testing it. Two changes follow, both made after this run:
+
+- **A memory value has its own bar.** Code counts from the labels how many cases with the key agree, and two are enough. That count is the evidence, so three notes are no longer asked for as well.
+- **After a direction from the senior, two cases are enough** for a rule or a tool in that step. The senior formed its diagnosis before reading the trainer's, so it is one independent confirmation. The gate still decides.
+
+**Fields are settled, not revisited.** Once the senior has been asked about a field and the step still ends with no edit, the field closes. Six fields closed this way, and the run made 7 fix proposals where `N2-medium` made 11, nine of which had proposed nothing.
+
+### 15.3 The journey graph
+
+The trainer wrote a journey entry with every one of its 7 fix proposals. The graph of the run holds 236 nodes and 555 relationships: 22 named causes, 24 solutions, 6 rival explanations, each joined by code to the experiment that tested it. This is the part around one field, as the graph draws it:
+
+```mermaid
+flowchart LR
+    E_0001["E-0001 · bootstrap<br/>accepted +226.0"]:::ok
+    E_0003["E-0003 · fix<br/>accepted +13.0"]:::ok
+    cause_label_not_in_docs(["label not in docs<br/>4 cases"]):::cause
+    cause_label_not_in_docs --> E_0003
+    cause_letter_for_digit(["letter for digit<br/>3 cases"]):::cause
+    cause_letter_for_digit --> E_0003
+    cause_bare_number_vendor_convention(["bare number vendor convention<br/>5 cases"]):::cause
+    cause_bare_number_vendor_convention --> E_0003
+    wrong_candidate{{"wrong_candidate"}}:::etype
+    wrong_candidate --> cause_bare_number_vendor_convention
+    wrong_candidate --> cause_letter_for_digit
+    label_not_in_docs{{"label_not_in_docs"}}:::etype
+    label_not_in_docs --> cause_letter_for_digit
+    label_not_in_docs --> cause_label_not_in_docs
+    S_E_0003_1[/"keyed rule: Memory rule on Meridian Fasteners GmbH:…"/]:::sol
+    E_0003 --> S_E_0003_1
+    S_E_0003_2[/"rule: Card step widened to l/I→1, B→8, O→0 in…"/]:::sol
+    E_0003 --> S_E_0003_2
+    S_E_0003_3[/"none: The four labels are unsupported by the…"/]:::sol
+    E_0003 --> S_E_0003_3
+    C_0002(("C-0002<br/>senior, opened by the trainer")):::senior
+    C_0002 --> E_0003
+    v001[("v001")]:::bundle
+    E_0001 --> v001
+    v003[("v003")]:::bundle
+    E_0003 --> v003
+    classDef ok fill:#d8f5e9,stroke:#00b894,color:#191919
+    classDef no fill:#f3f3f3,stroke:#9a9a9a,color:#191919
+    classDef cause fill:#e3effd,stroke:#257de0,color:#191919
+    classDef etype fill:#fff3d6,stroke:#f2a600,color:#191919
+    classDef sol fill:#fde8de,stroke:#f47230,color:#191919
+    classDef senior fill:#fbe6ef,stroke:#ee7fac,color:#191919
+    classDef bundle fill:#ffffff,stroke:#666666,color:#191919
+```
+
+The diamonds are error types, the rounded boxes are causes the trainer named, the slanted boxes are the solutions it proposed for them, the circle is a consultation, and the green boxes are accepted experiments with their measured gain.
+
+What the graph says for one error type, `wrong_candidate`, read with `amls graph playbook wrong_candidate` (shortened):
+
+```
+Kinds of fix tried on proposals aimed at this error type:
+- keyed rule: accepted 1 of 1, mean gain +13.0 cells (in this run; E-0003)
+- rule: accepted 1 of 1, mean gain +13.0 cells (in this run; E-0003)
+- no edit proposed: accepted 0 of 4 (in this run; E-0008, E-0006, E-0005, E-0004)
+
+Causes named under this error type:
+- "bare number vendor convention" · 5 case(s) · Meridian labels drop the INV- prefix, but the extractor copies the printed prefix.
+    solution (keyed rule) in E-0003: accepted +13.0 · Memory rule on Meridian Fasteners GmbH: digits only, no INV- prefix.
+- "label swaps day and month" · 5 case(s) · no printed key separates those cases from the correct ones.
+    solution (none) in E-0005: left alone · no visible feature explains the swap and a rule would break correct cells.
+    rival ruled out: A dotted-date MM.DD convention. (by: c0009 is a correct ambiguous dotted case, and the email Sent dates agree)
+- "letter for digit" · 3 case(s) · Lookalike letters B and O in the digit part are labelled as 8 and 0.
+    solution (rule) in E-0003: accepted +13.0 · Card step widened to l/I→1, B→8, O→0 in the digit part.
+
+How accepted fixes for this error type were approached:
+- E-0003 (+13.0): Ran the crosstab by vendor shape, which showed Meridian 9 of 9 bare. Asked the senior, then ran doc_search
+  on 20892, 20874 and 21212, which found no support in any case's documents.
+```
+
+**How it was read.** Code showed each fix step what the graph knew about the error types it faced. The senior queried the graph twice with Cypher. The trainer called none of the three graph tools. So in this run the trainer wrote to the graph at every step and read it only as far as code put it in front of it. After this run the fix step is shown the full playbook for its main error type and not three lines of it.
+
+**What it cost.** The trainer's share rose from $1.44 to $2.31, with a longer prompt (the graph page and its schema) and a journey entry to write at every step.
+
+### 15.4 What this does and does not establish
+
+- **Established:** the trainer can be made to ask and not guess, in conversations that stay within a round limit; a real trainer writes usable journey entries; the graph joins them to measured outcomes and stays true to the records.
+- **Not established:** that asking raises accuracy. On this problem the errors that remain are label noise, and the one consultation that named a real fix was blocked. That the graph changes what the trainer does: it never queried it. Whether the two changes of 15.2 unblock the senior's fix has not been run.
+- **The cost is real.** This run cost 37% more than the one before it for the same accuracy. Asking is a choice of assurance over cost: every decision to leave errors unfixed now has a second, independent reading on record.
+

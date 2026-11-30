@@ -661,7 +661,8 @@ def mermaid(ctx, field: str = "", limit: int = 40) -> str:
         return re.sub(r"[^A-Za-z0-9]", "_", x)
 
     def lab(s: str, n: int = 46) -> str:
-        return clip(s.replace('"', "'").replace("\n", " "), n)
+        s = (s or "").replace('"', "'").replace("\n", " ").replace("[", "(").replace("]", ")")
+        return s if len(s) <= n else s[:n - 1].rstrip() + "…"
 
     for eid, verdict, gain, kind in exps:
         out.append(f'    {nid(eid)}["{eid} · {kind}<br/>{verdict} {_fmt_gain(gain)}"]:::{"ok" if verdict == "accepted" else "no"}')

@@ -41,7 +41,9 @@ when = "Fix one field, or up to three fields that fail for the same reason (the 
 notes = true                   # one note per error cell (cause, evidence, suggested fix) before any rule is written
 notes_batch = 6                # error cells diagnosed together in one sitting
 notes_max_per_field = 12       # at most this many new notes per field per move: a sample, when a field has more errors
-evidence_min_cases = 3         # a rule, tool or memory entry needs notes from at least this many cases behind it
+evidence_min_cases = 3         # a rule, a tool or a keyed rule needs notes from at least this many cases behind it
+evidence_min_cases_after_direction = 2   # ... or this many, in a step where the senior gave a direction: its own blind
+                               # diagnosis is one independent confirmation. The gate still decides.
 heuristics = true              # with each proposal the trainer writes one lesson; code counts how it fares
 
 # ---- small-sample tests the trainer may run itself ---------------------------------------------------

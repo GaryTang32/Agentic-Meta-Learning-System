@@ -16,7 +16,7 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | | |
 | --- | --- |
 | **Design** | The blueprint in [`docs/blueprint.md`](docs/blueprint.md), merged with what the runs taught. This page explains the merged design; [section 11](#11-what-changed-since-the-blueprint) lists every difference. |
-| **Proof of concept** | Built and run with real models on four synthetic problems, 14 complete runs. See [Proof of concept](#10-proof-of-concept). |
+| **Proof of concept** | Built and run with real models on four synthetic problems, 15 complete runs. See [Proof of concept](#10-proof-of-concept). |
 | **Noisy data** | The fourth problem has noise planted on purpose. With 15% of labels wrong the shipped bundle scores 88.8% against the true values and reproduces none of the wrong labels. See [The noisy problem](#the-noisy-problem). |
 | **Not built yet** | Reading PDFs, scans and Excel files; the Bedrock runtime; the real dataset. |
 
@@ -313,6 +313,8 @@ stateDiagram-v2
 | --- | --- |
 | A cause seen in one or two cells is more likely a wrong label than a rule | The evidence bar drops the edit |
 | A cell with a doubtful label can still show a cause, such as a misprinted character | It counts towards the three cases, but two of them must be cells the fix would turn right |
+| A keyed fact, such as a vendor's default, needs agreement and not notes | For a mapping or a memory value, code counts the training cases with the key that agree. Two are enough |
+| The senior may see a small real pattern the trainer would dismiss | In a step where the senior gave a direction, two cases are enough for a rule. Its diagnosis was formed blind, so it counts as one confirmation |
 | The same cause must be named in the same words to be counted | Code shows the trainer the causes already named for the field |
 | A rule that fits a wrong label fails on the cases the trainer was not shown | The gate tests on held-back cases |
 | The trainer may say "this label is wrong", and may not act on it | Only the senior's blind check and code can set a label aside |
@@ -813,6 +815,45 @@ flowchart LR
 - **It holds nothing an agent may not see:** no label value, no extractor output, and no case the trainer was not shown. `amls verify` checks this, and checks the graph against a fresh rebuild.
 - **The engine** is [LadybugDB](https://ladybugdb.com/), the maintained continuation of Kùzu: embedded, one file, queried in Cypher, MIT licence. There is no server.
 
+A real one, from the run `G-medium`: the part of the graph around the field `invoice_number`. Diamonds are error types, rounded boxes are causes the trainer named, slanted boxes are the solutions it proposed, the circle is a consultation with the senior, and green boxes are accepted experiments with their measured gain.
+
+```mermaid
+flowchart LR
+    E_0001["E-0001 · bootstrap<br/>accepted +226.0"]:::ok
+    E_0003["E-0003 · fix<br/>accepted +13.0"]:::ok
+    cause_label_not_in_docs(["label not in docs<br/>4 cases"]):::cause
+    cause_label_not_in_docs --> E_0003
+    cause_letter_for_digit(["letter for digit<br/>3 cases"]):::cause
+    cause_letter_for_digit --> E_0003
+    cause_bare_number_vendor_convention(["bare number vendor convention<br/>5 cases"]):::cause
+    cause_bare_number_vendor_convention --> E_0003
+    wrong_candidate{{"wrong_candidate"}}:::etype
+    wrong_candidate --> cause_bare_number_vendor_convention
+    wrong_candidate --> cause_letter_for_digit
+    label_not_in_docs{{"label_not_in_docs"}}:::etype
+    label_not_in_docs --> cause_letter_for_digit
+    label_not_in_docs --> cause_label_not_in_docs
+    S_E_0003_1[/"keyed rule: Memory rule on Meridian Fasteners GmbH:…"/]:::sol
+    E_0003 --> S_E_0003_1
+    S_E_0003_2[/"rule: Card step widened to l/I→1, B→8, O→0 in…"/]:::sol
+    E_0003 --> S_E_0003_2
+    S_E_0003_3[/"none: The four labels are unsupported by the…"/]:::sol
+    E_0003 --> S_E_0003_3
+    C_0002(("C-0002<br/>senior, opened by the trainer")):::senior
+    C_0002 --> E_0003
+    v001[("v001")]:::bundle
+    E_0001 --> v001
+    v003[("v003")]:::bundle
+    E_0003 --> v003
+    classDef ok fill:#d8f5e9,stroke:#00b894,color:#191919
+    classDef no fill:#f3f3f3,stroke:#9a9a9a,color:#191919
+    classDef cause fill:#e3effd,stroke:#257de0,color:#191919
+    classDef etype fill:#fff3d6,stroke:#f2a600,color:#191919
+    classDef sol fill:#fde8de,stroke:#f47230,color:#191919
+    classDef senior fill:#fbe6ef,stroke:#ee7fac,color:#191919
+    classDef bundle fill:#ffffff,stroke:#666666,color:#191919
+```
+
 ### How agents find it: push pointers, pull content
 
 An agent has no memory between sessions, and loading everything would bury it. Code pushes a small brief; the agent pulls the rest.
@@ -965,7 +1006,7 @@ The whole design was built and run end to end on synthetic data, with real model
 
 | | |
 | --- | --- |
-| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 144 tests, the run records and the reports. The same content is on `main` |
+| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 146 tests, the run records and the reports. The same content is on `main` |
 | **Data** | Four synthetic problems with a sealed ground truth, so planted label errors and conventions can be checked |
 | **Models** | Extractor on Haiku, trainer on Sonnet (Haiku in some runs), senior on Opus, through the `claude` command line |
 | **Out of scope** | PDFs and scans (documents are text), Bedrock, the operator queue |
@@ -1145,7 +1186,7 @@ No link runs from "label is wrong" to "bundle repeats the wrong label": that cou
 | 2 | Learning from zero | **Pass**, on four problems |
 | 3 | Unclean labels | **Pass.** 80–92% of the cells set aside are planted problems; no shipped bundle reproduces a planted wrong label |
 | 4 | The gate holds | **Pass.** 5 of 5 planted bad changes caught, four by lint and one by measurement |
-| 5 | The hard rules hold | **Pass.** `amls verify`: 16 checks on 14 runs, no failure |
+| 5 | The hard rules hold | **Pass.** `amls verify`: 16 checks on 15 runs, no failure |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference. The problems are solved in one or two rounds without lessons |
 | 7 | A misleading lesson | **Pass.** The trainer contradicted one planted lesson from the evidence and ignored the other. It exposed a flaw in how lesson use was counted, now fixed |
 | 8 | Everything is recorded | **Pass.** Scores recompute from stored outputs; the event log is hash-chained |
@@ -1160,8 +1201,9 @@ No link runs from "label is wrong" to "bundle repeats the wrong label": that cou
 | 17 | A convention that holds for one vendor only | **Partly.** Learned for the vendor with nine training cases, not for the one with three |
 | 18 | The senior brought in by code after repeated failures | **Works; no gain shown.** Four consultations, each agreeing that nothing was left to fix |
 | 19 | Small tests, and extraction groups to keep fields apart | **Small tests by code: pass. By the trainer, and groups: not exercised.** No run needed a split, and no trainer tested on its own |
-| 20 | The journey graph: written by the trainer, read during the run, true to the records | **Built; 144 tests pass on the simulator.** A graph is rebuilt for all 14 earlier runs and passes its check. Real runs with the trainer writing and reading it are in progress |
-| 21 | The trainer asks the senior when in doubt and does not guess | **Built.** Real runs in progress |
+| 20 | The journey graph: written by the trainer, read during the run, true to the records | **Writing: pass. Reading: partly.** In one real run the trainer wrote a journey entry with all 7 fixes: 22 causes, 24 solutions, 6 rivals, each joined to its measured outcome. It read the graph only as far as code showed it, and called none of the graph tools; the senior queried it twice |
+| 21 | The trainer asks the senior when in doubt and does not guess | **Pass, after a correction.** With only a doubt line the trainer wrote "none" every time. With code reading the proposal, 6 of 7 fix proposals went to the senior, 5 of them before the trainer was told to; the seventh had no consultation left. Conversations took 1 or 2 rounds of a limit of 3 |
+| 22 | The senior's guidance changes the outcome | **Not shown.** Five of its six predictions matched what followed. The one fix it named was withdrawn under the evidence bar, which has since been changed. Accuracy is the same as without asking, and the run cost 37% more |
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
 
@@ -1290,7 +1332,7 @@ The full list, with notes on which were read directly, is in the [blueprint](doc
 | **Lesson** | A knowledge base item with evidence links and a re-runnable test |
 | **Note** | The trainer's record for one error cell: cause, evidence and kind of fix. Rules are written from notes, never straight from errors |
 | **Consolidation** | Turning all open notes of a field into one set of edits. The blueprint called it the dream phase |
-| **Evidence bar** | The rule, checked by code, that an edit must name notes from at least three cases that show its cause, two of them cells it would turn right |
+| **Evidence bar** | The rule, checked by code, that a rule, tool or keyed rule must name notes from at least three cases that show its cause, two of them cells it would turn right. Two cases are enough after a direction from the senior. Mappings and memory values are counted from the labels instead |
 | **Keyed rule** | A memory entry that says how a field is recorded when its key is visible, as opposed to a keyed value, which is the answer itself |
 | **Journey graph** | A graph database in the workspace that joins what the trainer wrote (causes, approach, solutions, rivals) to what was measured (verdict and gain), and error types to kinds of fix. Rebuilt from the records before every read |
 | **Journey entry** | The block the trainer writes with each fix: its account of the step as linked items. Code attaches the outcome |

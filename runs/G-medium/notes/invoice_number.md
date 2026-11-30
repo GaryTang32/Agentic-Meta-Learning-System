@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): Labels in c0027, c0029, c0032 and c0045 are unsupported by the documents, and c0027's digits come from another case. Do not chase them. Next: check whether Ironbridge can be keyed once its vendor_name is reliably extracted.

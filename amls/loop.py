@@ -189,7 +189,8 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
            "notes_written": list(prop.get("notes_written", [])), "notes_cited": list(prop.get("notes_cited", [])),
            "edit_notes": [{"edit": f"{e.get('op')} {e.get('field') or e.get('name', '')}".strip(), "notes": e["note_ids"]}
                           for e in prop["edits"] if e.get("note_ids")],
-           "evidence_min_cases": ctx.flow["method"]["evidence_min_cases"] if ctx.flow["method"]["notes"] and prop["kind"] == "fix" else None,
+           "evidence_min_cases": (prop.get("evidence_bar") or ctx.flow["method"]["evidence_min_cases"])
+           if ctx.flow["method"]["notes"] and prop["kind"] == "fix" else None,
            "trials": prop.get("trials", 0), "escalated": bool(prop.get("escalated")), "heuristic": prop.get("heuristic"),
            "checked": prop.get("checked"),
            "groups": len(base.groups),

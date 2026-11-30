@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): The senior's check showed 5 of 6 date-derivable cases have both dates correct, so the card procedure is worth testing. A pre tool cannot use the extractor's cited dates and a post tool sees only the terms string, so a tool is a fallback. Next: confirm the vendor_name mappings load, and check how payment_terms moved.

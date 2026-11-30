@@ -154,6 +154,34 @@ def test_an_edit_resting_on_too_few_cases_is_dropped_by_code():
     assert len(dropped) == 2 and "below the evidence bar (2 case(s)" in dropped[0] and "(1 case(s)" in dropped[1]
 
 
+def test_a_memory_value_has_its_own_bar_and_a_seniors_direction_lowers_the_bar_by_one(full):
+    from amls.trainer import bar_for
+    notes = [{"id": f"N-000{i}", "field": "f", "case": f"c000{i}", "cause": "vendor default", "fix": "memory"} for i in range(1, 3)]
+    value = {"op": "add_memory", "field": "f", "key_field": "k", "key": "x", "value": "NET60", "notes": "N-0001,N-0002"}
+    rule = {"op": "add_memory", "field": "f", "key_field": "k", "key": "x", "rule": "write it without the prefix", "notes": "N-0001,N-0002"}
+    card = {"op": "set_card", "field": "f", "notes": "N-0001,N-0002"}
+    kept, dropped = evidence_bar([dict(value), dict(rule), dict(card)], notes, ["f"], 3)
+    assert [e["op"] for e in kept] == ["add_memory"] and "value" in kept[0] and len(dropped) == 2     # the lint counts a value's agreement itself
+    kept, dropped = evidence_bar([dict(rule), dict(card)], notes, ["f"], 2)
+    assert len(kept) == 2 and not dropped                                                            # two cases are enough at a bar of two
+    ctx = full
+    assert ctx.flow["method"]["evidence_min_cases"] == 3 and ctx.flow["method"]["evidence_min_cases_after_direction"] == 2
+
+    class Asked:
+        def __init__(self, yes):
+            self.yes = yes
+
+        def directed(self):
+            return self.yes
+
+    t = TrainerTools(ctx, ctx.runner.ensure(ctx.working(), ctx.train.case_ids, 2), reserve(ctx), "t-bar")
+    assert bar_for(ctx, t) == 3
+    t.consult = Asked(False)
+    assert bar_for(ctx, t) == 3
+    t.consult = Asked(True)
+    assert bar_for(ctx, t) == 2                                    # the senior's own diagnosis counts as one confirmation
+
+
 def test_a_suspect_label_can_show_a_cause_but_cannot_be_most_of_the_evidence():
     notes = [{"id": f"N-000{i}", "field": "f", "case": f"c000{i}", "cause": "x", "fix": "tool"} for i in range(1, 3)]
     notes += [{"id": f"N-001{i}", "field": "f", "case": f"c001{i}", "cause": "x, label also differs", "fix": "none"} for i in range(1, 4)]

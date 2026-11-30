@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before giving a residual error its own cause, test whether it is the output under the transformation the other residuals share, and report how many cases that transformation covers.",
+    "Before you close a field, write the stable-error count you reasoned from next to the count the brief reports. If they differ, name the cases you did not see.",
+    "When you call a pattern a convention, find the case where the pattern cannot come from misreading the page. If the pattern holds there too, call it label noise."
+  ],
+  "round": 2
+}

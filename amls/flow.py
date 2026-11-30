@@ -61,6 +61,7 @@ _SCHEMA = {
     "method.notes_batch": (int, lambda v: 2 <= v <= 12, "between 2 and 12"),
     "method.notes_max_per_field": (int, lambda v: 4 <= v <= 40, "between 4 and 40"),
     "method.evidence_min_cases": (int, lambda v: 1 <= v <= 6, "between 1 and 6"),
+    "method.evidence_min_cases_after_direction": (int, lambda v: 1 <= v <= 6, "between 1 and 6"),
     "method.heuristics": (bool, None, "true or false"),
     "trial.enabled": (bool, None, "true or false"),
     "trial.sample": (int, lambda v: 4 <= v <= 20, "between 4 and 20"),

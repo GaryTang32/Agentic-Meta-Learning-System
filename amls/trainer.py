@@ -732,7 +732,7 @@ def proposal_check(ctx, tools: TrainerTools, kind: str, fields: list[str], notes
         edits = [e for e in parse_edits(text) if in_scope(e, kind, set(fields), groups=can_group)]
         found, lines = {"dropped": [], "violations": [], "broke": {}, "ran": False}, []
         if method["notes"] and kind == "fix":
-            edits, below = evidence_bar([dict(e) for e in edits], notes, fields, method["evidence_min_cases"])
+            edits, below = evidence_bar([dict(e) for e in edits], notes, fields, bar_for(ctx, tools))
             if below:
                 found["dropped"] = below
                 lines += ["Code would drop these edits before the run:"] + [f"- {b}" for b in below]
@@ -777,6 +777,14 @@ def judged_alone(ctx, text: str, kind: str, fields: list[str], notes: list[dict]
         if len(cases) >= min_cases:
             out.append(f"it leaves alone the cause \"{cause}\" in `{f}`, which {len(cases)} cases show, as labels that are wrong")
     return out[:4]
+
+
+def bar_for(ctx, tools: TrainerTools) -> int:
+    """How many cases an edit needs behind it in this step. One fewer when the senior gave a direction here: its
+    diagnosis was formed before it read the trainer's, so it is an independent confirmation of the cause."""
+    m = ctx.flow["method"]
+    directed = bool(tools.consult is not None and getattr(tools.consult, "directed", lambda: False)())
+    return min(m["evidence_min_cases"], m["evidence_min_cases_after_direction"]) if directed else m["evidence_min_cases"]
 
 
 def stated_doubt(form: dict) -> str:
@@ -917,8 +925,10 @@ def evidence_bar(edits: list[dict], notes: list[dict], fields: list[str], min_ca
     need_fixable = min(2, min_cases)
     kept, dropped = [], []
     for e in edits:
-        if e.get("op") not in ("set_card", "add_tool", "add_memory"):
-            kept.append(e)                    # mappings have their own bar; removals and group moves write no rule
+        if e.get("op") not in ("set_card", "add_tool", "add_memory") or (e.get("op") == "add_memory" and not (e.get("rule") or "").strip()):
+            # Mappings and memory values have their own bar, which the lint counts from the labels: two training cases
+            # with the key that agree. Removals and group moves write no rule.
+            kept.append(e)
             continue
         ids = [i for i in re.findall(r"N-\d{4}", e.get("notes", "")) if i in by_id]
         cases = {by_id[i]["case"] for i in ids}
@@ -1035,12 +1045,18 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
     if g["enabled"] and g["push"]:
         try:
             known = graphmod.push(ctx, dict(all_hints), list(fields))
+            top = all_hints.most_common(1)[0][0] if all_hints else ""
+            book = graphmod.playbook(ctx, error=top) if top else ""
         except graphmod.GraphError as e:
-            known = []
+            known, book = [], ""
             ctx.ws.event("graph_error", where="push", error=str(e)[:300])
         if known:
             pack += ["", "## From the journey graph", "What has been tried so far against the error types you face, in this run and on "
-                     "earlier problems (`playbook` gives the causes, the solutions and how the accepted fixes were approached):"] + known
+                     "earlier problems:"] + known
+        if book and "No proposal has been aimed" not in book:
+            tools.graph_calls.append(f"shown playbook {top}")
+            pack += ["", f"The playbook for `{top}`, the error type most of your errors have (ask for another with the `playbook` tool):",
+                     clip(book, 2200)]
     if g["enabled"] and g["journey"]:
         pack += ["", "## Your journey entry", "End your answer with a `<journey>` block, as described under \"Write your part of it\": "
                  "one `<cause>` and one `<solution>` for every cause you acted on or left alone, and your `<approach>`. "
@@ -1074,7 +1090,8 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
     kept = [e for e in out["edits"] if in_scope(e, "fix", set(fields), groups=can_group)]
     out["dropped_edits"] = [f"{e.get('op')} {e.get('field', '')}".strip() for e in out["edits"] if e not in kept]
     if method["notes"]:
-        kept, below = evidence_bar(kept, notes, fields, method["evidence_min_cases"])
+        out["evidence_bar"] = bar_for(ctx, tools)
+        kept, below = evidence_bar(kept, notes, fields, out["evidence_bar"])
         out["dropped_edits"] += below
         out["notes_cited"] = sorted({i for e in kept for i in e.get("note_ids", [])})
     out["edits"] = kept

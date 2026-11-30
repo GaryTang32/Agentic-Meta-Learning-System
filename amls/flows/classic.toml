@@ -57,6 +57,7 @@ notes = false                  # no note per error cell: the trainer proposes ed
 notes_batch = 6
 notes_max_per_field = 18
 evidence_min_cases = 3
+evidence_min_cases_after_direction = 3
 heuristics = false             # the trainer writes no lessons; only the senior does
 
 [trial]
