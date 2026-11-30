@@ -292,6 +292,11 @@ def cmd_compare(a) -> None:
     print(report.compare(a.workspace, a.out))
 
 
+def cmd_noise(a) -> None:
+    from . import report
+    print(report.noise(a.workspace, a.out))
+
+
 def cmd_report(a) -> None:
     from . import report
     print(report.build(a.workspace, a.out, compare=a.compare or [], truth=not a.no_truth))
@@ -383,6 +388,10 @@ def main(argv=None) -> None:
     rp.add_argument("--compare", action="append", help="another workspace to plot beside this one")
     rp.add_argument("--no-truth", action="store_true", help="do not read the sealed truth file")
 
+    nz = sub.add_parser("noise", help="runs of one problem at several noise levels, scored against the hidden truth")
+    nz.add_argument("--workspace", action="append", required=True)
+    nz.add_argument("--out", required=True)
+    nz.set_defaults(fn=cmd_noise)
     cp = sub.add_parser("compare", help="several runs of one problem side by side")
     cp.add_argument("--workspace", action="append", required=True)
     cp.add_argument("--out", required=True)

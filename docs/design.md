@@ -10,7 +10,10 @@ This document describes what was built in the `amls` package, how its parts conn
 | Two synthetic problems with known ground truth | The real dataset and the existing bundle schema |
 | A `claude -p` backend (used for every result here) and a deterministic simulator (used for tests) | The Bedrock backend is written but was not exercised: no AWS credentials were available |
 | Knowledge transfer from one problem to another | Structural moves (passes, grouping), the operator queue, an embedding index |
-| The trainer's loop as an editable file; the trainer choosing its own moves; loadable skills; a required rethink after a failure; asking the senior | A consolidation pass that checks all rules against each other before a run |
+| The trainer's loop as an editable file; the trainer choosing its own moves; loadable skills; a required rethink after a failure; asking the senior | Structural moves beyond grouping: passes, ordering, a checking pass |
+| The blueprint's learning method: a note per error cell, then one consolidated rewrite per field, with an evidence bar | The student profile of the extractor |
+| Extraction groups, small-sample test runs, the senior's blind opinion, direction, escalation and coaching, lessons written by the trainer, a blind check of suspect labels | The operator queue; an embedding index |
+| A fourth, noisy problem at three noise levels | |
 
 ## 2. Components
 
@@ -64,7 +67,7 @@ flowchart TB
 
 | Module | Responsibility |
 | --- | --- |
-| `datagen.py` | Generates the two synthetic problems and their sealed truth |
+| `datagen.py`, `datagen_claims.py`, `datagen_invoices.py` | Generate the four synthetic problems and their sealed truth |
 | `dataset.py` | Read access to a problem. A `View` limited to the training split raises `AccessError` for any other case |
 | `scoring.py` | Exact match after trimming, collapsing whitespace and ignoring case |
 | `audit.py` | Label support classes, error hints, memory-key discovery, mapping detection, cell statuses |
@@ -159,6 +162,8 @@ The trainer's `<form>` is the scientific-method template: claim, evidence, predi
 | `add_memory`, `remove_memory`, `remove_tool` | Single entries |
 | `set_shared_rules` | Rules for every field (first step only) |
 
+| `split_group`, `join_group` | Move fields between extraction groups (section 3.8) |
+
 The first step may only write cards. Tools and memory come later, one field per step, so each change can be tested on its own. Code drops any edit that reaches outside the step's field. The one exception is the repair turn (section 4): there the fields the gate measured as damaged are in scope too.
 
 ### 3.4 What the extractor receives
@@ -179,6 +184,8 @@ flowchart LR
 ```
 
 The extractor never receives a label, a case identifier, the experiment log or the knowledge base. `amls verify` scans every stored extractor prompt to confirm it.
+
+When the bundle's plan has several extraction groups, the picture above happens once per group: each call gets the task, the shared rules and only its own group's cards, and the values are merged afterwards. A memory key counts as visible when it is printed in the documents or written into a tool note by a `pre` tool, so a name that documents print in several forms can still key a memory entry.
 
 ### 3.5 The trainer's loop is a file
 
@@ -202,17 +209,25 @@ flowchart TD
     N -- no --> END
 ```
 
-| Setting | What it controls | `dynamic` | `classic` |
-| --- | --- | --- | --- |
-| `round.planner` | Who chooses each move | `trainer` | `code` |
-| `round.max_steps` | Proposals tested per round | 5 | 3 |
-| `round.stall_after`, `reopen_after_consult` | A field closes after this many failed proposals in a row, and reopens when the trainer has asked the senior and chooses it again | 2, yes | 2, no |
-| `round.holdout` | `fixed`: one part of the training cases is hidden from the trainer for the whole run and is what every proposal is tested on as "unseen". `per_step`: a fresh part at each step | `fixed` | `per_step` |
-| `moves.*` | Which moves exist, their limits, and the guidance shown to the trainer for each | bootstrap, fix (up to 3 fields), survey, stop | bootstrap, fix (1 field) |
-| `skills.trainer` | Skills the trainer may load and apply to itself | critical_thinking, grilling, socratic-tutor | none |
-| `rethink.required_after_rejections` | When a written rethink is required | 1 | never |
-| `consult.*` | Whether the trainer may ask the senior, how often, and how many rounds | on, 2 per round, 3 rounds | off |
-| `prompts.*` | The skill files that make up each system prompt, in order | | |
+There are three presets. `full` is the default and is the merged design: the blueprint's learning method inside the loop in which the trainer chooses its moves. `dynamic` is that loop without the learning method, as first run. `classic` is the fixed order.
+
+| Setting | What it controls | `full` | `dynamic` | `classic` |
+| --- | --- | --- | --- | --- |
+| `round.planner` | Who chooses each move | `trainer` | `trainer` | `code` |
+| `round.max_steps` | Proposals tested per round | 5 | 5 | 3 |
+| `method.notes`, `evidence_min_cases` | A note per error cell before any rule, and how many cases a rule needs behind it (section 3.7) | on, 3 | off | off |
+| `method.heuristics` | The trainer writes a lesson with each proposal | on | off | off |
+| `trial.*` | Small-sample test runs the trainer may request (section 3.8) | 2 per step, 8 cases | off | off |
+| `plan.max_groups` | How many extraction groups a bundle may have (section 3.8) | 3 | 1 | 1 |
+| `consult.blind_opinion`, `direction`, `escalate_after_rejections` | The senior's own diagnosis first, a direction with a prediction, and escalation by code (section 3.6) | on, on, 2 | off | off |
+| `audit.suspects` | The trainer may name suspect labels; the senior checks them blind (section 5) | on | off | off |
+| `round.stall_after`, `reopen_after_consult` | A field closes after this many failed proposals in a row, and reopens when the trainer has asked the senior and chooses it again | 2, yes | 2, yes | 2, no |
+| `round.holdout` | `fixed`: one part of the training cases is hidden from the trainer for the whole run and is what every proposal is tested on as "unseen". `per_step`: a fresh part at each step | `fixed` | `fixed` | `per_step` |
+| `moves.*` | Which moves exist, their limits, and the guidance shown to the trainer for each | bootstrap, fix (up to 3 fields), survey, stop | the same | bootstrap, fix (1 field) |
+| `skills.trainer` | Skills the trainer may load and apply to itself | critical_thinking, grilling, socratic-tutor | the same | none |
+| `rethink.required_after_rejections` | When a written rethink is required | 1 | 1 | never |
+| `consult.*` | Whether the trainer may ask the senior, how often, and how many rounds | on, 2 per round, 3 rounds | the same | off |
+| `prompts.*` | The skill files that make up each system prompt, in order | | | |
 
 Rules that keep an edited flow safe:
 
@@ -297,6 +312,71 @@ What a consultation cannot do:
 - **It is rationed.** The flow sets how many consultations a round may have and how many rounds each lasts. Turns spent in one do not count against the trainer's tool turns.
 
 A first consultation run with real models is in [results.md](results.md).
+
+**What the `full` flow adds to a consultation.** These come from the blueprint, where the senior is a mentor and reviewer as well as a tutor.
+
+| Addition | What happens | Why |
+| --- | --- | --- |
+| Blind opinion | When the consultation is about particular fields, the senior is first shown the evidence without the trainer's message and writes its own diagnosis. Only then does it read the trainer's | A second opinion that has read the first is an echo |
+| Direction | The senior may end a round with the smallest next experiment: what to check or change, on which cases, and what result would decide. Never card text, tool code or an answer | Questions do not always unblock |
+| Prediction | With a direction the senior states what it expects, as a number. The experiment that follows is recorded beside it | The senior's advice is a hypothesis like any other, and this is its track record |
+| Escalation | When a field's proposals have failed twice and the trainer has not asked, code opens the consultation itself and puts the senior's direction in the trainer's next evidence pack | The trainer may not notice that it is stuck |
+| Repeated ground | A consultation about fields that were consulted on before is given the earlier outcome and told not to repeat it | A lesson that was not usable the first time will not be usable the second |
+| Coaching | After each round the senior may write up to three one-line notes on how the trainer works. They are in the trainer's brief at every step of the next round | Repeated gaps should not depend on the trainer searching for them |
+
+### 3.7 The learning method: notes first, rules after
+
+In the `full` flow a fix is the blueprint's learning round. The trainer does not go from an error list to an edit. It writes down what it sees for each error first, and writes rules only from all of that together.
+
+```mermaid
+flowchart TD
+    E["Stable errors of the field<br/>on cases the trainer may see"] --> S["Sittings of 6 cells,<br/>similar errors together"]
+    S --> N["One note per cell<br/>cause · what was seen · suggested fix"]
+    N --> Q{"fix = none?<br/>the trainer thinks the label is wrong"}
+    Q -- yes --> SUS["No rule for this cell.<br/>The senior checks it blind"]
+    Q -- no --> G["Consolidation<br/>group the notes by cause, count the cases,<br/>resolve contradictions, choose the form"]
+    G --> ED["Itemised edits,<br/>each naming its notes"]
+    ED --> BAR{"Notes from at least<br/>3 different cases?"}
+    BAR -- no --> DROP["Edit dropped by code"]
+    BAR -- yes --> GATE["Lint, run, gate"]
+    GATE --> SET["Each note is settled:<br/>cell now right, or the fix failed for it"]
+    SET -- "failed" --> S
+```
+
+- **A note** has a cause in a few words, the evidence, and a suggested kind of fix: `rule`, `tool`, `memory`, `mapping` or `none`. The trainer is told to reuse the same words for the same cause so that notes can be counted, and code shows it the causes already named for the field.
+- **A sample, in sittings.** At most twelve new notes per field per move, six cells to a sitting, sorted so that similar errors sit together.
+- **The evidence bar is checked by code.** An edit that writes a rule, a tool or a memory entry must name notes from at least three different cases. A cause seen in one or two cells is more likely a wrong label than a rule, and a rule written for it would fit noise. Mappings keep their own bar.
+- **Notes are settled by the run.** After an accepted proposal, each note it named is `resolved` if its cell is now right and `failed` if not. A cell with a failed note is diagnosed again, and the trainer is shown the note that did not work.
+- **The first bundle needs no notes.** It is written from reading cases, as in the blueprint's day one.
+- With notes on, a field needs at least three stable errors before a fix for it can be chosen.
+
+**The trainer's own lesson.** With each proposal the trainer writes one lesson: the scenario, the action, and a general form with this problem's words removed. Code attaches the outcome. If the gate accepted the proposal the lesson enters the knowledge base as a candidate. If the gate rejected it the lesson is kept as `failed`, so that the idea is not tried again, and it is not carried to other problems. The senior sees the round's new lessons when it distils, and may revise or retire them.
+
+### 3.8 Extraction groups, and small tests inside a group
+
+The extractor reads one prompt. Every card in that prompt can change how any field is read. Two things follow from that.
+
+**Groups.** The bundle carries a plan: which fields are filled together. The default is one group, one call per case. A field moved to its own group is filled by a separate call that sees only that group's cards.
+
+```mermaid
+flowchart LR
+    subgraph one["Default plan: one call"]
+        A1["cards of all 12 fields"] --> X1["Extractor"]
+    end
+    subgraph two["After split_group"]
+        B1["cards of 10 fields"] --> X2["Extractor · call 1"]
+        B2["cards of 2 fields"] --> X3["Extractor · call 2"]
+        X2 --> M["values merged"]
+        X3 --> M
+    end
+```
+
+- Wording in one group cannot disturb a field in another. That is the structural answer to a fix that helps its target more than it hurts a neighbour, and it is offered in the repair turn when the proposal is ahead over all fields.
+- Each group is one more model call per case. `plan.max_groups` is the cost limit, and lint enforces it.
+- Fields that fail for a shared reason belong together: there the trainer is told to fix the wording.
+- A bundle with one group is stored exactly as before, so earlier runs keep their identity.
+
+**Small tests.** Inside a group the trainer manages side effects itself. `try` runs the extractor with the trainer's edits on eight training cases, half of them cases its target fields get wrong, and shows for every field how many cells were right before and after and which broke. Two test runs per step. The runs are extractor runs like any other and are recorded. The gate still runs every case twice.
 
 ## 4. The gate
 
