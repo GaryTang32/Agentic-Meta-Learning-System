@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): The mapping is only as good as the name-to-code consistency. If the result is under-delivered, check with crosstab whether adjuster_name spellings vary across documents. Also check whether the extractor loads the memory entry at all.

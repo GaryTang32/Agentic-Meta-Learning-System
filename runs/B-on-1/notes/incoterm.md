@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): Incoterm is mostly unprinted, so it is a memory-default field rather than an extraction field. Next, check with a crosstab on carrier_name, only_unexplained, how consistent the mapping is. Also look at c0099, the one case where the incoterm is printed but the extractor returned empty.

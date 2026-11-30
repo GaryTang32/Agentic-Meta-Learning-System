@@ -1,0 +1,6623 @@
+{
+  "cells": {
+    "c0001|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0001|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0001|broker_ref": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0001|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0001|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0001|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0001|settled_amount": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0001|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0002|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0002|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0002|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0002|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0002|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0002|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0002|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0003|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0003|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0003|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0003|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0003|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0003|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0003|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0004|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0004|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0004|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0004|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0004|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0005|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0005|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0005|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0005|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0005|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0005|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0005|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|adjuster_name": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0006|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0006|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0006|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0006|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0007|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0007|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0007|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0007|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0007|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0007|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0007|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0007|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0008|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0008|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0008|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0008|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0008|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0008|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0008|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0008|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0008|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0009|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0009|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0009|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0009|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0009|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0009|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0009|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0009|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0009|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0010|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0010|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0010|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0010|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0010|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0010|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0010|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0010|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0011|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0011|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0011|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0011|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0011|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0011|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0011|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0011|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0011|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0011|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0012|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0012|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0012|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0012|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0012|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0012|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0012|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0012|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0012|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0013|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0013|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0013|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0013|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0013|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0013|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0013|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0013|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0014|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0014|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0014|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0014|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0014|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0014|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0014|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0014|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0015|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0015|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0015|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0015|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0015|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0015|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0015|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0015|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0016|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0016|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0016|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0016|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0016|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0016|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0016|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0016|status": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0017|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0017|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0017|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0017|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0017|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0017|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0017|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0017|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0017|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0018|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0018|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0018|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0018|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0018|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0018|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0018|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0018|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0018|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0019|adjuster_code": {
+      "reason": "disagrees with the consistent mapping adjuster_name -> adjuster_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0019|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0019|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0019|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0019|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0019|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0019|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0019|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0019|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0020|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0020|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0020|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0020|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0020|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0020|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0020|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0020|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0021|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0021|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0021|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0021|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0021|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0021|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0021|settled_amount": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0021|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0022|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0022|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0022|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0022|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0022|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0022|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0022|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0022|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0022|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0023|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0023|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0023|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0023|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0023|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0023|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0023|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0023|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0023|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0024|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0024|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0024|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0024|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0024|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0024|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0024|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0024|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0024|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0024|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0025|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0025|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0025|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0025|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0025|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0025|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0025|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0025|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0025|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0026|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0026|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0026|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0026|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0026|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0026|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0026|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0026|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0026|settled_amount": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0026|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0027|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0027|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|broker_ref": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0027|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0027|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0027|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0027|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0027|settled_amount": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0027|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0028|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0028|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0028|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0028|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0028|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0028|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0028|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0028|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0029|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0029|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0029|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0029|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0029|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0029|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0029|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0029|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0030|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0030|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0030|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0030|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0030|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0030|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0030|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0031|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0031|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0031|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0031|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0031|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0031|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0031|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0031|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0031|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0032|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0032|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|claim_number": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0032|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0032|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0032|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0032|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0032|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0032|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0032|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0033|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0033|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0033|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0033|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0033|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0033|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0033|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0033|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0033|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0033|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0034|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0034|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0034|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0034|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0034|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0034|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0035|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0035|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0035|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0035|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0036|adjuster_code": {
+      "reason": "disagrees with the consistent mapping adjuster_name -> adjuster_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0036|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0036|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0036|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0036|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0036|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0036|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0037|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0037|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0037|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0037|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0037|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0037|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0037|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0038|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0038|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0038|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0038|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0038|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0038|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0038|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0038|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0039|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0039|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0039|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0039|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0039|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0039|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0039|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0040|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0040|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0040|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0040|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0040|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0040|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0040|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0040|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0041|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0041|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0041|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0041|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0041|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0041|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0041|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0041|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0042|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0042|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|broker_ref": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0042|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0042|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0042|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0042|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0042|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0042|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0042|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0043|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0043|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|broker_ref": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0043|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0043|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0043|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0043|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0043|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0043|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0043|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0043|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0044|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0044|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|broker_ref": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0044|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0044|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0044|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0044|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0044|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0044|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0044|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0045|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0045|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|broker_ref": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0045|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0045|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0045|days_to_settle": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0045|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0045|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0045|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0045|settled_amount": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0045|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0046|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0046|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0046|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0046|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0046|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0046|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0046|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0046|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0047|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0047|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0047|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0047|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0047|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0047|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0047|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0048|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0048|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0048|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0048|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0048|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0048|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0048|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0048|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0048|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0049|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0049|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0049|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0049|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0049|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0049|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0050|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0050|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0050|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0050|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0050|incident_date": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0050|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0050|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0050|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0051|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0051|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0051|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0051|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0051|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0051|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0052|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0052|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0052|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0052|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0052|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0052|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0052|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0052|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0052|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0053|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0053|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0053|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0053|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0053|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0053|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0053|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0054|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0054|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0054|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0054|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0054|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0054|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0054|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0054|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0054|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0055|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0055|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0055|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0055|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0055|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0056|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0056|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0056|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0056|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0056|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0056|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0056|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0056|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0056|status": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0057|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0057|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0057|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0057|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0057|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0057|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0057|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0057|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0058|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0058|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0058|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0058|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0058|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0058|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0058|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0058|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0059|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0059|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0059|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0059|days_to_settle": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0059|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0059|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0059|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0059|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0059|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0060|adjuster_code": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0060|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0060|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0060|claim_number": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0060|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0060|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0060|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0060|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0060|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0060|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0060|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0061|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0061|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0061|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0061|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0061|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0061|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0061|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0062|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0062|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0062|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0062|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0062|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0062|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0062|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0063|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0063|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0063|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0063|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0063|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0063|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0063|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0063|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0064|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0064|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0064|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0064|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0064|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0064|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0064|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0064|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0065|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0065|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0065|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0065|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0065|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0065|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0065|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0065|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0065|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0066|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0066|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0066|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0066|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0066|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0066|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0066|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0066|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0066|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0066|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0067|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0067|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0067|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0067|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0067|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0068|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0068|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0068|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0068|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0068|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0068|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0068|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0068|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0069|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0069|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0069|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0069|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0069|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0070|adjuster_code": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0070|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0070|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0070|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0070|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0070|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0070|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0070|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0070|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0071|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0071|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0071|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0071|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0071|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0071|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0071|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0071|status": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0072|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0072|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0072|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0072|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0072|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0072|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0072|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0073|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0073|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0073|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0073|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0073|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0073|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0074|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0074|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0074|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0074|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0074|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0074|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0074|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0074|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0075|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0075|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0075|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0075|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0075|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0075|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0075|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0075|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0075|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0076|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0076|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0076|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0076|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0077|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0077|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0077|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0077|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0077|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0077|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0077|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0077|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0077|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0078|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0078|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0078|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0078|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0078|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0078|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0078|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0079|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0079|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0079|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0079|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0079|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0079|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0079|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0080|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0080|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0080|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0080|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0080|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0080|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0080|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0080|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0080|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0080|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0080|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0081|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0081|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0081|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0081|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0081|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0081|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0081|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0081|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|adjuster_code": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0082|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0082|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0082|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0082|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0082|settled_amount": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0082|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0083|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0083|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0083|days_to_settle": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0083|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0083|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0083|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0083|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0084|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0084|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0084|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0084|claimed_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0084|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0084|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0084|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0084|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0084|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0084|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0085|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0085|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0085|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0085|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0085|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0085|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0085|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0085|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0085|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0086|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0086|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0086|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0086|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0086|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0086|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0086|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0086|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0087|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0087|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0087|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0087|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0087|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0087|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0087|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0087|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0087|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0087|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0087|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0088|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0088|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0088|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0088|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0088|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0088|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0088|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0089|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0089|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0089|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0089|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0089|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0089|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0089|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0090|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|broker_ref": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0090|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0090|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0090|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0090|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0091|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0091|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0091|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0091|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0091|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0091|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0091|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0091|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0092|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0092|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0092|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0092|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0092|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0092|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0093|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0093|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0093|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0093|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0093|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0093|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0093|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0094|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0094|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0094|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0094|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0095|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0095|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0095|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0095|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0095|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0095|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0095|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0095|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0095|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0096|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0096|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0096|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0096|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0096|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0096|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0096|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0096|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0096|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0097|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0097|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0097|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0097|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0097|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0097|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0097|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0097|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0098|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0098|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0098|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0098|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0098|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0098|incident_date": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0098|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0098|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0098|settled_amount": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0098|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0099|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0099|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0099|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0099|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0099|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0099|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0099|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0100|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0100|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0100|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0100|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0100|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0100|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0100|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0101|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0101|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0101|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0101|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0101|incident_date": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0101|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0101|policy_holder": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0101|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0101|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0102|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0102|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0102|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0102|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0102|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0102|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|adjuster_code": {
+      "reason": "disagrees with the consistent mapping adjuster_name -> adjuster_code",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0103|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0103|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0103|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0103|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0103|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0103|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0104|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0104|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0104|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0104|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0104|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0104|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0104|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0104|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0104|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0104|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0105|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0105|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0105|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0105|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0105|loss_type": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0105|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0105|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0105|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0106|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0106|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0106|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0106|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0106|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0106|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0106|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0106|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0107|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0107|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0107|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0107|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0107|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0107|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0107|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0107|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0107|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0108|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0108|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0108|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0108|claimed_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0108|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0108|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0108|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0108|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0108|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0108|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0109|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0109|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0109|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0109|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0109|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0109|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0109|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0109|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0109|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0109|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0110|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0110|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0110|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0110|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0110|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0111|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0111|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0111|claim_number": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0111|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0111|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0111|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0111|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0111|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0111|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0111|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0112|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0112|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0112|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0112|incident_date": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0112|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0112|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0112|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0113|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0113|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|claimed_amount": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0113|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0113|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0113|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0114|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0114|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0114|days_to_settle": {
+      "reason": "no path from the documents to the label, and the bundle cannot reproduce it",
+      "status": "unsupported",
+      "support": "unexplained"
+    },
+    "c0114|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0114|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0114|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0114|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0115|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0115|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0115|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0115|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0115|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0115|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0115|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0116|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0116|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0116|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0116|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0116|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0116|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0116|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0116|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0117|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0117|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0117|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0117|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0117|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0117|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0117|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0118|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "empty"
+    },
+    "c0118|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0118|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0118|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0118|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0118|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0119|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0119|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|claim_number": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0119|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0119|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0119|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0119|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0120|adjuster_code": {
+      "reason": "",
+      "status": "ok",
+      "support": "mapped"
+    },
+    "c0120|adjuster_name": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|broker_ref": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|claim_number": {
+      "reason": "the label has no support in the documents, and the extractor gives the same document-backed answer in every repeat",
+      "status": "conflicting",
+      "support": "unexplained"
+    },
+    "c0120|claimed_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "normalised"
+    },
+    "c0120|days_to_settle": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0120|incident_date": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0120|loss_type": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0120|policy_holder": {
+      "reason": "",
+      "status": "ok",
+      "support": "direct"
+    },
+    "c0120|settled_amount": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    },
+    "c0120|status": {
+      "reason": "",
+      "status": "ok",
+      "support": "unexplained"
+    }
+  },
+  "keys": [
+    "adjuster_name"
+  ],
+  "mapped_fields": {
+    "adjuster_code": {
+      "key": "adjuster_name",
+      "keys": {
+        "Callum Strachan": "ADJ-946",
+        "Dario Bellini": "ADJ-755",
+        "Farid Rahimi": "ADJ-845",
+        "Henrik Sorensen": "ADJ-879",
+        "Joanna Wysocka": "ADJ-349",
+        "Lotte Verhoeven": "ADJ-671",
+        "Maeve Corrigan": "ADJ-252",
+        "Rosalind Achebe": "ADJ-920"
+      }
+    }
+  },
+  "version": 2
+}

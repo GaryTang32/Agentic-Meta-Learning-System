@@ -17,6 +17,14 @@
       "senior": true,
       "steps_per_round": 4
     },
+    "consults": {
+      "accepted_after_a_consult": 0,
+      "cost": 0,
+      "edits_removed": 0,
+      "experiments_after_a_consult": 0,
+      "n": 0,
+      "rounds": 0
+    },
     "cost": {
       "by_role": {
         "extractor": {
@@ -42,6 +50,12 @@
       "accepted": 4,
       "total": 4
     },
+    "flow": {
+      "consult": false,
+      "name": "classic (from config.json)",
+      "planner": "code",
+      "versions_run": 0
+    },
     "kb": {
       "by_kind": {
         "behaviour": 1,
@@ -53,6 +67,7 @@
       },
       "ever_cited_by_trainer": 0,
       "ever_opened": 0,
+      "found_false_by_trainer": [],
       "items": 5,
       "ops": {
         "applied": 5
@@ -92,6 +107,8 @@
       "senior": "opus",
       "trainer": "sonnet"
     },
+    "moves": {},
+    "moves_overruled": 0,
     "noise": {
       "flips": {
         "currency": 1,
@@ -133,6 +150,11 @@
     "repairs": {
       "accepted": 0,
       "offered": 0
+    },
+    "rethinks": {
+      "accepted_after_a_rethink": 0,
+      "required": 0,
+      "written": 0
     },
     "round0": {
       "baseline": {
@@ -218,6 +240,7 @@
         "version": "v004"
       }
     ],
+    "skills_loaded": {},
     "tests": [
       {
         "cells": 300,

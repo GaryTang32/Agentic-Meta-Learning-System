@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): carrier_code is a pure lookup from carrier_name. Check the crosstab after the run for carrier names that map inconsistently. Check that the extractor copies the memory value rather than returning "".

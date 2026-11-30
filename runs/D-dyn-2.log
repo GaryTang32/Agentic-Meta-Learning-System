@@ -1,0 +1,16 @@
+round 0: baseline train raw 54.3% · val raw 51.2% · 25 training cells flipped between identical runs · 85.9% of training labels have a known path from the documents
+   move  step 1: fix carrier_code (trainer) · The whole field fails from one cause, the extractor returning empty when the code is a consistent mapping from
+   move  step 2: fix carrier_code (trainer) · carrier_code has 37 stable errors out of 37 clean cells, and all are labelled label_not_in_docs. That points t
+   move  step 3: fix currency,incoterm (trainer) · Both fields have the most stable errors on the board (9 and 10), and every one is labelled `label_not_in_docs`
+   move  step 4: stop  (trainer) · The remaining stable errors (booking_ref, carrier_code, ship_date, customs_ref) are all labels that do not app
+round 1: 4 experiments · working v003 · train raw 97.8% clean 99.8% · val raw 93.2% · coverage 97.4%
+   E-0001 bootstrap booking_ref,carrier_name,carrier_c accepted    gain +200.5 (threshold 7.1) 
+   E-0002 fix       carrier_code                       rejected    gain +53.0 (threshold 2.0) · target field eta_date lost 3.0 cells (allowed 2.5, noise ±1.0)
+          first try gained +56.0 but damaged eta_date; repair: still rejected after repair
+   E-0003 fix       carrier_code                       accepted    gain +56.0 (threshold 2.0) 
+   E-0004 fix       currency,incoterm                  accepted    gain +32.0 (threshold 5.5) 
+   senior: 5 knowledge operations applied, 0 rejected by code
+round 2: 0 experiments · working v003 · train raw 97.8% clean 99.8% · val raw 93.2% · coverage 97.4%
+   plateau: no field has two stable errors left on clean cells, or every such field is stalled; stopping
+locked test (use 1): shipped bundle v003 raw 92.7% · empty bundle 51.5%
+spent $1.70

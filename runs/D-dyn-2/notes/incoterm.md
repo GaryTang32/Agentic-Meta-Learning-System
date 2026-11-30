@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): The default is strong for currency. For incoterm it is weak for Pelican and Coral Bay, so check those carriers next time. If incoterm gains are small, consider whether those carriers' labels are unexplainable.

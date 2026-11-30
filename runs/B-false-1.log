@@ -1,0 +1,15 @@
+resuming from the records (165 model calls so far; code caf0efc)
+round 0: baseline train raw 54.0% · val raw 51.1% · 19 training cells flipped between identical runs · 85.9% of training labels have a known path from the documents
+round 1: 4 experiments · working v004 · train raw 95.5% clean 97.4% · val raw 90.3% · coverage 97.3%
+   E-0001 bootstrap booking_ref,carrier_name,carrier_c accepted    gain +183.5 (threshold 6.2) 
+   E-0002 fix       carrier_code                       accepted    gain +56.0 (threshold 2.0) 
+   E-0003 fix       incoterm                           accepted    gain +15.5 (threshold 3.3) 
+   E-0004 fix       currency                           accepted    gain +18.5 (threshold 2.6) 
+   senior: 5 knowledge operations applied, 0 rejected by code
+round 2: 1 experiments · working v005 · train raw 97.6% clean 99.5% · val raw 92.2% · coverage 97.3%
+   E-0005 fix       incoterm                           accepted    gain +15.0 (threshold 2.8) 
+   senior: 2 knowledge operations applied, 1 rejected by code
+round 3: 0 experiments · working v005 · train raw 97.6% clean 99.5% · val raw 92.2% · coverage 97.3%
+   plateau: no field has two stable errors left on clean cells, or every such field is stalled; stopping
+locked test (use 1): shipped bundle v005 raw 92.1% · empty bundle 50.8%
+spent $1.83

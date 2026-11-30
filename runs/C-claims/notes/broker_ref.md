@@ -1,0 +1,1 @@
+- E-0004 (round 1, no_change): All three fields show label_not_in_docs and no consistent key under adjuster_name. broker_ref is a per-case identifier. If a future round allows other key types, check whether the settled_amount minus tool value (150, 250) tracks loss_type or the policy prefix before concluding it is noise.

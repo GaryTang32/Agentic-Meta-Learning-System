@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): carrier_code is unprinted and mapped from carrier_name. Next, check the crosstab for how consistent the mapping is, and whether the conflicting labels (c0008, c0083) come from a different carrier-name variant. Also check that carrier_name stays right, since the memory key depends on it.

@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): Currency is mostly unprinted and follows the carrier, so memory with if_silent is the right mode. After this run, check whether any printed-currency cases changed, and whether Northstar's one EUR case is a suspect label. c0040 stays unexplained.

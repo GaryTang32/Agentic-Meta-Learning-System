@@ -1,0 +1,31 @@
+{
+  "flips": {
+    "booked_weight_kg": 0,
+    "booking_ref": 0,
+    "carrier_code": 0,
+    "carrier_name": 9,
+    "currency": 6,
+    "customs_ref": 0,
+    "eta_date": 0,
+    "freight_cost": 4,
+    "incoterm": 5,
+    "ship_date": 0,
+    "transit_days": 0
+  },
+  "floor": {
+    "__all__": 3.46,
+    "booked_weight_kg": 0.0,
+    "booking_ref": 0.0,
+    "carrier_code": 0.0,
+    "carrier_name": 2.12,
+    "currency": 1.73,
+    "customs_ref": 0.0,
+    "eta_date": 0.0,
+    "freight_cost": 1.41,
+    "incoterm": 1.58,
+    "ship_date": 0.0,
+    "transit_days": 0.0
+  },
+  "net_spread": 6,
+  "repeats": 2
+}

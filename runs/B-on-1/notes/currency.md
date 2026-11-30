@@ -1,0 +1,1 @@
+- E-0005 (round 1, accepted): Currency looks like an unprinted per-carrier default. Check the crosstab of carrier_name against currency to see how consistent it is. If the memory entries load but errors remain, look at which carriers have mixed labels. Do not fit c0040.

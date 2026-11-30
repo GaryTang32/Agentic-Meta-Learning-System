@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): Incoterm is printed in about 25 of 60 cases, and the carrier default covers most of the rest. Coral Bay (50%) and Pelican (73%) are weak keys. Check after the run whether printed incoterms were wrongly overridden, and look into c0054, which has direct support but an empty output.

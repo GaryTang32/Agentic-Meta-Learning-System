@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "train_flips": 19,
+    "train_raw": 0.5402,
+    "val_flips": 18,
+    "val_raw": 0.5111
+  },
+  "ceiling": {
+    "cells": 660,
+    "explained_share": 0.8591,
+    "support": {
+      "direct": 240,
+      "empty": 23,
+      "mapped": 98,
+      "normalised": 206,
+      "unexplained": 93
+    }
+  },
+  "flips_per_field": {
+    "booked_weight_kg": 0,
+    "booking_ref": 0,
+    "carrier_code": 0,
+    "carrier_name": 8,
+    "currency": 1,
+    "customs_ref": 0,
+    "eta_date": 0,
+    "freight_cost": 5,
+    "incoterm": 4,
+    "ship_date": 0,
+    "transit_days": 1
+  },
+  "noise_floor_cells": {
+    "__all__": 3.08,
+    "booked_weight_kg": 0.0,
+    "booking_ref": 0.0,
+    "carrier_code": 0.0,
+    "carrier_name": 2.0,
+    "currency": 0.71,
+    "customs_ref": 0.0,
+    "eta_date": 0.0,
+    "freight_cost": 1.58,
+    "incoterm": 1.41,
+    "ship_date": 0.0,
+    "transit_days": 0.71
+  }
+}

@@ -601,45 +601,68 @@ timeline
 
 ## 10. Proof of concept
 
-The proof of concept runs the whole design end to end on synthetic data, with real models in all three roles, from one command line.
+The whole design was built and run end to end on synthetic data, with real models in all three roles, from one command line. The full write-up is in [`docs/results.md`](docs/results.md), the system design in [`docs/design.md`](docs/design.md).
 
 | | |
 | --- | --- |
-| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw) |
-| **Data** | Two synthetic problems with known ground truth, so planted label errors and conventions can be checked |
-| **Models** | Extractor on Haiku, trainer on Sonnet, senior on Opus |
+| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 100 tests, the run records and the reports |
+| **Data** | Three synthetic problems with known ground truth, so planted label errors and conventions can be checked |
+| **Models** | Extractor on Haiku, trainer on Sonnet (Haiku in some runs), senior on Opus, through the `claude` command line |
 | **Out of scope** | PDFs and scans (documents are text), Bedrock, structural moves, the operator queue |
 
 ### Experiment design
 
 ```mermaid
 flowchart LR
-    GA["Problem A<br/>supplier quotes"] --> RA["Learn from zero<br/>Round 0, then rounds"] --> KBA[("Knowledge base<br/>distilled from A")]
-    GB["Problem B<br/>shipment bookings"] --> ON["Arm 1<br/>knowledge base ON"]
-    GB --> OFF["Arm 2<br/>knowledge base OFF"]
+    GA["Problem A<br/>supplier quotes"] --> RA["Learn from zero"] --> KBA[("Knowledge base<br/>distilled from A")]
+    GB["Problem B<br/>shipment bookings<br/>one convention reversed"] --> ON["Knowledge base ON"]
+    GB --> OFF["Knowledge base OFF"]
+    GB --> FALSE["ON, plus two<br/>planted false lessons"]
     KBA --> ON
-    ON --> CMP["Compare learning curves,<br/>attempts and cost"]
+    KBA --> FALSE
+    KBA --> C
+    GC["Problem C<br/>insurance claims<br/>written after the loop was frozen"] --> C["Run once"]
+    ON --> CMP["Compare"]
     OFF --> CMP
+    FALSE --> CMP
 ```
-
-Problem B shares deep structure with A (latest-revision precedence, codes mapped from a visible name, defaults keyed on a party, derived dates) but has different documents, field names and label formats. One convention is deliberately reversed, to test that a transferred lesson is treated as a hypothesis and not as a fact.
-
-### Scenarios
-
-| # | Scenario | What would count as a pass |
-| --- | --- | --- |
-| 1 | Noise floor | The same bundle run twice gives a measured flip count, and the gate uses it |
-| 2 | Learning from zero | Validation accuracy rises from the empty bundle over rounds, by more than noise |
-| 3 | Unclean labels | Planted wrong labels are flagged and not fitted |
-| 4 | The gate holds | A harmful change and a leaked answer are both rejected |
-| 5 | The hard rules hold | No trainer or senior prompt contains validation or test content; every score traces to an extraction run |
-| 6 | Meta-learning | Knowledge base ON against OFF on a new problem |
-| 7 | A misleading lesson | A transferred lesson that is false on the new problem does not survive the gate |
-| 8 | Everything is recorded | The report and the knowledge base rebuild from the logs alone, and the log's hash chain verifies |
 
 ### Results
 
-Results are added here when the runs finish.
+![Learning curve on the third problem](docs/results/C-claims/learning_curve.png)
+
+| Run | Problem | Loop | Trainer | Validation, empty bundle → final | Locked test, shipped / empty bundle |
+| --- | --- | --- | --- | --- | --- |
+| `A-quotes` | quotes | fixed order | Sonnet | 49.7% → 91.3% | **96.3%** / 52.4% |
+| `B-off-1` | shipments | fixed order + repair, no knowledge base | Sonnet | 51.3% → 93.0% | **93.0%** / 51.5% |
+| `B-on-1` | shipments | fixed order + repair | Sonnet | 51.4% → 92.9% | **92.3%** / 51.6% |
+| `B-false-1` | shipments | fixed order + repair, two false lessons planted | Sonnet | 51.1% → 92.2% | **92.1%** / 50.8% |
+| `D-classic-2` | shipments | `classic` flow | Sonnet | 51.6% → 93.2% | **92.6%** / 51.3% |
+| `D-dyn-2` | shipments | `dynamic` flow | Sonnet | 51.2% → 93.2% | **92.7%** / 51.5% |
+| `C-claims` | claims | `dynamic` flow | Sonnet | 39.0% → 96.0% | **93.6%** / 38.7% |
+
+Each run cost about $1.50 to $1.80 and stopped after one or two rounds because no fixable error was left.
+
+| # | Scenario | Result |
+| --- | --- | --- |
+| 1 | The noise floor is measured and used | **Pass.** 13 to 37 cells flip between two runs of the same bundle; every change must beat two standard errors |
+| 2 | Learning from zero | **Pass**, on three problems |
+| 3 | Unclean labels | **Pass.** 80–92% of the cells set aside are planted problems; no shipped bundle reproduces a planted wrong label |
+| 4 | The gate holds | **Pass.** 5 of 5 planted bad changes caught, four by lint and one by measurement |
+| 5 | The hard rules hold | **Pass.** `amls verify`: 13 checks on 7 runs, no failure |
+| 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference. The problems are solved in one or two rounds without lessons |
+| 7 | A misleading lesson | **Pass.** The trainer contradicted one planted lesson from the evidence and ignored the other. It exposed a flaw in how lesson use was counted, now fixed |
+| 8 | Everything is recorded | **Pass.** Scores recompute from stored outputs; the event log is hash-chained |
+| 9 | A problem the system was not developed on | **Pass.** Problem C, run once: 38.7% → 93.6% on the test split |
+| 10 | A fix for one field that damages another | **Pass after a redesign.** Two earlier runs stalled at 67% and 75%. With the repair turn the same problem, seed and models reach 93% |
+| 11 | The trainer chooses its own moves | **Pass.** Code overruled none of its choices |
+| 12 | The trainer rethinks after a failure | **Pass**, on the one case that arose: same fix, a quarter of the card edit, and the next run passed |
+| 13 | The trainer asks the senior when lost | **Mechanism works, value not shown.** The Sonnet trainer never judged itself lost. One consultation was triggered on purpose: [word for word](docs/results/consultation-example.md) |
+| 14 | A run cut off by a usage limit resumes from its records | **Pass**, three runs |
+
+**What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
+
+**What is not shown.** That the knowledge base or the senior's help makes learning faster or better. On these problems the trainer is never stuck for long, so the meta level has nothing to add. Testing it needs problems that take many rounds, and several runs per setting.
 
 ---
 

@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): Currency is mostly unprinted and follows the carrier. After this run, check whether the direct (printed) cases stayed correct and whether Northstar's 1 exception cost a cell. If a field has a memory entry, the card must tell the extractor to use it.

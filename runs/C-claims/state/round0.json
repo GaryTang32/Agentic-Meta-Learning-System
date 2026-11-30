@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "train_flips": 13,
+    "train_raw": 0.3977,
+    "val_flips": 8,
+    "val_raw": 0.3899
+  },
+  "ceiling": {
+    "cells": 660,
+    "explained_share": 0.6303,
+    "support": {
+      "direct": 221,
+      "empty": 68,
+      "mapped": 58,
+      "normalised": 69,
+      "unexplained": 244
+    }
+  },
+  "flips_per_field": {
+    "adjuster_code": 0,
+    "adjuster_name": 0,
+    "broker_ref": 0,
+    "claim_number": 0,
+    "claimed_amount": 1,
+    "days_to_settle": 7,
+    "incident_date": 0,
+    "loss_type": 0,
+    "policy_holder": 4,
+    "settled_amount": 1,
+    "status": 0
+  },
+  "noise_floor_cells": {
+    "__all__": 2.55,
+    "adjuster_code": 0.0,
+    "adjuster_name": 0.0,
+    "broker_ref": 0.0,
+    "claim_number": 0.0,
+    "claimed_amount": 0.71,
+    "days_to_settle": 1.87,
+    "incident_date": 0.0,
+    "loss_type": 0.0,
+    "policy_holder": 1.41,
+    "settled_amount": 0.71,
+    "status": 0.0
+  }
+}

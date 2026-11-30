@@ -1,0 +1,15 @@
+round 0: baseline train raw 39.8% · val raw 39.0% · 13 training cells flipped between identical runs · 63.0% of training labels have a known path from the documents
+   move  step 1: fix adjuster_code (trainer) · adjuster_code is absent from the documents but maps from the visible adjuster_name at 93–100% consistency, so 
+   move  step 2: fix settled_amount (trainer) · It has the most stable errors left (9 of 40 clean cells), and all of them are labels not found in the document
+   move  step 3: fix broker_ref,status,settled_amount (trainer) · These three fields hold most of the remaining stable errors (5, 3 and 4). All of them are hinted `label_not_in
+   move  step 4: stop  (trainer) · The remaining stable errors are almost all labels that do not appear in the documents, and E-0004 found no edi
+round 1: 4 experiments · working v003 · train raw 95.8% clean 99.8% · val raw 96.0% · coverage 96.1%
+   E-0001 bootstrap claim_number,policy_holder,adjuste accepted    gain +302.5 (threshold 5.1) 
+   E-0002 fix       adjuster_code                      accepted    gain +59.0 (threshold 2.0) 
+   E-0003 fix       settled_amount                     accepted    gain +10.5 (threshold 2.2) 
+   E-0004 fix       broker_ref,status,settled_amount   no_change    · the trainer proposed no edits
+   senior: 5 knowledge operations applied, 0 rejected by code
+round 2: 0 experiments · working v003 · train raw 95.8% clean 99.8% · val raw 96.0% · coverage 96.1%
+   plateau: no field has two stable errors left on clean cells, or every such field is stalled; stopping
+locked test (use 1): shipped bundle v003 raw 93.6% · empty bundle 38.7%
+spent $1.46

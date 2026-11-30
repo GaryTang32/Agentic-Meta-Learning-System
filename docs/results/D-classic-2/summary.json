@@ -1,0 +1,321 @@
+{
+  "summary": {
+    "bundle": {
+      "card_lines": 44,
+      "chars": 6379,
+      "memory": 20,
+      "tools": 0
+    },
+    "config": {
+      "backend": "claude-cli",
+      "kb": "on",
+      "min_gain": 2.0,
+      "noise_mult": 2.0,
+      "repeats_train": 2,
+      "repeats_val": 3,
+      "seed": 2,
+      "senior": true,
+      "steps_per_round": 4
+    },
+    "consults": {
+      "accepted_after_a_consult": 0,
+      "cost": 0,
+      "edits_removed": 0,
+      "experiments_after_a_consult": 0,
+      "n": 0,
+      "rounds": 0
+    },
+    "cost": {
+      "by_role": {
+        "extractor": {
+          "calls": 1080,
+          "cost": 1.0571,
+          "seconds": 9882.8
+        },
+        "senior": {
+          "calls": 3,
+          "cost": 0.3501,
+          "seconds": 54.8
+        },
+        "trainer": {
+          "calls": 8,
+          "cost": 0.3229,
+          "seconds": 103.8
+        }
+      },
+      "calls": 1091,
+      "total": 1.729
+    },
+    "experiments": {
+      "accepted": 4,
+      "total": 4
+    },
+    "flow": {
+      "consult": false,
+      "name": "classic",
+      "planner": "code",
+      "versions_run": 1
+    },
+    "kb": {
+      "by_kind": {
+        "behaviour": 1,
+        "data": 3,
+        "extractor": 1,
+        "fixing": 1
+      },
+      "by_status": {
+        "note": 1,
+        "proven": 1,
+        "unverified": 4
+      },
+      "ever_cited_by_trainer": 1,
+      "ever_opened": 1,
+      "found_false_by_trainer": [],
+      "items": 6,
+      "ops": {
+        "applied": 5
+      }
+    },
+    "kb_arms_fix_steps": {
+      "off": {
+        "accepted": 0,
+        "mean_gain_accepted": null,
+        "steps": 0,
+        "used_an_item": 0
+      },
+      "on": {
+        "accepted": 3,
+        "mean_gain_accepted": 29.67,
+        "steps": 3,
+        "used_an_item": 3
+      }
+    },
+    "ledger": {
+      "status": {
+        "conflicting": 24,
+        "ok": 1291,
+        "unsupported": 5
+      },
+      "support": {
+        "direct": 489,
+        "empty": 39,
+        "mapped": 179,
+        "normalised": 406,
+        "unexplained": 207
+      },
+      "version": 2
+    },
+    "models": {
+      "extractor": "haiku",
+      "senior": "opus",
+      "trainer": "sonnet"
+    },
+    "moves": {
+      "bootstrap by code": 1,
+      "fix by code": 3
+    },
+    "moves_overruled": 0,
+    "noise": {
+      "flips": {
+        "booked_weight_kg": 0,
+        "booking_ref": 0,
+        "carrier_code": 0,
+        "carrier_name": 3,
+        "currency": 8,
+        "customs_ref": 0,
+        "eta_date": 0,
+        "freight_cost": 7,
+        "incoterm": 8,
+        "ship_date": 0,
+        "transit_days": 0
+      },
+      "floor": {
+        "__all__": 3.61,
+        "booked_weight_kg": 0.0,
+        "booking_ref": 0.0,
+        "carrier_code": 0.0,
+        "carrier_name": 1.22,
+        "currency": 2.0,
+        "customs_ref": 0.0,
+        "eta_date": 0.0,
+        "freight_cost": 1.87,
+        "incoterm": 2.0,
+        "ship_date": 0.0,
+        "transit_days": 0.0
+      },
+      "net_spread": 2,
+      "repeats": 2
+    },
+    "pointers": {
+      "champion": "v004",
+      "working": "v004"
+    },
+    "prediction": {
+      "mean_predicted_minus_measured": -23.25,
+      "n": 4
+    },
+    "problem": "shipments",
+    "repairs": {
+      "accepted": 1,
+      "offered": 1
+    },
+    "rethinks": {
+      "accepted_after_a_rethink": 0,
+      "required": 0,
+      "written": 0
+    },
+    "round0": {
+      "baseline": {
+        "train_flips": 26,
+        "train_raw": 0.5394,
+        "val_flips": 13,
+        "val_raw": 0.5162
+      },
+      "ceiling": {
+        "cells": 660,
+        "explained_share": 0.8591,
+        "support": {
+          "direct": 240,
+          "empty": 23,
+          "mapped": 98,
+          "normalised": 206,
+          "unexplained": 93
+        }
+      },
+      "flips_per_field": {
+        "booked_weight_kg": 0,
+        "booking_ref": 0,
+        "carrier_code": 0,
+        "carrier_name": 3,
+        "currency": 8,
+        "customs_ref": 0,
+        "eta_date": 0,
+        "freight_cost": 7,
+        "incoterm": 8,
+        "ship_date": 0,
+        "transit_days": 0
+      },
+      "noise_floor_cells": {
+        "__all__": 3.61,
+        "booked_weight_kg": 0.0,
+        "booking_ref": 0.0,
+        "carrier_code": 0.0,
+        "carrier_name": 1.22,
+        "currency": 2.0,
+        "customs_ref": 0.0,
+        "eta_date": 0.0,
+        "freight_cost": 1.87,
+        "incoterm": 2.0,
+        "ship_date": 0.0,
+        "transit_days": 0.0
+      }
+    },
+    "seals": [
+      {
+        "cost_so_far": 0.2131,
+        "coverage": 0.9929,
+        "round": 0,
+        "train_clean": 0.5427,
+        "train_flips": 26,
+        "train_raw": 0.5394,
+        "val_clean": 0.5209,
+        "val_raw": 0.5162,
+        "version": "v000"
+      },
+      {
+        "cost_so_far": 1.2111,
+        "coverage": 0.9737,
+        "round": 1,
+        "train_clean": 0.9985,
+        "train_flips": 2,
+        "train_raw": 0.9788,
+        "val_clean": 0.9674,
+        "val_raw": 0.9323,
+        "version": "v004"
+      },
+      {
+        "cost_so_far": 1.5613,
+        "coverage": 0.9737,
+        "round": 2,
+        "train_clean": 0.9985,
+        "train_flips": 2,
+        "train_raw": 0.9788,
+        "val_clean": 0.9674,
+        "val_raw": 0.9323,
+        "version": "v004"
+      }
+    ],
+    "skills_loaded": {},
+    "tests": [
+      {
+        "cells": 330,
+        "coverage": 0.9909,
+        "fields": {
+          "booked_weight_kg": 0.9667,
+          "booking_ref": 1.0,
+          "carrier_code": 0.8,
+          "carrier_name": 0.9667,
+          "currency": 0.8667,
+          "customs_ref": 0.9,
+          "eta_date": 0.9556,
+          "freight_cost": 0.8667,
+          "incoterm": 0.8667,
+          "ship_date": 1.0,
+          "transit_days": 1.0
+        },
+        "test_raw": 0.9263,
+        "test_raw_v000": 0.5131,
+        "test_totals": [
+          306,
+          305,
+          306
+        ],
+        "ts": "2026-11-30T00:18:17Z",
+        "use": 1,
+        "version": "v004"
+      }
+    ]
+  },
+  "truth_audit": {
+    "caught_by_kind": {
+      "corrupt": 21,
+      "unsupported": 3
+    },
+    "cells": 990,
+    "corrupt_answered_with_truth": 10,
+    "corrupt_cells": 10,
+    "corrupt_reproduced": 0,
+    "flag_precision": 0.923,
+    "flag_recall": 0.75,
+    "flagged": 26,
+    "flagged_planted": 24,
+    "planted": {
+      "corrupt": 24,
+      "unseen_key": 5,
+      "unsupported": 3
+    },
+    "shipped": "v004",
+    "test": {
+      "mapped_code_seen_keys": 0.889,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9797,
+      "reachable_share": 0.9455,
+      "vs_labels": 0.9263,
+      "vs_truth": 0.9505
+    },
+    "train": {
+      "on_reachable_cells": 0.9969,
+      "reachable_share": 0.9818,
+      "vs_labels": 0.9788,
+      "vs_truth": 0.9939
+    },
+    "val": {
+      "mapped_code_seen_keys": 1.0,
+      "mapped_code_unseen_keys": 0.0,
+      "on_reachable_cells": 0.9925,
+      "reachable_share": 0.9394,
+      "vs_labels": 0.9323,
+      "vs_truth": 0.9747
+    }
+  }
+}

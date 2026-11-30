@@ -1,0 +1,279 @@
+{
+  "cards": {
+    "adjuster_code": {
+      "definition": "The adjuster's code, written ADJ-NNN. It identifies the adjuster named in the adjuster_code field's case, not the claims handler who signs letters.",
+      "format": "ADJ- followed by three digits, e.g. ADJ-123.",
+      "how_to_choose": "",
+      "how_to_get": "1. If an ADJ-NNN code is printed in the documents, copy it exactly.\n2. Otherwise, if a memory entry for adjuster_code matches the adjuster's name in the report, return that entry's code.\n3. Otherwise return an empty string. Never invent a code.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Return an empty string.",
+      "where_to_look": "An ADJ-NNN code is usually not printed. The adjuster's name appears in the ADJUSTER'S REPORT after \"Adjuster:\" or \"Loss adjuster:\"."
+    },
+    "adjuster_name": {
+      "definition": "The loss adjuster who assessed the claim.",
+      "format": "First Last",
+      "how_to_choose": "",
+      "how_to_get": "Copy that name. Do not use the claims handler who signs the letters, or the broker's email sender.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Adjuster's report, the line \"Assessed by:\" or \"Loss adjuster:\"."
+    },
+    "broker_ref": {
+      "definition": "The broker's reference, written BRK-NNNNN.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the BRK-… value. Do not use the bank reference (TRX-…).",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "If the email has no broker reference, or there is no broker email, return an empty string.",
+      "where_to_look": "The broker email, the line \"Broker reference:\"."
+    },
+    "claim_number": {
+      "definition": "The insurer's claim number, written CL-YYYY-NNNNNN.",
+      "format": "CL-2026-100116",
+      "how_to_choose": "",
+      "how_to_get": "Copy the CL-… value exactly. Do not use the policy number (POL-…), the police report number (PR-…), the broker reference (BRK-…) or the bank reference (TRX-…).",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Claim form (\"Our claim number\"), adjuster's report (\"Claim:\"), letters (\"Our ref\"). All show the same value."
+    },
+    "claimed_amount": {
+      "definition": "The amount the insured claimed.",
+      "format": "Digits and a decimal point only, with two decimals, no £ and no comma. £5,039.49 becomes 5039.49.",
+      "how_to_choose": "",
+      "how_to_get": "Use the claimed sum, not the adjuster's \"Revised estimate\" and not the payment amount.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Claim form: \"Sum claimed\" or \"Total claimed by the insured\"."
+    },
+    "days_to_settle": {
+      "definition": "Whole days from the notified date to the settlement letter date, for paid claims only.",
+      "format": "Integer such as 40.",
+      "how_to_choose": "",
+      "how_to_get": "1. Do this only if the claim was paid. 2. Count the days from Notified to the settlement letter date. 3. For pending or rejected claims, return an empty string.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The claim form \"Notified\" date, and the date at the top of the settlement letter."
+    },
+    "incident_date": {
+      "definition": "The date of the loss, written YYYYMMDD.",
+      "format": "04-May-2026 becomes 20260504. March 9, 2026 becomes 20260309.",
+      "how_to_choose": "",
+      "how_to_get": "1. Take the date of loss. Do not take the Notified/Reported date, the inspection date or a letter date. 2. Convert it to 8 digits: year, month, day, with no separators.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Claim form: \"Date of loss\" or \"Incident occurred on\"."
+    },
+    "loss_type": {
+      "definition": "The class of claim, one uppercase word.",
+      "format": "One uppercase word. Never copy the description.",
+      "how_to_choose": "",
+      "how_to_get": "1. If the policy number is POL-TRV-…, answer TRAVEL. POL-MTR-… gives MOTOR. POL-LIA-… gives LIABILITY. 2. For any other prefix, classify the \"What happened\" text. Damage to a building or contents is PROPERTY.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The policy number prefix on the claim form, and the \"What happened\" text."
+    },
+    "policy_holder": {
+      "definition": "The insured person's full name, written First Last.",
+      "format": "Elena Petrova",
+      "how_to_choose": "",
+      "how_to_get": "1. Take the name from the claim form. 2. If it is printed \"Last, First\", swap it to \"First Last\". 3. Drop titles (Dr, Ms, Mr). Do not use the salutation of a letter, because it prints only a title and surname.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Claim form: \"Insured person\" or \"Policyholder\". The broker email subject \"New claim for X\" also gives it."
+    },
+    "settled_amount": {
+      "definition": "The amount paid out: the approved amount minus the policy excess.",
+      "format": "Digits with two decimals, no £ and no comma: 569.27.",
+      "how_to_choose": "",
+      "how_to_get": "1. If a Tool note gives \"settled_amount ... Use Z\", copy Z. 2. Otherwise, if the letter says \"A payment of £X has been issued\", copy X. 3. Otherwise, if the letter has \"Approved amount: £X\", subtract the printed \"Policy excess\" (or 250.00 if it only says \"standard policy excess\") and return the result. Never return the Revised estimate or the approved amount itself. 4. If the claim is rejected (no payment will be made), return 0.00. 5. If the claim is still pending, return an empty string.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The settlement letter (\"Approved amount: £X\", and \"Policy excess: £Y\" if printed). Also read the Tool notes."
+    },
+    "status": {
+      "definition": "The claim's current outcome, one uppercase word.",
+      "format": "Exactly one of PENDING, PAID, REJECTED.",
+      "how_to_choose": "",
+      "how_to_get": "Follow the latest letter. Under review, awaiting documents or on hold gives PENDING. Settlement confirmed or payment issued gives PAID. Unable to accept, declined or no payment gives REJECTED.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The most recent dated letter to the insured."
+    }
+  },
+  "content_hash": "7c61b1c657ef946f",
+  "fields": [
+    "claim_number",
+    "policy_holder",
+    "adjuster_name",
+    "adjuster_code",
+    "incident_date",
+    "loss_type",
+    "claimed_amount",
+    "status",
+    "settled_amount",
+    "days_to_settle",
+    "broker_ref"
+  ],
+  "memory": [
+    {
+      "field": "adjuster_code",
+      "key": "Rosalind Achebe",
+      "key_field": "adjuster_name",
+      "note": "Adjuster code is not printed; it follows from the adjuster's name.",
+      "value": "ADJ-920",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Henrik Sorensen",
+      "key_field": "adjuster_name",
+      "note": "Adjuster code is not printed; it follows from the adjuster's name.",
+      "value": "ADJ-879",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Maeve Corrigan",
+      "key_field": "adjuster_name",
+      "note": "Adjuster code is not printed; it follows from the adjuster's name.",
+      "value": "ADJ-252",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Dario Bellini",
+      "key_field": "adjuster_name",
+      "note": "Adjuster code is not printed; it follows from the adjuster's name.",
+      "value": "ADJ-755",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Farid Rahimi",
+      "key_field": "adjuster_name",
+      "note": "Adjuster code is not printed; it follows from the adjuster's name.",
+      "value": "ADJ-845",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Callum Strachan",
+      "key_field": "adjuster_name",
+      "note": "Adjuster code is not printed; it follows from the adjuster's name.",
+      "value": "ADJ-946",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Lotte Verhoeven",
+      "key_field": "adjuster_name",
+      "note": "Adjuster code is not printed; it follows from the adjuster's name.",
+      "value": "ADJ-671",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Joanna Wysocka",
+      "key_field": "adjuster_name",
+      "note": "Adjuster code is not printed; it follows from the adjuster's name.",
+      "value": "ADJ-349",
+      "when": "always"
+    }
+  ],
+  "parent": "v002",
+  "problem": "claims",
+  "provenance": {
+    "card:adjuster_code:definition": "E-0002",
+    "card:adjuster_code:format": "E-0002",
+    "card:adjuster_code:how_to_get": "E-0002",
+    "card:adjuster_code:when_not_found": "E-0002",
+    "card:adjuster_code:where_to_look": "E-0002",
+    "card:adjuster_name:definition": "E-0001",
+    "card:adjuster_name:format": "E-0001",
+    "card:adjuster_name:how_to_get": "E-0001",
+    "card:adjuster_name:where_to_look": "E-0001",
+    "card:broker_ref:definition": "E-0001",
+    "card:broker_ref:how_to_get": "E-0001",
+    "card:broker_ref:when_not_found": "E-0001",
+    "card:broker_ref:where_to_look": "E-0001",
+    "card:claim_number:definition": "E-0001",
+    "card:claim_number:format": "E-0001",
+    "card:claim_number:how_to_get": "E-0001",
+    "card:claim_number:where_to_look": "E-0001",
+    "card:claimed_amount:definition": "E-0001",
+    "card:claimed_amount:format": "E-0001",
+    "card:claimed_amount:how_to_get": "E-0001",
+    "card:claimed_amount:where_to_look": "E-0001",
+    "card:days_to_settle:definition": "E-0001",
+    "card:days_to_settle:format": "E-0001",
+    "card:days_to_settle:how_to_get": "E-0001",
+    "card:days_to_settle:where_to_look": "E-0001",
+    "card:incident_date:definition": "E-0001",
+    "card:incident_date:format": "E-0001",
+    "card:incident_date:how_to_get": "E-0001",
+    "card:incident_date:where_to_look": "E-0001",
+    "card:loss_type:definition": "E-0001",
+    "card:loss_type:format": "E-0001",
+    "card:loss_type:how_to_get": "E-0001",
+    "card:loss_type:where_to_look": "E-0001",
+    "card:policy_holder:definition": "E-0001",
+    "card:policy_holder:format": "E-0001",
+    "card:policy_holder:how_to_get": "E-0001",
+    "card:policy_holder:where_to_look": "E-0001",
+    "card:settled_amount:definition": "E-0003",
+    "card:settled_amount:format": "E-0003",
+    "card:settled_amount:how_to_get": "E-0003",
+    "card:settled_amount:where_to_look": "E-0003",
+    "card:status:definition": "E-0001",
+    "card:status:format": "E-0001",
+    "card:status:how_to_get": "E-0001",
+    "card:status:where_to_look": "E-0001",
+    "memory:adjuster_name=Callum Strachan|adjuster_code": "E-0002",
+    "memory:adjuster_name=Dario Bellini|adjuster_code": "E-0002",
+    "memory:adjuster_name=Farid Rahimi|adjuster_code": "E-0002",
+    "memory:adjuster_name=Henrik Sorensen|adjuster_code": "E-0002",
+    "memory:adjuster_name=Joanna Wysocka|adjuster_code": "E-0002",
+    "memory:adjuster_name=Lotte Verhoeven|adjuster_code": "E-0002",
+    "memory:adjuster_name=Maeve Corrigan|adjuster_code": "E-0002",
+    "memory:adjuster_name=Rosalind Achebe|adjuster_code": "E-0002",
+    "sop:shared_rules": "E-0001",
+    "tool:settled_from_approved": "E-0003"
+  },
+  "sop": {
+    "goal": "Each case is the file for one insurance claim.",
+    "shared_rules": "Return only the final value for each field, in the format the card gives, with no explanation. If the value is not printed or cannot be derived by the card's rule, return an empty string. Never copy a currency symbol, thousands comma or free-text description into a field unless the card says so."
+  },
+  "tools": {
+    "settled_from_approved": {
+      "code": "def run(docs):\n    import re\n    from decimal import Decimal\n    text = \"\\n\".join(d[\"text\"] for d in docs)\n    m = re.search(r\"Approved amount:\\s*£\\s*([\\d,]+\\.\\d{2})\", text)\n    if not m:\n        return \"\"\n    appr = Decimal(m.group(1).replace(\",\", \"\"))\n    e = re.search(r\"Policy excess:\\s*£\\s*([\\d,]+\\.\\d{2})\", text)\n    if e:\n        exc = Decimal(e.group(1).replace(\",\", \"\"))\n    elif re.search(r\"standard policy excess\", text):\n        exc = Decimal(\"250.00\")\n    else:\n        exc = Decimal(\"0.00\")\n    val = appr - exc\n    return \"settled_amount: approved \" + str(appr) + \" minus excess \" + str(exc) + \" = \" + str(val) + \". Use \" + str(val) + \".\"\n",
+      "field": null,
+      "kind": "pre",
+      "tests": [
+        [
+          "c0042",
+          "7365.41"
+        ],
+        [
+          "c0031",
+          "9354.13"
+        ],
+        [
+          "c0097",
+          "3042.13"
+        ]
+      ]
+    }
+  },
+  "version": "v003"
+}

@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem claims · round 2 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v000 40% / 39% → v003 100% / 96% → v003 100% / 96%
+Stable errors per field now (of clean training cells): adjuster_code 0/59 · adjuster_name 0/59 · broker_ref 0/55 · claim_number 0/57 · claimed_amount 0/59 · days_to_settle 1/58 · incident_date 0/57 · loss_type 0/59 · policy_holder 0/59 · settled_amount 0/55 · status 0/57
+Noise: 1 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0001 claim_number,policy_holder,adjuster_name: predicted 150 fixed, measured 294 fixed / 0 broken, gain +302.5 → accepted
+  E-0002 adjuster_code: predicted 45 fixed, measured 59 fixed / 0 broken, gain +59.0 → accepted
+  E-0003 settled_amount: predicted 8 fixed, measured 8 fixed / 0 broken, gain +10.5 → accepted
+  E-0004 broker_ref,status,settled_amount: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -52.7 cells over 3 experiments; 3 of 3 proposals passed the gate.
+Bundle: 47 card lines · 1 tools · 8 memory entries · 5846 characters
+Knowledge base: 7 items (0 proven, 3 transferred and unverified here)
+Budget: $1.27 of $4.00 spent

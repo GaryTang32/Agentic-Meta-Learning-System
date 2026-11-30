@@ -242,14 +242,17 @@ def chart_experiments(ctx, out: Path) -> None:
         seen.add("t")
         off = shown != g
         rep = e.get("repair")
-        note = (" (bar cut short)" if off else "") + (f" · after repair of {', '.join(e['first_attempt']['lost_fields'])[:34]}"
-                                                     if rep and rep.get("applied") else "")
+        note = " (bar cut short)" if off else ""
+        if rep and rep.get("applied"):
+            lost = ", ".join(e["first_attempt"]["lost_fields"])[:34]
+            note += f" · after repair of {lost}" if acc else f" · repair of {lost} did not hold"
         ax.annotate(f"{g:+.0f}" + note, (max(shown, res["threshold"]) if shown >= 0 else shown, y),
                     xytext=(5 if shown >= 0 else -5, 0),
                     textcoords="offset points", ha="left" if shown >= 0 else "right", va="center", fontsize=8.5, color=INK)
     ax.axvline(0, color=INK2, linewidth=1)
     ax.set_yticks(range(n))
-    ax.set_yticklabels([f"{e['id']} · r{e['round']} · " + ("all fields" if e["kind"] == "bootstrap" else e["targets"][0]) for e in reversed(exps)], fontsize=8.5)
+    ax.set_yticklabels([f"{e['id']} · r{e['round']} · " + ("all fields" if e["kind"] == "bootstrap" else " + ".join(e["targets"])[:40])
+                        for e in reversed(exps)], fontsize=8.5)
     ax.set_xlim(lo, hi)
     ax.set_ylim(-0.7, n - 0.3)
     ax.grid(axis="y", visible=False)
@@ -409,7 +412,7 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
         out.append("")
     out += ["## Experiments", "",
             _table(["ID", "Round", "Step", "Target", "KB", "Fix types", "Predicted fixed", "Measured fixed / broken", "Gain", "Threshold", "Verdict", "Why"],
-                   [[e["id"], e["round"], e["kind"], "all fields" if e["kind"] == "bootstrap" else e["targets"][0], e.get("kb_arm", ""),
+                   [[e["id"], e["round"], e["kind"], "all fields" if e["kind"] == "bootstrap" else ", ".join(e["targets"]), e.get("kb_arm", ""),
                      ", ".join(e["fix_types"]) or "-", e["prediction"].get("fixed"),
                      f"{e['result']['fixed']} / {e['result']['broken']}" if e.get("result") else "-",
                      f"{e['result']['target_gain']:+.1f}" if e.get("result") else "-",

@@ -1,0 +1,1 @@
+- E-0004 (round 1, accepted): Currency is mostly not printed in the documents, so it comes from memory keyed on the carrier. Check whether the mapping loaded, and whether any carrier has mixed currency labels. If so, c0040-type conflicts are label noise and should be left alone.

@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): carrier_code behaves like a supplier-level code: it is never printed and follows carrier_name. Check on the next round that every carrier_name has a memory entry, and look at the conflicting cases c0008 and c0083 only if the documents show something that explains them.
