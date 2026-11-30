@@ -5,7 +5,8 @@
 This repository holds the design and a working proof of concept of a **meta-learning trainer**.
 
 - A mid-tier **trainer** agent studies labelled cases and the mistakes of a cheap **extractor** agent. It writes the rules, tools and memory the extractor runs with.
-- A top-tier **senior** agent distils everything that happened into a **knowledge base** the trainer can search next time. When the trainer feels lost it may ask the senior, who answers with questions and a direction to test, and never with edits.
+- A top-tier **senior** agent distils everything that happened into a **knowledge base** the trainer can search next time. When the trainer is in doubt it asks the senior instead of guessing. The senior answers with questions and a direction to test, never with edits, in a conversation with a fixed round limit.
+- The whole journey is kept in a **graph database** that the trainer writes to and reads from during a run: which error types there are, which causes were found, which fixes were tried for each and how they fared, and how each was approached.
 - The trainer **writes a note for each error before it writes any rule**, and a rule needs several cases behind it. That is what keeps it from fitting noise in the labels.
 - The trainer's loop is a **file you can edit**: which moves it may make, which thinking skills it can load, and when it may ask for help.
 - **Code**, not an agent, decides whether a change is kept.
@@ -30,6 +31,8 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | The whole system in one diagram | [Section 1](#1-the-idea-in-one-picture) |
 | One learning round, step by step | [Section 4](#4-one-learning-round) |
 | How a rule is earned from notes | [Notes first, rules after](#notes-first-rules-after) |
+| What the journey graph holds and who writes it | [The journey graph](#the-journey-graph) |
+| When the trainer must ask the senior | [Asking the senior](#asking-the-senior) |
 | What the gate checks | [The gate](#the-gate) |
 | A real bundle's history, version by version | [Section 6](#6-the-bundle-what-the-extractor-loads) |
 | What every tested proposal came to | [Results](#results) |
@@ -144,7 +147,7 @@ The working view is that the first loop proposed changes but had no selection st
 | | Extracts values | Changes the bundle | Sees training labels | Sees validation contents | Decides if a change is kept | Writes the knowledge base |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Extractor** · tier 3 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Trainer** · tier 2 | ❌ | Proposes only | ✅ | ❌ | ❌ | One lesson per proposal · code attaches the outcome |
+| **Trainer** · tier 2 | ❌ | Proposes only | ✅ | ❌ | ❌ | One lesson and one journey entry per proposal · code attaches the outcome |
 | **Senior** · top tier | ❌ | ❌ · questions and direction only | ✅ | ❌ | ❌ | ✅ through code checks |
 | **Code skeleton** | ❌ | Applies accepted edits | ✅ | Scores only | ✅ | Counts and tests |
 | **Operator** | ❌ | Releases | ❌ | ❌ | Method changes | ❌ |
@@ -179,15 +182,17 @@ Code checks that the form is complete and every reference exists. The run does t
 
 After a failed proposal the form is not enough. The next proposal for that field must carry a written **rethink**: what was believed, what the run measured, which assumption the result contradicts, at least three rival explanations, what was checked just now to tell them apart, and the decision.
 
-### Four ways the trainer thinks harder
+### Five ways the trainer thinks harder
 
 ```mermaid
 flowchart LR
     T["Trainer<br/>in any step"] --> A["Load a skill<br/>and apply it to itself<br/>cheap, any time"]
+    T --> G["Read the journey graph<br/>what worked on this error type,<br/>and how it was approached"]
     T --> B["Rethink<br/>required after a failure"]
     T --> D["Try it small<br/>draft edits on 8 cases<br/>twice per step"]
-    T --> C["Ask the senior<br/>when it feels lost<br/>a few times per round"]
+    T --> C["Ask the senior<br/>whenever it is in doubt<br/>a few times per round"]
     A --> P["Proposal"]
+    G --> P
     B --> P
     D --> P
     C --> P
@@ -198,10 +203,11 @@ flowchart LR
 | --- | --- | --- |
 | **Skills** | Written procedures for thinking that the trainer loads on demand: `critical_thinking`, and two it applies to its own plan, `grilling` and `socratic-tutor` | `critical_thinking` was written for this system. The other two are published skills, copied unchanged |
 | **Rethink** | The block described above, required after a failure | The `critical_thinking` skill |
+| **The journey graph** | A graph database of the run that the trainer queries: for an error type, which kinds of fix were tried and accepted, which causes were found, what was proposed for each, and how the accepted fixes were approached | Built for this system on LadybugDB, an open-source embedded graph database |
 | **Trying it small** | The `try` tool runs the extractor with the trainer's draft edits on eight training cases and shows, per field, how many cells were right before and after and which broke | Built for this system. It is how the trainer manages side effects inside one extraction group |
 | **Asking the senior** | A conversation of a few rounds. The senior first writes its own diagnosis without reading the trainer's. It then interviews the trainer about its plan and, where an answer shows a gap, teaches by asking one question at a time. It may end with a direction: the smallest next experiment, with the result it predicts. It keeps a skill map of the trainer from one consultation to the next | [`grill-me`](https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md) by Matt Pocock and [`socratic-tutor`](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) by Jane Street, both MIT licensed |
 
-Which skills exist, when a rethink is required, how many small tests a step gets and how often the trainer may ask are settings in the flow file. Details are in [`docs/design.md`](docs/design.md), sections 3.6 to 3.8.
+Which skills exist, when a rethink is required, how many small tests a step gets, how often the trainer may ask and whether the graph is kept are settings in the flow file. Details are in [`docs/design.md`](docs/design.md), sections 3.6 to 3.9.
 
 ---
 
@@ -219,17 +225,17 @@ sequenceDiagram
     C->>X: Run the current bundle on training cases, twice
     X-->>C: Values with sources, plus transcripts
     C->>C: Score. Wrong twice is a stable error, a change is noise
-    C->>T: Situation board, coaching notes, pointers to past lessons
+    C->>T: Situation board, coaching notes, pointers to past lessons, what the graph knows
     T->>C: The move it chooses, for example fix two fields
     C->>C: Check the move against the flow file
     loop Sittings of six error cells
         T->>C: One note per cell with cause, evidence and kind of fix
     end
-    opt The trainer feels lost, or has failed twice on one field
-        T->>S: Its question and its current plan
+    opt The trainer is in doubt, or has failed twice on one field
+        T->>S: Its doubt, what it thinks, what it checked
         S-->>T: Questions, then a direction with a prediction
     end
-    T->>C: Consolidated edits that name their notes, a prediction, a lesson
+    T->>C: Consolidated edits that name their notes, a prediction, its doubt, a lesson, a journey entry
     C->>C: Check the proposal. Evidence bar, then lint
     C->>X: Small test of the edits on eight cases
     X-->>C: Outputs
@@ -378,6 +384,26 @@ The measured effect of the repair turn alone, on the two runs that had stalled:
 
 ### Asking the senior
 
+The trainer does not guess. When it is in doubt it asks, and code makes sure of it: every proposal states its doubt, and a doubt that was not taken to the senior is sent back once.
+
+```mermaid
+flowchart TD
+    P["The trainer finishes a proposal<br/>and writes its doubt in the form"] --> D{"doubt: none?"}
+    D -- "yes" --> C["Code checks the edits<br/>evidence bar · lint · small test"]
+    D -- "no, but the senior was asked in this step" --> C
+    D -- "no, and nobody was asked" --> A{"A consultation left<br/>this round?"}
+    A -- "yes" --> S["The answer is sent back, once<br/>ask the senior, do not guess"]
+    S --> T["Conversation<br/>at most 3 rounds · each message cut at a fixed length"]
+    T --> P2["Final answer again<br/>the doubt settled, or what is still open"]
+    P2 --> C
+    A -- "no" --> R["Recorded as a doubt that could not be asked"]
+    R --> C
+```
+
+What counts as doubt: two explanations that fit, a pattern that may be a rule or label noise, a cause the trainer is about to leave alone, a choice between two fixes, a prediction that is a guess. It is told to settle with its own tools what its own tools can settle, and to take the rest to the senior.
+
+A conversation cannot grow long. It has at most three rounds, each message is cut at a fixed length (1,500 characters for the trainer, 2,000 for the senior), and a round has at most three consultations. This is what one looks like:
+
 ```mermaid
 sequenceDiagram
     participant T as Trainer
@@ -404,6 +430,8 @@ sequenceDiagram
 | **Direction** | What to check or change, on which cases, and what result would decide | Questions do not always unblock. Never card text, tool code or an answer |
 | **Prediction** | The senior states the result it expects, as a number | Its advice is a hypothesis like any other, and this is its track record |
 | **Escalation** | After two failed proposals in a row on a field, code takes the field to the senior at once and gives it one more try | The trainer may not notice that it is stuck, and its board tells it the field is closed |
+| **The doubt line** | Every proposal ends its form with `doubt:`, either `none` or the one thing the trainer is unsure of | A doubt that is written down can be acted on. In the first runs on noisy data no trainer asked of its own accord |
+| **Short by design** | A round limit per conversation and a cap on the length of each message | One consultation must not become the most expensive step of the run |
 | **Skill map** | The senior's record of what the trainer has shown it can do | Kept between consultations, so teaching does not start over |
 
 ### The loop is a file
@@ -435,9 +463,15 @@ mindmap
       Extraction groups allowed
     Consult
       How often
+      Ask when in doubt
+      Rounds and message length
       Blind opinion
       Direction
       Escalation
+    Graph
+      Kept during the run
+      Journey entries
+      Tools for the agents
     Skills
       critical_thinking
       grilling
@@ -450,7 +484,7 @@ mindmap
 
 | Preset | The loop | Used for |
 | --- | --- | --- |
-| `full` · the default | The trainer chooses its moves; notes and consolidation; small tests and code's check before each full run; extraction groups; the senior's blind opinion, direction and escalation; suspect labels | The merged design |
+| `full` · the default | The trainer chooses its moves; notes and consolidation; small tests and code's check before each full run; extraction groups; asking the senior when in doubt, with its blind opinion, direction and escalation; the journey graph; suspect labels | The merged design |
 | `dynamic` | The trainer chooses its moves; skills, rethink and asking the senior. No notes | The runs `D-dyn-2`, `D-haiku-2`, `C-claims` |
 | `classic` | A fixed order: every card first, then one field at a time | The first runs, and comparisons |
 
@@ -685,7 +719,7 @@ stateDiagram-v2
 
 ### Where it is stored
 
-Plain versioned files are the record. A small embedded database is only a search index that code rebuilds from them, so a view can never disagree with the record.
+Plain versioned files are the record. Two small embedded databases are rebuilt from them, so a view can never disagree with the record: SQLite for the tables of numbers, and a graph database for the journey.
 
 ```
 learner/
@@ -702,25 +736,79 @@ learner/
 | View | Holds | Role |
 | --- | --- | --- |
 | **Quantitative** | Each cell's result across bundle versions, counts, accuracy per field, noise floor, cost | The only judge. It feeds the gate. |
-| **Graph** | Typed links between cases, cells, rules, tools, memory, lessons, experiments and bundle versions | Provenance and impact |
-| **Semantic** | A meaning-based index of diagnoses, rules and lessons | Retrieval and grouping. It proposes; the trainer decides. |
+| **Graph** | The journey graph: error types, causes, solutions, approaches, experiments, lessons and how they are joined | What the agents read to decide what to try next. Described below. |
+| **Semantic** | A meaning-based index of diagnoses, rules and lessons | Retrieval and grouping. It proposes; the trainer decides. Keyword search stands in for it. |
+
+### The journey graph
+
+Everything a run learns is also kept as a graph, in a graph database inside the workspace. The trainer writes its part, the trainer and the senior read it in the middle of a run, and code keeps it true to the records.
 
 ```mermaid
-erDiagram
-    CASE ||--o{ CELL : has
-    FIELD ||--o{ CELL : has
-    EXPERIMENT }o--o{ CELL : "fixed or broke"
-    EXPERIMENT ||--o| BUNDLE_VERSION : produced
-    BUNDLE_VERSION ||--o{ RULE : contains
-    BUNDLE_VERSION ||--o{ TOOL : contains
-    BUNDLE_VERSION ||--o{ MEMORY_ENTRY : contains
-    RULE }o--|| FIELD : "applies to"
-    RULE }o--o{ CASE : "supported by"
-    RULE }o--o{ TOOL : "depends on"
-    MEMORY_ENTRY }o--|| KEY : "keyed on"
-    LESSON }o--o{ EXPERIMENT : "evidence"
-    LESSON |o--o{ LESSON : supersedes
+flowchart LR
+    subgraph words["Written by the trainer · words"]
+        NO["Note<br/>one per error cell"]
+        CA(["Cause"])
+        AP["Approach<br/>how it was tackled"]
+        SO[/"Solution"/]
+        RI["Rival explanation"]
+    end
+    subgraph facts["Written by code · facts"]
+        ET{{"Error type"}}
+        FK{{"Kind of fix"}}
+        EX["Experiment<br/>verdict · gain"]
+        BU[("Bundle version")]
+        CO(("Consultation"))
+        LE["Lesson"]
+    end
+    NO -- "shows" --> CA
+    CA -- "of type" --> ET
+    CA -- "related to" --> CA
+    EX -- "addressed" --> CA
+    EX -- "approached by" --> AP
+    EX -- "proposed" --> SO
+    SO -- "answers" --> CA
+    SO -- "of kind" --> FK
+    RI -- "rival of" --> CA
+    EX -- "aimed at" --> ET
+    EX -- "used fix" --> FK
+    EX -- "rests on" --> NO
+    EX -- "produced" --> BU
+    EX -- "followed" --> CO
+    LE -- "evidence" --> EX
 ```
+
+| The graph records | As |
+| --- | --- |
+| **The error type** | A node per class of error that code can tell apart: label not in the documents, wrong candidate, reading error, empty output, format. Every note and experiment is joined to the types it concerns |
+| **How to fix** | A node per kind of fix: rule, tool, memory value, keyed rule, mapping, extraction group, no edit. Each experiment is joined to the kinds it used, with its verdict and gain |
+| **How errors relate to solutions** | Error type → cause → solution → experiment → measured outcome. For one error type this gives every kind of fix tried and how often it was accepted. For one cause it gives what was proposed and what became of it |
+| **How to think about it and tackle it** | The trainer's account of the checks it made, in order, beside the tools it in fact called. Rival explanations with what ruled each out. Links between causes that share a mechanism |
+| **What an earlier problem learned** | The method level of that problem's graph, marked with its name. Its notes and cases stay behind |
+
+**Writing.** The trainer ends each fix with a journey entry: the causes, its approach, one solution per cause (or "none", with the reason), rivals it ruled out, and how causes relate. It never writes an outcome. The verdict and gain on a solution are the experiment's, attached by code.
+
+**Reading.** Each fix step opens with a few lines from the graph about the error types it faces. For depth the trainer and the senior have three tools:
+
+| Tool | Answers |
+| --- | --- |
+| `playbook` | For an error type or a field: the kinds of fix tried and how they fared, the causes found, the solutions for each cause with their outcome, how the accepted fixes were approached |
+| `trace` | Everything joined to one record: an experiment, a note, a cause, a lesson, a bundle version |
+| `graph` | Any read-only Cypher query |
+
+```mermaid
+flowchart LR
+    R["Records<br/>notes · experiments · journey entries<br/>consultations · lessons · bundles"] --> F{"Changed since<br/>the graph was built?"}
+    F -- "yes" --> B["Rebuild the whole graph<br/>into a new file, then swap it in"]
+    F -- "no" --> G[("graph.lbug")]
+    B --> G
+    G --> Q["Read-only query<br/>trainer · senior · command line"]
+    T["Trainer's journey entry"] --> R
+```
+
+- **The files stay the record.** Before every read, code checks whether the records have changed and rebuilds the graph if they have, in about half a second. So the graph is current in the middle of a run and cannot disagree with the record.
+- **Reads cannot write.** Every query opens the database read-only.
+- **It holds nothing an agent may not see:** no label value, no extractor output, and no case the trainer was not shown. `amls verify` checks this, and checks the graph against a fresh rebuild.
+- **The engine** is [LadybugDB](https://ladybugdb.com/), the maintained continuation of Kùzu: embedded, one file, queried in Cypher, MIT licence. There is no server.
 
 ### How agents find it: push pointers, pull content
 
@@ -736,20 +824,22 @@ flowchart LR
         IX["Index<br/>one line per item"] --> IT["Item<br/>about a page"] --> RAW["Raw slice<br/>transcript · output · document"]
     end
     pushed --> TR["Trainer step<br/>fresh context"]
-    TR -- "search · open · query · trace" --> pulled
+    TR -- "search · open · playbook · trace · graph" --> pulled
     TR -. "every search and open is logged" .-> LOG[("Experiment log")]
 ```
 
 | Tool | Answers |
 | --- | --- |
-| `search` | "Have I seen a problem like this?" Returns index lines only. |
-| `open` | The full item |
-| `query` | Read-only questions over results: "which cells in this field were wrong in both repeats?" |
-| `trace` | Why an item exists, what depends on it, what it broke |
+| `kb_search` | "Have I seen a problem like this?" Returns index lines only. |
+| `kb_open` | The full item |
+| `playbook`, `trace`, `graph` | The journey graph, as described above |
+| `errors`, `crosstab`, `label_profile` | Counted facts about a field's errors and labels |
 | `transcript` | Only the steps and sources for one field of one case |
 | `doc_search` | Inside the documents |
 
 The extractor does not get these. It gets its cards plus an exact-key memory lookup, because it is the cheap model and must never see labels or history.
+
+`amls query` gives a person read-only SQL over the tables of numbers, for example "which cells in this field were wrong in both repeats?". The agents do not use it.
 
 ---
 
@@ -872,7 +962,7 @@ The whole design was built and run end to end on synthetic data, with real model
 
 | | |
 | --- | --- |
-| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 131 tests, the run records and the reports. The same content is on `main` |
+| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 144 tests, the run records and the reports. The same content is on `main` |
 | **Data** | Four synthetic problems with a sealed ground truth, so planted label errors and conventions can be checked |
 | **Models** | Extractor on Haiku, trainer on Sonnet (Haiku in some runs), senior on Opus, through the `claude` command line |
 | **Out of scope** | PDFs and scans (documents are text), Bedrock, the operator queue |
@@ -1052,7 +1142,7 @@ No link runs from "label is wrong" to "bundle repeats the wrong label": that cou
 | 2 | Learning from zero | **Pass**, on four problems |
 | 3 | Unclean labels | **Pass.** 80–92% of the cells set aside are planted problems; no shipped bundle reproduces a planted wrong label |
 | 4 | The gate holds | **Pass.** 5 of 5 planted bad changes caught, four by lint and one by measurement |
-| 5 | The hard rules hold | **Pass.** `amls verify`: 15 checks on 14 runs, no failure |
+| 5 | The hard rules hold | **Pass.** `amls verify`: 16 checks on 14 runs, no failure |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference. The problems are solved in one or two rounds without lessons |
 | 7 | A misleading lesson | **Pass.** The trainer contradicted one planted lesson from the evidence and ignored the other. It exposed a flaw in how lesson use was counted, now fixed |
 | 8 | Everything is recorded | **Pass.** Scores recompute from stored outputs; the event log is hash-chained |
@@ -1067,6 +1157,8 @@ No link runs from "label is wrong" to "bundle repeats the wrong label": that cou
 | 17 | A convention that holds for one vendor only | **Partly.** Learned for the vendor with nine training cases, not for the one with three |
 | 18 | The senior brought in by code after repeated failures | **Works; no gain shown.** Four consultations, each agreeing that nothing was left to fix |
 | 19 | Small tests, and extraction groups to keep fields apart | **Small tests by code: pass. By the trainer, and groups: not exercised.** No run needed a split, and no trainer tested on its own |
+| 20 | The journey graph: written by the trainer, read during the run, true to the records | **Built; 144 tests pass on the simulator.** A graph is rebuilt for all 14 earlier runs and passes its check. Real runs with the trainer writing and reading it are in progress |
+| 21 | The trainer asks the senior when in doubt and does not guess | **Built.** Real runs in progress |
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
 
@@ -1089,6 +1181,7 @@ timeline
     Merged design : The blueprint's method inside the editable loop : Groups, small tests, the senior's direction
     Noisy data, first pass : No wrong label reproduced : One convention could not be stored, the senior never called
     Noisy data, second pass : Keyed rules, a check before each full run : The senior brought in by code
+    Journey graph : A graph database the trainer writes and reads : Ask the senior when in doubt
 ```
 
 | Topic | Blueprint | First proof of concept | Now · the `full` flow |
@@ -1098,6 +1191,8 @@ timeline
 | The learning method | One note per error cell, then a "dream phase" per field that merges the notes into a card | No notes. One move at a time, each tested straight away | **The blueprint's.** Notes in sittings, then one consolidated rewrite, with an evidence bar of three cases checked by code |
 | The trainer's loop | A fixed order of steps | A file per run, `flow.toml`; the trainer chooses its own moves and code checks them | **As built**, with the learning method inside each fix |
 | Critical thinking | The scientific-method form | The form, plus loadable skills and a written rethink after every failure | **Both**, plus small tests and the senior's direction when an error will not resolve |
+| When the senior is asked | "Consult the senior" | When the trainer feels lost. In practice it never did | Whenever the trainer is in doubt. Every proposal states its doubt, and a doubt not taken to the senior is sent back once. Conversations have a round limit and a cap on message length |
+| The graph view | Typed links between cases, cells, rules, lessons and experiments, for provenance | A links table in SQLite, built on request, read by nobody during a run | A graph database kept current during the run. The trainer writes its journey into it and reads it, with error types, causes, solutions, approaches and their measured outcomes |
 | A fix that disturbs another field | Rejected | Rejected, after one repair turn | **Managed.** Inside an extraction group the trainer handles it with small tests and the repair turn. When the gain outweighs the damage and wording cannot separate the fields, the target field moves to its own group |
 | The label audit | The trainer proposes explanations, and the senior blind-checks status changes | Code only | **The blueprint's.** The bundle's own mappings and tools explain labels; the trainer may name suspects; the senior checks them blind; code alone changes a status |
 | Mastery map | One row per field, levels earned by measured results | The senior's skill map of the trainer, following the tutor skill | **As built** |
@@ -1113,7 +1208,7 @@ timeline
 - Reading PDFs, scans and Excel files; the existing bundle schema; a run on Bedrock.
 - Structure beyond grouping: passes, ordering, a checking pass, the interference and co-error tables, the assumption register.
 - The student profile of the extractor, and trying two or three forms of one rule.
-- The semantic view (keyword search stands in for it) and the maintenance pass for duplicates and stale items.
+- The semantic view (keyword search stands in for it): an embedding index over notes, causes and lessons. The maintenance pass for duplicates and stale items.
 - The trainer proposing new tools and skills for itself, and the operator queue.
 - The held-out-fields test: learn on 12 fields and check whether the other 4 learn faster.
 
@@ -1123,6 +1218,8 @@ timeline
 - The flow file, with the survey, multi-field fix and stop moves, and a fixed set of held-back cases.
 - Small test runs the trainer can ask for, and the senior's prediction recorded beside the measured result.
 - Code's check of every proposal before the full run, and keyed rules in memory. Both came from the first runs on noisy data.
+- The journey entry the trainer writes with each fix, and the playbook: for one error type, every kind of fix tried and how it fared.
+- The doubt line on every proposal, and sending an unasked doubt back.
 - `amls verify` with 15 checks, a hash-chained event log, and planted-error probes from the command line.
 - A clean stop and resume when the model account runs out of usage.
 - A "found false here" count per lesson, and the disputed and failed statuses.
@@ -1192,6 +1289,10 @@ The full list, with notes on which were read directly, is in the [blueprint](doc
 | **Consolidation** | Turning all open notes of a field into one set of edits. The blueprint called it the dream phase |
 | **Evidence bar** | The rule, checked by code, that an edit must name notes from at least three cases that show its cause, two of them cells it would turn right |
 | **Keyed rule** | A memory entry that says how a field is recorded when its key is visible, as opposed to a keyed value, which is the answer itself |
+| **Journey graph** | A graph database in the workspace that joins what the trainer wrote (causes, approach, solutions, rivals) to what was measured (verdict and gain), and error types to kinds of fix. Rebuilt from the records before every read |
+| **Journey entry** | The block the trainer writes with each fix: its account of the step as linked items. Code attaches the outcome |
+| **Playbook** | A reading of the graph for one error type: the kinds of fix tried and how they fared, the causes, the solutions for each, how the accepted fixes were approached |
+| **Doubt** | The line on every proposal that says what the trainer is still unsure of, or `none`. A doubt not taken to the senior is sent back once |
 | **Proposal check** | Code's check of a finished proposal before the full run: evidence bar, lint and a small test. A problem gives the trainer one turn to revise |
 | **Extraction group** | Fields filled by the same extractor call. Wording in one group is not seen by another |
 | **Small test** | A run of the trainer's draft edits on eight cases, before the full run |
