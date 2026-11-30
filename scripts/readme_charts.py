@@ -35,7 +35,13 @@ RUNS = [
     ("N2-low", "invoices, 3% of labels wrong", "full flow, second pass"),
     ("N2-medium", "invoices, 8% of labels wrong", "full flow, second pass"),
     ("N2-high", "invoices, 15% of labels wrong", "full flow, second pass"),
+    ("G-medium", "invoices, 8% of labels wrong", "full flow, graph and asking in doubt"),
+    ("G2-medium", "invoices, 8% of labels wrong", "full flow, graph and asking, re-run"),
 ]
+# The same data and seed four times, as the design changed.
+MEDIUM = [("N-medium", "First pass"), ("N2-medium", "After the\nfirst fixes"), ("G-medium", "Journey graph,\nasking in doubt"),
+          ("G2-medium", "Re-run after\nthe bar change")]
+JOURNEY_RUN = "G-medium"
 # Before and after the repair turn: same problem, seed and models.
 STALLED = [("Sonnet trainer", 0.750, 0.926, "attempt-2/B-on-2", "D-classic-2"),
            ("Haiku trainer", 0.669, 0.923, "attempt-2/Bh-on-2", "D-haiku-2")]
@@ -264,6 +270,199 @@ def noise_passes(plt):
     return True
 
 
+def asking(plt):
+    """The same problem, noise level and seed, run as the design changed: accuracy, what was spent, and who was asked."""
+    runs = []
+    for run, label in MEDIUM:
+        p = RES / run / "summary.json"
+        log = ROOT / "runs" / run / "log"
+        if not p.exists() or not (log / "experiments.jsonl").exists():
+            continue
+        d = json.loads(p.read_text())
+        exps = [json.loads(x) for x in (log / "experiments.jsonl").read_text().splitlines() if x.strip()]
+        fixes = [e for e in exps if e["kind"] == "fix"]
+        consults = [json.loads(x) for x in (log / "consults.jsonl").read_text().splitlines() if x.strip()] if (log / "consults.jsonl").exists() else []
+        runs.append({"run": run, "label": label, "truth": d["truth_audit"]["test"]["vs_truth"], "ceiling": d["truth_audit"]["test"].get("answerable_share"),
+                     "cost": d["summary"]["cost"]["by_role"], "accepted": sum(e["verdict"] == "accepted" for e in fixes),
+                     "no_edit": sum(e["verdict"] == "no_change" for e in fixes),
+                     "other": sum(e["verdict"] not in ("accepted", "no_change") for e in fixes),
+                     "by_trainer": sum(c.get("opened_by") != "code" for c in consults), "by_code": sum(c.get("opened_by") == "code" for c in consults)})
+    if len(runs) < 2:
+        return False
+    xs = list(range(len(runs)))
+    fig, (a, b, c, d) = plt.subplots(1, 4, figsize=(13.4, 4.3))
+    from matplotlib.ticker import PercentFormatter
+    # 1. accuracy against the truth
+    a.bar(xs, [r["truth"] for r in runs], width=0.56, color=C["blue"], edgecolor=SURFACE, linewidth=2)
+    for x, r in zip(xs, runs):
+        a.text(x, r["truth"] - 0.006, f"{r['truth']:.1%}", ha="center", va="top", fontsize=9, color=SURFACE, fontweight="bold")
+        if r["ceiling"]:
+            a.plot([x - 0.28, x + 0.28], [r["ceiling"]] * 2, color=INK, linewidth=1.8)
+    a.set_ylim(0.84, 0.97)
+    a.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    a.set_title("Locked test, against the truth", fontsize=10.5)
+    a.text(0.02, 0.965, "black line: the ceiling", transform=a.transAxes, fontsize=8, color=INK2, va="top")
+    # 2. cost by agent
+    roles = [("extractor", "Extractor", C["blue"]), ("trainer", "Trainer", C["orange"]), ("senior", "Senior", C["aqua"])]
+    for x, r in zip(xs, runs):
+        base = 0.0
+        for key, _, col in roles:
+            v = (r["cost"].get(key) or {}).get("cost", 0) or 0
+            b.bar(x, v, bottom=base, width=0.56, color=col, edgecolor=SURFACE, linewidth=2)
+            if v >= 0.45:
+                b.text(x, base + v / 2, f"${v:.2f}", ha="center", va="center", fontsize=8, color=SURFACE, fontweight="bold")
+            base += v
+        b.text(x, base + 0.08, f"${base:.2f}", ha="center", va="bottom", fontsize=9, color=INK, fontweight="bold")
+    b.set_ylim(0, max(sum((v or {}).get("cost", 0) for v in r["cost"].values()) for r in runs) * 1.2)
+    b.set_title("Cost of the run, by agent", fontsize=10.5)
+    from matplotlib.patches import Patch
+    b.legend(handles=[Patch(color=col, label=lab) for _, lab, col in roles], loc="upper left", fontsize=8, handlelength=1.1)
+    # 3. what became of the fix proposals
+    parts = [("accepted", "Accepted by the gate", C["aqua"]), ("no_edit", "Proposed no edit", GREY), ("other", "Rejected or refused", C["orange"])]
+    for x, r in zip(xs, runs):
+        base = 0
+        for key, _, col in parts:
+            v = r[key]
+            if v:
+                c.bar(x, v, bottom=base, width=0.56, color=col, edgecolor=SURFACE, linewidth=2)
+                c.text(x, base + v / 2, str(v), ha="center", va="center", fontsize=9, color=SURFACE, fontweight="bold")
+            base += v
+    c.set_ylim(0, max(r["accepted"] + r["no_edit"] + r["other"] for r in runs) * 1.32)
+    c.set_title("Fix proposals", fontsize=10.5)
+    c.legend(handles=[Patch(color=col, label=lab) for _, lab, col in parts], loc="upper left", fontsize=8, handlelength=1.1)
+    # 4. who opened the consultations
+    who = [("by_trainer", "Asked by the trainer", C["magenta"]), ("by_code", "Opened by code", C["yellow"])]
+    for x, r in zip(xs, runs):
+        base = 0
+        for key, _, col in who:
+            v = r[key]
+            if v:
+                d.bar(x, v, bottom=base, width=0.56, color=col, edgecolor=SURFACE, linewidth=2)
+                d.text(x, base + v / 2, str(v), ha="center", va="center", fontsize=9, color=INK, fontweight="bold")
+            base += v
+        if base == 0:
+            d.text(x, 0.12, "0", ha="center", va="bottom", fontsize=9, color=INK2)
+    d.set_ylim(0, max(max(r["by_trainer"] + r["by_code"] for r in runs), 1) * 1.32)
+    d.set_title("Consultations with the senior", fontsize=10.5)
+    d.legend(handles=[Patch(color=col, label=lab) for _, lab, col in who], loc="upper left", fontsize=8, handlelength=1.1)
+    for ax in (a, b, c, d):
+        ax.set_xlim(-0.6, len(runs) - 0.4)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([r["label"] for r in runs], fontsize=8)
+        for lab in ax.get_xticklabels():
+            lab.set_color(INK)
+        ax.grid(axis="x", visible=False)
+    fig.suptitle("The same invoices, noise level and seed, as the design changed", x=0.01, ha="left", fontweight="bold", fontsize=12)
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.savefig(OUT / "asking.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
+def journey(plt):
+    """The journey graph of one real run, drawn in layers: error types, the causes named under them, the experiments
+    that addressed each cause, and the solutions proposed. Read from the run's records, as the graph database is."""
+    from amls import graph
+    from amls.context import Context
+    ws = ROOT / "runs" / JOURNEY_RUN
+    if not ws.exists():
+        return False
+    d = graph.collect(Context.open(str(ws)))
+    local = lambda i: "/" not in i                                                     # noqa: E731  leave out what an earlier problem brought
+    exps = sorted(e for e in d.nodes["Experiment"] if local(e))
+    causes = {c: v for c, v in d.nodes["Cause"].items() if local(c) and any(k[1] in exps and k[3] == c for k in d.rels["ADDRESSED"])}
+    sols = {i: v for i, v in d.nodes["Solution"].items() if local(i)}
+    cons = {i: v for i, v in d.nodes["Consultation"].items() if local(i)}
+    addr = [(k[1], k[3]) for k in d.rels["ADDRESSED"] if k[1] in exps and k[3] in causes]
+    prop = [(k[1], k[3]) for k in d.rels["PROPOSED"] if k[1] in exps and k[3] in sols]
+    typ = [(k[1], k[3]) for k in d.rels["OF_TYPE"] if k[1] in causes]
+    foll = [(k[1], k[3]) for k in d.rels["FOLLOWED"] if k[1] in exps and k[3] in cons]
+    types = sorted({t for _, t in typ})
+    n = len(exps)
+    ey = {e: (n - 1 - i) * 3.4 for i, e in enumerate(exps)}
+
+    def spread(items: dict, anchor: dict, gap: float) -> dict:
+        """Place items near the mean height of what they join, then push them apart."""
+        want = sorted(items, key=lambda i: (-anchor.get(i, 0), i))
+        ys, last = {}, None
+        for i in want:
+            y = anchor.get(i, 0)
+            y = y if last is None else min(y, last - gap)
+            ys[i] = last = y
+        return ys
+
+    def mean(vals):
+        vals = list(vals)
+        return sum(vals) / len(vals) if vals else 0.0
+
+    cy = spread(causes, {c: mean(ey[e] for e, cc in addr if cc == c) for c in causes}, 1.15)
+    sy = spread(sols, {s_: mean(ey[e] for e, ss in prop if ss == s_) for s_ in sols}, 1.05)
+    ty = spread({t: 1 for t in types}, {t: mean(cy[c] for c, tt in typ if tt == t) for t in types}, 3.0)
+    X = {"type": -0.9, "cause": 2.3, "consult": 4.1, "exp": 5.2, "sol": 7.3}
+    fig, ax = plt.subplots(figsize=(12.6, max(7.4, 0.36 * max(len(causes), len(sols)) + 1.6)))
+
+    def edge(x0, y0, x1, y1, col=GRID, lw=0.9):
+        ax.plot([x0, x1], [y0, y1], color=col, linewidth=lw, zorder=1, solid_capstyle="round")
+
+    for c, t in typ:
+        edge(X["type"], ty[t], X["cause"], cy[c])
+    for e, c in addr:
+        edge(X["cause"], cy[c], X["exp"], ey[e], col="#c9dcf5", lw=1.1)
+    for e, s_ in prop:
+        edge(X["exp"], ey[e], X["sol"], sy[s_], col="#f7d3c2", lw=1.1)
+    for e, c in foll:
+        edge(X["consult"], ey[e] + 1.25, X["exp"], ey[e], col=C["magenta"], lw=1.3)
+    for t in types:
+        ax.scatter([X["type"]], [ty[t]], s=260, marker="h", color=C["yellow"], edgecolor=SURFACE, linewidth=1.6, zorder=3)
+        ax.text(X["type"] - 0.14, ty[t], t.replace("_", " "), ha="right", va="center", fontsize=9, color=INK, fontweight="bold")
+    for c, v in causes.items():
+        ax.scatter([X["cause"]], [cy[c]], s=60 + 26 * (v.get("cases") or 0), color=C["blue"], edgecolor=SURFACE, linewidth=1.4, zorder=3)
+        name = v.get("name", "")
+        ax.text(X["cause"] - 0.16, cy[c] + 0.34, (name if len(name) <= 40 else name[:39] + "…") + f" · {v.get('cases') or 0}", ha="right", va="center",
+                fontsize=7.4, color=INK)
+    for e in exps:
+        v = d.nodes["Experiment"][e]
+        ok = v["verdict"] == "accepted"
+        ax.scatter([X["exp"]], [ey[e]], s=330, marker="s", color=C["aqua"] if ok else GREY, edgecolor=SURFACE, linewidth=1.6, zorder=3)
+        gain = v.get("gain")
+        ax.text(X["exp"], ey[e] - 0.62, e + (f"  {gain:+.0f} cells" if ok and gain is not None else "  accepted" if ok else "  no edit" if v["verdict"] == "no_change"
+                                             else f"  {v['verdict']}"), ha="center", va="top", fontsize=8.2, color=INK, fontweight="bold")
+    for c in sorted({cc for _, cc in foll}):
+        e = next(e for e, cc in foll if cc == c)
+        ax.scatter([X["consult"]], [ey[e] + 1.25], s=190, color=C["magenta"], edgecolor=SURFACE, linewidth=1.4, zorder=3)
+        ax.text(X["consult"] - 0.16, ey[e] + 1.25, f"{c} · senior", ha="right", va="center", fontsize=7.6, color=INK)
+    for s_, v in sols.items():
+        left_alone = v.get("kind") == "none"
+        ok = v.get("outcome") == "accepted"
+        ax.scatter([X["sol"]], [sy[s_]], s=120, marker="D", color=GREY if left_alone else C["aqua"] if ok else C["orange"],
+                   edgecolor=SURFACE, linewidth=1.4, zorder=3)
+        words = v.get("text", "")
+        ax.text(X["sol"] + 0.16, sy[s_], f"{'left alone' if left_alone else v.get('kind', '')}: " + (words if len(words) <= 54 else words[:53] + "…"),
+                ha="left", va="center", fontsize=7.4, color=INK)
+    top = max([*ey.values(), *cy.values(), *sy.values(), *ty.values()]) + 2.3
+    for key, title in (("type", "Error type\nset by code"), ("cause", "Cause · cases\nnamed by the trainer"), ("exp", "Experiment\nmeasured by the gate"),
+                       ("sol", "Solution\nproposed by the trainer")):
+        ax.text(X[key], top, title, ha="center", va="bottom", fontsize=9, color=INK2)
+    lo = min([*ey.values(), *cy.values(), *sy.values(), *ty.values()]) - 1.6
+    ax.set_xlim(-2.8, 11.6)
+    ax.set_ylim(lo, top + 1.5)
+    ax.axis("off")
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Line2D([], [], marker="s", color="none", markerfacecolor=C["aqua"], markersize=10, label="Experiment accepted"),
+                       Line2D([], [], marker="s", color="none", markerfacecolor=GREY, markersize=10, label="Experiment made no edit"),
+                       Line2D([], [], marker="D", color="none", markerfacecolor=C["aqua"], markersize=8, label="Solution accepted"),
+                       Line2D([], [], marker="D", color="none", markerfacecolor=GREY, markersize=8, label="Cause left alone"),
+                       Line2D([], [], marker="D", color="none", markerfacecolor=C["orange"], markersize=8, label="Solution not accepted"),
+                       Line2D([], [], marker="o", color="none", markerfacecolor=C["magenta"], markersize=9, label="Consultation with the senior")],
+              loc="lower center", ncol=6, fontsize=8, bbox_to_anchor=(0.5, -0.03), handletextpad=0.3, columnspacing=1.2)
+    ax.set_title(f"The journey graph of one real run ({JOURNEY_RUN}): {len(types)} error types, {len(causes)} causes addressed, "
+                 f"{len(exps)} experiments, {len(sols)} solutions", fontsize=11.5)
+    fig.tight_layout()
+    fig.savefig(OUT / "journey_graph.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     plt = _plt()
@@ -272,8 +471,8 @@ def main() -> None:
     cost(rows, plt)
     audit(rows, plt)
     repair(plt)
-    both = noise_passes(plt)
-    print(f"wrote {5 if both else 4} graphs for {len(rows)} runs to {OUT.relative_to(ROOT)}")
+    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey))
+    print(f"wrote {made} graphs for {len(rows)} runs to {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

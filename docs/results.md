@@ -311,6 +311,8 @@ The extractor makes over 98% of the model calls and accounts for about two third
 
 A run that converges costs about $1.50 to $1.80: roughly $1.00 for about a thousand extractor calls, $0.30 to $0.45 for the trainer and $0.20 to $0.40 for the senior. The Haiku-trainer run cost $2.31: the trainer itself only $0.15, the senior $0.86, of which $0.28 was the two consultations. Runs are slow for a different reason: each extractor call starts a `claude` process, and four cores handle two to three calls a second in total.
 
+**How cost is counted.** Nothing is priced by this system. Every model call goes through the `claude` command, which returns the cost of that call with its token counts. The call is recorded with its agent, model, tokens, seconds and cost in `log/llm_calls.jsonl`, and every total on this page is a sum over those records: per run, per agent, per consultation. The `--budget` cap of a run uses the same sum. The command prices tokens at API list prices, which at the time of these runs were $0.10 and $0.50 per million input and output tokens for the extractor's model (Haiku 5.5), $2 and $10 for the trainer's (Sonnet 5.5) and $4 and $20 for the senior's (Opus 5.5), with cached input cheaper. As a check, the extractor in `G-medium` made 960 calls with 3.44 million input and 1.36 million output tokens, which is $0.34 + $0.68 at those rates against $0.96 recorded.
+
 The dollar figures are what the `claude` command reports per call. The runs went through a subscription, and the real constraint was its usage limit. During the third batch every run stopped with "You've hit your 5-hour limit": the experiments had used up the account's window. Since then a run that meets a usage limit stops with a plain message and exit code 3, records the stop, and resumes from its records with the same command. Three of the final runs (`B-off-1`, `B-on-1`, `B-false-1`) were resumed this way from the state they had when the limit hit, and their event logs say so.
 
 ## 12. How to check any of this
@@ -521,13 +523,17 @@ Five times the trainer asked before giving its answer, without being sent back. 
 | | About | The senior's prediction | What followed |
 | --- | --- | --- | --- |
 | `C-0001` | Whether the small model can do date arithmetic for payment terms | 3 of 6 cases have both dates right with a matching gap | Proposal accepted, +80 cells |
-| `C-0002` | Four invoice-number labels that are in no document | The experiment fixes 6 of 8 targeted cells, at most 1 broken | Proposal accepted, +13 over two repeats: 6.5 cells |
+| `C-0002` | Leaving the invoice-number errors alone, the prefix cases included | The experiment fixes 6 of 8 targeted cells, at most 1 broken | **The trainer changed its plan.** Proposal accepted, +13 over two repeats: 6.5 cells |
 | `C-0003` | Leaving three tax labels alone as wrong | Expected gain 0 cells | No edit. Field closed |
 | `C-0004` | Day and month swapped: rule or noise? | 0 of 6 fixable without breaking right cells | No edit. Field closed |
 | `C-0005` | Proposing no edit for payment terms | A vendor default would fix 2 cells and break none | **No edit. The trainer withdrew the fix the senior named** |
 | `C-0006` | Proposing no edit for the purchase-order number | Expected gain 0 | No edit. Field closed |
 
-Five of six predictions agree with what followed. The sixth is the one that matters.
+Five of six predictions agree with what followed. Two of the six conversations deserve a closer look: one where the senior changed the outcome, and one where it was blocked.
+
+**Where the senior's question changed the outcome.** In `C-0002` the trainer wrote: "The prefix convention is mixed within one vendor [...], so I see no visible key for it. Do you agree that I leave the four unsupported labels and the prefix cases as wrong labels, and write a rule only for B→8?" The senior had already formed its own view, in which the prefix cases were the largest fixable cause. It answered: "On the prefix cases and on B→8 alone, I don't agree yet. [...] Your evidence of mixing was Halvorsen c0045. You yourself called that label shuffled [...] A cell you marked as noise cannot also be the counterexample." The trainer then ran the crosstab by label form, found one vendor at 9 of 9 without the prefix, and came back with a keyed rule for that vendor and a wider rule for letters printed as digits. The gate accepted it: 13 cell-readings fixed, none broken. The senior wrote no edit and gave no answer. It pointed at the flaw in the reasoning.
+
+This does not raise the run's total above earlier runs, because in `N2-medium` and in the stopped first attempt the trainer found that convention unaided. It does show the mechanism working as intended in the one place this run needed it.
 
 **Where the senior's guidance was blocked.** In `C-0005` the senior named a fix: a default payment term for one vendor, used when the documents print none, resting on two cases. The trainer proposed it, code's check reported it under the three-case evidence bar, and the trainer withdrew it. The same pattern appeared in two consultations of section 14. Each time the senior saw a small real pattern, and the bar meant for the trainer's own guesses stopped the trainer from testing it. Two changes follow, both made after this run:
 
@@ -608,6 +614,7 @@ How accepted fixes for this error type were approached:
 ### 15.4 What this does and does not establish
 
 - **Established:** the trainer can be made to ask and not guess, in conversations that stay within a round limit; a real trainer writes usable journey entries; the graph joins them to measured outcomes and stays true to the records.
-- **Not established:** that asking raises accuracy. On this problem the errors that remain are label noise, and the one consultation that named a real fix was blocked. That the graph changes what the trainer does: it never queried it. Whether the two changes of 15.2 unblock the senior's fix has not been run.
+- **Established in one case:** the senior can turn a wrong call round with a question (`C-0002`).
+- **Not established:** that asking raises accuracy overall. On this problem most of the errors that remain are label noise, the convention the senior rescued is one the trainer has also found alone, and the consultation that named a new fix was blocked. That the graph changes what the trainer does: it never queried it. Whether the two changes of 15.2 unblock the senior's fix has not been run.
 - **The cost is real.** This run cost 37% more than the one before it for the same accuracy. Asking is a choice of assurance over cost: every decision to leave errors unfixed now has a second, independent reading on record.
 

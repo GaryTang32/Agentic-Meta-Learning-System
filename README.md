@@ -20,7 +20,7 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | **Noisy data** | The fourth problem has noise planted on purpose. With 15% of labels wrong the shipped bundle scores 88.8% against the true values and reproduces none of the wrong labels. See [The noisy problem](#the-noisy-problem). |
 | **Not built yet** | Reading PDFs, scans and Excel files; the Bedrock runtime; the real dataset. |
 
-**The result so far, in one graph.** Each row is one complete run with real models: where the cheap extractor starts with nothing, and where it ends with the bundle the trainer wrote for it. The black tick is the most a bundle could score against the labels. In the last six rows many labels are wrong on purpose, so the tick is lower; scored against the true values those runs reach 88 to 94%.
+**The result so far, in one graph.** Each row is one complete run with real models: where the cheap extractor starts with nothing, and where it ends with the bundle the trainer wrote for it. The black tick is the most a bundle could score against the labels. In the rows for the invoices problem many labels are wrong on purpose, so the tick is lower; scored against the true values those runs reach 88 to 94%.
 
 ![Every run, from an empty bundle to the shipped bundle](docs/img/overview.png)
 
@@ -33,6 +33,10 @@ The first problem is document extraction: 400 cases, over 1,600 raw documents an
 | How a rule is earned from notes | [Notes first, rules after](#notes-first-rules-after) |
 | What the journey graph holds and who writes it | [The journey graph](#the-journey-graph) |
 | When the trainer must ask the senior | [Asking the senior](#asking-the-senior) |
+| One fix step from start to finish | [One fix step, end to end](#one-fix-step-end-to-end) |
+| A real conversation between trainer and senior | [A real conversation](#a-real-conversation) |
+| A real run's journey graph, drawn | [The journey graph](#the-journey-graph) |
+| The same run four ways: accuracy, cost, who was asked | [Graph and asking, measured](#graph-and-asking-measured) |
 | What the gate checks | [The gate](#the-gate) |
 | A real bundle's history, version by version | [Section 6](#6-the-bundle-what-the-extractor-loads) |
 | What every tested proposal came to | [Results](#results) |
@@ -277,6 +281,36 @@ stateDiagram-v2
     Gate --> Board: result recorded
 ```
 
+### One fix step, end to end
+
+Everything in this section, in the order it happens for one fix. The parts are explained one by one below.
+
+```mermaid
+flowchart TD
+    B["Situation board<br/>the trainer picks one to three fields"] --> N["Notes<br/>one per error cell, in sittings of six"]
+    N --> G["Journey graph<br/>what was tried on this error type, and how it fared"]
+    G --> K["Consolidation<br/>group the notes by cause, choose a form of fix for each"]
+    K --> A{"In doubt, proposing no edit,<br/>or dismissing a cause that 3 cases show?"}
+    A -- "yes" --> S["Ask the senior<br/>at most 3 rounds, short messages"]
+    S --> P
+    A -- "no" --> P["Proposal<br/>edits · prediction · doubt · lesson · journey entry"]
+    P --> E{"Any edit?"}
+    E -- "no" --> ST["Recorded as no edit<br/>if the senior was asked, the field is settled and closes"]
+    E -- "yes" --> C{"Code's check<br/>evidence bar · lint · small test on 8 cases"}
+    C -- "a problem" --> R1["The trainer revises, once"]
+    R1 --> F
+    C -- "clean" --> F["Full run<br/>old bundle against new, every case twice"]
+    F --> GT{"Gate<br/>gain beyond noise · held-back cases · no field broken"}
+    GT -- "accepted" --> V["New bundle version"]
+    GT -- "only another field damaged" --> RP["Repair turn, once"]
+    RP --> F
+    GT -- "rejected" --> X["Logged with its prediction"]
+    V --> J["Journey graph<br/>the measured outcome is joined to each cause and solution"]
+    X --> J
+    ST --> J
+    J --> B
+```
+
 ### Notes first, rules after
 
 A fix is the blueprint's learning round. The trainer does not go from a list of errors to an edit. It writes down what it sees for each error, and writes rules only from all the notes together.
@@ -426,6 +460,25 @@ sequenceDiagram
     T->>C: Proposal
     C->>C: Gate. The result is recorded beside the senior's prediction
 ```
+
+#### A real conversation
+
+This is consultation `C-0002` of the run `G-medium`, in outline. The trainer was about to dismiss a real convention as label noise. The senior did not give it the answer. It showed that the trainer's counterexample was a label the trainer had itself called noise.
+
+```mermaid
+sequenceDiagram
+    participant T as Trainer
+    participant S as Senior
+    Note over S: Writes its own diagnosis first.<br/>Three causes, and one is fixable:<br/>some vendors' labels drop the prefix
+    T->>S: Four labels are in no document.<br/>The prefix is mixed within one vendor,<br/>so I see no visible key.<br/>May I leave the prefix cases as wrong labels<br/>and write a rule only for B read as 8?
+    S-->>T: On the four, agreed. On the prefix cases, not yet.<br/>A cell you marked as noise<br/>cannot also be the counterexample.<br/>Leave the suspect cells out,<br/>then judge the vendor key again
+    Note over T: Runs the crosstab by label form.<br/>One vendor is 9 of 9 without the prefix
+    T->>S: I now plan a keyed rule for that vendor<br/>and a wider rule for letters printed as digits.<br/>Do you agree the four get no rule?
+    S-->>T: Search every training document for those numbers first.<br/>Check the vendor name is read right in the five cases.<br/>I predict 6 of 8 targeted cells fixed, at most 1 broken
+    Note over T,S: The gate accepts the proposal.<br/>13 cell-readings fixed over two repeats, none broken
+```
+
+Two rounds, four messages of about 1,000 to 2,000 characters, $0.37. The fix it led to is the green path in the journey graph [further down](#the-journey-graph).
 
 | | What it is | Why |
 | --- | --- | --- |
@@ -815,7 +868,11 @@ flowchart LR
 - **It holds nothing an agent may not see:** no label value, no extractor output, and no case the trainer was not shown. `amls verify` checks this, and checks the graph against a fresh rebuild.
 - **The engine** is [LadybugDB](https://ladybugdb.com/), the maintained continuation of Kùzu: embedded, one file, queried in Cypher, MIT licence. There is no server.
 
-A real one, from the run `G-medium`: the part of the graph around the field `invoice_number`. Diamonds are error types, rounded boxes are causes the trainer named, slanted boxes are the solutions it proposed, the circle is a consultation with the senior, and green boxes are accepted experiments with their measured gain.
+This is the journey graph of a whole real run, `G-medium`, drawn in layers from its records. Read it left to right: an error type, the causes the trainer named under it (with the number of cases that show each), the experiment that addressed each cause, and the solution proposed for it. Green is what the gate accepted. Grey is what was left alone. Each pink dot is a conversation with the senior.
+
+![The journey graph of one real run](docs/img/journey_graph.png)
+
+The same graph, as the system itself draws it with `amls graph mermaid`: the part around the field `invoice_number`. Diamonds are error types, rounded boxes are causes the trainer named, slanted boxes are the solutions it proposed, the circle is a consultation with the senior, and green boxes are accepted experiments with their measured gain.
 
 ```mermaid
 flowchart LR
@@ -1178,6 +1235,33 @@ No link runs from "label is wrong" to "bundle repeats the wrong label": that cou
 
 **What the senior's four consultations did.** In each one its direction was a check, with a prediction that at most one cell could be fixed, and the trainer then proposed no edit. That confirmed the remaining errors as label noise; it added no accuracy. The four cost $0.87 together. With three rounds to distil and more suspects to check, the senior's whole share of those two runs was $1.55 of $3.98 and $1.28 of $4.34. No trainer asked the senior or ran a small test of its own accord, and no run split a field into its own extraction group, so those three parts of the design are still exercised only in tests and in the earlier runs.
 
+### Graph and asking, measured
+
+The same invoices, noise level and seed were run again each time the design changed, so the runs can be set side by side.
+
+![The same problem as the design changed](docs/img/asking.png)
+
+- **Accuracy is the same within noise.** Every run stops at the same errors, which are label noise.
+- **The trainer now asks.** With only a line to state its doubt on, it wrote "none" every time. With code reading the proposal, six of seven fix proposals went to the senior.
+- **Fewer steps are spent proposing nothing.** A field the senior has checked is closed, so the run made 7 fix proposals where the one before made 11.
+- **It costs more.** The senior's share and the trainer's both rose. The run cost 37% more than the one before it.
+
+How the seven fix proposals of `G-medium` reached the senior:
+
+```mermaid
+pie showData
+    title Seven fix proposals that needed the senior
+    "Asked before answering" : 5
+    "Asked after code sent the answer back" : 1
+    "No consultation left that round" : 1
+```
+
+**Did the senior's guidance change anything?** In one consultation of six, yes, and it is the one drawn [above](#a-real-conversation): the trainer was about to leave a vendor's convention alone as wrong labels, the senior's question turned it round, and the fix was accepted. In four the senior agreed that nothing was left to fix, and the fields were closed. In one it named a small fix, a vendor default resting on two cases, and the trainer withdrew it under the three-case evidence bar. That bar has since been changed, and the run is being repeated. Five of the senior's six predictions matched what followed.
+
+The total did not rise, because in two earlier runs the trainer found that vendor's convention unaided. What the record shows is narrower and still useful: when this trainer was about to make a wrong call, the senior caught it with a question and not with an answer.
+
+The write-up is in [`docs/results.md`](docs/results.md), section 15.
+
 ### Scenarios
 
 | # | Scenario | Result |
@@ -1203,7 +1287,7 @@ No link runs from "label is wrong" to "bundle repeats the wrong label": that cou
 | 19 | Small tests, and extraction groups to keep fields apart | **Small tests by code: pass. By the trainer, and groups: not exercised.** No run needed a split, and no trainer tested on its own |
 | 20 | The journey graph: written by the trainer, read during the run, true to the records | **Writing: pass. Reading: partly.** In one real run the trainer wrote a journey entry with all 7 fixes: 22 causes, 24 solutions, 6 rivals, each joined to its measured outcome. It read the graph only as far as code showed it, and called none of the graph tools; the senior queried it twice |
 | 21 | The trainer asks the senior when in doubt and does not guess | **Pass, after a correction.** With only a doubt line the trainer wrote "none" every time. With code reading the proposal, 6 of 7 fix proposals went to the senior, 5 of them before the trainer was told to; the seventh had no consultation left. Conversations took 1 or 2 rounds of a limit of 3 |
-| 22 | The senior's guidance changes the outcome | **Not shown.** Five of its six predictions matched what followed. The one fix it named was withdrawn under the evidence bar, which has since been changed. Accuracy is the same as without asking, and the run cost 37% more |
+| 22 | The senior's guidance changes the outcome | **Shown in one case.** The trainer was about to dismiss a vendor's convention as label noise; the senior's question turned it round and the fix was accepted. Five of its six predictions matched what followed. A second fix it named was withdrawn under the evidence bar, since changed. The total is no higher than in runs where the trainer found the convention alone, and the run cost 37% more |
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
 
