@@ -187,5 +187,44 @@
       0.9323,
       0.9323
     ]
+  },
+  {
+    "accepted": 6,
+    "code_version": "0becd92",
+    "consults": 2,
+    "cost": 2.31,
+    "fields_fixed_on_first_try": 3,
+    "fields_tried": 4,
+    "first_step_gain": 172.0,
+    "flow": "dynamic",
+    "kb": "on",
+    "kb_items_cited": 4,
+    "mean_abs_prediction_error": 20.7,
+    "moves_by_trainer": 8,
+    "no_change": 1,
+    "proposals": 8,
+    "rejected_by_gate": 0,
+    "rejected_by_lint": 1,
+    "repairs_accepted": 0,
+    "repairs_offered": 0,
+    "rounds_to_plateau": 2,
+    "rounds_with_experiments": 2,
+    "run": "D-haiku-2",
+    "seed": 2,
+    "test_raw": 0.9232,
+    "train_by_round": [
+      0.5417,
+      0.9379,
+      0.9712,
+      0.9712
+    ],
+    "trainer": "haiku",
+    "trainer_cost": 0.15,
+    "val_by_round": [
+      0.5131,
+      0.9,
+      0.9333,
+      0.9333
+    ]
   }
 ]

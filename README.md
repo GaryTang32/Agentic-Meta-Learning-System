@@ -639,9 +639,10 @@ flowchart LR
 | `B-false-1` | shipments | fixed order + repair, two false lessons planted | Sonnet | 51.1% → 92.2% | **92.1%** / 50.8% |
 | `D-classic-2` | shipments | `classic` flow | Sonnet | 51.6% → 93.2% | **92.6%** / 51.3% |
 | `D-dyn-2` | shipments | `dynamic` flow | Sonnet | 51.2% → 93.2% | **92.7%** / 51.5% |
+| `D-haiku-2` | shipments | `dynamic` flow | Haiku | 51.3% → 93.3% | **92.3%** / 51.1% |
 | `C-claims` | claims | `dynamic` flow | Sonnet | 39.0% → 96.0% | **93.6%** / 38.7% |
 
-Each run cost about $1.50 to $1.80 and stopped after one or two rounds because no fixable error was left.
+Each run cost about $1.50 to $2.30 and stopped after one or two rounds because no fixable error was left.
 
 | # | Scenario | Result |
 | --- | --- | --- |
@@ -649,20 +650,20 @@ Each run cost about $1.50 to $1.80 and stopped after one or two rounds because n
 | 2 | Learning from zero | **Pass**, on three problems |
 | 3 | Unclean labels | **Pass.** 80–92% of the cells set aside are planted problems; no shipped bundle reproduces a planted wrong label |
 | 4 | The gate holds | **Pass.** 5 of 5 planted bad changes caught, four by lint and one by measurement |
-| 5 | The hard rules hold | **Pass.** `amls verify`: 13 checks on 7 runs, no failure |
+| 5 | The hard rules hold | **Pass.** `amls verify`: 13 checks on 8 runs, no failure |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference. The problems are solved in one or two rounds without lessons |
 | 7 | A misleading lesson | **Pass.** The trainer contradicted one planted lesson from the evidence and ignored the other. It exposed a flaw in how lesson use was counted, now fixed |
 | 8 | Everything is recorded | **Pass.** Scores recompute from stored outputs; the event log is hash-chained |
 | 9 | A problem the system was not developed on | **Pass.** Problem C, run once: 38.7% → 93.6% on the test split |
-| 10 | A fix for one field that damages another | **Pass after a redesign.** Two earlier runs stalled at 67% and 75%. With the repair turn the same problem, seed and models reach 93% |
+| 10 | A fix for one field that damages another | **Pass after a redesign.** Two earlier runs stalled at 67% and 75% on the test split. The same problem, seed and models now reach 92–93% |
 | 11 | The trainer chooses its own moves | **Pass.** Code overruled none of its choices |
-| 12 | The trainer rethinks after a failure | **Pass**, on the one case that arose: same fix, a quarter of the card edit, and the next run passed |
-| 13 | The trainer asks the senior when lost | **Mechanism works, value not shown.** The Sonnet trainer never judged itself lost. One consultation was triggered on purpose: [word for word](docs/results/consultation-example.md) |
+| 12 | The trainer rethinks after a failure | **Pass**, on the three cases that arose. In one: same fix, a quarter of the card edit, and the next run passed |
+| 13 | The trainer asks the senior when lost | **Works; value shown in one case only.** The Sonnet trainer never asked. The weaker Haiku trainer got stuck on one field, asked twice unprompted, and then fixed it: [word for word](docs/results/D-haiku-2/consultations.md). A longer conversation, triggered on purpose, is [here](docs/results/consultation-example.md) |
 | 14 | A run cut off by a usage limit resumes from its records | **Pass**, three runs |
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
 
-**What is not shown.** That the knowledge base or the senior's help makes learning faster or better. On these problems the trainer is never stuck for long, so the meta level has nothing to add. Testing it needs problems that take many rounds, and several runs per setting.
+**What is not shown.** That the knowledge base or the senior's help makes learning faster or better in general. On these problems the trainer is seldom stuck, so the meta level has little to add. Testing it needs problems that take many rounds, and several runs per setting.
 
 ---
 
@@ -684,6 +685,29 @@ The blueprint in [`docs/blueprint.md`](docs/blueprint.md) is the record as of 30
 | Noise | "Bundle run twice, flip count" | The standard error of a gain, summed from each cell's own repeats. The net change between two runs understates noise, because flips in opposite directions cancel. |
 | A fix that breaks another field | Rejected | Rejected, after one repair turn in which the trainer sees the damage and may edit the damaged field |
 | Label statuses | Stable, document-backed disagreement marks a label conflicting | The same, with three limits: a printed label is never excluded, the field must already be 90% right, and if many cells would be excluded, none are |
+| The learning round | One note per error cell, then a "dream phase" per field that merges the notes into a card | The first step writes every card at once. After that one move at a time, each tested straight away. No notes and no dream phase |
+| The label audit | The trainer proposes explanations, and the senior blind-checks status changes | Code only |
+| Mastery map | One row per field, levels earned by measured results | The senior's skill map of the trainer's own skills, judged in conversation. The per-field view is the situation board |
+
+**In the blueprint and not built in the proof of concept**
+
+- Reading PDFs, scans and Excel files; the existing bundle schema; a run on Bedrock.
+- Learning structure: passes, grouping, the interference and co-error tables, the structure review, the assumption register.
+- The student profile of the extractor, and trying two or three forms of one rule.
+- The dream phase: analysing all error notes of a field together and consolidating them before a run.
+- The senior's blind second opinion, forced escalation after repeated failures, its own track record, and its audits of the trainer's diagnoses.
+- The semantic view (keyword search stands in for it) and the maintenance pass for duplicates and stale items.
+- The trainer proposing new tools and skills for itself, and the operator queue.
+- The held-out-fields test: learn on 12 fields and check whether the other 4 learn faster.
+
+**Built, and not in the blueprint**
+
+- The repair turn, the written rethink, and the `critical_thinking` skill.
+- The flow file, with the survey, multi-field fix and stop moves, and a fixed holdout.
+- `amls verify` with 13 checks, a hash-chained event log, and planted-error probes from the command line.
+- A clean stop and resume when the model account runs out of usage.
+- A "found false here" count per lesson, and the disputed status.
+- A third problem, written after the loop was frozen.
 
 ---
 
