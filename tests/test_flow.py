@@ -302,3 +302,46 @@ def test_the_classic_flow_offers_no_skills_and_requires_no_rethink(finished):
     assert "use_skill" not in TrainerTools(finished, runs, set(), "t").table()
     assert "Skills you can load" not in system_prompt(finished)
     assert not any(e.get("rethink_required") or e.get("skills_used") for e in finished.ws.read("experiments"))
+
+
+# ---- a lesson must not gain credit from a proposal that argued against it ------------------------------------
+
+def test_naming_a_lesson_is_not_relying_on_it():
+    from amls.kb import citations
+    # The trainer's own words in the run with two planted false lessons.
+    assert citations({"kb_used": "none (K-0006 considered; the weight exception contradicts it)"}) == ([], ["K-0006"])
+    assert citations({"kb_used": "K-0003 (labels use one canonical format that differs from print), as a hypothesis only"}) == (["K-0003"], [])
+    assert citations({"kb_used": "K-0001, K-0004"}) == (["K-0001", "K-0004"], [])
+    assert citations({"kb_used": "K-0001 and K-0004; K-0007 does not hold here (c0012 is the amount due)"}) == (["K-0001", "K-0004"], ["K-0007"])
+    assert citations({"kb_used": "K-0004", "kb_contradicted": "K-0006: c0054 follows the original, not the latest"}) == (["K-0004"], ["K-0006"])
+    assert citations({"kb_used": "none (K-0002 considered, not needed)"}) == ([], [])
+    assert citations({"kb_used": "none"}) == ([], [])
+    assert citations({"kb_used": "K-0005", "kb_contradicted": "K-0005 fails here"}) == ([], ["K-0005"])      # both said: the contradiction wins
+
+
+def test_a_contradicted_lesson_is_marked_disputed_and_cannot_become_proven(dyn):
+    ctx = dyn
+    item = {"id": "K-9999", "kind": "fixing", "scope": "universal", "status": "unverified", "tried": 0, "worked": 0, "worked_fields": [],
+            "created_round": 0, "origin": {"problem": "elsewhere", "id": "K-1", "tried": 6, "worked": 6, "scope_there": "universal"},
+            "evidence": [], "supersedes": [], "applies_when": "several versions", "statement": "always the latest", "general": "always the latest"}
+    ctx.kb.save(item)
+    path = ctx.ws.log_path("experiments")
+    keep = path.read_text()
+    try:
+        base = dict(ctx.ws.read("experiments")[0])
+        for n, (used, contra, verdict) in enumerate([([], ["K-9999"], "accepted")], 1):
+            ctx.ws.append("experiments", {**base, "id": f"E-90{n:02d}", "kb_used": used, "kb_contradicted": contra, "verdict": verdict})
+        ctx.kb.refresh_counts()
+        it = ctx.kb.get("K-9999")
+        assert it["status"] == "disputed" and it["contradicted"] == 1 and it["worked"] == 0 and it["contradicted_in"] == ["E-9001"]
+        assert "found false here 1 time(s)" in ctx.kb.index_line(it)
+        for n in range(2, 6):          # even after four accepted uses elsewhere, one contradiction keeps it from "proven"
+            ctx.ws.append("experiments", {**base, "id": f"E-90{n:02d}", "targets": [ctx.ds.fields[n]], "kb_used": ["K-9999"],
+                                          "kb_contradicted": [], "verdict": "accepted"})
+        ctx.kb.refresh_counts()
+        it = ctx.kb.get("K-9999")
+        assert it["worked"] == 4 and it["contradicted"] == 1 and it["status"] == "candidate"
+    finally:
+        path.write_text(keep)
+        (ctx.kb.dir / "K-9999.md").unlink()
+        ctx.kb.refresh_counts()

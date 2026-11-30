@@ -25,7 +25,7 @@ from .util import clip, tokens
 
 KINDS = ["data", "extractor", "fixing", "generalising", "behaviour"]
 SCOPES = ["problem", "domain", "universal"]
-FRONT = ["id", "kind", "scope", "status", "tried", "worked", "worked_fields", "created_round", "verified_on",
+FRONT = ["id", "kind", "scope", "status", "tried", "worked", "worked_fields", "contradicted", "contradicted_in", "created_round", "verified_on",
          "origin", "evidence", "supersedes", "check", "check_result", "retired_reason"]
 
 
@@ -69,6 +69,36 @@ def md_to_item(text: str) -> dict:
     return it
 
 
+_KID = re.compile(r"K-\d{4}")
+_SAYS_FALSE = re.compile(r"contradict|refut|disprov|does not hold|doesn't hold|did not hold|not true|is false|false here|wrong here|"
+                         r"fails here|failed here|does not apply|doesn't apply|overruled|exception to", re.I)
+_SAYS_UNUSED = re.compile(r"\bnot (?:used|relied|needed|applicable|relevant)|\bdid not (?:use|rely)|\bdidn't (?:use|rely)|\bignored\b|"
+                          r"\bconsidered\b|\bset aside\b|\bnot applied\b", re.I)
+
+
+def citations(form: dict) -> tuple[list[str], list[str]]:
+    """Which lessons the trainer relied on, and which it found false here. Returns (used, contradicted).
+
+    The trainer names items in two lines of its form. Naming an item is not relying on it: "none (K-0006
+    considered; the weight exception contradicts it)" relies on nothing and contradicts K-0006. A lesson
+    must never gain credit from a proposal that argued against it."""
+    contradicted = set(_KID.findall(form.get("kb_contradicted", "")))
+    used: set[str] = set()
+    text = form.get("kb_used", "") or ""
+    whole_none = text.strip().lower().startswith("none")
+    for piece in re.split(r"[;\n]", text):
+        ids = _KID.findall(piece)
+        if not ids:
+            continue
+        if _SAYS_FALSE.search(piece) or (whole_none and _SAYS_FALSE.search(text)):
+            contradicted.update(ids)
+        elif whole_none or _SAYS_UNUSED.search(piece):
+            continue                      # named, neither relied on nor contradicted
+        else:
+            used.update(ids)
+    return sorted(used - contradicted), sorted(contradicted)
+
+
 class KB:
     def __init__(self, ws, enabled: bool = True):
         self.ws = ws
@@ -90,6 +120,8 @@ class KB:
     @staticmethod
     def index_line(it: dict) -> str:
         tag = f"{it['kind']} · {it['status']} · used {it.get('tried', 0)}, passed the gate {it.get('worked', 0)}"
+        if it.get("contradicted"):
+            tag += f", found false here {it['contradicted']} time(s)"
         body = it["general"] if (it.get("origin") and it.get("general")) else it["statement"]
         return f"{it['id']} [{tag}] applies when: {clip(it.get('applies_when', ''), 110)} — {clip(body, 170)}"
 
@@ -107,7 +139,7 @@ class KB:
         for i in items:
             d = docs[i["id"]]
             s = sum(math.log(1 + len(items) / df[t]) * (1 + math.log(d[t])) for t in q if t in d)
-            s *= {"proven": 1.25, "candidate": 1.0, "unverified": 0.95, "note": 0.7}.get(i["status"], 1.0)
+            s *= {"proven": 1.25, "candidate": 1.0, "unverified": 0.95, "note": 0.7, "disputed": 0.8}.get(i["status"], 1.0)
             if s > 0:
                 scored.append((s, i))
         scored.sort(key=lambda x: (-x[0], x[1]["id"]))
@@ -123,17 +155,22 @@ class KB:
         for it in self.items(include_retired=True):
             used = [e for e in exps if it["id"] in e.get("kb_used", [])]
             worked = [e for e in used if e["verdict"] == "accepted"]
+            against = [e["id"] for e in exps if it["id"] in e.get("kb_contradicted", [])]
             fields = sorted({f for e in worked for f in e["targets"]})
-            before = (it.get("tried"), it.get("worked"), it["status"])
+            before = (it.get("tried"), it.get("worked"), it.get("contradicted", 0), it["status"])
             it["tried"], it["worked"], it["worked_fields"] = len(used), len(worked), fields
-            if it["status"] in ("candidate", "unverified", "proven"):
-                if len(worked) >= 3 and len(fields) >= 2:
+            it["contradicted"], it["contradicted_in"] = len(against), against
+            if it["status"] in ("candidate", "unverified", "proven", "disputed"):
+                base = "unverified" if it.get("origin") and not worked else "candidate"
+                if len(against) > len(worked):
+                    it["status"] = "disputed"          # found false here more often than it helped
+                elif len(worked) >= 3 and len(fields) >= 2 and not against:
                     it["status"] = "proven"
+                elif it["status"] in ("proven", "disputed"):
+                    it["status"] = base
                 elif it["status"] == "unverified" and worked:
                     it["status"] = "candidate"
-                elif it["status"] == "proven":
-                    it["status"] = "candidate"
-            if before != (it["tried"], it["worked"], it["status"]):
+            if before != (it["tried"], it["worked"], it["contradicted"], it["status"]):
                 self.save(it)
 
     # ---- import for transfer ------------------------------------------------------
@@ -191,7 +228,8 @@ class KB:
                         it["statement"], ""]
                 if it.get("general") and not it.get("origin"):
                     out += [f"*General form:* {it['general']}", ""]
-                facts = [f"used in {it.get('tried', 0)} experiments, {it.get('worked', 0)} passed the gate",
+                facts = [f"used in {it.get('tried', 0)} experiments, {it.get('worked', 0)} passed the gate"
+                         + (f", found false {it['contradicted']} time(s) ({', '.join(it.get('contradicted_in', []))})" if it.get("contradicted") else ""),
                          f"shown {listed[it['id']]} times, opened {opened[it['id']]} times"]
                 if chk:
                     facts.append(f"check `{it['check'].get('type')}`: {chk.get('detail', '')}")

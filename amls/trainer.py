@@ -30,7 +30,7 @@ import re
 from collections import Counter
 from importlib import resources
 
-from . import audit, brief, flow as flowmod, gate
+from . import audit, brief, flow as flowmod, gate, kb as kbmod
 from .consult import Consult
 from .protocol import attrs, parse_edits, parse_form, run_agent, tag
 from .scoring import is_correct
@@ -232,7 +232,8 @@ class TrainerTools:
         self.kb_opened.append(it["id"])
         self.ctx.kb.log_access("trainer", "open", [it["id"]], self.context_id)
         chk = it.get("check_result") or {}
-        return (f"{it['id']} · {it['kind']} · {it['status']} · scope {it['scope']} · used {it.get('tried', 0)}, passed the gate {it.get('worked', 0)}\n"
+        return (f"{it['id']} · {it['kind']} · {it['status']} · scope {it['scope']} · used {it.get('tried', 0)}, passed the gate {it.get('worked', 0)}"
+                + (f", found false here {it['contradicted']} time(s) (in {', '.join(it.get('contradicted_in', []))})" if it.get("contradicted") else "") + "\n"
                 f"Applies when: {it.get('applies_when', '')}\nStatement: {it['statement']}\n"
                 + (f"General form: {it['general']}\n" if it.get("general") else "")
                 + (f"Check: {chk.get('detail', '')}\n" if chk else "")
@@ -301,11 +302,11 @@ def _finish(ctx, agent: dict, tools: TrainerTools, kind: str, targets: list[str]
     if tools.consult is not None:
         tools.consult.finish()
         consults = list(tools.consult.ids)
-    used = sorted(set(re.findall(r"K-\d{4}", form.get("kb_used", ""))))
+    used, contradicted = kbmod.citations(form)
     return {"kind": kind, "targets": targets, "visible": sorted(set(visible) | tools.opened_cases),
             "held_out": sorted(held_out), "diagnosis": tag(text, "diagnosis") or "", "form": form,
             "prediction": {"fixed": num("prediction_fixed"), "broken": num("prediction_broken")},
-            "edits": parse_edits(text), "note": tag(text, "note") or "", "kb_used": used,
+            "edits": parse_edits(text), "note": tag(text, "note") or "", "kb_used": used, "kb_contradicted": contradicted,
             "kb_listed": sorted(set(tools.kb_listed)), "kb_opened": sorted(set(tools.kb_opened)),
             "tool_calls": agent["tool_log"], "turns": agent["turns"], "call_ids": agent["call_ids"], "cost": agent["cost"],
             "has_edits_tag": tag(text, "edits") is not None, "consults": consults,

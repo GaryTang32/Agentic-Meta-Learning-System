@@ -157,6 +157,7 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
     rec = {"id": exp_id, "round": round_no, "kind": prop["kind"], "targets": prop["targets"], "base": base.version,
            "claim": prop["form"].get("claim", ""), "diagnosis": clip(prop["diagnosis"], 3000), "form": prop["form"],
            "prediction": prop["prediction"], "note": prop["note"], "kb_used": [i for i in prop["kb_used"] if i in known],
+           "kb_contradicted": [i for i in prop.get("kb_contradicted", []) if i in known],
            "kb_listed": prop["kb_listed"], "kb_opened": prop["kb_opened"], "tool_calls": prop["tool_calls"],
            "turns": prop["turns"], "trainer_cost": prop["cost"], "trainer_calls": prop["call_ids"],
            "visible": prop["visible"], "held_out": prop["held_out"], "hints": prop.get("hints", {}),
@@ -236,6 +237,7 @@ def _test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list
                     for k in ("kb_listed", "kb_opened"):
                         rec[k] = sorted(set(rec[k]) | set(rep[k]))
                     rec["kb_used"] = sorted(set(rec["kb_used"]) | {i for i in rep["kb_used"] if i in known})
+                    rec["kb_contradicted"] = sorted(set(rec["kb_contradicted"]) | {i for i in rep.get("kb_contradicted", []) if i in known})
                     rec["consults"] = rec["consults"] + rep.get("consults", [])
                     rec["skills_used"] = rec["skills_used"] + rep.get("skills_used", [])
                     if rep["edits"]:

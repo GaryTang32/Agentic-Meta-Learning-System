@@ -34,6 +34,8 @@ def system_prompt(ctx) -> str:
 def _exp_line(e: dict) -> str:
     head = f"{e['id']} [{e['verdict']}] {e['kind']} {','.join(e['targets']) if e['kind'] == 'fix' else 'all fields'}"
     bits = [f"hints {e.get('hints') or '-'}", f"fix types {e.get('fix_types') or '-'}", f"KB used {e.get('kb_used') or '-'}"]
+    if e.get("kb_contradicted"):
+        bits.append(f"KB items the trainer found FALSE here {e['kb_contradicted']}")
     if e.get("result"):
         r = e["result"]
         bits.append(f"predicted {e['prediction'].get('fixed', '?')} fixed/{e['prediction'].get('broken', '?')} broken → measured "
@@ -99,6 +101,11 @@ def digest(ctx, round_no: int) -> str:
     out += ["", f"## Knowledge base now ({len(items)} items)"] + ([ctx.kb.index_line(i) for i in items] or ["(empty)"])
     used = Counter(i for e in exps for i in e.get("kb_used", []))
     opened = Counter(i for a in ws.read("kb_access") if a["action"] == "open" for i in a["ids"])
+    disputed = [i for i in items if i.get("contradicted")]
+    if disputed:
+        out += ["", "Items the trainer found false on this problem (read the experiments named, then revise the item's "
+                    "'applies when' so that it no longer claims the case, or retire it):"]
+        out += [f"- {i['id']} [{i['status']}]: contradicted in {', '.join(i.get('contradicted_in', []))}" for i in disputed]
     never = [i["id"] for i in items if not opened[i["id"]] and not used[i["id"]] and i.get("created_round", 0) < round_no]
     if never:
         out += ["", "Items the trainer has never opened or used: " + ", ".join(never)]

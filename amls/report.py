@@ -140,7 +140,8 @@ def summary(ctx) -> dict:
         "kb_arms_fix_steps": arms,
         "kb": {"items": len(items), "by_kind": dict(Counter(i["kind"] for i in items)), "by_status": dict(Counter(i["status"] for i in items)),
                "ops": dict(Counter(("applied" if o["ok"] else "rejected by code") for o in ws.read("kb_ops"))),
-               "ever_opened": len(opened & {i["id"] for i in items}), "ever_cited_by_trainer": len(used)},
+               "ever_opened": len(opened & {i["id"] for i in items}), "ever_cited_by_trainer": len(used),
+               "found_false_by_trainer": sorted({i for e in exps for i in e.get("kb_contradicted", [])})},
         "cost": {"total": round(sum(c["cost"] for c in calls), 3), "by_role": dict(by_role), "calls": len(calls)},
         "tests": ws.read("tests"), "pointers": ws.state("pointers"),
         "ledger": {"version": ctx.ledger["version"], "status": dict(Counter(v["status"] for v in ctx.ledger["cells"].values())),
@@ -443,7 +444,9 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
             out += ["The senior's skill map of the trainer after the last consultation:", "", "```", state, "```", ""]
     out += ["## Knowledge base", "",
             f"{s['kb']['items']} items · by kind {s['kb']['by_kind']} · by status {s['kb']['by_status']} · senior operations {s['kb']['ops']}.",
-            f"{s['kb']['ever_opened']} items were opened by the trainer at least once; {s['kb']['ever_cited_by_trainer']} were cited as used in a proposal.", ""]
+            f"{s['kb']['ever_opened']} items were opened by the trainer at least once; {s['kb']['ever_cited_by_trainer']} were cited as used in a proposal; "
+            f"the trainer found {len(s['kb']['found_false_by_trainer'])} false on this problem"
+            + (f" ({', '.join(s['kb']['found_false_by_trainer'])})." if s['kb']['found_false_by_trainer'] else "."), ""]
     arms = s["kb_arms_fix_steps"]
     if arms["on"]["steps"] and arms["off"]["steps"]:
         out += ["Fix steps by knowledge-base arm (assigned per step by a coin flip in code):", "",
