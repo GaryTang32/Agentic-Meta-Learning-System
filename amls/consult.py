@@ -29,7 +29,7 @@ import json
 import re
 
 from . import brief, flow as flowmod
-from .protocol import run_agent, tag
+from .protocol import case_guard, run_agent, tag
 from .util import clip
 
 _EDIT_BLOCK = re.compile(r"<edits\b.*?</edits>|<edit\b.*?</edit>|<edit\b[^>]*/>", re.S)
@@ -124,6 +124,7 @@ class Consult:
                             "Name cases. Say what you are unsure of.", "</opinion>"])
         agent = run_agent(ctx.llm, "senior", flowmod.prompt(self.flow, "senior_consult", ctx.ws.root), prompt, self._senior_tools(),
                           "opinion", purpose=f"senior consult {s['id']} blind opinion", max_turns=self.cfg["senior_turns"],
+                          guard=case_guard(ctx, self.tools.held_out, where=f"senior consult {s['id']} blind opinion"),
                           sim_meta={"step": "opinion", "topic": s["topic"], "targets": self.targets})
         s["blind_opinion"], n = strip_edits((tag(agent["text"], "opinion") or agent["text"]).strip())
         s["edits_removed"] += n
@@ -193,6 +194,7 @@ class Consult:
         agent = run_agent(ctx.llm, "senior", system, self._prompt(),
                           self._senior_tools(), ("ask", "close"), purpose=f"senior consult {s['id']} round {r}",
                           max_turns=self.cfg["senior_turns"],
+                          guard=case_guard(ctx, self.tools.held_out, where=f"senior consult {s['id']} round {r}"),
                           sim_meta={"step": "consult", "consult_round": r, "max_rounds": m, "topic": s["topic"], "targets": self.targets,
                                     "direction": self.cfg["direction"], "opened_by": s["opened_by"]})
         s["rounds"], s["cost"] = r, round(s["cost"] + agent["cost"], 4)

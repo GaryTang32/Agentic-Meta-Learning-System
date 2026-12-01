@@ -716,9 +716,14 @@ def final_test(ctx) -> dict:
     """Run the shipped bundle on the locked test split. Each use is counted."""
     ws, ds = ctx.ws, ctx.ds
     uses = ws.state("test_uses", {"n": 0})
-    uses["n"] += 1
-    ws.save_state("test_uses", uses)
     b = ctx.champion()
+    if uses["n"] > len(ws.read("tests")) and uses.get("open") == b.version:
+        # The use was counted and then cut short before its record was written: a usage limit, a stopped machine.
+        # The bundle is the same and the runs it finished are stored, so this completes that use. It is not a new one.
+        ws.event("locked_test_resumed", use=uses["n"], version=b.version)
+    else:
+        uses = {"n": uses["n"] + 1, "open": b.version}     # counted before the first test case is read
+        ws.save_state("test_uses", uses)
     test = ds.splits["test"]
     vals = ctx.runner.values(ctx.runner.ensure(b, test, ctx.cfg["repeats_val"]))
     m = gate.matrix(vals, ds.labels, test, ds.fields)
@@ -730,6 +735,7 @@ def final_test(ctx) -> dict:
     base = gate.matrix(ctx.runner.values(ctx.runner.ensure(v0, test, ctx.cfg["repeats_val"])), ds.labels, test, ds.fields)
     rec["test_raw_v000"] = round(sum(gate.mean(v) for v in base.values()) / len(base), 4)
     ws.append("tests", rec)
+    ws.save_state("test_uses", {"n": uses["n"]})
     ws.event("locked_test_used", **{k: rec[k] for k in ("version", "use", "test_raw", "test_raw_v000")})
     return rec
 

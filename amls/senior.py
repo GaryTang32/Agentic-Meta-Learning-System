@@ -16,7 +16,7 @@ import re
 from collections import Counter
 
 from . import audit, brief, kb as kbmod
-from .protocol import attrs, parse_ops, run_agent, tag
+from .protocol import attrs, case_guard, parse_ops, run_agent, tag
 from . import flow as flowmod
 from .consult import experiment_tool
 from .trainer import TrainerTools, error_rows, fmt_case
@@ -249,6 +249,7 @@ def distil(ctx, round_no: int, runs: list[dict]) -> dict:
         tools.update(playbook=base.playbook, trace=base.trace, graph=base.graph)
     agent = run_agent(ctx.llm, "senior", system_prompt(ctx), digest(ctx, round_no), tools, "kb_ops",
                       purpose=f"senior distil r{round_no}", max_turns=ctx.cfg["senior_turns"],
+                      guard=case_guard(ctx, where=f"senior distil r{round_no}"),
                       sim_meta={"step": "distil", "round": round_no, "experiments": [e for e in experiments if e["round"] == round_no],
                                 "kb": ctx.kb.items()})
     ops = parse_ops(agent["text"])
@@ -296,6 +297,7 @@ def check_suspects(ctx, round_no: int, runs: list[dict]) -> list[dict]:
     tools = {"card": base.card, "label_profile": base.label_profile, "crosstab": base.crosstab, "doc_search": base.doc_search}
     agent = run_agent(ctx.llm, "senior", system_prompt(ctx), "\n".join(parts), tools, "verdicts",
                       purpose=f"senior suspects r{round_no}", max_turns=2,
+                      guard=case_guard(ctx, where=f"senior suspects r{round_no}"),
                       sim_meta={"step": "suspects", "cells": [(n["case"], n["field"]) for n in named], "problem_root": str(ctx.ds.root)})
     said = {}
     for at, body in _VERDICT.findall(tag(agent["text"], "verdicts") or ""):

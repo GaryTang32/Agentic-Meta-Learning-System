@@ -105,3 +105,88 @@ def test_what_is_carried_to_another_problem_names_no_case_of_the_one_it_came_fro
     finally:
         (src.ws.root / "log" / "journey.jsonl").write_text(kept)
         src.kb.save(saved)
+
+
+# ---- three defects the registered test T1 exposed -----------------------------------------------------------------
+
+def test_an_agent_cannot_put_the_name_of_a_case_it_was_not_shown_into_the_record(fresh):
+    """In T1 a trainer cited a test case in its reasoning. It had never been shown the case, and the senior's digest
+    then quoted the citation. The name is now taken out of every reply before any code reads it."""
+    from amls.protocol import NOT_SHOWN, case_guard, run_agent
+    ctx = fresh
+    train, val, test = ctx.ds.splits["train"], ctx.ds.splits["val"], ctx.ds.splits["test"]
+    held = {train[0]}
+    guard = case_guard(ctx, held, where="unit")
+    text, named = guard(f"Only {train[1]} shows it; {test[0]} and {val[0]} do not, nor does {train[0]}. x{test[0]}y stays.")
+    assert named == sorted({test[0], val[0], train[0]}) and train[1] in text and f"x{test[0]}y" in text
+    assert not any(f" {c} " in text or f" {c}." in text or f"; {c}" in text for c in (val[0], train[0])) and text.count(NOT_SHOWN) == 3
+    assert guard(f"Only {train[1]} shows it.") == (f"Only {train[1]} shows it.", [])
+    ev = [e for e in ctx.ws.read("events") if e["type"] == "case_not_shown_named"]
+    assert len(ev) == 1 and ev[0]["data"] == {"where": "unit", "cases": 3}           # how many, never which
+
+    class LLM:                                    # names a test case in its final answer, then answers again without it
+        n = 0
+
+        def complete(self, role, system, prompt, purpose, sim_meta=None):
+            self.n += 1
+            self.last = prompt
+            body = f"alternative: {test[0]} has label NO" if self.n == 1 else f"alternative: {train[1]} has label NO"
+            return type("R", (), {"text": f"<form>{body}</form><edits></edits>", "cost": 0.0, "call_id": f"L{self.n}"})()
+
+    llm = LLM()
+    out = run_agent(llm, "trainer", "s", "p", {}, "edits", "t", max_turns=5, guard=case_guard(ctx, held, where="t"))
+    assert out["turns"] == 2 and out["cases_not_shown_named"] == 1 and train[1] in out["text"]
+    assert test[0] not in llm.last and NOT_SHOWN in llm.last and "name that case" in llm.last   # the next prompt never holds the name
+
+    class Stubborn(LLM):                          # keeps naming it: told once, and the name still never gets through
+        def complete(self, role, system, prompt, purpose, sim_meta=None):
+            self.n += 1
+            self.last = prompt
+            return type("R", (), {"text": f"<edits>see {test[0]}</edits>", "cost": 0.0, "call_id": f"L{self.n}"})()
+
+    out = run_agent(Stubborn(), "trainer", "s", "p", {}, "edits", "t", max_turns=5, guard=case_guard(ctx, held, where="t"))
+    assert out["turns"] == 2 and test[0] not in out["text"] and NOT_SHOWN in out["text"] and out["cases_not_shown_named"] == 2
+    out = run_agent(LLM(), "trainer", "s", "p", {}, "edits", "t", max_turns=5)       # no guard given: nothing changes
+    assert out["turns"] == 1 and test[0] in out["text"]
+
+
+def test_a_locked_test_cut_short_and_started_again_is_one_use(fresh):
+    """In T1 a usage limit stopped a run in the middle of its locked test. The resumed run started the test again and
+    the counter read two uses for one record."""
+    ctx = fresh
+    loop.round0(ctx)
+    loop.run_round(ctx)
+    version = ctx.champion().version
+    ctx.ws.save_state("test_uses", {"n": 1, "open": version})          # the state an interrupted test leaves behind
+    t = loop.final_test(ctx)
+    assert t["use"] == 1 and len(ctx.ws.read("tests")) == 1 and ctx.ws.state("test_uses") == {"n": 1}
+    assert "locked_test_resumed" in [e["type"] for e in ctx.ws.read("events")]
+    checks = {name: ok for name, ok, _ in verify.run(ctx)}
+    assert checks["The locked test split was used only through `amls test`, and each use is counted"]
+    t = loop.final_test(ctx)                                               # a second, deliberate use is a second use
+    assert t["use"] == 2 and len(ctx.ws.read("tests")) == 2 and ctx.ws.state("test_uses") == {"n": 2}
+    ctx.ws.save_state("test_uses", {"n": 3, "open": "v999"})               # cut short on another bundle: this one is new
+    assert loop.final_test(ctx)["use"] == 4
+
+
+def test_label_fitting_is_not_judged_by_a_count_on_a_field_with_two_values(tmp_path):
+    """In T1 every wrong label a bundle 'reproduced' was in a yes-or-no field, where any mistake on a wrongly labelled
+    cell is the wrong label. Such fields are judged by comparing two error rates instead."""
+    from amls import report
+    datagen.generate("workorders", tmp_path / "p", seed=8, n_train=24, n_val=12, n_test=12)
+    ctx = loop.init(str(tmp_path / "p"), str(tmp_path / "ws"), backend="sim", flow="full")
+    loop.round0(ctx)
+    assert report.label_fitting(ctx, "v000", "test") is None               # the test split has not been run
+    loop.run_round(ctx)
+    loop.final_test(ctx)
+    lf = report.label_fitting(ctx, ctx.champion().version, "test")
+    assert lf["two_valued_fields"] == ["follow_up", "warranty"]
+    truth = _truth(tmp_path / "p")
+    test = [r for r in truth.values() if r["split"] == "test"]
+    wrong = lambda fields: sum(1 for r in test for f in fields if r["cells"][f]["planted"] == "corrupt")
+    many = [f for f in wo.FIELDS if f not in ("follow_up", "warranty")]
+    assert lf["many_valued"]["wrong_labels"] == wrong(many) and lf["many_valued"]["reproduced"] <= lf["many_valued"]["wrong_labels"]
+    t = lf["two_valued"]
+    assert t["wrong_label_cells"] == wrong(["follow_up", "warranty"]) and t["right_label_cells"] > 0
+    assert 0 <= t["error_rate_right_labels"] <= 1
+

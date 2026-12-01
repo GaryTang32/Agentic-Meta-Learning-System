@@ -133,6 +133,47 @@ def truth_audit(ctx) -> dict:
     return out
 
 
+def label_fitting(ctx, version: str, split: str = "test") -> dict | None:
+    """Did a bundle learn the wrong labels, or did it merely err? Needs the sealed truth. None if the runs are missing.
+
+    Counting how often a bundle's answer equals a wrong label is fair only where a field can take many values: there,
+    an ordinary mistake rarely lands on the one wrong value the label holds. In a field with two values every mistake
+    on a wrongly labelled cell is the wrong label, so the count says nothing. For those fields the two error rates are
+    set side by side: on cells whose label is wrong, and on cells whose label is right. A bundle that had fitted the
+    noise would err far more on the first. The registered test T1 used the plain count and was misled by it."""
+    ds = ctx.ds
+    truth = {r["case_id"]: r["cells"] for r in read_jsonl(Path(ds.root) / "sealed" / "truth.jsonl")}
+    ids, reps = ds.splits[split], ctx.cfg["repeats_val"] if split != "train" else ctx.cfg["repeats_train"]
+    h, mk = ctx.bundle(version).content_hash(), ctx.llm.models["extractor"]
+    runs = [[ctx.runner.cache.get((h, mk, c, r)) for c in ids] for r in range(reps)]
+    if any(x is None for rep in runs for x in rep):
+        return None
+    values = {f: {truth[c][f]["truth"] for c in truth if truth[c][f]["truth"]} for f in ds.fields}
+    two = sorted(f for f in ds.fields if len(values[f]) <= 2)
+    out = {"two_valued_fields": two, "many_valued": {"wrong_labels": 0, "reproduced": 0},
+           "two_valued": {"wrong_label_cells": 0, "errors_on_them": 0.0, "right_label_cells": 0, "errors_on_those": 0.0}}
+    for i, c in enumerate(ids):
+        for f in ds.fields:
+            cell = truth[c][f]
+            if cell["planted"] in ("unsupported", "unseen_key", "missing_doc"):
+                continue                                  # no document could answer these
+            got = [rep[i]["values"].get(f, "") for rep in runs]
+            wrong_label = cell["planted"] in ("corrupt", "systematic")
+            if f in two:
+                err = sum(not is_correct(g, cell["truth"]) for g in got) / reps
+                k = "wrong_label_cells" if wrong_label else "right_label_cells"
+                out["two_valued"][k] += 1
+                out["two_valued"]["errors_on_them" if wrong_label else "errors_on_those"] += err
+            elif wrong_label:
+                out["many_valued"]["wrong_labels"] += 1
+                out["many_valued"]["reproduced"] += all(is_correct(g, cell["label"]) for g in got)
+    t = out["two_valued"]
+    t["error_rate_wrong_labels"] = round(t["errors_on_them"] / t["wrong_label_cells"], 4) if t["wrong_label_cells"] else None
+    t["error_rate_right_labels"] = round(t["errors_on_those"] / t["right_label_cells"], 4) if t["right_label_cells"] else None
+    t["errors_on_them"], t["errors_on_those"] = round(t["errors_on_them"], 1), round(t["errors_on_those"], 1)
+    return out
+
+
 def _method_stats(ctx, exps: list[dict]) -> dict:
     """What the learning method did: notes, the evidence bar, test runs, extraction groups, lessons by author, the senior's record."""
     ws = ctx.ws

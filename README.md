@@ -198,7 +198,7 @@ flowchart LR
     R -. "scores the prediction" .-> P
 ```
 
-Code checks that the form is complete and that the evidence it names exists. The run does the criticising. One gap is known: a case named elsewhere in the form, such as in the rival explanation, is not checked against the cases the trainer was shown.
+Code checks that the form is complete and that the evidence it names exists. It also removes, from everything an agent writes, the name of any case that agent was not shown. The run does the criticising.
 
 After a failed proposal the form is not enough. The next proposal for that field must carry a written **rethink**: what was believed, what the run measured, which assumption the result contradicts, at least three rival explanations, what was checked just now to tell them apart, and the decision.
 
@@ -1169,7 +1169,7 @@ timeline
 
 ## 11. How it is built
 
-The proof of concept is one Python package, `amls`: about 9,000 lines of Python, 500 lines of written instructions for the agents, and 2,000 lines of tests. It needs Python 3.11 and one package, the embedded graph database. Charts need `matplotlib`. Real models are reached through the `claude` command line; without it a simulator stands in for the three models, which is how the 156 tests run.
+The proof of concept is one Python package, `amls`: about 9,000 lines of Python, 500 lines of written instructions for the agents, and 2,000 lines of tests. It needs Python 3.11 and one package, the embedded graph database. Charts need `matplotlib`. Real models are reached through the `claude` command line; without it a simulator stands in for the three models, which is how the 165 tests run.
 
 ### Four layers
 
@@ -1359,6 +1359,8 @@ Each command after `init` takes `--workspace runs/A`.
 | --- | --- |
 | Only the extractor produces a value | `extractor.py`. Values exist only in `log/extractions.jsonl` |
 | The trainer never sees validation or test cases | `dataset.View` raises an error for any other split, and the trainer's tools refuse the held-back cases |
+| No agent can write the name of a case it was not shown into the record | `protocol.case_guard`, applied to every reply of the trainer and the senior |
+| The locked test is counted once per use, also when a run is cut short | `loop.final_test` |
 | A change is kept only on a measured gain | `gate.decide` reads the runs and never the trainer's form |
 | No answer may be written into the bundle | `bundle.lint` |
 | A rule needs several cases behind it | `trainer.evidence_bar` |
@@ -1378,7 +1380,7 @@ The whole design was built and run end to end on synthetic data, with real model
 
 | | |
 | --- | --- |
-| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 156 tests, the run records and the reports. The same content is on `main` |
+| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 165 tests, the run records and the reports. The same content is on `main` |
 | **Data** | Four synthetic problems with a sealed ground truth, so planted label errors and conventions can be checked |
 | **Models** | Extractor on Haiku, trainer on Sonnet (Haiku in some runs), senior on Opus, through the `claude` command line |
 | **Out of scope** | PDFs and scans (documents are text), Bedrock, the operator queue |
@@ -1649,11 +1651,11 @@ flowchart LR
 
 Three things this test found that no earlier run had:
 
-- **A case the trainer names in its reasoning is not checked.** In one run the trainer cited a case it had never been shown, and that identifier belongs to a test case. No test content reached it, but code let the reference through.
-- **An interrupted test is counted twice.** A usage limit stopped one run during the locked test, and the resumed run started the test again.
+- **A case the trainer named in its reasoning was not checked.** In one run the trainer cited a case it had never been shown, and that identifier belongs to a test case. No test content reached it, but code let the reference through. *Fixed:* every reply now passes through a guard that removes such a name before any code reads it, and tells the agent once.
+- **An interrupted test was counted twice.** A usage limit stopped one run during the locked test, and the resumed run started the test again. *Fixed:* a test cut short and started again on the same bundle is one use.
 - **The carried lessons are cited and never opened.** The trainer opened none of the eleven carried lessons in any run. It cited three to five of them from their one-line pointers.
 
-It also found a fault in one of its own criteria: on a yes-or-no field, any wrong answer on a wrongly labelled cell "reproduces" the label, so that criterion cannot tell fitting from error. The verdict stands as registered. The full account is in [`docs/results.md`](docs/results.md), section 16.
+It also found a fault in one of its own criteria: on a yes-or-no field, any wrong answer on a wrongly labelled cell "reproduces" the label, so that criterion cannot tell fitting from error. The verdict stands as registered. *Fixed for later tests:* such fields are now judged by comparing two error rates. Applied afterwards to these runs, the corrected measure finds 0 of 147 wrong labels reproduced in the fields that take many values. The full account is in [`docs/results.md`](docs/results.md), section 16.
 
 ### Scenarios
 

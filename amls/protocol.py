@@ -126,9 +126,35 @@ def parse_ops(text: str) -> list[dict]:
     return out
 
 
+NOT_SHOWN = "(a case you were not shown)"
+
+
+def case_guard(ctx, hidden=(), where: str = ""):
+    """A filter for everything an agent writes: the name of a case it may not see is taken out before any code reads
+    the reply, so it cannot reach a record, another agent or a later prompt.
+
+    An agent cannot learn such a name from its tools, which refuse those cases. It can still write one, by mistyping
+    a case it was shown or by inventing a reference, and every problem numbers its cases alike. The registered test
+    T1 found one: a trainer cited a test case in its reasoning, and the senior's digest then quoted it."""
+    ds = ctx.ds
+    forbidden = set(ds.splits.get("val", [])) | set(ds.splits.get("test", [])) | set(hidden)
+    if not forbidden:
+        return None
+    pattern = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(re.escape(c) for c in sorted(forbidden, key=len, reverse=True)) + r")(?![A-Za-z0-9_])")
+
+    def guard(text: str) -> tuple[str, list[str]]:
+        named = sorted(set(pattern.findall(text or "")))
+        if not named:
+            return text, []
+        ctx.ws.event("case_not_shown_named", where=where, cases=len(named))     # how many, never which: the log is read by agents too
+        return pattern.sub(NOT_SHOWN, text), named
+
+    return guard
+
+
 def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final_tag: str | tuple, purpose: str,
               max_turns: int = 5, sim_meta: dict | None = None, free_tools: tuple = (), max_free_turns: int = 0,
-              require: tuple = (), on_final=None) -> dict:
+              require: tuple = (), on_final=None, guard=None) -> dict:
     """Drive one agent step. tools: name -> fn(attrs, body) -> str.
 
     final_tag may be several tags: any of them ends the step.
@@ -136,7 +162,10 @@ def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final
     senior is not tool use), up to `max_free_turns` such turns.
     `require` names blocks the final answer must contain. If one is missing the agent is told so, once.
     `on_final(text)` is called on a complete final answer. If it returns a note, the agent reads the note and may use
-    its tools before it answers again. It is called at most twice in a step, so the second answer can be checked too."""
+    its tools before it answers again. It is called at most twice in a step, so the second answer can be checked too.
+    `guard(text)` returns the reply with the names of cases the agent may not see taken out, and how many there were.
+    It is applied to every reply before anything else reads it. The agent is told once, so that it can name the case
+    it meant."""
     finals = (final_tag,) if isinstance(final_tag, str) else tuple(final_tag)
     shown = " or ".join(f"<{t}>" for t in finals)
     transcript = first_prompt
@@ -144,6 +173,7 @@ def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final
     text = ""
     used = free_used = turn = 0
     asked_again, checked = False, 0
+    unseen, told = 0, False
     while True:
         turn += 1
         last = used + 1 >= max_turns
@@ -152,8 +182,24 @@ def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final
         call_ids.append(res.call_id)
         cost += res.cost
         text = res.text
+        slip = ""
+        if guard is not None:
+            text, named = guard(text)
+            unseen += len(named)
+            if named and not told:
+                told = True
+                slip = (f"Your reply named {len(named)} case(s) that you were not shown. Code removed "
+                        + ("it" if len(named) == 1 else "them") + f" and wrote \"{NOT_SHOWN}\" in "
+                        + ("its" if len(named) == 1 else "their") + " place. If you meant a case you were shown, name that case. "
+                        "Do not cite a case you have not opened.")
         final = any(f"<{t}" in text for t in finals)
         missing = [t for t in require if f"<{t}" not in text]
+        if slip and final and not last:               # a wrong reference in a final answer: one turn to put it right
+            used += 1
+            transcript += (f"\n\n--- Your reply, turn {turn} ---\n{text}\n\n--- Note from the code ---\n{slip} "
+                           "Give your whole final answer again.")
+            tool_log.append({"turn": turn, "tool": "(a case not shown was named)", "attrs": {}, "chars": len(text), "error": True})
+            continue
         if final and missing and not asked_again and not last:
             asked_again = True
             used += 1
@@ -200,5 +246,6 @@ def run_agent(llm, role: str, system: str, first_prompt: str, tools: dict, final
             at = " ".join(f'{k}="{v}"' for k, v in call["attrs"].items())
             results.append(f'<result tool="{call["tool"]}" {at}>\n{clip(str(out), 7000)}\n</result>')
         transcript += (f"\n\n--- Your reply, turn {turn} ---\n{text}\n\n--- Tool results ---\n" + "\n".join(results)
+                       + (f"\n\n--- Note from the code ---\n{slip}" if slip else "")
                        + "\n\nContinue: call more tools if you need them, or give your final answer.")
-    return {"text": text, "turns": turn, "tool_log": tool_log, "call_ids": call_ids, "cost": round(cost, 4)}
+    return {"text": text, "turns": turn, "tool_log": tool_log, "call_ids": call_ids, "cost": round(cost, 4), "cases_not_shown_named": unseen}

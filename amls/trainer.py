@@ -34,7 +34,7 @@ from . import audit, brief, flow as flowmod, gate, kb as kbmod
 from . import graph as graphmod
 from .bundle import apply_edits, lint
 from .consult import Consult
-from .protocol import attrs, parse_edits, parse_form, run_agent, tag, parse_journey
+from .protocol import attrs, case_guard, parse_edits, parse_form, run_agent, tag, parse_journey
 from .scoring import is_correct
 from .util import clip
 
@@ -527,7 +527,8 @@ def _run(ctx, tools: TrainerTools, pack: list[str], final_tag, purpose: str, sim
     return run_agent(ctx.llm, "trainer", system_prompt(ctx, planner=planner, consult=can_ask), "\n".join(pack), tools.table(),
                      final_tag, purpose=purpose, max_turns=ctx.flow["trainer"]["turns"],
                      sim_meta={**sim_meta, "can_consult": can_ask, "skills": skills, "rethink_required": bool(require)},
-                     free_tools=("ask_senior", "use_skill"), max_free_turns=free, require=require, on_final=on_final)
+                     free_tools=("ask_senior", "use_skill"), max_free_turns=free, require=require, on_final=on_final,
+                     guard=case_guard(ctx, tools.held_out, where=purpose))
 
 
 def _rethink_note(ctx, fields: list[str]) -> tuple[list[str], bool]:

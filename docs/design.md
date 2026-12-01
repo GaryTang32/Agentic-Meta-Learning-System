@@ -750,7 +750,8 @@ runs/<name>/
 | The extractor sees no labels or history | `build_prompts` takes a bundle and documents only | same as row 1 | Extractor prompts are scanned for case, experiment and knowledge identifiers |
 | Tools are safe to run | `sandbox.check_code`, isolated interpreter, CPU and memory limits | `test_sandbox_*`, `test_tools_may_parse_dates_with_strptime` | |
 | A change known to be bad is caught | `amls probe` plants one and runs it through the same lint and gate | `test_planted_errors_are_caught_and_never_applied` | |
-| The locked test split is counted | `final_test` | | Use counter equals test records |
+| The locked test split is counted | `final_test`. The use is counted before the first test case is read; a test cut short and started again on the same bundle completes that use | `test_a_locked_test_cut_short_and_started_again_is_one_use` | Use counter equals test records |
+| No agent can write the name of a case it was not shown into the record | `protocol.case_guard` on every reply of the trainer and the senior: the name is replaced, the agent is told once, and the event log counts it without naming it | `test_an_agent_cannot_put_the_name_of_a_case_it_was_not_shown_into_the_record` | Stored trainer and senior prompts are scanned for the identifiers of validation and test cases |
 | Everything is recorded | `store.py`, `llm.py` | `test_event_log_detects_*`, `test_a_run_resumes_from_its_records` | Hash chain intact |
 
 ## 9. The synthetic problems

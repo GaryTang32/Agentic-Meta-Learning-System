@@ -812,3 +812,23 @@ The pilot pair ran on a development copy and is not counted. It did find a defec
 - **Limits:** synthetic text documents, one family of problems, five pairs, and carried knowledge that amounts to eleven lessons and a method-level graph from one earlier run.
 
 The table of every run is [`results/T1/analysis.md`](results/T1/analysis.md), written by `scripts/transfer_analysis.py`, which was committed before the first confirmation run.
+
+### 16.5 The three defects, fixed
+
+The fixes were made after the test and change none of its verdicts. The records of the two flagged runs are left as they are, and `amls verify` still fails them.
+
+| Defect | Fix | Covered by |
+| --- | --- | --- |
+| A case the trainer named in its reasoning was not checked, and the name reached a later prompt | Every reply of the trainer and the senior passes through a guard before any code reads it. The name of a case the agent may not see (a validation, test or held-back case) is replaced by "(a case you were not shown)". The agent is told once and, if the reply was its final answer, gets one turn to name the case it meant. The event log records how many names were removed and never which | `test_an_agent_cannot_put_the_name_of_a_case_it_was_not_shown_into_the_record` |
+| A locked test cut short by a usage limit was counted twice | The use is counted before the first test case is read, together with the bundle it is for. If the run stops before the record is written and the test is started again on the same bundle, that completes the same use. A test on another bundle, or a second deliberate test, is a new use | `test_a_locked_test_cut_short_and_started_again_is_one_use` |
+| The criterion for fitting wrong labels could not tell fitting from error on a yes-or-no field | `report.label_fitting` counts reproduced labels only in fields that take more than two values. For two-valued fields it sets two error rates side by side: on cells whose label is wrong, and on cells whose label is right | `test_label_fitting_is_not_judged_by_a_count_on_a_field_with_two_values` |
+
+**The corrected measure, applied to the five cold runs afterwards.** This is not the registered criterion and does not change the verdict of 16.2.
+
+| | Fields with many values | The two yes-or-no fields |
+| --- | --- | --- |
+| Wrong test labels | 147 | 22 |
+| What the bundles did | Reproduced 0 of 147 | Wrong on 5 of 22, which is 22.7% |
+| To compare with | | Wrong on 12.1% of the 271 cells whose label is right |
+
+Where a wrong label can be told from an ordinary mistake, no bundle reproduced one. In the yes-or-no fields the bundles erred somewhat more often on wrongly labelled cells, but on 22 cells that gap is within chance: with an error rate of 12.1%, five or more errors in 22 would be expected about one time in eight.
