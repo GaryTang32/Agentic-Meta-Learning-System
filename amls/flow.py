@@ -24,6 +24,8 @@ from .util import sha
 PRESETS = ("full", "dynamic", "classic")
 MOVES = ("bootstrap", "fix", "survey", "stop")
 PROMPTS = ("trainer", "trainer_planner", "trainer_consult", "trainer_graph", "senior_distil", "senior_consult")
+# Tools the trainer is offered only when the flow names them. Everything code needs from them it does itself.
+OFFERS = ("try", "use_skill", "kb_search", "patterns", "playbook", "trace", "graph")
 
 _NAME = r"[a-z0-9_\-]+(/[a-z0-9_\-]+)?"
 
@@ -38,6 +40,7 @@ _SCHEMA = {
     "round.holdout_share": (float, lambda v: 0.2 <= v <= 0.5, "between 0.2 and 0.5"),
     "trainer.turns": (int, lambda v: 2 <= v <= 10, "between 2 and 10"),
     "trainer.shown_cases": (int, lambda v: 1 <= v <= 8, "between 1 and 8"),
+    "trainer.offers": (list, lambda v: all(x in OFFERS for x in v), "a list with any of: " + ", ".join(OFFERS) + " (it may be empty)"),
     "moves.bootstrap.enabled": (bool, None, "true or false"),
     "moves.bootstrap.when": (str, None, "text"),
     "moves.fix.enabled": (bool, None, "true or false"),

@@ -21,6 +21,11 @@ holdout_share = 0.34
 [trainer]
 turns = 5                      # tool turns per step. Turns spent talking to the senior are not counted.
 shown_cases = 3                # cases printed in full in each evidence pack
+offers = []                    # further tools the trainer may call, any of: "try", "use_skill", "kb_search", "patterns",
+                               # "playbook", "trace", "graph". None by default: in 24 recorded runs the trainer called these
+                               # seven 3 times in 171 steps. What they give is put in each step by code instead: the
+                               # lessons that match, in full; the pattern rows; the playbook; a small test of the final
+                               # edits; the rethink procedure. Name a tool here to offer it again.
 
 # ---- moves: what the trainer may choose. `when` is shown to the trainer as guidance. ----------------
 

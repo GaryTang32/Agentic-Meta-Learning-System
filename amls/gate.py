@@ -11,8 +11,12 @@ same number of repeats. A change is accepted only if
 Noise is measured, not assumed. A cell that gives different results in
 repeats of the same bundle is unstable, and unstable cells are what make
 a gain uncertain. The noise of a comparison is the standard error of the
-difference between the two bundles, summed over cells from the spread of
-each cell's own repeats. (The net difference in totals between two runs
+difference between the two bundles, taken from the spread of each case's
+own repeats. The unit is the case and not the cell: the fields of one case
+come from one model call or a few, so they can go wrong together, and adding their
+cells up as if they were independent understates the noise of a target of
+several fields. For one field the two counts are the same number.
+(The net difference in totals between two runs
 is NOT used: flips in opposite directions cancel in it, which hides most
 of the noise. The first real run showed a field with 19 flipping cells
 and a net difference of 1.)
@@ -60,8 +64,28 @@ def _var_of_mean(xs: list[int]) -> float:
     return sum((x - m) ** 2 for x in xs) / (n - 1) / n
 
 
+def _by_case(cells) -> dict:
+    out: dict = {}
+    for k in cells:
+        out.setdefault(k[0], []).append(k)
+    return out
+
+
 def std_error(old: dict, new: dict, cells) -> float:
-    """Standard error, in cells, of the gain of `new` over `old` on a set of cells."""
+    """Standard error, in cells, of the gain of `new` over `old` on a set of cells.
+
+    Summed by case: for each case, the number of its cells that are right is counted per repeat, and the variance of the
+    mean of that count is what adds up. Cells of one case that flip together count as the one event they are."""
+    var = 0.0
+    for ks in _by_case(k for k in cells if k in old).values():
+        for m in (old, new):
+            var += _var_of_mean([sum(m[k][r] for k in ks) for r in range(len(m[ks[0]]))])
+    return math.sqrt(var)
+
+
+def std_error_by_cell(old: dict, new: dict, cells) -> float:
+    """The same with every cell taken as independent. Kept for comparison only: the gate used this until the audit of the
+    records showed it too small for a target of several fields."""
     return math.sqrt(sum(_var_of_mean(old[k]) + _var_of_mean(new[k]) for k in cells if k in old))
 
 
@@ -69,6 +93,18 @@ def floor_from_flips(n_flips: int) -> float:
     """The standard error a comparison would have if both bundles were as
     unstable as a bundle with `n_flips` flipping cells between two runs."""
     return math.sqrt(n_flips / 2)
+
+
+def floor_by_case(m: dict, fields: list[str]) -> float:
+    """`floor_from_flips` for a set of fields, with the case as the unit. For each case: how far its count of right cells
+    in these fields moves between repeats of the same bundle. One field gives exactly `floor_from_flips(flips)`. Several
+    fields whose cells flip together in a case give more than the per-field floors added in quadrature, and that is the point."""
+    want = set(fields)
+    total = 0
+    for ks in _by_case(k for k in m if k[1] in want).values():
+        per_rep = [sum(m[k][r] for k in ks) for r in range(len(m[ks[0]]))]
+        total += (max(per_rep) - min(per_rep)) ** 2
+    return math.sqrt(total / 2)
 
 
 def stable_errors(m: dict, cells) -> list[tuple]:
@@ -104,8 +140,10 @@ def compare(old: dict, new: dict, fields: list[str], clean: list[tuple], targets
 
 
 def decide(cmp: dict, floor: dict, min_gain: float = 2.0, noise_mult: float = 2.0, min_break: float = 1.0,
-           break_mult: float = 2.5) -> dict:
+           break_mult: float = 2.5, target_floor: float | None = None) -> dict:
     """floor: field -> standard error in cells implied by Round 0's flips.
+    target_floor: the same for the whole target, counted by case (`floor_by_case` on Round 0's runs). Without it the
+    per-field floors are added in quadrature, which is right for one field and too small for several.
 
     The target must gain at least `noise_mult` standard errors (and at least
     `min_gain` cells). Another field counts as broken only if it loses more
@@ -113,8 +151,9 @@ def decide(cmp: dict, floor: dict, min_gain: float = 2.0, noise_mult: float = 2.
     other field is checked, and one of many will dip by chance."""
     reasons = []
     targets = cmp["targets"]
-    # Round 0's floor for a set of fields: their standard errors add in quadrature.
-    target_noise = round(max(cmp["target_noise"], math.sqrt(sum(floor.get(f, 0) ** 2 for f in targets))), 2)
+    if target_floor is None:
+        target_floor = math.sqrt(sum(floor.get(f, 0) ** 2 for f in targets))
+    target_noise = round(max(cmp["target_noise"], target_floor), 2)
     threshold = round(max(min_gain, noise_mult * target_noise), 2)
     target_ok = cmp["target_gain"] >= threshold
     unseen_ok = not (cmp["unseen_error_cells"] > 0 and cmp["unseen_gain"] <= 0)
@@ -124,17 +163,23 @@ def decide(cmp: dict, floor: dict, min_gain: float = 2.0, noise_mult: float = 2.
     if not unseen_ok:
         reasons.append(f"no gain on cases the trainer was not shown ({cmp['unseen_gain']:+.1f} over "
                        f"{cmp['unseen_error_cells']} error cells)")
-    lost = []
+    lost, over = [], []
     for f, p in cmp["per_field"].items():
         allow = max(min_break, break_mult * max(p["noise"], 0.5))
         if p["gain"] < -allow:
             where = "target field" if f in targets else "another field"
             reasons.append(f"{where} {f} lost {-p['gain']:.1f} cells (allowed {allow:.1f}, noise ±{p['noise']:.1f})")
             lost.append(f)
-    if cmp["total_gain"] <= 0:
+            over.append(-p["gain"] - allow)
+    total_ok = cmp["total_gain"] > 0
+    if not total_ok:
         reasons.append(f"total over all fields did not rise ({cmp['total_gain']:+.1f})")
     return {"accept": not reasons, "reasons": reasons, "threshold": threshold, "target_noise": target_noise, "lost_fields": lost,
             # The claim held and only the collateral rule failed: the case a repair turn exists for.
             "collateral_only": bool(lost) and target_ok and unseen_ok,
             "borderline": abs(cmp["target_gain"] - threshold) <= 1.0,
+            # Damage is the only thing against the proposal, and every loss is within one cell of what is allowed. With a
+            # dozen fields checked on two repeats, one of them dips this far by chance about once in ten comparisons of a
+            # bundle with itself. Like a gain near the threshold, it is measured on two more repeats before it is believed.
+            "damage_borderline": bool(lost) and target_ok and unseen_ok and total_ok and max(over) <= 1.0,
             "training_verified_only": cmp["unseen_error_cells"] == 0}

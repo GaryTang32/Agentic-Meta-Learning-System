@@ -7,6 +7,7 @@ from amls.consult import Consult, strip_edits
 from amls.context import Context
 from amls.protocol import run_agent
 from amls.trainer import TrainerTools, reserve, system_prompt
+from conftest import offering
 
 
 # ---- the flow file ---------------------------------------------------------------------------------------
@@ -241,7 +242,10 @@ def test_a_flow_file_that_leaves_settings_out_takes_the_classic_values_for_them(
 
 
 def test_the_trainer_sees_a_catalogue_of_skills_and_can_load_only_those(dyn):
-    ctx = dyn
+    runs = dyn.runner.ensure(dyn.working(), dyn.train.case_ids, 2)
+    # Offered in 24 real runs and never loaded, so the presets no longer offer it. The flow file can.
+    assert "Skills you can load" not in system_prompt(dyn) and "use_skill" not in TrainerTools(dyn, runs, set(), "t").table()
+    ctx = offering(dyn, "use_skill")
     prompt = system_prompt(ctx)
     assert "## Skills you can load" in prompt and "`critical_thinking`: Rethink a problem" in prompt and "`vendor/grilling`" in prompt
     runs = ctx.runner.ensure(ctx.working(), ctx.train.case_ids, 2)
@@ -258,7 +262,8 @@ def test_a_skill_of_your_own_becomes_available_by_naming_it_in_the_flow(problem,
     (ctx.ws.root / "skills").mkdir()
     (ctx.ws.root / "skills" / "five_whys.md").write_text("---\nname: five_whys\ndescription: Ask why five times.\n---\n# Five whys\nAsk why.\n")
     f = ctx.ws.root / "flow.toml"
-    f.write_text(f.read_text().replace('trainer = ["critical_thinking",', 'trainer = ["five_whys", "critical_thinking",'))
+    f.write_text(f.read_text().replace('trainer = ["critical_thinking",', 'trainer = ["five_whys", "critical_thinking",')
+                 .replace("offers = []", 'offers = ["use_skill"]'))
     ctx = Context.open(ctx.ws.root)
     assert "`five_whys`: Ask why five times." in system_prompt(ctx)
     loop.round0(ctx)
@@ -274,7 +279,7 @@ def test_after_a_failed_proposal_the_next_one_carries_a_written_rethink(dyn):
         earlier = [x for x in exps if x["id"] < e["id"] and set(x["targets"]) & set(e["targets"]) and x["kind"] == "fix"]
         assert earlier and earlier[-1]["verdict"] != "accepted"            # required only after a failure on that field
         assert all(k in e["rethink"] for k in ("believed:", "observed:", "wrong_assumption:", "rivals:", "checked:", "decision:"))
-        assert "critical_thinking" in e["skills_used"]
+        assert e["skills_used"] == []          # the procedure is put in the step by code; no skill has to be loaded for it
     assert not any(e["rethink_required"] for e in exps if e["kind"] == "bootstrap")
     first_tries = [e for e in exps if e["kind"] == "fix" and not e["rethink_required"]]
     assert first_tries and all(e["rethink"] == "" for e in first_tries)

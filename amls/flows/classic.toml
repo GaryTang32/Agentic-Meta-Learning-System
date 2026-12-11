@@ -19,6 +19,7 @@ holdout_share = 0.34
 [trainer]
 turns = 5                      # tool turns per step
 shown_cases = 3                # cases printed in full in each evidence pack
+offers = ["try", "use_skill", "kb_search", "patterns", "playbook", "trace", "graph"]   # every further tool, where its feature is on
 
 [moves.bootstrap]
 enabled = true

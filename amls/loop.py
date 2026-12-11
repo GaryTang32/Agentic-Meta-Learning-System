@@ -165,6 +165,17 @@ def round0(ctx) -> dict:
 
 # ---- testing one proposal through the gate --------------------------------------
 
+def target_floor(ctx, targets: list[str]) -> float | None:
+    """Round 0's noise floor for a target of several fields, counted by case from the stored runs of the empty bundle.
+    For one field the stored floor is that number already."""
+    if len(targets) < 2:
+        return None
+    train = ctx.ds.splits["train"]
+    v0 = Bundle.load(ctx.ws.root / "bundles" / "v000")
+    m0 = gate.matrix(ctx.runner.values(ctx.runner.ensure(v0, train, ctx.cfg["repeats_train"])), ctx.ds.labels, train, ctx.ds.fields)
+    return round(gate.floor_by_case(m0, targets), 2)
+
+
 def _next_version(ws) -> str:
     n = max(int(p.name[1:]) for p in (ws.root / "bundles").glob("v[0-9][0-9][0-9]"))
     return f"v{n + 1:03d}"
@@ -187,8 +198,8 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
            "rethink": clip(prop.get("rethink", ""), 3000), "rethink_required": bool(prop.get("rethink_required")),
            "skills_used": list(prop.get("skills_used", [])),
            "notes_written": list(prop.get("notes_written", [])), "notes_cited": list(prop.get("notes_cited", [])),
-           "edit_notes": [{"edit": f"{e.get('op')} {e.get('field') or e.get('name', '')}".strip(), "notes": e["note_ids"]}
-                          for e in prop["edits"] if e.get("note_ids")],
+           "edit_notes": [{"edit": f"{e.get('op')} {e.get('field') or e.get('name', '')}".strip(), "notes": e["note_ids"],
+                           "kind": fix_type(e)} for e in prop["edits"] if e.get("note_ids")],
            "evidence_min_cases": (prop.get("evidence_bar") or ctx.flow["method"]["evidence_min_cases"])
            if ctx.flow["method"]["notes"] and prop["kind"] == "fix" else None,
            "trials": prop.get("trials", 0), "escalated": bool(prop.get("escalated")), "heuristic": prop.get("heuristic"),
@@ -196,7 +207,7 @@ def test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list[
            "groups": len(base.groups),
            "fix_types": sorted({fix_type(e) for e in prop["edits"]}),
            "graph_calls": list(prop.get("graph_calls", [])), "doubt": prop.get("doubt"),
-           "one_offs": prop.get("one_offs"), "patterns": prop.get("patterns"),
+           "one_offs": prop.get("one_offs"), "patterns": prop.get("patterns"), "ended_by_code": prop.get("ended_by_code"),
            "applied": [], "problems": [], "reasons": [], "result": None, "verdict": "", "new_version": None}
     working, runs = base, base_runs
     try:
@@ -216,7 +227,8 @@ def _test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list
     working, runs = base, base_runs
     if not prop["edits"]:
         rec["verdict"] = "no_change"
-        rec["reasons"] = ["the trainer proposed no edits" if prop["has_edits_tag"] else "the answer had no <edits> block"]
+        rec["reasons"] = ([prop["ended_by_code"]["reason"]] if prop.get("ended_by_code") else
+                          ["the trainer proposed no edits" if prop["has_edits_tag"] else "the answer had no <edits> block"])
     else:
         cand, applied, problems = apply_edits(base, prop["edits"], exp_id, ctx.train, ctx.ledger)
         rec["applied"], rec["problems"] = applied, problems
@@ -231,16 +243,22 @@ def _test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list
                 train = ds.splits["train"]
                 clean = audit.clean_cells(ctx.ledger, train, ds.fields)
                 floor = ws.state("noise")["floor"]
+                more: list[str] = []
 
                 def measure(c: Bundle, targets: list[str]):
                     reps = cfg["repeats_train"]
+                    tfloor = target_floor(ctx, targets)
                     while True:
                         old = gate.matrix(ctx.runner.values(ctx.runner.ensure(base, train, reps)), ds.labels, train, ds.fields)
                         new = gate.matrix(ctx.runner.values(ctx.runner.ensure(c, train, reps)), ds.labels, train, ds.fields)
                         cmp_ = gate.compare(old, new, ds.fields, clean, targets, set(prop["held_out"]))
-                        dec_ = gate.decide(cmp_, floor, cfg["min_gain"], cfg["noise_mult"])
-                        if dec_["borderline"] and reps < cfg["repeats_train"] + 2:
-                            reps = cfg["repeats_train"] + 2  # two more repeats near the threshold
+                        dec_ = gate.decide(cmp_, floor, cfg["min_gain"], cfg["noise_mult"], target_floor=tfloor)
+                        if (dec_["borderline"] or dec_["damage_borderline"]) and reps < cfg["repeats_train"] + 2:
+                            # Two more repeats before the verdict: for a gain near the threshold, and for a loss near
+                            # what a field is allowed to lose when that loss is the only thing against the proposal.
+                            more.append("the target gain was within one cell of the threshold" if dec_["borderline"] else
+                                        "the loss in " + ", ".join(dec_["lost_fields"]) + " was within one cell of what is allowed")
+                            reps = cfg["repeats_train"] + 2
                             continue
                         return cmp_, dec_
 
@@ -292,8 +310,12 @@ def _test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list
                     rec["repair"] = info
                 rec["result"] = {**{k: cmp[k] for k in ("target_gain", "target_noise", "total_gain", "unseen_gain",
                                                          "unseen_error_cells", "fixed", "broken", "repeats", "per_field")},
-                                 "threshold": dec["threshold"], "training_verified_only": dec["training_verified_only"]}
+                                 "threshold": dec["threshold"], "training_verified_only": dec["training_verified_only"],
+                                 "noise_unit": "case"}
+                if more:
+                    rec["more_repeats"] = more
                 rec["reasons"] = dec["reasons"]
+                rec["credit"] = edit_credit(ctx, prop["edits"], ctx.runner.values(ctx.runner.ensure(cand, train, cfg["repeats_train"])))
                 if dec["accept"]:
                     rec["verdict"] = "accepted"
                     rec["groups"] = len(cand.groups)
@@ -328,6 +350,60 @@ def _test_proposal(ctx, round_no: int, prop: dict, base: Bundle, base_runs: list
                 note += f" · repair ({rec['repair']['outcome']}): {rec['repair']['note']}"
             fh.write(f"- {exp_id} (round {round_no}, {rec['verdict']}): {clip(note, 500)}\n")
     return rec, working, runs
+
+
+def edit_credit(ctx, edits: list[dict], values: list[dict]) -> dict | None:
+    """What each edit of a proposal did for the cells it named. A proposal is measured once, so the gate's gain belongs
+    to all its edits together. The notes say more: each edit names the cells it was written for, and the run shows which
+    of those are now right in every repeat. Returns None when no edit names a note.
+
+    `notes`: note id -> is its cell right now. `edits`: per edit, the cells it named, how many turned right, and how many
+    of its notes another edit of the same proposal names too (for those the credit is still shared)."""
+    notes = {n["id"]: n for n in ctx.ws.read("notes")}
+    rows = [(e, [i for i in e.get("note_ids", []) if i in notes]) for e in edits]
+    rows = [(e, ids) for e, ids in rows if ids]
+    if not rows:
+        return None
+
+    def right(i: str) -> bool:
+        n = notes[i]
+        lab = ctx.train.labels(n["case"]).get(n["field"], "")
+        return all(is_correct(rep[n["case"]].get(n["field"], ""), lab) for rep in values)
+
+    outcome = {i: right(i) for _, ids in rows for i in ids}
+    named_by = Counter(i for _, ids in rows for i in set(ids))
+    return {"notes": outcome,
+            "edits": [{"edit": f"{e.get('op')} {e.get('field') or e.get('name', '')}".strip(), "kind": fix_type(e), "notes": sorted(set(ids)), "named": len(set(ids)),
+                       "turned_right": sum(outcome[i] for i in set(ids)), "shared": sum(1 for i in set(ids) if named_by[i] > 1)}
+                      for e, ids in rows]}
+
+
+def _open_errors(ctx, runs: list[dict]) -> dict:
+    """`_stable_errors`, with nothing counted for a field that code has closed as settled: its errors are still there,
+    but every one has been diagnosed and no fix can rest on them, so no step is spent on it."""
+    errors = _stable_errors(ctx, runs)
+    for f in trainer.settled_fields(ctx, ctx.runner.values(runs)):
+        errors[f] = 0
+    return errors
+
+
+def _note_settled(ctx, round_no: int, fields: list[str], rec: dict) -> None:
+    """A fix step that code ended after the notes closes the fields it finished. A step that went on opens them again."""
+    ws = ctx.ws
+    settled = ws.state("settled", {})
+    end = rec.get("ended_by_code")
+    before = dict(settled)
+    for f in fields:
+        settled.pop(f, None)
+    if end:
+        for f in end["settled"]:
+            settled[f] = {"cells": end["cells"][f], "round": round_no, "experiment": rec["id"]}
+        if end["settled"]:
+            ws.event("field_settled", round=round_no, fields=end["settled"], experiment=rec["id"], consult=None,
+                     note=f"closed by code: {end['open_notes']} open note(s), {end['fixable']} a fix could turn right; "
+                          "opens again when a new error appears")
+    if settled != before:
+        ws.save_state("settled", settled)
 
 
 def _stable_errors(ctx, runs: list[dict]) -> dict:
@@ -387,7 +463,7 @@ def _pick_field(ctx, runs: list[dict], tried: set[str]) -> str | None:
     stall = ctx.ws.state("stall", {})
     limit = ctx.flow["round"]["stall_after"]
     best, best_n = None, 1
-    for f, n in _stable_errors(ctx, runs).items():
+    for f, n in _open_errors(ctx, runs).items():
         if f in tried or stall.get(f, 0) >= limit:
             continue
         if n > best_n:
@@ -482,6 +558,7 @@ def _steps_fixed(ctx, n: int, st: dict, base: Bundle, runs: list[dict], results:
         rec, base, runs = test_proposal(ctx, n, prop, base, runs)
         results.append(rec)
         _note_stall(ctx, [field], rec["verdict"] == "accepted")
+        _note_settled(ctx, n, [field], rec)
         st["done"].append(f"fix:{field}")
         ws.save_state("round", st)
     return base, runs
@@ -533,7 +610,8 @@ def check_move(ctx, decision: dict, open_moves: dict, errors: dict, tried: set[s
         fails = stall.get(f, 0)
         may_escalate = bool(esc_after) and fails >= esc_after and consults_left > 0 and escalated.get(f) != round_no
         if errors.get(f, 0) < need:
-            dropped.append(f"{f} has fewer than {need} stable errors")
+            dropped.append(f"{f} is closed: its open errors are diagnosed and fewer than two could carry a fix"
+                           if f in ctx.ws.state("settled", {}) and errors.get(f, 0) == 0 else f"{f} has fewer than {need} stable errors")
         elif fails >= limit:
             if flow["round"]["reopen_after_consult"] and d.get("consults"):
                 d["reopened"].append(f)
@@ -566,7 +644,7 @@ def _steps_chosen(ctx, n: int, st: dict, base: Bundle, runs: list[dict], results
 
     while gated() < flow["round"]["max_steps"] and len(st["done"]) < flow["round"]["max_steps"] + 4:
         empty = _bundle_empty(base)
-        errors = _stable_errors(ctx, runs)
+        errors = _open_errors(ctx, runs)
         need = min_errors(ctx)
         if not empty and not any(v >= need for v in errors.values()):
             break   # nothing left that a proposal could be judged on
@@ -640,6 +718,7 @@ def _steps_chosen(ctx, n: int, st: dict, base: Bundle, runs: list[dict], results
         if d["move"] == "fix":
             _note_stall(ctx, d["fields"], rec["verdict"] == "accepted")
             _note_judged(ctx, n, d["fields"], rec)
+            _note_settled(ctx, n, d["fields"], rec)
         st["done"].append(label)
         ws.save_state("round", st)
     return base, runs

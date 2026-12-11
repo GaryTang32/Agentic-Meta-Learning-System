@@ -8,20 +8,13 @@ Everything this run has learned is kept in one graph database. It is rebuilt fro
 - How each fix was **approached**: the checks that were made, in order.
 - **Rival** explanations that were ruled out, how causes relate to each other, consultations, lessons and bundle versions.
 
-### Read it before you decide
+### What it tells you
 
-```
-<call tool="playbook" error="ERROR_TYPE"/>    for one error type: which kinds of fix were tried and how they fared, the causes found under it,
-                                              what was proposed for each cause, and how the accepted fixes were approached
-<call tool="playbook" field="FIELD"/>         the same, for the error type that dominates the open notes of a field
-<call tool="trace" id="E-0003"/>              everything joined to one record: an experiment, a note, a lesson, a bundle version,
-                                              or a cause (its id is cause: followed by its name in lower case with hyphens)
-<call tool="graph">MATCH ... RETURN ... LIMIT 20</call>     any read-only Cypher query over the graph
-```
+Code reads the graph for you. Each fix step shows what it holds about the error types in front of you: which kinds of fix were tried against them and how each fared, the causes already named, and how accepted fixes were approached. Use it to see which kind of fix has worked on the error type you face, to avoid repeating an idea that failed, and to reuse a cause that already has a name. What an earlier problem learned is in the graph too, marked with that problem's name. Treat it as a lead to test here, not as a fact about this problem.
 
-Use the graph to see which kind of fix has worked on the error type in front of you, to avoid repeating an idea that failed, and to find a cause that already has a name. What an earlier problem learned is in the graph too, marked with that problem's name. Treat it as a lead to test here, not as a fact about this problem.
+A kind of fix is counted in two ways. "Accepted" is the verdict on the whole proposal it was part of. "Its own cells" are the cells that the edits of that kind named in their notes, and how many of those the run turned right. When a proposal had several edits, trust the second count.
 
-The graph holds no label values and no extractor outputs. For those, use your other tools.
+The graph holds no label values and no extractor outputs. For those, use your other tools. If your flow offers tools that query the graph, they are listed under "Further tools in this flow".
 
 ### Write your part of it
 

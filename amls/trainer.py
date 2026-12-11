@@ -43,13 +43,46 @@ def skill(name: str) -> str:
     return resources.files("amls").joinpath("skills", f"{name}.md").read_text(encoding="utf-8")
 
 
+# One line per tool the flow may offer on top of the standing ones. Shown only for the tools that are offered.
+OFFER_LINES = {
+    "kb_search": '<call tool="kb_search" text="what you are facing"/>     search the knowledge base for more lessons than your step lists',
+    "patterns": '<call tool="patterns" field="FIELD"/>                   your open notes counted by how the answer differs from the label, with the\n'
+                '                                                        instances seen; leave out the field to see every field',
+    "try": '<call tool="try"> ...edit blocks... </call>             a test run of your edits on a few training cases, when your step allows one',
+    "use_skill": '<call tool="use_skill" name="NAME"/>                    load one of the skills listed below; it does not use up a turn',
+    "playbook": '<call tool="playbook" error="ERROR_TYPE"/>              from the journey graph: which kinds of fix were tried on an error type and how\n'
+                '                                                        they fared, the causes found under it and what was proposed for each\n'
+                '                                                        (or field="FIELD" for the error type that dominates a field\'s open notes)',
+    "trace": '<call tool="trace" id="E-0003"/>                        from the journey graph: everything joined to one record: an experiment, a note,\n'
+             '                                                        a lesson, a bundle version, or a cause (cause: and its name with hyphens)',
+    "graph": '<call tool="graph">MATCH ... RETURN ... LIMIT 20</call>  any read-only Cypher query over the journey graph',
+}
+
+
+def offered(ctx) -> list[str]:
+    """The further tools this flow offers the trainer, each only if the feature behind it is on."""
+    f = ctx.flow
+    on = {"kb_search": True, "patterns": f["method"]["notes"] and f["method"]["generalise"],
+          "try": f["trial"]["enabled"] and f["trial"]["max_per_step"] > 0, "use_skill": bool(f["skills"]["trainer"]),
+          "playbook": f["graph"]["enabled"] and f["graph"]["tools"], "trace": f["graph"]["enabled"] and f["graph"]["tools"],
+          "graph": f["graph"]["enabled"] and f["graph"]["tools"]}
+    return [n for n in flowmod.OFFERS if n in f["trainer"]["offers"] and on[n]]
+
+
 def system_prompt(ctx, planner: bool = False, consult: bool = False) -> str:
     """The trainer's system prompt: the skill files the flow lists, plus the planner and consult pages when they apply."""
     root = ctx.ws.root
     parts = [flowmod.prompt(ctx.flow, "trainer", root)]
     if planner:
         parts.append(flowmod.prompt(ctx.flow, "trainer_planner", root))
-    names = ctx.flow["skills"]["trainer"]
+    offers = offered(ctx)
+    if offers:
+        parts.append("## Further tools in this flow\n\n```\n" + "\n".join(OFFER_LINES[n] for n in offers) + "\n```"
+                     + ("\n\n`try` runs the extractor with your edits on a small sample and shows, for every field, how many cells "
+                        "were right before and after, and which broke. It is your instrument for managing side effects inside a "
+                        "group: test, read what broke, reword, test again. It is a sample. The gate still runs every case."
+                        if "try" in offers else ""))
+    names = ctx.flow["skills"]["trainer"] if "use_skill" in offers else []
     if names:
         parts.append("## Skills you can load\n\nA skill is a written procedure for thinking. Load one with "
                      '`<call tool="use_skill" name="NAME"/>` and apply it to your own problem. Where a skill speaks of "the user", '
@@ -59,8 +92,11 @@ def system_prompt(ctx, planner: bool = False, consult: bool = False) -> str:
     if consult:
         parts.append(flowmod.prompt(ctx.flow, "trainer_consult", root))
     g = ctx.flow["graph"]
-    if g["enabled"] and (g["tools"] or g["journey"]):
-        parts.append(flowmod.prompt(ctx.flow, "trainer_graph", root) + "\n\n### What is in the graph\n\n" + graphmod.SCHEMA_HINT)
+    if g["enabled"] and (g["tools"] or g["journey"] or g["push"]):
+        page = flowmod.prompt(ctx.flow, "trainer_graph", root)
+        if "graph" in offers:           # the table and relationship names are only of use to someone who writes a query
+            page += "\n\n### What is in the graph\n\n" + graphmod.SCHEMA_HINT
+        parts.append(page)
     return "\n\n".join(parts)
 
 
@@ -363,16 +399,12 @@ class TrainerTools:
 
     def table(self) -> dict:
         t = {n: getattr(self, n) for n in ("case", "errors", "transcript", "doc_search", "label_profile", "crosstab",
-                                           "card", "history", "kb_search", "kb_open")}
-        g = self.ctx.flow["graph"]
-        if g["enabled"] and g["tools"]:
-            t.update(playbook=self.playbook, trace=self.trace, graph=self.graph)
-        if self.ctx.flow["method"]["notes"] and self.ctx.flow["method"]["generalise"]:
-            t["patterns"] = self.patterns
-        if self.trial_cfg is not None:
-            t["try"] = self.trial
-        if self.ctx.flow["skills"]["trainer"]:
-            t["use_skill"] = self.use_skill
+                                           "card", "history", "kb_open")}
+        # The rest is offered only where the flow names it. What these tools give, code already puts in the step: the
+        # lessons that match, the pattern rows, the playbook, a small test of the final edits, the rethink procedure.
+        for n in offered(self.ctx):
+            if n != "try" or self.trial_cfg is not None:
+                t[n] = {"try": self.trial}.get(n) or getattr(self, n)
         if self.consult is not None:
             t["ask_senior"] = self.consult.ask
         return t
@@ -387,9 +419,10 @@ def _hit_list(ctx, tools: TrainerTools, query: str, k: int) -> str:
     ids = [h["id"] for h in hits]
     tools.kb_listed += ids
     ctx.kb.log_access("trainer", "hitlist", ids, tools.context_id, query)
-    return ("## Knowledge base: pointers to past lessons\nOne line each. Open the ones that fit with kb_open; "
-            "items marked unverified come from a different problem and are hypotheses to test, not facts.\n"
-            + "\n".join("- " + ctx.kb.index_line(h) for h in hits) + "\n")
+    return ("## Knowledge base: the lessons that match this step\nEach is given in full, so read them here. Items marked "
+            "unverified come from a different problem and are hypotheses to test, not facts. `kb_open` adds an item's evidence "
+            "and where it came from. On the `kb_used:` line name only the lessons your proposal rests on.\n"
+            + "\n".join("- " + ctx.kb.rule_lines(h) for h in hits) + "\n")
 
 
 def _field_stats(ctx, values: list[dict]) -> str:
@@ -522,7 +555,7 @@ def _run(ctx, tools: TrainerTools, pack: list[str], final_tag, purpose: str, sim
          require: tuple = (), on_final=None) -> dict:
     c = tools.consult
     can_ask = c is not None and c.left() > 0
-    skills = ctx.flow["skills"]["trainer"]
+    skills = ctx.flow["skills"]["trainer"] if "use_skill" in offered(ctx) else []
     free = (c.cfg["max_rounds"] * c.left() if can_ask else 0) + (2 if skills else 0)   # talking and loading a skill are not tool turns
     return run_agent(ctx.llm, "trainer", system_prompt(ctx, planner=planner, consult=can_ask), "\n".join(pack), tools.table(),
                      final_tag, purpose=purpose, max_turns=ctx.flow["trainer"]["turns"],
@@ -569,6 +602,7 @@ def board(ctx, values: list[dict], hidden: set[str]) -> tuple[str, dict]:
     cases = [c for c in ctx.train.case_ids if c not in hidden]
     stall = ctx.ws.state("stall", {})
     judged = ctx.ws.state("judged", {})
+    settled = settled_fields(ctx, values)
     exps = ctx.ws.read("experiments")
     working = ctx.working()
     lines, facts = [], {}
@@ -578,12 +612,14 @@ def board(ctx, values: list[dict], hidden: set[str]) -> tuple[str, dict]:
         clean_err = sum(1 for r in rows if "label marked" not in r)
         last = next((e for e in reversed(exps) if f in e["targets"] and e["kind"] in ("fix", "repair")), None)
         card = "empty" if not any(working.d["cards"][f].values()) else "written"
-        closed = stall.get(f, 0) >= ctx.flow["round"]["stall_after"]
+        closed = stall.get(f, 0) >= ctx.flow["round"]["stall_after"] or f in settled
         facts[f] = {"errors": clean_err, "hints": dict(hints), "closed": closed, "card": card, "failed": stall.get(f, 0)}
         lines.append(f"- {f}: {clean_err} stable errors on {len(clean)} clean cells · hints {dict(hints) or '{}'} · card {card} · "
                      + (f"last proposal {last['id']} {last['verdict']}" + (f" ({clip(last['reasons'][0], 90)})" if last["reasons"] else "")
                         if last else "no proposal yet")
-                     + (f" · CLOSED: left as it is after the senior checked ({judged[f]})" if f in judged and closed
+                     + (" · CLOSED by code: every open error has a note, and fewer than two of them are cells a fix could turn "
+                        "right. It opens again when a new error appears" if f in settled
+                        else f" · CLOSED: left as it is after the senior checked ({judged[f]})" if f in judged and closed
                         else f" · CLOSED after {stall.get(f, 0)} failed proposals" if closed else ""))
     return "\n".join(lines), facts
 
@@ -1081,6 +1117,9 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
         for f in fields:
             new_notes += write_notes(ctx, round_no, f, tools, visible)
         notes = live_notes(ctx, fields, held_out)
+        bare = nothing_to_rest_on(ctx, fields, notes, values, visible)
+        if bare:
+            return _no_proposal(ctx, tools, fields, visible_err, held_out, new_notes, notes, bare)
     can_group = ctx.flow["plan"]["max_groups"] > 1
     all_hints: Counter = Counter()
     pack = [brief.build(ctx, kb_on=tools.kb_on), "",
@@ -1124,14 +1163,17 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
         pack += [f"## {len(shown)} of the error cases in full", "\n\n".join(fmt_case(ctx, c, values) for c in shown)]
         for c in shown:
             tools.opened_cases.add(c)
-    if tools.trial_cfg:
+    may_try = tools.trial_cfg is not None and "try" in offered(ctx)
+    if may_try:
         pack += ["", "## Testing before you propose", f"You may run up to {tools.trial_cfg['max']} small test runs with `try`: put the "
                  "edits inside the call, and code runs the extractor with them on a few training cases and shows what moved in every "
                  "field. Use it to see whether your wording disturbs a neighbouring field before the gate does."]
-        if ctx.flow["trial"]["preflight"]:
-            pack.append("When you give your final answer, code checks it before the full run: the evidence bar, the lint, and a small "
-                        "test of the edits if you have not tried exactly those edits yourself. If the check finds a problem you are "
-                        "shown it and have one turn to revise.")
+    if ctx.flow["trial"]["preflight"]:
+        pack += ["", "## Code checks your answer before the full run", "When you give your final answer, code checks it: the "
+                 "evidence bar, the lint, and"
+                 + (" a small test of the edits on a few training cases" if tools.trial_cfg is not None else " nothing else in this flow")
+                 + (" if you have not tried exactly those edits yourself" if may_try else "")
+                 + ". If the check finds a problem you are shown it and have one turn to revise."]
     if can_group:
         g = (tools.bundle or ctx.working()).groups
         pack += ["", "## Extraction groups", "The extractor fills the fields in " + (f"{len(g)} separate model calls: "
@@ -1159,7 +1201,8 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
                      "earlier problems:"] + known
         if book and "No proposal has been aimed" not in book:
             tools.graph_calls.append(f"shown playbook {top}")
-            pack += ["", f"The playbook for `{top}`, the error type most of your errors have (ask for another with the `playbook` tool):",
+            pack += ["", f"The playbook for `{top}`, the error type most of your errors have"
+                     + (" (ask for another with the `playbook` tool):" if "playbook" in offered(ctx) else ":"),
                      clip(book, 2200)]
     if g["enabled"] and g["journey"]:
         pack += ["", "## Your journey entry", "End your answer with a `<journey>` block, as described under \"Write your part of it\": "
@@ -1178,7 +1221,7 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
                            "top_hint": all_hints.most_common(1)[0][0] if all_hints else "",
                            "seed": f"{ctx.cfg['seed']}-{round_no}-{step_no}",
                            "notes": [{"id": n["id"], "field": n["field"], "cause": n["cause"], "fix": n["fix"]} for n in notes],
-                           "use_notes": method["notes"], "heuristics": method["heuristics"], "trials": bool(tools.trial_cfg),
+                           "use_notes": method["notes"], "heuristics": method["heuristics"], "trials": may_try,
                            "journey": bool(g["enabled"] and g["journey"]),
                            "can_group": can_group,
                            "attempts": len([e for e in ctx.ws.read("experiments") if fields[0] in e["targets"] and e["kind"] == "fix"])})
@@ -1203,6 +1246,82 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
             out["patterns"] = [{"field": r["field"], "pattern": r["pattern"], "cases": len(r["cases"]), "fixable": len(r["fixable"]),
                                 "instances": dict(r["instances"])} for r in audit.pattern_rows(notes)]
     out["edits"] = kept
+    return out
+
+
+NEED_FIXABLE = 2      # cells a fix must be able to turn right: the gate's smallest gain, and the evidence bar's own floor
+
+
+def open_cells(ctx, field: str, values: list[dict], visible: list[str]) -> list[str]:
+    """The cases whose cell of this field a note can be written for: wrong in every repeat, on a label that the audit
+    has not set aside and the senior has not marked suspect."""
+    out = []
+    for c in visible:
+        cell = ctx.ledger["cells"][f"{c}|{field}"]
+        lab = ctx.train.labels(c).get(field, "")
+        if cell["status"] == "ok" and not cell.get("suspect") and not any(is_correct(rep[c].get(field, ""), lab) for rep in values):
+            out.append(c)
+    return out
+
+
+def settled_fields(ctx, values: list[dict]) -> set[str]:
+    """Fields that code closed because their open errors were all diagnosed and fewer than two could carry a fix. A field
+    stays closed while every cell a note can be written for is one of the cells counted then. A new error opens it again."""
+    settled = ctx.ws.state("settled", {})
+    if not settled:
+        return set()
+    hidden = reserve(ctx)
+    visible = [c for c in ctx.train.case_ids if c not in hidden]
+    return {f for f, s in settled.items() if f in ctx.ds.fields and set(open_cells(ctx, f, values, visible)) <= set(s["cells"])}
+
+
+def nothing_to_rest_on(ctx, fields: list[str], notes: list[dict], values: list[dict], visible: list[str]) -> dict | None:
+    """After the notes of a step are written, code can count whether any fix could follow. A fix needs two cells it
+    would turn right: the evidence bar asks for them, and the gate accepts no gain below two cells. If the open notes
+    of the step's fields name fewer than that, and every open error of those fields has a note, the step ends here. No
+    consolidation turn is spent, and no question to the senior: the count is code's, not a judgement. The notes marked
+    `none` still go to the senior's blind check of labels. Returns None when the step goes on, else what was counted.
+
+    In the 29 recorded runs every step that made an edit had at least two such cells."""
+    fixable = {(n["case"], n["field"]) for n in notes if n.get("fix") != "none"}
+    if len(fixable) >= NEED_FIXABLE:
+        return None
+    noted = {(n["case"], n["field"]) for n in notes}
+    cells = {f: open_cells(ctx, f, values, visible) for f in fields}
+    if any((c, f) not in noted for f, cs in cells.items() for c in cs):
+        # A field with more errors than one move takes notes for. The notes are a sample then, and what to make of the
+        # rest is a judgement: the trainer decides and the senior is asked, as before.
+        return None
+    return {"open_notes": len(notes), "fixable": len(fixable), "cells": cells, "settled": list(fields), "waiting": {}}
+
+
+def _no_proposal(ctx, tools: TrainerTools, fields: list[str], visible_err: list[str], held_out: set[str], new_notes: list[dict],
+                 notes: list[dict], bare: dict) -> dict:
+    """The record of a fix step that code ended after the notes."""
+    consults = []
+    if tools.consult is not None:
+        tools.consult.finish()
+        consults = list(tools.consult.ids)
+    why = (f"code ended the step after the notes: the open notes of {', '.join(fields)} name {bare['fixable']} cell(s) a fix could "
+           f"turn right ({bare['open_notes']} open note(s) in all), and a fix needs {NEED_FIXABLE}")
+    calls = sorted({c for n in new_notes for c in n.get("calls", [])})
+    cost = round(sum(c["cost"] for c in ctx.ws.read("llm_calls") if c["id"] in set(calls)), 6) if calls else 0.0
+    method = ctx.flow["method"]
+    out = {"kind": "fix", "targets": list(fields), "visible": sorted(set(visible_err) | tools.opened_cases), "held_out": sorted(held_out),
+           "diagnosis": why, "form": {}, "prediction": {"fixed": None, "broken": None}, "edits": [], "note": why,
+           "kb_used": [], "kb_contradicted": [], "kb_listed": sorted(set(tools.kb_listed)), "kb_opened": sorted(set(tools.kb_opened)),
+           "tool_calls": [], "turns": 0, "call_ids": calls, "cost": cost, "has_edits_tag": True, "consults": consults,
+           "rethink": "", "skills_used": [], "heuristic": None, "trials": 0, "journey": None, "graph_calls": [], "doubt": None,
+           "top_hint": "", "hints": {}, "kb_arm": "on" if tools.kb_on else "off", "rethink_required": False,
+           "notes_written": [n["id"] for n in new_notes], "escalated": False, "checked": None, "dropped_edits": [],
+           "evidence_bar": method["evidence_min_cases"], "notes_cited": [],
+           "ended_by_code": {"reason": why, "open_notes": bare["open_notes"], "fixable": bare["fixable"],
+                             "settled": bare["settled"], "waiting": bare["waiting"],
+                             "cells": {f: bare["cells"][f] for f in bare["settled"]}}}
+    if method["generalise"]:
+        out["one_offs"] = one_offs(notes, set(), low_bar(ctx))
+        out["patterns"] = [{"field": r["field"], "pattern": r["pattern"], "cases": len(r["cases"]), "fixable": len(r["fixable"]),
+                            "instances": dict(r["instances"])} for r in audit.pattern_rows(notes)]
     return out
 
 

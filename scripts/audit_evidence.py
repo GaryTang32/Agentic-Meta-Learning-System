@@ -9,6 +9,9 @@ It answers questions the write-up should not answer from memory:
   4. How often is the label wrong behind a cause that one case shows, two cases, three or more?
   5. Which of its tools did the trainer use of its own accord?
   6. How good were the trainer's predictions?
+  7. What would each of the six fixes made after this audit have done on these records? The gate's noise counted by
+     case, a loss near the allowance measured again, steps ended when no fix could rest on the notes, each edit counted
+     on its own cells, and how much of a lesson its one-line pointer cut off.
 
 usage:  python scripts/audit_evidence.py [--verify] [--out docs/results/audit]
 
@@ -27,8 +30,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from amls import audit, gate, verify          # noqa: E402
+from amls import audit, gate, loop, trainer, verify          # noqa: E402
 from amls.context import Context              # noqa: E402
+from amls.kb import KB                        # noqa: E402
+from amls.scoring import is_correct           # noqa: E402
 from amls.util import read_jsonl              # noqa: E402
 
 FAMILY = {"quotes": "quotes", "shipments": "shipments", "claims": "claims"}
@@ -134,7 +139,10 @@ def train_repeats(ctx, version: str) -> list[dict]:
     return reps
 
 
-def null_decision(ctx, old_reps: list[dict], new_reps: list[dict], targets: list[str]) -> tuple[dict, dict]:
+def null_decision(ctx, old_reps: list[dict], new_reps: list[dict], targets: list[str], rule: str = "by case") -> tuple[dict, dict]:
+    """The gate's decision on two sets of repeats. `rule`: "by case" is the gate as it is now. "by cell" is the gate as it
+    was when the runs were made: every cell independent, the floors of the target's fields added in quadrature. For one
+    field the two are the same."""
     ds, train = ctx.ds, ctx.ds.splits["train"]
     old = gate.matrix(old_reps, ds.labels, train, ds.fields)
     new = gate.matrix(new_reps, ds.labels, train, ds.fields)
@@ -142,7 +150,14 @@ def null_decision(ctx, old_reps: list[dict], new_reps: list[dict], targets: list
     exps = ctx.ws.read("experiments")
     held = set(exps[0].get("held_out") or []) if exps else set()
     cmp = gate.compare(old, new, ds.fields, clean, targets, held)
-    return cmp, gate.decide(cmp, ctx.ws.state("noise")["floor"], ctx.cfg["min_gain"], ctx.cfg["noise_mult"])
+    floor = ctx.ws.state("noise")["floor"]
+    if rule == "by cell":
+        tcells = [k for k in old if k[1] in targets and k in set(clean)]
+        cmp = {**cmp, "target_noise": round(gate.std_error_by_cell(old, new, tcells), 2)}
+        return cmp, gate.decide(cmp, floor, ctx.cfg["min_gain"], ctx.cfg["noise_mult"])
+    tfloor = round(gate.floor_by_case(gate.matrix(old_reps[:ctx.cfg["repeats_train"]], ds.labels, train, ds.fields), targets), 2) \
+        if len(targets) > 1 else None
+    return cmp, gate.decide(cmp, floor, ctx.cfg["min_gain"], ctx.cfg["noise_mult"], target_floor=tfloor)
 
 
 def case_se(ctx, old_reps: list[dict], new_reps: list[dict]) -> float:
@@ -169,7 +184,7 @@ def gate_null(runs: dict) -> dict:
         if len(reps) >= 2:
             key = (ctx.cfg["problem_root"], ctx.bundle("v000").content_hash(), ctx.llm.models["extractor"])
             groups[key].append((name, reps))
-    rows, whole = [], []
+    rows, whole, damage = [], [], []
     for (root, _, _), members in sorted(groups.items()):
         if len(members) < 2:
             continue
@@ -186,9 +201,21 @@ def gate_null(runs: dict) -> dict:
                              "se": cmp["target_noise"], "threshold": dec["threshold"], "accept": dec["accept"],
                              "target_ok": cmp["target_gain"] >= dec["threshold"], "more_repeats": more,
                              "why": sorted({reason_kind(x) for x in dec["reasons"]})})
-            cmp, dec = null_decision(ctx, reps_a, reps_b, list(ctx.ds.fields))
+            cmp, dec = null_decision(ctx, reps_a, reps_b, list(ctx.ds.fields), rule="by cell")
+            _, now = null_decision(ctx, reps_a, reps_b, list(ctx.ds.fields))
             whole.append({"instance": Path(root).name, "old": a, "new": b, "gain": cmp["target_gain"], "threshold": dec["threshold"],
-                          "accept": dec["accept"], "se_by_cell": cmp["target_noise"], "se_by_case": case_se(ctx, reps_a, reps_b)})
+                          "accept": dec["accept"], "se_by_cell": cmp["target_noise"], "se_by_case": case_se(ctx, reps_a, reps_b),
+                          "threshold_by_case": now["threshold"], "accept_by_case": now["accept"]})
+            # The damage rule on its own: does some field lose more than it is allowed, with nothing changed?
+            cmp, dec = null_decision(ctx, reps_a, reps_b, [ctx.ds.fields[0]])
+            if dec["lost_fields"]:
+                over = max(-cmp["per_field"][f]["gain"] - max(1.0, 2.5 * max(cmp["per_field"][f]["noise"], 0.5)) for f in dec["lost_fields"])
+                row = {"instance": Path(root).name, "old": a, "new": b, "fields": dec["lost_fields"], "over_the_allowance": round(over, 2),
+                       "within_one_cell": over <= 1.0, "on_four_repeats": None}
+                if len(others) >= 2:
+                    _, dec4 = null_decision(ctx, reps_a + others[0][1], reps_b + others[1][1], [ctx.ds.fields[0]])
+                    row["on_four_repeats"] = "still lost" if dec4["lost_fields"] else "not lost"
+                damage.append(row)
     by_family = defaultdict(lambda: {"instances": set(), "runs": set(), "comparisons": 0, "accepted": 0, "target_reached": 0})
     for r in rows:
         g = by_family[family(r["instance"])]
@@ -213,7 +240,15 @@ def gate_null(runs: dict) -> dict:
                   "share_above_2": round(sum(1 for x in z if x >= 2) / len(z), 4) if z else None,
                   "share_above_1": round(sum(1 for x in z if x >= 1) / len(z), 4) if z else None,
                   "zero_se": sum(1 for r in rows if r["se"] == 0)},
+            "damage": {"comparisons": len(whole), "a_field_lost_more_than_allowed": len(damage),
+                       "within_one_cell_of_the_allowance": sum(d["within_one_cell"] for d in damage),
+                       "measured_again_on_four_repeats": sum(1 for d in damage if d["within_one_cell"] and d["on_four_repeats"]),
+                       "still_lost_on_four_repeats": sum(1 for d in damage if d["within_one_cell"] and d["on_four_repeats"] == "still lost"),
+                       "rows": damage},
             "whole_bundle": {"comparisons": len(whole), "accepted": sum(w["accept"] for w in whole),
+                             "accepted_by_case": sum(w["accept_by_case"] for w in whole),
+                             "median_threshold": sorted(w["threshold"] for w in whole)[len(whole) // 2] if whole else None,
+                             "median_threshold_by_case": sorted(w["threshold_by_case"] for w in whole)[len(whole) // 2] if whole else None,
                              "z_rms_by_cell": rms([w["gain"] / w["se_by_cell"] for w in whole if w["se_by_cell"] > 0]),
                              "z_rms_by_case": rms([w["gain"] / w["se_by_case"] for w in whole if w["se_by_case"] > 0]),
                              "above_2_by_cell": sum(1 for w in whole if w["se_by_cell"] > 0 and w["gain"] / w["se_by_cell"] >= 2),
@@ -321,6 +356,173 @@ def predictions(runs: dict) -> dict:
 
 # ---- the write-up ------------------------------------------------------------------------------------------------
 
+# ---- 7. the six fixes, replayed on the records ---------------------------------------------------------------
+
+def by_case_replay(runs: dict) -> dict:
+    """Every accepted proposal with more than one target field, judged again with the noise counted by case. The stored
+    runs of the two bundles are compared again; a decision is replayed only if that reproduces the recorded gain."""
+    rows = []
+    for name, ctx in runs.items():
+        train, ds = ctx.ds.splits["train"], ctx.ds
+        clean = audit.clean_cells(ctx.ledger, train, ds.fields)
+        for e in ctx.ws.read("experiments"):
+            targets = e.get("targets_tested") or e["targets"]
+            if e["verdict"] != "accepted" or len(targets) < 2:
+                continue
+            n = e["result"]["repeats"]
+            old_reps, new_reps = train_repeats(ctx, e["base"])[:n], train_repeats(ctx, e["new_version"])[:n]
+            if len(old_reps) < n or len(new_reps) < n:
+                continue
+            old, new = gate.matrix(old_reps, ds.labels, train, ds.fields), gate.matrix(new_reps, ds.labels, train, ds.fields)
+            cmp = gate.compare(old, new, ds.fields, clean, targets, set(e["held_out"]))
+            if abs(cmp["target_gain"] - e["result"]["target_gain"]) > 0.01:
+                continue                         # the label ledger moved after this decision; it cannot be replayed exactly
+            dec = gate.decide(cmp, ctx.ws.state("noise")["floor"], ctx.cfg["min_gain"], ctx.cfg["noise_mult"],
+                              target_floor=loop.target_floor(ctx, targets))
+            rows.append({"run": name, "id": e["id"], "kind": e["kind"], "fields": len(targets), "gain": cmp["target_gain"],
+                         "threshold_then": e["result"]["threshold"], "threshold_now": dec["threshold"],
+                         "still_reaches_it": cmp["target_gain"] >= dec["threshold"]})
+    ratio = sorted(r["threshold_now"] / r["threshold_then"] for r in rows if r["threshold_then"])
+    return {"replayed": len(rows), "still_reach_the_threshold": sum(r["still_reaches_it"] for r in rows),
+            "no_longer": [r for r in rows if not r["still_reaches_it"]],
+            "threshold_ratio_median": round(ratio[len(ratio) // 2], 2) if ratio else None,
+            "threshold_ratio_max": round(ratio[-1], 2) if ratio else None,
+            "closest": sorted(rows, key=lambda r: r["gain"] / r["threshold_now"])[:5]}
+
+
+def damage_replay(runs: dict) -> dict:
+    """The rejections for damage alone: was the loss within one cell of what the field was allowed to lose?"""
+    def over(per_field: dict, lost: list[str]) -> float:
+        return round(max(-per_field[f]["gain"] - max(1.0, 2.5 * max(per_field[f]["noise"], 0.5)) for f in lost), 2)
+
+    rows = []
+    for name, ctx in runs.items():
+        exps = ctx.ws.read("experiments")
+        for k, e in enumerate(exps):
+            fa = e.get("first_attempt")
+            if e["verdict"] != "rejected" or not e.get("result") or not fa:
+                continue
+            pf = e["result"]["per_field"]
+            lost = [f for f, x in pf.items() if x["gain"] < -max(1.0, 2.5 * max(x["noise"], 0.5))]
+            if not lost or e["result"]["target_gain"] < e["result"]["threshold"]:
+                continue
+            later = next((x for x in exps[k + 1:] if x["verdict"] == "accepted" and set(x["targets"]) & set(e["targets"])), None)
+            rows.append({"run": name, "id": e["id"], "gain": e["result"]["target_gain"],
+                         "first_try_over": over(fa["per_field"], fa["lost_fields"]), "final_over": over(pf, lost),
+                         "regained_by": later["id"] if later else None,
+                         "regained": later["result"]["target_gain"] if later else None})
+    return {"rejected_for_damage_alone": len(rows),
+            "first_try_within_one_cell": sum(r["first_try_over"] <= 1.0 for r in rows),
+            "final_within_one_cell": sum(r["final_over"] <= 1.0 for r in rows),
+            "gain_regained_later": sum(1 for r in rows if r["regained_by"]), "rows": rows}
+
+
+def plateau_replay(runs: dict) -> dict:
+    """For every fix step under the learning method: how many of the open notes of its fields named a cell a fix could turn
+    right. Code now ends a step with fewer than two before the consolidation turn."""
+    num = lambda i: int(i.split("-")[1])              # noqa: E731
+    out = Counter()
+    cost = Counter()
+    for ctx in runs.values():
+        notes = ctx.ws.read("notes")
+        if not notes:
+            continue
+        hi = 0
+        for e in ctx.ws.read("experiments"):
+            if e.get("notes_written"):
+                hi = max(hi, max(num(i) for i in e["notes_written"]))
+            if e["kind"] != "fix" or e["verdict"] == "interrupted":
+                continue
+            latest = {}
+            for n in notes:
+                if num(n["id"]) <= hi and n["field"] in e["targets"] and n["case"] not in set(e.get("held_out") or []):
+                    latest[(n["case"], n["field"])] = n
+            fixable = sum(1 for n in latest.values() if n["fix"] != "none")
+            kind = "no edit" if e["verdict"] == "no_change" and not e.get("applied") else "edit"
+            key = f"{kind}, {'fewer than two' if fixable < trainer.NEED_FIXABLE else 'two or more'}"
+            if fixable < trainer.NEED_FIXABLE:
+                # Did every open error of the step's fields have a note? Counted on the stored runs of the bundle the step
+                # started from, with the label ledger as it stood at the end of the run.
+                reps = train_repeats(ctx, e["base"])[:ctx.cfg["repeats_train"]]
+                hidden = set(e.get("held_out") or [])
+                visible = [c for c in ctx.train.case_ids if c not in hidden]
+                left = [(c, f) for f in e["targets"] for c in (trainer.open_cells(ctx, f, reps, visible) if reps else []) if (c, f) not in latest]
+                key += ", every error noted" if reps and not left else ", errors left without a note"
+            out[key] += 1
+            cost[key] += e.get("trainer_cost") or 0
+    def total(prefix: str, d: Counter):
+        return sum(v for k, v in d.items() if k.startswith(prefix))
+
+    steps = {k: total(k, out) for k in ("edit, two or more", "edit, fewer than two", "no edit, two or more", "no edit, fewer than two")}
+    return {"steps": steps, "detail": dict(out), "trainer_cost": {k: round(v, 2) for k, v in cost.items()},
+            "ended_by_code_now": out.get("no edit, fewer than two, every error noted", 0),
+            "ended_by_code_now_cost": round(cost.get("no edit, fewer than two, every error noted", 0), 2),
+            "edit_steps_it_would_have_ended": out.get("edit, fewer than two, every error noted", 0)}
+
+
+def credit_replay(runs: dict) -> dict:
+    """Each accepted proposal whose edits name notes: what the stored runs of the accepted bundle say about the cells of
+    each edit. The gate measured the proposal once; this splits that by edit."""
+    props = edits_n = named = turned = none_turned = uneven = several = shared = 0
+    for ctx in runs.values():
+        notes = {n["id"]: n for n in ctx.ws.read("notes")}
+        for e in ctx.ws.read("experiments"):
+            ens = [en for en in e.get("edit_notes", []) if en["notes"]]
+            if e["verdict"] != "accepted" or not ens:
+                continue
+            values = train_repeats(ctx, e["new_version"])[:ctx.cfg["repeats_train"]]
+            if not values:
+                continue
+
+            def right(i: str) -> bool:
+                n = notes[i]
+                return all(is_correct(rep[n["case"]].get(n["field"], ""), ctx.train.labels(n["case"]).get(n["field"], "")) for rep in values)
+
+            shares = []
+            by = Counter(i for en in ens for i in set(en["notes"]) if i in notes)
+            shared += sum(1 for k in by.values() if k > 1)
+            for en in ens:
+                ids = [i for i in set(en["notes"]) if i in notes]
+                if not ids:
+                    continue
+                t = sum(right(i) for i in ids)
+                edits_n += 1
+                named += len(ids)
+                turned += t
+                none_turned += t == 0
+                shares.append(t / len(ids))
+            props += 1
+            if len(shares) > 1:
+                several += 1
+                uneven += max(shares) - min(shares) >= 0.5
+    return {"accepted_proposals_whose_edits_name_notes": props, "edits": edits_n, "cells_named": named, "turned_right": turned,
+            "edits_with_none_of_their_cells_turned_right": none_turned, "notes_named_by_more_than_one_edit": shared, "proposals_with_several_such_edits": several,
+            "of_those_edits_apart_by_half_or_more": uneven}
+
+
+def pointer_replay(runs: dict) -> dict:
+    """How much of a lesson the one-line pointer showed. The pointer cut the rule at 170 characters and its condition at 110."""
+    items = cut_rule = cut_when = carried = carried_cut = 0
+    for ctx in runs.values():
+        if not ctx.kb.enabled:
+            continue
+        for it in ctx.kb.items(include_retired=True):
+            body = it["general"] if (it.get("origin") and it.get("general")) else it["statement"]
+            items += 1
+            cut_rule += len(body) > 170
+            cut_when += len(it.get("applies_when", "")) > 110
+            if it.get("origin"):
+                carried += 1
+                carried_cut += len(body) > 170
+    return {"lessons": items, "rule_cut_by_the_pointer": cut_rule, "condition_cut_by_the_pointer": cut_when,
+            "carried_lessons": carried, "carried_rule_cut": carried_cut}
+
+
+def fixes(runs: dict) -> dict:
+    return {"noise_by_case": by_case_replay(runs), "damage": damage_replay(runs), "plateau": plateau_replay(runs),
+            "credit": credit_replay(runs), "pointers": pointer_replay(runs)}
+
+
 def pct(x) -> str:
     return "" if x is None else f"{100 * x:.1f}%"
 
@@ -409,6 +611,58 @@ def write_md(f: dict, out: Path) -> None:
            f"measured gain correlate at {pr['correlation']}. The measured gain was within half of the prediction in "
            f"{pr['measured_within_half_of_predicted']}, below half of it in {pr['measured_below_half']}, and more than one and a "
            f"half times it in {pr['measured_above_one_and_a_half']}.", ""]
+    fx, wb, dm = f["fixes"], nl["whole_bundle"], nl["damage"]
+    nb, dr, pl, cr, po = fx["noise_by_case"], fx["damage"], fx["plateau"], fx["credit"], fx["pointers"]
+    st, tc = pl["steps"], pl["trainer_cost"]
+    md += ["## 7. The six fixes, replayed on the records", "",
+           "Section 17.6 of the results lists six design weaknesses. Each has a fix in the code. Nothing was run again with a "
+           "model for this section: it says what the stored records show about each fix, and no more.", "",
+           "**The noise of a target of several fields, counted by case.**", "",
+           f"- With nothing changed and every field as the target: the gate as it was accepted {wb['accepted']} of "
+           f"{wb['comparisons']}; counted by case it accepts {wb['accepted_by_case']}. The median threshold moves from "
+           f"{wb['median_threshold']} to {wb['median_threshold_by_case']} cells.",
+           f"- Every accepted proposal with more than one target field whose stored runs reproduce the recorded gain: "
+           f"{nb['replayed']}. Judged again by case, {nb['still_reach_the_threshold']} still reach the threshold. The threshold "
+           f"is {nb['threshold_ratio_median']} times the old one at the median and {nb['threshold_ratio_max']} times at most.",
+           "- The closest now: " + ", ".join(f"`{r['run']}` {r['id']} +{r['gain']} against {r['threshold_now']} (was {r['threshold_then']})"
+                                               for r in nb["closest"]) + ".",
+           "- For one field nothing changes: the two counts are the same number.", "",
+           "**A loss near the allowance, measured again.**", "",
+           f"- With nothing changed, some field lost more than it was allowed in {dm['a_field_lost_more_than_allowed']} of "
+           f"{dm['comparisons']} comparisons ({pct(dm['a_field_lost_more_than_allowed'] / dm['comparisons'])}). In "
+           f"{dm['within_one_cell_of_the_allowance']} of them the loss was within one cell of the allowance. "
+           f"{dm['measured_again_on_four_repeats']} of those could be measured again on four repeats a side from further runs: "
+           f"{dm['still_lost_on_four_repeats']} still showed the loss.",
+           f"- In the runs, {dr['rejected_for_damage_alone']} proposals were rejected for damage alone. The loss was within one "
+           f"cell of the allowance at the first try in {dr['first_try_within_one_cell']}, and at the final verdict in "
+           f"{dr['final_within_one_cell']}. Those would now be measured on two more repeats first. Whether they would then "
+           f"pass is not known: their bundles were not kept.",
+           f"- A later proposal for the same fields was accepted in {dr['gain_regained_later']} of the {dr['rejected_for_damage_alone']}: "
+           + ", ".join(f"`{r['run']}` {r['id']} (+{r['gain']}) then {r['regained_by']} (+{r['regained']})" for r in dr["rows"] if r["regained_by"]) + ".", "",
+           "**Steps that end when no fix could rest on the notes.**", "",
+           "| Fix step | Open notes name two or more cells a fix could turn right | Fewer than two |", "| --- | --- | --- |",
+           f"| Made an edit | {st.get('edit, two or more', 0)} | {st.get('edit, fewer than two', 0)} |",
+           f"| Made no edit | {st.get('no edit, two or more', 0)} (${tc.get('no edit, two or more', 0):.2f} of trainer calls) | "
+           f"{st.get('no edit, fewer than two', 0)} (${tc.get('no edit, fewer than two', 0):.2f}) |", "",
+           f"Code now ends a step in the right-hand column after the notes, if every open error of its fields has a note: "
+           f"{pl['ended_by_code_now']} of the {st.get('no edit, fewer than two', 0)} "
+           f"(${pl['ended_by_code_now_cost']:.2f} of trainer calls), and {pl['edit_steps_it_would_have_ended']} of the steps that made an edit.", "",
+           "**Each edit counted on its own cells.**", "",
+           f"- {cr['accepted_proposals_whose_edits_name_notes']} accepted proposals had edits that named notes: {cr['edits']} edits "
+           f"naming {cr['cells_named']} cells, of which the accepted bundle got {cr['turned_right']} right in every repeat "
+           f"({pct(cr['turned_right'] / cr['cells_named']) if cr['cells_named'] else '-'}).",
+           f"- {cr['edits_with_none_of_their_cells_turned_right']} edits turned none of their own cells right and were credited "
+           f"with their proposal's gain all the same.",
+           f"- {cr['proposals_with_several_such_edits']} proposals had several such edits. In {cr['of_those_edits_apart_by_half_or_more']} "
+           f"of them the edits were apart by half or more in the share of their own cells turned right. "
+           f"{cr['notes_named_by_more_than_one_edit']} notes were named by more than one edit of their proposal; for those "
+           f"cells the credit cannot be split.", "",
+           "**Lessons shown in full.**", "",
+           f"- Of {po['lessons']} lessons in the knowledge bases of these runs, the one-line pointer cut the rule short in "
+           f"{po['rule_cut_by_the_pointer']} ({pct(po['rule_cut_by_the_pointer'] / po['lessons']) if po['lessons'] else '-'}) and the "
+           f"condition in {po['condition_cut_by_the_pointer']}. Of {po['carried_lessons']} carried from another problem, "
+           f"{po['carried_rule_cut']} were cut. The step now prints each matching lesson whole.", "",
+           "**Tools no longer offered.** Section 5 is the evidence. Nothing can be replayed: a prompt without them has not been run.", ""]
     (out / "AUDIT.md").write_text("\n".join(md))
 
 
@@ -420,7 +674,7 @@ def main() -> None:
     runs = {p.name: Context.open(p) for p in workspaces()}
     facts = {"runs": [run_row(ctx, name, args.verify) for name, ctx in runs.items()],
              "gate": gate_decisions(runs), "gate_null": gate_null(runs), "notes": notes_and_truth(runs),
-             "tools": tool_use(runs), "predictions": predictions(runs)}
+             "tools": tool_use(runs), "predictions": predictions(runs), "fixes": fixes(runs)}
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "facts.json").write_text(json.dumps(facts, indent=1, sort_keys=True) + "\n")

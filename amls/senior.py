@@ -280,9 +280,14 @@ def check_suspects(ctx, round_no: int, runs: list[dict]) -> list[dict]:
     if not cfg["suspects"]:
         return []
     ledger = ctx.ledger
-    named = [n for n in ctx.ws.read("notes") if n["round"] == round_no and n["fix"] == "none"
+    status = ctx.ws.state("note_status", {})
+    latest = {}
+    for n in ctx.ws.read("notes"):
+        latest[(n["case"], n["field"])] = n
+    named = [n for n in latest.values() if n["fix"] == "none" and status.get(n["id"], "open") == "open"
              and not ledger["cells"][f"{n['case']}|{n['field']}"].get("suspect_checked")]
-    named = named[:cfg["max_suspects_per_round"]]
+    # This round's notes first, then the ones an earlier round's check did not reach.
+    named = sorted(named, key=lambda n: (n["round"] != round_no, n["id"]))[:cfg["max_suspects_per_round"]]
     if not named:
         return []
     values = ctx.runner.values(runs)

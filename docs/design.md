@@ -111,7 +111,7 @@ sequenceDiagram
     L->>R: ensure(working bundle, training cases, 2 repeats)
     R->>X: one call per case per repeat
     X-->>R: JSON, one value per field with source
-    L->>T: brief + field's stable errors (half held back) + pointers
+    L->>T: brief + field's stable errors (half held back) + matching lessons
     loop up to 5 turns
         T->>L: call tags
         L-->>T: tool results, training split only
@@ -253,6 +253,8 @@ Skills are Markdown files. A file `<workspace>/skills/<name>.md` replaces the bu
 
 **The fixed holdout.** In the `dynamic` flow the planning turn, the survey and the senior all read training cases, and a plan written from them is carried into later steps. If the gate's "unseen" cases changed at every step, some of them would already have been seen. So one third of the training cases is reserved for the whole run: no tool shows them, in any step, to the trainer or to the senior, and every proposal is tested on them.
 
+**Tools on offer.** `trainer.offers` lists the further tools the trainer may call on top of its standing search tools: any of `try`, `use_skill`, `kb_search`, `patterns`, `playbook`, `trace`, `graph`. A tool is in the prompt only if it is named here and the feature behind it is on. The list is empty in the `full` and `dynamic` flows, because in 24 recorded runs these seven were called 3 times in 171 steps (section 3.6). The `classic` flow names them all, so a flow file written before the setting existed behaves as it did.
+
 ### 3.6 Ways the trainer thinks harder
 
 ```mermaid
@@ -273,6 +275,8 @@ flowchart LR
 The first three are described here, small tests in section 3.8 and the graph in section 3.9.
 
 **What the records say about the five.** Over 171 steps of the 24 runs in which the trainer chooses its moves, it used what a rule requires and not what is only offered. It wrote all 28 required rethinks, and asked the senior in 51 steps. It loaded no skill, ran no small test of its own, and made no playbook or graph query; code ran 64 small tests and put the playbook into each fix step. Section 17.4 of the [results](results.md) has the counts. The practical rule that follows: a step that matters is made by code or required by a rule.
+
+**What followed from it.** The `full` and `dynamic` flows no longer offer the tools that went unused. The setting `trainer.offers` in the flow file lists the further tools the trainer may call, and it is empty in both: `try`, `use_skill`, `kb_search`, `patterns`, `playbook`, `trace` and `graph` are out of the trainer's prompt. Nothing the loop relies on went with them. Code still runs a small test of the final edits, prints the pattern rows, the playbook and the matching lessons in each fix step, and puts the rethink procedure in front of the trainer when one is required. The senior keeps its tools. To offer a tool again, name it in `trainer.offers`. The numbered ways below describe each mechanism; where one needs a tool, it needs the offer too.
 
 **1. Skills it applies to itself.** The system prompt lists the skills of `skills.trainer`, one line each. `use_skill` returns the full text. Three ship with the system: `critical_thinking`, written for it, and two published skills, `grilling` and `socratic-tutor`, which the trainer applies to its own plan by playing both parts. To add a skill, put its file in the workspace and name it in the flow.
 
@@ -398,6 +402,10 @@ flowchart TD
 - With notes on, a field needs at least three stable errors before a fix for it can be chosen.
 
 **The trainer's own lesson.** With each proposal the trainer writes one lesson: the scenario, the action, and a general form with this problem's words removed. Code attaches the outcome. If the gate accepted the proposal the lesson enters the knowledge base as a candidate. If the gate rejected it the lesson is kept as `failed`, so that the idea is not tried again, and it is not carried to other problems. The senior sees the round's new lessons when it distils, and may revise or retire them.
+
+**A step can end after the notes.** When the notes are written, code counts the cells they say a fix could turn right: the open notes of the step's fields whose suggested fix is not `none`. A fix needs two. The evidence bar asks for two, and the gate accepts no gain below two cells. With fewer, and a note on every open error of the step's fields, code ends the step there: no consolidation turn is spent, and the senior is not asked, because the count is code's and not a judgement. The field is closed and no move may choose it; it opens again when an error appears that the count did not cover. If a field has more errors than one move takes notes for, the notes are a sample and the step goes on as before: what to make of the rest is a judgement, so the trainer decides and the senior is asked. The notes that doubt a label go to the senior's blind check of labels at the end of the round, which also takes the notes an earlier round did not reach.
+
+In the 29 recorded runs every step that made an edit had at least two such cells. Of the 59 steps that made none, 24 had fewer, and in 23 of those every open error had a note: those are the steps code now ends. A step whose notes do name two or more fixable cells is the trainer's to judge, and code does not end it.
 
 ### 3.8 Extraction groups, and small tests inside a group
 
@@ -531,6 +539,8 @@ flowchart LR
 
 The engine is [LadybugDB](https://ladybugdb.com/), the maintained continuation of Kùzu: an embedded property-graph database queried in Cypher, under the MIT licence. It runs inside the process and stores one file; there is no server to run.
 
+**Credit by edit.** The gate measures a proposal once, so its verdict and its gain belong to all its edits together. The notes say more. Each edit names the cells it was written for, and the run shows which of those are right afterwards. Every experiment records this per edit (`credit`), and the graph carries it: the relationship from an experiment to a kind of fix holds the cells that kind named and how many turned right, and a solution holds the same for the cells of the cause it answers. The playbook prints both counts: "accepted 3 of 4" for the proposals, "own cells 9 of 12" for the kind. Where two edits name the same note the credit for that cell stays shared, and the record says how many such notes there are. Lessons are still counted by proposal.
+
 ### 3.10 Generalise before you fix
 
 Two rules, decided after the re-run in which the senior asked for a tool to be widened by one letter that a single case showed:
@@ -592,14 +602,21 @@ A change is accepted only if all four hold:
 
 | # | Condition | Default |
 | --- | --- | --- |
-| 1 | Target gain ≥ max(minimum gain, 2 × target noise), where target noise is the larger of this comparison's value and the Round 0 floor. For several target fields the floors add in quadrature. | 2 cells |
+| 1 | Target gain ≥ max(minimum gain, 2 × target noise), where target noise is the larger of this comparison's value and the Round 0 floor. For several target fields both are counted by case: see below. | 2 cells |
 | 2 | Gain on held-back cases > 0, when held-back error cells exist | |
 | 3 | No field loses more than max(1, 2.5 × its noise) | |
 | 4 | Total gain over all fields > 0 | |
 
 The bar for "another field broke" is 2.5 standard errors and not 2, because every other field is checked and one of many will dip by chance.
 
-If the target gain is within one cell of its threshold, both bundles get two more repeats and the decision is made again on four.
+**The case is the unit, not the cell.** The fields of one case are filled by one model call, or a few, and go wrong together. So for a target of several fields the noise is taken by case: for each case, the number of its target cells that are right is counted in every repeat, and the variance of that count is what adds up. The Round 0 floor for several fields is counted the same way from the stored runs of the empty bundle. For one field this is the same number as before. Until the audit the cells were added up as independent, which understated the noise of a first bundle by about a third (section 4.2).
+
+**Near the line, measure again.** Two cases get two more repeats of both bundles before the verdict, and the decision is made on four:
+
+- the target gain is within one cell of its threshold;
+- the only thing against the proposal is damage, and every loss is within one cell of what the field may lose. With a dozen fields checked on two repeats, one of them dips that far by chance in about one comparison in ten of a bundle with itself.
+
+A loss that four repeats confirm rejects as before, and the repair turn follows.
 
 ### 4.1 The repair turn
 
@@ -641,7 +658,9 @@ The thresholds above were set by reasoning. [`scripts/audit_evidence.py`](../scr
 | And for many fields at once? | No. With every field as the target the same ratio has a root mean square of 1.36, and 5 of 66 comparisons were accepted. Counted by case it is 0.96 |
 | How close to its line has the gate decided? | Seldom close. The median accepted gain is 16.5 times its threshold and the smallest 1.5 times. Seven of eleven rejections after a full run were for damage to a field while the target had gained |
 
-**The known gap.** `gate.std_error` adds up the variance of each cell as if the cells were independent. The fields of one case are filled by one model call and move together, so for a target of several fields the noise is understated by about a third. No decision so far turned on it: first bundles gained 15 to 74 times their threshold, and accepted fixes of two or three fields at least 2.5 times theirs. The repair is to sum by case before taking the variance. It is not made yet, because a change to the gate should be decided first and then tested on runs it was not shaped on.
+**The gap the audit found, and its repair.** Until the audit, `gate.std_error` added up the variance of each cell as if the cells were independent. The fields of one case are filled by one model call and move together, so for a target of several fields the noise is understated by about a third. No decision so far turned on it: first bundles gained 15 to 74 times their threshold, and accepted fixes of two or three fields at least 2.5 times theirs. The repair is to sum by case before taking the variance. It is made: section 4 describes the rule as it is now. Replayed on the records, the gate with nothing changed and every field as the target accepts 1 of 66 comparisons where it accepted 5, and all 58 accepted proposals of several fields that can be replayed still reach their threshold.
+
+The same replay measured the damage rule on its own. With nothing changed, some field lost more than it was allowed in 6 of 66 comparisons, 5 of them within one cell of the allowance; on four repeats 0 of those 5 still showed it. That is why a loss near the allowance is now measured again before it rejects a gain. Section 17.8 of the [results](results.md) has the replay of every fix.
 
 ## 5. Labels as evidence
 
@@ -711,7 +730,7 @@ Status moves to `proven` only when an item was cited in at least three accepted 
 
 **Used or contradicted.** The trainer's form has two lines: `kb_used` for the items it relied on and `kb_contradicted` for items it checked against the training cases and found false. Code counts them separately. Naming an item is not relying on it: "none (K-0006 considered; the weight exception contradicts it)" relies on nothing and contradicts K-0006. An item contradicted more often than it helped is marked `disputed`, and the senior is told to narrow or retire it. The first version counted every item named in `kb_used`, and so gave a planted false lesson credit for a proposal that had argued against it.
 
-**Retrieval.** At each step code pushes up to five index lines chosen by keyword match on the field's error hints. The trainer pulls with `kb_search` and `kb_open`. Every list, search and open is logged in `kb_access.jsonl`, so the report can say which items were never looked at.
+**Retrieval.** At each step code prints up to five lessons chosen by keyword match on the field's error hints, each in full: its condition and its rule, or its general form if it comes from another problem. Until the audit it printed one line per lesson and left the rest to `kb_open`; in 24 runs the trainer opened 4 of 809. `kb_open` still gives the evidence behind a lesson, and `kb_search` is a tool the flow may offer (section 3.5). Every list, search and open is logged in `kb_access.jsonl`, so the report can say which items were never looked at.
 
 **Transfer.** `amls init --kb-from <workspace>` copies items scoped `domain` or `universal`, and items scoped `problem` whose general form passes the same test as any general form: no field name, key value or problem name in it. Only the general form travels. Each item arrives with status `unverified`, counts at zero, and a note of where it came from and how it did there.
 
@@ -781,6 +800,14 @@ runs/<name>/
 | The agents' instructions carry nothing from a problem they are tested on | The skill files, read by two tests | `test_the_instructions_name_no_pattern_that_a_test_problem_contains`, `test_the_agents_instructions_describe_none_of_its_conventions` | |
 | What is carried to another problem names none of the first problem's cases | `kb.import_from`, `graph.export_method`, `util.without_case_ids` | `test_what_is_carried_to_another_problem_names_no_case_of_the_one_it_came_from` | The prompt scan of the row on validation and test cases |
 | Everything is recorded | `store.py`, `llm.py` | `test_event_log_detects_*`, `test_a_run_resumes_from_its_records` | Hash chain intact |
+
+Three more rules were added after the audit of the evidence. They are not checked by `amls verify`; the tests are in `tests/test_audit_fixes.py`.
+
+| Rule | Enforced in | Tested by |
+| --- | --- | --- |
+| The noise of a target of several fields is counted by case | `gate.std_error`, `gate.floor_by_case`, `loop.target_floor` | `test_cells_of_one_case_that_flip_together_count_as_one_event` |
+| A loss near the allowance is measured on four repeats before it rejects a gain | `gate.decide` (`damage_borderline`), `loop._test_proposal` | `test_the_loop_measures_a_borderline_loss_on_two_more_repeats_before_the_verdict` |
+| A step whose notes cover every open error and name fewer than two fixable cells ends after the notes | `trainer.nothing_to_rest_on`, `loop._note_settled` | `test_a_step_with_nothing_to_rest_a_fix_on_ends_after_the_notes_and_closes_the_field` |
 
 ## 9. The synthetic problems
 
@@ -887,7 +914,7 @@ flowchart LR
 | --- | --- | --- |
 | `scripts/t1_run_pair.sh SEED ROUNDS STEPS BUDGET` | Runs one instance of a problem twice: with nothing carried in, and with what an earlier run left. Skips what is finished, so it can be started again after a usage limit | Yes |
 | `scripts/transfer_analysis.py` | The registered analysis: the measure per run, the paired sign-flip test, the four success criteria, the verdicts. Its thresholds are constants at the top of the file | No |
-| `scripts/audit_evidence.py [--verify]` | What was run and repeated; how far above its threshold the gate accepted; how often it accepts when nothing changed; how often the label is wrong behind a cause, by the number of cases; which tools the trainer used by its own choice; how good its predictions were. With `--verify`, the sixteen checks on every run | No |
+| `scripts/audit_evidence.py [--verify]` | What was run and repeated; how far above its threshold the gate accepted; how often it accepts when nothing changed; how often the label is wrong behind a cause, by the number of cases; which tools the trainer used by its own choice; how good its predictions were; and what each of the six fixes made after the audit would have done on the stored runs. With `--verify`, the sixteen checks on every run | No |
 | `scripts/whatif_general_fix.py` | Applies a fix written for a whole pattern to the stored answers of the noisy runs, and counts what changes against the sealed truth | No |
 | `scripts/readme_charts.py` | Redraws every graph that spans several runs | No |
 | `scripts/plant_false_lessons.py` | Plants the two false lessons of the run `B-false-1` | No |

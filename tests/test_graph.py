@@ -7,6 +7,7 @@ from amls import graph, loop, verify
 from amls.context import Context
 from amls.protocol import parse_journey
 from amls.trainer import TrainerTools, reserve, system_prompt
+from conftest import offering
 
 pytestmark = pytest.mark.skipif(not graph.available(), reason="the graph database package is not installed")
 
@@ -32,9 +33,12 @@ def test_the_journey_block_is_parsed_into_linked_items():
 def test_the_full_flow_keeps_a_graph_and_the_other_flows_do_not(full, finished, dyn):
     assert full.flow["graph"] == {"enabled": True, "journey": True, "tools": True, "push": True}
     assert not finished.flow["graph"]["enabled"] and not dyn.flow["graph"]["enabled"]
-    assert {"playbook", "trace", "graph"} <= set(TrainerTools(full, full.runner.ensure(full.working(), full.train.case_ids, 2), set(), "t").table())
+    runs = full.runner.ensure(full.working(), full.train.case_ids, 2)
+    assert not {"playbook", "trace", "graph"} & set(TrainerTools(full, runs, set(), "t").table())      # read by code, shown in the step
+    assert {"playbook", "trace", "graph"} <= set(TrainerTools(offering(full, "playbook", "trace", "graph"), runs, set(), "t").table())
     assert "playbook" not in TrainerTools(dyn, dyn.runner.ensure(dyn.working(), dyn.train.case_ids, 2), set(), "t").table()
-    assert "The journey graph" in system_prompt(full) and "Write your part of it" in system_prompt(full) and "TrainCase" in system_prompt(full)
+    assert "The journey graph" in system_prompt(full) and "Write your part of it" in system_prompt(full)
+    assert "TrainCase" not in system_prompt(full) and "TrainCase" in system_prompt(offering(full, "graph"))   # the schema is for queries
     assert "The journey graph" not in system_prompt(dyn)
 
 

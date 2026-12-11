@@ -10,6 +10,7 @@
 | The original plan, kept as it was written | [`blueprint.md`](blueprint.md) |
 | A test whose criteria were written before it was run, and its outcome | [`prereg/T1.md`](prereg/T1.md), and section 16 of [`results.md`](results.md) |
 | How strongly each claim is supported, and what weakens the evidence | Section 17 of [`results.md`](results.md), and [`../README.md`, "How far the evidence goes"](../README.md#how-far-the-evidence-goes) |
+| The six weaknesses the audit named, the fix for each, and what the records say about it | Section 17.8 of [`results.md`](results.md) |
 | The audit's numbers, as the script wrote them | [`results/audit/AUDIT.md`](results/audit/AUDIT.md) |
 | One run in full: its report, graphs and numbers | `results/<run>/REPORT.md` |
 | A conversation between the trainer and the senior, word for word | [`results/D-haiku-2/consultations.md`](results/D-haiku-2/consultations.md), [`results/consultation-example.md`](results/consultation-example.md) |
@@ -58,3 +59,4 @@ Every graph in the README is drawn from the committed records by [`../scripts/re
 | `img/gate_audit.png` | Every decision the gate made, as a multiple of its threshold, and the gate's question put to runs in which nothing changed |
 | `img/evidence_bar.png` | How often the label behind a cause is wrong, by the number of cases that show the cause |
 | `img/own_accord.png` | What the trainer did by its own choice, and what code did for it |
+| `img/fixes_replayed.png` | Three of the six fixes made after the audit, replayed on the stored records |

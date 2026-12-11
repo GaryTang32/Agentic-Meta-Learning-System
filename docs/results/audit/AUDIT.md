@@ -113,3 +113,41 @@ Over 171 steps of 24 runs in which the trainer chooses its moves.
 ## 6. The trainer's predictions
 
 Over 96 fix proposals that reached a full run: the predicted number of cells fixed and the measured gain correlate at 0.85. The measured gain was within half of the prediction in 52, below half of it in 1, and more than one and a half times it in 43.
+
+## 7. The six fixes, replayed on the records
+
+Section 17.6 of the results lists six design weaknesses. Each has a fix in the code. Nothing was run again with a model for this section: it says what the stored records show about each fix, and no more.
+
+**The noise of a target of several fields, counted by case.**
+
+- With nothing changed and every field as the target: the gate as it was accepted 5 of 66; counted by case it accepts 1. The median threshold moves from 7.08 to 6.92 cells.
+- Every accepted proposal with more than one target field whose stored runs reproduce the recorded gain: 58. Judged again by case, 58 still reach the threshold. The threshold is 1.0 times the old one at the median and 1.91 times at most.
+- The closest now: `B-off-1` E-0005 +7.0 against 3.16 (was 3.16), `T-104-warm` E-0005 +5.0 against 2.0 (was 2.0), `T-105-cold` E-0004 +20.5 against 5.0 (was 5.0), `N-high` E-0008 +10.0 against 2.0 (was 2.0), `T-102-warm` E-0005 +18.5 against 3.32 (was 3.16).
+- For one field nothing changes: the two counts are the same number.
+
+**A loss near the allowance, measured again.**
+
+- With nothing changed, some field lost more than it was allowed in 6 of 66 comparisons (9.1%). In 5 of them the loss was within one cell of the allowance. 5 of those could be measured again on four repeats a side from further runs: 0 still showed the loss.
+- In the runs, 7 proposals were rejected for damage alone. The loss was within one cell of the allowance at the first try in 5, and at the final verdict in 4. Those would now be measured on two more repeats first. Whether they would then pass is not known: their bundles were not kept.
+- A later proposal for the same fields was accepted in 5 of the 7: `D-dyn-2` E-0002 (+53.0) then E-0003 (+56.0), `G2-medium` E-0001 (+235.5) then E-0003 (+251.5), `G2-medium` E-0002 (+236.0) then E-0003 (+251.5), `T-pilot-cold` E-0002 (+163.0) then E-0003 (+53.0), `T-pilot-warm` E-0002 (+153.0) then E-0003 (+163.0).
+
+**Steps that end when no fix could rest on the notes.**
+
+| Fix step | Open notes name two or more cells a fix could turn right | Fewer than two |
+| --- | --- | --- |
+| Made an edit | 73 | 0 |
+| Made no edit | 35 ($4.99 of trainer calls) | 24 ($0.00) |
+
+Code now ends a step in the right-hand column after the notes, if every open error of its fields has a note: 23 of the 24 ($2.28 of trainer calls), and 0 of the steps that made an edit.
+
+**Each edit counted on its own cells.**
+
+- 59 accepted proposals had edits that named notes: 114 edits naming 899 cells, of which the accepted bundle got 856 right in every repeat (95.2%).
+- 0 edits turned none of their own cells right and were credited with their proposal's gain all the same.
+- 35 proposals had several such edits. In 0 of them the edits were apart by half or more in the share of their own cells turned right. 106 notes were named by more than one edit of their proposal; for those cells the credit cannot be split.
+
+**Lessons shown in full.**
+
+- Of 339 lessons in the knowledge bases of these runs, the one-line pointer cut the rule short in 335 (98.8%) and the condition in 178. Of 143 carried from another problem, 142 were cut. The step now prints each matching lesson whole.
+
+**Tools no longer offered.** Section 5 is the evidence. Nothing can be replayed: a prompt without them has not been run.

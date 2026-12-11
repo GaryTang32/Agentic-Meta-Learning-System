@@ -113,16 +113,14 @@ Ask for a tool by writing a call tag. You may put several calls in one reply. Re
                                                         add shapes="true" to compare the form of the labels and not their values, which shows a convention that holds for one key only)
 <call tool="card" field="FIELD"/>                       the field's current card
 <call tool="history" field="FIELD"/>                    past experiments on a field, with their measured results
-<call tool="kb_search" text="what you are facing"/>     search the knowledge base; returns one line per item
-<call tool="kb_open" id="K-0003"/>                      the full item
-<call tool="patterns" field="FIELD"/>                   when offered: your open notes counted by how the answer differs from the label,
-                                                        with the instances seen; leave out the field to see every field
-<call tool="try"> ...edit blocks... </call>             when offered: a test run of your edits on a few training cases
+<call tool="kb_open" id="K-0003"/>                      a knowledge base item with its evidence, its check and where it came from
 ```
 
-`try` runs the extractor with your edits on a small sample and shows, for every field, how many cells were right before and after, and which broke. It is your instrument for managing side effects inside a group: test, read what broke, reword, test again. It is a sample. The gate still runs every case.
+The lessons of the knowledge base that match your step are printed in the step in full. You do not have to open them to read them.
 
-When your step offers `try`, code also checks your final answer before the full run. It tells you which edits the evidence bar would drop, what the lint refuses, and, if you have not tried exactly those edits yourself, what a small test of them broke. If the check finds a problem you get one turn to revise. Use that turn to fix the cause of the problem. Do not delete a correct edit only to make the check pass: if the lint refuses the form you chose, choose another form for the same fix.
+Your flow may offer further tools. If it does, they are listed below under "Further tools in this flow".
+
+When your step says that code checks your final answer before the full run, it tells you which edits the evidence bar would drop, what the lint refuses, and what a small test of the edits broke. If the check finds a problem you get one turn to revise. Use that turn to fix the cause of the problem. Do not delete a correct edit only to make the check pass: if the lint refuses the form you chose, choose another form for the same fix.
 
 Some training cases are held back in each step so the gate can test your change on cases you did not see. Tools refuse them.
 

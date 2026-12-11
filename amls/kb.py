@@ -116,7 +116,7 @@ class KB:
     def save(self, it: dict) -> None:
         (self.dir / f"{it['id']}.md").write_text(item_to_md(it), encoding="utf-8")
 
-    # ---- retrieval: push pointers, pull content -----------------------------
+    # ---- retrieval: the step is given the lessons that match, in full; a search gives one line each ----
     @staticmethod
     def index_line(it: dict) -> str:
         tag = f"{it['kind']} · {'FAILED when tried' if it['status'] == 'failed' else it['status']} · used {it.get('tried', 0)}, passed the gate {it.get('worked', 0)}"
@@ -126,6 +126,15 @@ class KB:
             tag += f", found false here {it['contradicted']} time(s)"
         body = it["general"] if (it.get("origin") and it.get("general")) else it["statement"]
         return f"{it['id']} [{tag}] applies when: {clip(it.get('applies_when', ''), 110)} — {clip(body, 170)}"
+
+    @staticmethod
+    def rule_lines(it: dict) -> str:
+        """A lesson as it is put in front of the trainer: the tag, then the whole rule. A pointer that has to be opened is
+        a lesson that is not read: in 24 runs the trainer was shown 809 pointers and opened 4."""
+        head = KB.index_line(it).split("] applies when:", 1)[0] + "]"
+        body = it["general"] if (it.get("origin") and it.get("general")) else it["statement"]
+        return (f"{head}\n  applies when: {clip(it.get('applies_when', ''), 300)}\n"
+                f"  {'general form' if it.get('origin') and it.get('general') else 'lesson'}: {clip(body, 600)}")
 
     def search(self, query: str, k: int = 5, kind: str | None = None) -> list[dict]:
         items = [i for i in self.items() if i["status"] != "note" or True]

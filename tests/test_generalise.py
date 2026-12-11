@@ -3,6 +3,7 @@ import pytest
 
 from amls import audit, graph, report
 from amls.trainer import SPECIFIC, TrainerTools, _generalise_section, evidence_bar, judged_alone, low_bar, one_offs, reserve, system_prompt
+from conftest import offering
 
 
 def note(i, case, label, output, cause="letter in place of digit", fix="tool", field="invoice_number"):
@@ -57,7 +58,8 @@ def test_the_full_flow_generalises_and_the_other_flows_do_not(full, finished, dy
     assert full.flow["method"]["generalise"] and not finished.flow["method"]["generalise"] and not dyn.flow["method"]["generalise"]
     assert low_bar(full) == 2
     runs = full.runner.ensure(full.working(), full.train.case_ids, 2)
-    assert "patterns" in TrainerTools(full, runs, set(), "t").table()
+    assert "patterns" not in TrainerTools(full, runs, set(), "t").table()      # the rows are put in the step; the tool is on offer only
+    assert "patterns" in TrainerTools(offering(full, "patterns"), runs, set(), "t").table()
     assert "patterns" not in TrainerTools(dyn, dyn.runner.ensure(dyn.working(), dyn.train.case_ids, 2), set(), "t").table()
     assert "## Generalise before you fix" in system_prompt(full) and "Write the fix for the pattern" in system_prompt(full)
     # The fix step shows the rows counted by code, and the rule, between the notes and the fix.

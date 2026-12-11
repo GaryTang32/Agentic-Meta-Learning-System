@@ -19,7 +19,7 @@ Everything here was measured with real models through the `amls` command line: H
 | **Not shown** | That asking the senior helps in general. The Sonnet trainer never judged itself lost and never asked. The Haiku trainer's two consultations are one case: the field was fixed afterwards, and nothing shows it would not have been fixed anyway. |
 | **Found and fixed** | Seven design flaws that only real runs exposed. They are listed in section 10 with the records that show each one. |
 | **Found and fixed** | Five more gaps that the first runs on noisy data exposed, among them a convention that memory could not hold and an escalation to the senior that could never fire. Section 14. |
-| **Audited from the records** | The gate accepts noise seldom: with nothing changed, 3 of 834 comparisons were accepted. Its noise estimate is about right for one field and too small for many fields at once. A cause that one case shows sits on a wrong label 78% of the time, against 16% for a cause in three or more. The trainer has not once run a small test, loaded a skill or queried the graph by its own choice. Section 17. |
+| **Audited from the records** | The gate accepts noise seldom: with nothing changed, 3 of 834 comparisons were accepted. Its noise estimate is about right for one field and too small for many fields at once. A cause that one case shows sits on a wrong label 78% of the time, against 16% for a cause in three or more. The trainer has not once run a small test, loaded a skill or queried the graph by its own choice. Section 17. Six weaknesses of the design followed from the audit. Each has a fix in the code, tested on the simulator and replayed on the stored records. None is confirmed on a real run yet. Section 17.8. |
 | **Limits** | Synthetic text documents, 120 cases per problem. Outside the pre-registered test every setting was run once, and the loop was adjusted on the problems it was then measured on. Bedrock was not exercised. Section 17.5 lists what weakens the evidence. |
 
 ## 1. What was run
@@ -909,6 +909,7 @@ Four grades, from weakest to strongest: **seen once** (one run, judged afterward
 - **For one field the noise estimate is about right.** Where the standard error is above zero, the gain divided by it has a root mean square of 1.10, against 1.0 for an exact estimate, and reaches 2 in 2.4% of the comparisons, against the 2.3% a normal distribution gives. The minimum gain of 2 cells and the other conditions bring the accepted share down to 0.4%.
 - **For many fields at once the noise is understated.** With every field as the target the same ratio has a root mean square of 1.36. Counted by case and not by cell it is 0.96. The fields of one case are filled by one model call and move together, and the gate adds the cells up as if they were independent.
 - **No decision so far turned on this.** The 29 first bundles gained 15 to 74 times their threshold, and the 34 accepted fixes aimed at two or three fields gained at least 2.5 times theirs. The fix is to count the noise of a multi-field target by case. It is not made yet.
+- **Fixed since.** The gate now counts the noise by case. Section 17.8.
 - **What this measurement is not.** The comparisons are not independent: each pair of runs is used in both directions and for every field. The empty bundle is noisier than a trained one. And the two sides come from runs made hours apart, which a comparison inside one run is not. Read 0.4% as an order of magnitude.
 
 ### 17.4 Two more things the records show
@@ -954,7 +955,8 @@ The reading: with this trainer, a step that matters has to be made by code or re
 | **The noise of a multi-field target is understated** | The gate, for a first bundle and a fix of two or three fields | Section 17.3: no decision turned on it | Counting that noise by case |
 | **The validation split is read every round** to decide which bundle ships | Every run | The locked test split is used once, with a counter | Nothing more is needed while the test split stays locked |
 | **One model family, and one extractor model** | Everything | | Runs with another extractor |
-| **The fixes of section 16.5 are covered by code tests only** | The case guard, the test counter, the corrected measure | 165 tests | The next real run |
+| **The fixes of section 16.5 are covered by code tests only** | The case guard, the test counter, the corrected measure | 181 tests | The next real run |
+| **The fixes of section 17.8 are covered by code tests and a replay on the records** | The six weaknesses of section 17.6 | 16 tests, and the replay in section 7 of the audit | The next real run |
 
 ### 17.6 Weaknesses in the design that the audit confirms
 
@@ -965,7 +967,7 @@ The reading: with this trainer, a step that matters has to be made by code or re
 5. **Credit is shared.** A proposal with two edits is measured once, so the graph and the lessons credit both edits with the gain.
 6. **The noise of a multi-field target is counted by cell.** Section 17.3.
 
-None of these is fixed here. Each changes how the system behaves, and a change of that kind should be decided first and then tested on runs it was not shaped on.
+None of these was fixed in the audit itself, because each changes how the system behaves. The owner then decided that they should be fixed. Section 17.8 has the fix for each, and what the stored records say about it. A test on runs the fixes were not shaped on is still to be made.
 
 ### 17.7 What would settle the open questions
 
@@ -975,4 +977,28 @@ None of these is fixed here. Each changes how the system behaves, and a change o
 | Does counting by pattern make the trainer write a general fix? | A replay of one stored fix step under the old and the new instructions, five times each | About $3 |
 | Does the senior help a trainer that gets stuck? | The four paused runs with the weaker trainer, with and without the senior | About $10 to $15 |
 | How often does the gate accept noise on a trained bundle? | Section 17.3 answers it for the empty bundle at no cost. A trained bundle run against itself twenty times would complete it | About $3 |
+| Do the six fixes of section 17.8 help on a real run? | One fresh run per problem family on the new code, read against the stored runs of the same instance | About $15 |
 | Does any of this hold on real documents? | The real dataset, which needs document reading first | Not estimated |
+
+### 17.8 The six weaknesses, fixed
+
+The owner of the project asked for the six weaknesses of section 17.6 to be fixed. Each has a fix in the code now. The fixes were designed from the records, so the records cannot confirm them. What the records can say is written here: what each fix would have done on the 29 stored runs, computed by `scripts/audit_evidence.py` with no model call. A fresh real run has not been made.
+
+![Three of the fixes, replayed on the stored records](img/fixes_replayed.png)
+
+| # | Weakness | The fix | What the stored records say | Not known |
+| --- | --- | --- | --- | --- |
+| 6 | The noise of a target of several fields was counted by cell | `gate.std_error` sums by case: for each case the number of right cells is counted per repeat, and the variance of that count is what adds up. The Round 0 floor of a target of several fields is counted the same way | With nothing changed and every field as the target, the gate as it was accepted 5 of 66 comparisons. Counted by case it accepts 1. All 58 accepted proposals with several target fields that can be replayed still reach their threshold. For one field nothing changes | Whether a real proposal near the line would now be decided differently. None was near it |
+| 3 | The gate could discard a large gain for a small loss | A loss within one cell of what the field is allowed to lose, when it is the only thing against the proposal, is measured on two more repeats before the verdict. A gain near its threshold was already treated so. A loss that four repeats confirm still rejects | With nothing changed, a field lost more than allowed in 6 of 66 comparisons, 5 of them within one cell of the allowance. Measured again on four repeats, 0 of those 5 still showed the loss. Of the 7 real rejections for damage alone, 5 were within one cell at the first try | Whether those 5 would have passed: their bundles were not kept |
+| 4 | Runs spent steps confirming a plateau | After the notes of a fix step, code counts the cells its open notes say a fix could turn right. With fewer than two, and a note on every open error of the step's fields, no fix can pass the evidence bar or the gate, so the step ends there: no consolidation turn, no question to the senior. The field is closed until a new error appears. A field with more errors than one move takes notes for is not ended this way: its notes are a sample, and the trainer and the senior judge it as before. The notes that doubt a label still go to the senior's blind check, which now also takes notes an earlier round left over | Of the 73 recorded steps that made an edit, none had fewer than two such cells. Of the 59 that made no edit, 24 did. In 23 of those every open error had a note: those are the steps code now ends, and their consolidation turns cost $2.28. Closing a field after any step without an edit was tried on the records first and dropped: it would have blocked three fixes that were accepted on a second look | How the trainer uses the steps it gets back |
+| 2 | Carried lessons were not read | The step prints each matching lesson whole: its condition and its rule, or its general form if it comes from another problem. `kb_open` remains for the evidence behind it | The one-line pointer cut the rule short in 335 of 339 lessons, and in 142 of the 143 carried from another problem. So the trainer cited rules of which it had been shown the first 170 characters | Whether a rule read in full is used better. That is the question of the transfer test, which stays open |
+| 1 | Offered tools went unused | A new flow setting, `trainer.offers`, lists the further tools the trainer may call. In the `full` and `dynamic` flows it is empty: `try`, `use_skill`, `kb_search`, `patterns`, `playbook`, `trace` and `graph` are no longer in the prompt. What they gave is put into each step by code, as it already was: the matching lessons, the pattern rows, the playbook, a small test of the final edits, the rethink procedure. The senior keeps its tools | Section 17.4: three calls of these seven in 171 steps. Nothing can be replayed, because a prompt without them has not been run | Whether a shorter prompt changes what the trainer does |
+| 5 | Credit was shared between the edits of a proposal | Each experiment now records, for every edit, the cells its notes named and how many of them the judged bundle got right. The journey graph counts a kind of fix, and a solution, on those cells of its own beside the verdict on the whole proposal | 59 accepted proposals had edits that named notes: 114 edits naming 899 cells, 856 of them turned right. No edit turned none of its own cells right, and in none of the 35 proposals with several such edits did the edits differ by half or more. So the shared credit misled nothing in these runs | Lessons are still counted by proposal: a proposal does not say which of its edits used which lesson. 106 notes were named by more than one edit, and for those cells the credit cannot be split |
+
+**What was not changed.**
+
+- **A confirmed loss still rejects.** The rule that no field may be damaged stands. In 5 of the 7 rejections for damage alone, a later proposal for the same fields was accepted, and in most of them with a larger gain than the one rejected. The rule cost a step each time and did its work.
+- **The evidence bar is where it was.** Three cases, or two after the senior's direction.
+- **The first diagnosis of a field is still a step.** 35 steps made no edit although their notes named two or more fixable cells. Those were the trainer's judgement, and three second looks at such a field were accepted. Code does not end them.
+
+**How this was tested.** The test suite has 181 tests, 16 of them for these fixes; they run on the simulator. The 16 verification checks give the same result on the 29 stored runs as before: 26 pass all of them, and the three failures are the ones recorded in section 16.5. No real-model run was made, because that spends the usage allowance and has not been asked for. Until one is made, read the fixes as tested code, not as measured improvements.

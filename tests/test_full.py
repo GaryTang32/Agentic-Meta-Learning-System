@@ -10,6 +10,7 @@ from amls.context import Context
 from amls.extractor import build_prompts
 from amls.trainer import TrainerTools, evidence_bar, in_scope, reserve, system_prompt
 from amls.util import read_jsonl
+from conftest import offering
 
 
 # ---- the noisy problem ------------------------------------------------------------------------------------
@@ -421,11 +422,15 @@ def test_the_trainer_writes_a_lesson_with_each_proposal_and_a_failed_one_is_kept
 # ---- small-sample tests --------------------------------------------------------------------------------------
 
 def test_the_trainer_can_test_edits_on_a_small_sample_within_its_allowance(full):
-    ctx = full
-    runs = ctx.runner.ensure(ctx.working(), ctx.train.case_ids, 2)
-    hidden = reserve(ctx)
+    runs = full.runner.ensure(full.working(), full.train.case_ids, 2)
+    hidden = reserve(full)
+    cfg = {"kind": "fix", "fields": ["quote_number"], "sample": 6, "max": 2, "used": 0}
+    plain = TrainerTools(full, runs, hidden, "t-trial")
+    plain.trial_cfg = dict(cfg)
+    assert "try" not in plain.table()      # by default code runs the small test, on the final edits; the trainer is not offered it
+    ctx = offering(full, "try")
     tools = TrainerTools(ctx, runs, hidden, "t-trial")
-    tools.trial_cfg = {"kind": "fix", "fields": ["quote_number"], "sample": 6, "max": 2, "used": 0}
+    tools.trial_cfg = dict(cfg)
     body = '<edit op="set_card" field="quote_number"><limits>Copy the number. {harm:supplier_name}</limits></edit>'
     out = tools.table()["try"]({}, body)
     assert "Test run 1 of 2 on 6 training cases" in out and "BROKEN" in out and "supplier_name" in out
@@ -550,7 +555,15 @@ def test_a_planted_false_lesson_enters_as_a_transfer_and_the_log_says_it_was_pla
 
 def test_the_full_flow_prompt_tells_the_trainer_what_it_has(full):
     p = system_prompt(full, consult=True)
-    assert "Notes first, rules after" in p and "split_group" in p and '<call tool="try">' in p and "kb_contradicted" in p
+    assert "Notes first, rules after" in p and "split_group" in p and "kb_contradicted" in p
+    assert "code checks your final answer before the full run" in p and "printed in the step in full" in p
+    for gone in ('tool="try"', 'tool="use_skill"', 'tool="kb_search"', 'tool="playbook"', 'tool="patterns"', "Skills you can load",
+                 "Further tools in this flow\n"):
+        assert gone not in p                # offered in 24 real runs, called 3 times in 171 steps: not in the default prompt
+    q = system_prompt(offering(full, "try", "use_skill", "kb_search", "patterns", "playbook", "trace", "graph"), consult=True)
+    assert all(f'tool="{n}"' in q for n in ("try", "use_skill", "kb_search", "patterns", "playbook", "trace", "graph"))
+    assert "## Further tools in this flow" in q and "Skills you can load" in q and "TrainCase" in q
+    assert len(q) > len(p) + 1500
     assert flowmod.parse(flowmod.preset_text("full"))[0]["consult"]["escalate_after_rejections"] == 2
 
 

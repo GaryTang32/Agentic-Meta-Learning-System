@@ -1,6 +1,14 @@
+import dataclasses
+
 import pytest
 
 from amls import datagen, loop
+
+
+def offering(ctx, *names):
+    """The same workspace under a flow that also offers the trainer these tools. Nothing on disk changes."""
+    flow = {**ctx.flow, "trainer": {**ctx.flow["trainer"], "offers": list(names)}}
+    return dataclasses.replace(ctx, flow_now=flow)
 
 
 @pytest.fixture(scope="session")

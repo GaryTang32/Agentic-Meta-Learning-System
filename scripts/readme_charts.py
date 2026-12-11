@@ -842,6 +842,60 @@ def own_accord(plt):
     return True
 
 
+def fixes_replayed(plt):
+    """What the stored records say about three of the fixes made after the audit. No model was run for it."""
+    f = _facts()
+    if not f or "fixes" not in f:
+        return False
+    wb, dm, st = f["gate_null"]["whole_bundle"], f["gate_null"]["damage"], f["fixes"]["plateau"]["steps"]
+    n = wb["comparisons"]
+    after = dm["a_field_lost_more_than_allowed"] - (dm["measured_again_on_four_repeats"] - dm["still_lost_on_four_repeats"])
+    fig, axes = plt.subplots(1, 3, figsize=(11.6, 3.9), gridspec_kw={"width_ratios": [1, 1, 1.25]})
+
+    def pair(ax, values, labels, title, top):
+        for x, v in enumerate(values):
+            ax.bar(x, v, width=0.5, color=GREY if x == 0 else C["blue"], zorder=3)
+            ax.text(x, v + top * 0.02, f"{v} of {n}", ha="center", va="bottom", fontsize=10, color=INK, fontweight="bold")
+        ax.set_xticks(range(len(values)))
+        ax.set_xticklabels(labels, fontsize=9)
+        ax.set_ylim(0, top)
+        ax.set_xlim(-0.6, len(values) - 0.4)
+        ax.grid(axis="x", visible=False)
+        ax.set_title(title, fontsize=10.5)
+
+    top = max(wb["accepted"], dm["a_field_lost_more_than_allowed"]) * 1.35
+    pair(axes[0], [wb["accepted"], wb["accepted_by_case"]], ["noise by cell\n(as run)", "noise by case\n(now)"],
+         "Accepted with nothing changed,\nevery field as the target", top)
+    axes[0].set_ylabel("Comparisons of an empty bundle with itself")
+    pair(axes[1], [dm["a_field_lost_more_than_allowed"], after], ["two repeats\n(as run)", "four repeats for\na near loss (now)"],
+         "A field lost more than allowed,\nwith nothing changed", top)
+    ax = axes[2]
+    groups = [("two or more", "edit, two or more", "no edit, two or more"), ("fewer than two", "edit, fewer than two", "no edit, fewer than two")]
+    for x, (_, ke, kn) in enumerate(groups):
+        for dx, key, col in ((-0.2, ke, C["blue"]), (0.2, kn, GREY)):
+            v = st.get(key, 0)
+            ax.bar(x + dx, v, width=0.36, color=col, zorder=3)
+            ax.text(x + dx, v + 1.5, str(v), ha="center", va="bottom", fontsize=10, color=INK, fontweight="bold")
+    ax.set_xticks(range(2))
+    ax.set_xticklabels([g[0] for g in groups], fontsize=9)
+    ax.set_xlabel("Cells a fix could turn right, by the step's open notes")
+    ax.set_ylabel("Fix steps")
+    ax.set_ylim(0, max(st.values()) * 1.18)
+    ax.grid(axis="x", visible=False)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=C["blue"], label="The step made an edit"), Patch(color=GREY, label="It made none")], loc="upper right", fontsize=9)
+    n_end = f["fixes"]["plateau"]["ended_by_code_now"]
+    ax.annotate(f"code now ends\n{n_end} of these\nafter the notes", xy=(1.2, st.get("no edit, fewer than two", 0) + 7),
+                xytext=(1.2, max(st.values()) * 0.62), ha="center", va="bottom", fontsize=9, color=INK2,
+                arrowprops={"arrowstyle": "-", "color": INK2, "lw": 0.8})
+    ax.set_title("Fix steps, by what their notes\ncould carry", fontsize=10.5)
+    fig.suptitle("Three of the fixes, replayed on the stored records", fontsize=12, y=1.02)
+    fig.tight_layout()
+    fig.savefig(OUT / "fixes_replayed.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     plt = _plt()
@@ -851,7 +905,7 @@ def main() -> None:
     audit(rows, plt)
     repair(plt)
     made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise, anatomy, codebase, transfer,
-                                              gate_audit, evidence_bar, own_accord))
+                                              gate_audit, evidence_bar, own_accord, fixes_replayed))
     print(f"wrote {made} graphs for {len(rows)} runs to {OUT.relative_to(ROOT)}")
 
 

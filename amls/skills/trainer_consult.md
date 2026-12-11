@@ -20,7 +20,7 @@ The first has one exception: a **one-off**. When your step shows the rule "leave
 
 Both say "these labels are wrong and I will not learn from them". You may be right, and you often will be. It is still a judgement about the labels, and a trainer does not make that judgement alone. Tell the senior what you concluded and the evidence, and let it check. If it agrees, your answer stands and the field is closed. A field the senior has already been asked about is not asked about again.
 
-First try to settle the doubt with your own tools. A doubt that one `crosstab`, one `transcript` or one `playbook` call answers is not a question for the senior. What is left after that, ask. When you have no doubt, do not ask: go on with your step.
+First try to settle the doubt with your own tools. A doubt that one `crosstab` or one `transcript` call answers is not a question for the senior. What is left after that, ask. When you have no doubt, do not ask: go on with your step.
 
 A conversation is short by design. It has a fixed number of rounds and each message is cut at a fixed length; both limits are shown in your step. So ask one precise question at a time, and give the evidence that makes it a question: the cases, the counts, what you checked.
 

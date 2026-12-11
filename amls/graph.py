@@ -27,7 +27,7 @@ from pathlib import Path
 from . import audit
 from .util import clip, read_json, without_case_ids, write_json
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 FILE, META, PRIOR = "graph.lbug", "graph.meta.json", "prior_graph.json"
 
 # Node tables: every one has a string `id` as its key.
@@ -47,7 +47,8 @@ NODES = {
                    "reason": "STRING", "repair": "STRING", "rethought": "BOOL", "escalated": "BOOL", "chosen_by": "STRING",
                    "why": "STRING", "problem": "STRING"},
     "Approach": {"text": "STRING", "tools": "STRING", "skills": "STRING", "asked_senior": "BOOL", "rethought": "BOOL", "problem": "STRING"},
-    "Solution": {"kind": "STRING", "text": "STRING", "expect": "INT64", "outcome": "STRING", "problem": "STRING"},
+    "Solution": {"kind": "STRING", "text": "STRING", "expect": "INT64", "outcome": "STRING", "named": "INT64", "turned": "INT64",
+                 "problem": "STRING"},
     "Rival": {"text": "STRING", "ruled_out": "STRING", "problem": "STRING"},
     "Lesson": {"kind": "STRING", "scope": "STRING", "status": "STRING", "author": "STRING", "applies_when": "STRING",
                "statement": "STRING", "general": "STRING", "tried": "INT64", "worked": "INT64", "contradicted": "INT64",
@@ -66,7 +67,9 @@ RELS = {
     "HAS_PATTERN": ([("Cause", "Pattern")], {"n": "INT64"}),
     "TARGETS": ([("Experiment", "Field")], {"fixed": "INT64", "broken": "INT64"}),
     "AIMED_AT": ([("Experiment", "ErrorType")], {"cells": "INT64"}),
-    "USED_FIX": ([("Experiment", "FixKind")], {}),
+    # named, turned: the cells the edits of this kind named in their notes, and how many of them the run turned right.
+    # The verdict and the gain belong to the whole proposal; these two belong to the kind.
+    "USED_FIX": ([("Experiment", "FixKind")], {"named": "INT64", "turned": "INT64"}),
     "RESTS_ON": ([("Experiment", "Note")], {"edit": "STRING"}),
     "ADDRESSED": ([("Experiment", "Cause")], {}),
     "APPROACHED_BY": ([("Experiment", "Approach")], {}),
@@ -238,8 +241,14 @@ def collect(ctx) -> _Data:
         for hint, k in (e.get("hints") or {}).items():
             d.rel("AIMED_AT", me, ("ErrorType", hint), cells=k)
         kinds = [k for k in e.get("fix_types", []) if k in FIX_KINDS] or (["none"] if e["kind"] == "fix" else [])
+        credit = e.get("credit") or {}
+        own: dict[str, set] = {}
+        for c in credit.get("edits", []):
+            own.setdefault(c["kind"], set()).update(c["notes"])
         for k in kinds:
-            d.rel("USED_FIX", me, ("FixKind", k))
+            ids = own.get(k)
+            d.rel("USED_FIX", me, ("FixKind", k), named=len(ids) if ids else None,
+                  turned=sum(bool(credit["notes"].get(i)) for i in ids) if ids else None)
         for en in e.get("edit_notes", []):
             for i in en["notes"]:
                 d.rel("RESTS_ON", me, ("Note", i), edit=en["edit"])
@@ -280,8 +289,12 @@ def collect(ctx) -> _Data:
         for i, s in enumerate(j.get("solutions", []), 1):
             sid = f"S:{eid}:{i}"
             kind = s.get("kind", "") if s.get("kind") in FIX_KINDS else "other"
+            # A solution answers a cause, and the notes say which cells show that cause. So each solution of a proposal
+            # can be counted on its own cells, though the gate measured the proposal once.
+            mine = [i for i in (credit.get("notes") or {}) if s.get("for") and note_cause.get(i) == cause_id(s["for"])]
             d.node("Solution", sid, kind=kind, text=clip(s.get("text", ""), 400), expect=s.get("expect"),
-                   outcome="left alone" if kind == "none" else e["verdict"], problem=P)
+                   outcome="left alone" if kind == "none" else e["verdict"], named=len(mine) if mine else None,
+                   turned=sum(bool(credit["notes"][i]) for i in mine) if mine else None, problem=P)
             d.rel("PROPOSED", me, ("Solution", sid))
             d.rel("OF_KIND", ("Solution", sid), ("FixKind", kind))
             if s.get("for"):
@@ -546,25 +559,31 @@ def playbook(ctx, error: str = "", field: str = "") -> str:
     lines += [f"PLAYBOOK for error type `{error}`: {names[error]}", ""]
 
     # 1. kinds of fix against this error type, by problem
-    _, rows = run(ctx, "MATCH (e:Experiment)-[:AIMED_AT]->(t:ErrorType {id: $t}), (e)-[:USED_FIX]->(k:FixKind) WHERE e.kind = 'fix' "
-                       "RETURN e.problem, k.id, e.verdict, e.gain, e.id", {"t": error})
+    _, rows = run(ctx, "MATCH (e:Experiment)-[:AIMED_AT]->(t:ErrorType {id: $t}), (e)-[u:USED_FIX]->(k:FixKind) WHERE e.kind = 'fix' "
+                       "RETURN e.problem, k.id, e.verdict, e.gain, e.id, u.named, u.turned", {"t": error})
     agg: dict[tuple, dict] = {}
-    for prob, kind, verdict, gain, eid in rows:
+    for prob, kind, verdict, gain, eid, named, turned in rows:
         prob = prob if "/" in eid else ""          # a record carried over from an earlier run has that run's problem in its id
-        a = agg.setdefault((prob, kind), {"tried": 0, "accepted": 0, "gains": [], "ids": []})
+        a = agg.setdefault((prob, kind), {"tried": 0, "accepted": 0, "gains": [], "ids": [], "named": 0, "turned": 0})
         a["tried"] += 1
         a["ids"].append(eid)
+        if named:
+            a["named"] += named
+            a["turned"] += turned or 0
         if verdict == "accepted":
             a["accepted"] += 1
             if gain is not None and gain == gain:
                 a["gains"].append(gain)
     if agg:
-        lines.append("Kinds of fix tried on proposals aimed at this error type (a proposal with two kinds counts for both):")
+        lines.append("Kinds of fix tried on proposals aimed at this error type. \"Accepted\" and the gain are the verdict on the "
+                     "whole proposal, so a proposal with two kinds counts for both. \"Own cells\" are the cells the edits of that "
+                     "kind named, and how many the run turned right:")
         for (prob, kind), a in sorted(agg.items(), key=lambda kv: (kv[0][0] != "", -kv[1]["accepted"], kv[0][1])):
             where = "in this run" if not prob else f"earlier, on `{prob}`"
             mean = f", mean gain {sum(a['gains']) / len(a['gains']):+.1f} cells" if a["gains"] else ""
             what = "no edit proposed" if kind == "none" else kind
-            lines.append(f"- {what}: accepted {a['accepted']} of {a['tried']}{mean} ({where}; {', '.join(a['ids'][:4])})")
+            own = f", own cells {a['turned']} of {a['named']} turned right" if a["named"] else ""
+            lines.append(f"- {what}: accepted {a['accepted']} of {a['tried']}{mean}{own} ({where}; {', '.join(a['ids'][:4])})")
     else:
         lines.append("No proposal has been aimed at this error type yet.")
 
@@ -580,9 +599,10 @@ def playbook(ctx, error: str = "", field: str = "") -> str:
         shape = " · pattern: " + ", ".join(f"{p} ×{k}" for p, k in pats) if pats else ""
         lines.append(f"- \"{name}\"{tag} · {cases} case(s)" + shape + (f" · notes suggest: {suggested}" if suggested else "") + (f" · {text}" if text else ""))
         _, sols = run(ctx, "MATCH (e:Experiment)-[:PROPOSED]->(s:Solution)-[:ANSWERS]->(c:Cause {id: $c}) "
-                           "RETURN s.kind, s.text, s.outcome, e.id, e.gain ORDER BY e.id", {"c": cid})
-        for kind, stext, outcome, eid, gain in sols:
-            lines.append(f"    solution ({kind}) in {eid}: {outcome} {_fmt_gain(gain)} · {stext}")
+                           "RETURN s.kind, s.text, s.outcome, e.id, e.gain, s.named, s.turned ORDER BY e.id", {"c": cid})
+        for kind, stext, outcome, eid, gain, named, turned in sols:
+            own = f" (proposal), its own cells {turned or 0} of {named} turned right" if named else ""
+            lines.append(f"    solution ({kind}) in {eid}: {outcome} {_fmt_gain(gain)}{own} · {stext}")
         if not sols:
             _, exps = run(ctx, "MATCH (e:Experiment)-[:ADDRESSED]->(c:Cause {id: $c}) RETURN e.id, e.verdict, e.gain ORDER BY e.id", {"c": cid})
             if exps:
@@ -639,16 +659,19 @@ def push(ctx, hints: dict, fields: list[str]) -> list[str]:
     """A few lines for the trainer's evidence pack: what the graph already knows about the error types it faces."""
     out = []
     for hint, _ in Counter(hints).most_common(2):
-        _, rows = run(ctx, "MATCH (e:Experiment)-[:AIMED_AT]->(t:ErrorType {id: $t}), (e)-[:USED_FIX]->(k:FixKind) WHERE e.kind = 'fix' "
-                           "RETURN e.problem, k.id, e.verdict, e.id", {"t": hint})
+        _, rows = run(ctx, "MATCH (e:Experiment)-[:AIMED_AT]->(t:ErrorType {id: $t}), (e)-[u:USED_FIX]->(k:FixKind) WHERE e.kind = 'fix' "
+                           "RETURN e.problem, k.id, e.verdict, e.id, u.named, u.turned", {"t": hint})
         agg: dict[tuple, list[int]] = {}
-        for prob, kind, verdict, eid in rows:
-            a = agg.setdefault(("in this run" if "/" not in eid else f"earlier, on {prob}", kind), [0, 0])
+        for prob, kind, verdict, eid, named, turned in rows:
+            a = agg.setdefault(("in this run" if "/" not in eid else f"earlier, on {prob}", kind), [0, 0, 0, 0])
             a[1] += 1
             a[0] += verdict == "accepted"
+            a[2] += named or 0
+            a[3] += (turned or 0) if named else 0
         if agg:
-            out.append(f"- `{hint}`: " + "; ".join(f"{'no edit' if k == 'none' else k} accepted {a} of {n} ({w})"
-                                                    for (w, k), (a, n) in sorted(agg.items(), key=lambda kv: (kv[0][0] != "in this run", -kv[1][0]))[:6]))
+            out.append(f"- `{hint}`: " + "; ".join(
+                f"{'no edit' if k == 'none' else k} accepted {a} of {n}" + (f", own cells {t} of {m}" if m else "") + f" ({w})"
+                for (w, k), (a, n, m, t) in sorted(agg.items(), key=lambda kv: (kv[0][0] != "in this run", -kv[1][0]))[:6]))
     _, rows = run(ctx, "MATCH (c:Cause)-[:ABOUT]->(f:Field) WHERE f.id IN $fs AND NOT c.id CONTAINS '/' "
                        "RETURN DISTINCT c.name, c.cases ORDER BY c.cases DESC LIMIT 6", {"fs": list(fields)})
     if rows:
@@ -660,12 +683,12 @@ SCHEMA_HINT = (
     "Nodes (each has `id`): Field, ErrorType(meaning), Pattern(meaning), FixKind, TrainCase, Note(text, fix, status, error_type, senior_verdict), "
     "Cause(name, text, cases, notes, suggested, problem), Experiment(round, kind, verdict, gain, unseen_gain, predicted, fixed, broken, "
     "claim, reason, repair, rethought, escalated, problem), Approach(text, tools, asked_senior, rethought), "
-    "Solution(kind, text, expect, outcome), Rival(text, ruled_out), Lesson(kind, status, author, applies_when, statement, general), "
+    "Solution(kind, text, expect, outcome, named, turned), Rival(text, ruled_out), Lesson(kind, status, author, applies_when, statement, general), "
     "Consultation(opened_by, direction, prediction), Bundle(val_raw, shipped), Skill, Problem. "
     "Relationships: (Note)-[:ABOUT]->(Field), (Note)-[:IN_CASE]->(TrainCase), (Note)-[:SHOWS]->(Cause), (Cause)-[:ABOUT]->(Field), "
     "(Cause)-[:OF_TYPE {n}]->(ErrorType), (Note)-[:MATCHES {instance}]->(Pattern), (Cause)-[:HAS_PATTERN {n}]->(Pattern), "
     "(Cause)-[:RELATED {how}]->(Cause), (Experiment)-[:TARGETS {fixed, broken}]->(Field), "
-    "(Experiment)-[:AIMED_AT {cells}]->(ErrorType), (Experiment)-[:USED_FIX]->(FixKind), (Experiment)-[:RESTS_ON {edit}]->(Note), "
+    "(Experiment)-[:AIMED_AT {cells}]->(ErrorType), (Experiment)-[:USED_FIX {named, turned}]->(FixKind), (Experiment)-[:RESTS_ON {edit}]->(Note), "
     "(Experiment)-[:ADDRESSED]->(Cause), (Experiment)-[:APPROACHED_BY]->(Approach), (Experiment)-[:PROPOSED]->(Solution), "
     "(Solution)-[:ANSWERS]->(Cause), (Solution)-[:OF_KIND]->(FixKind), (Experiment)-[:CONSIDERED]->(Rival), (Rival)-[:RIVAL_OF]->(Cause), "
     "(Experiment)-[:PRODUCED|TESTED_ON]->(Bundle), (Bundle)-[:CHILD_OF]->(Bundle), (Experiment)-[:FOLLOWED]->(Consultation), "
@@ -747,12 +770,16 @@ def stats(ctx) -> dict:
 
 def error_fix_matrix(ctx) -> list[dict]:
     """Error type against kind of fix: tried, accepted and mean gain. The method-level memory of the system."""
-    _, rows = run(ctx, "MATCH (e:Experiment)-[:AIMED_AT]->(t:ErrorType), (e)-[:USED_FIX]->(k:FixKind) WHERE e.kind = 'fix' "
-                       "RETURN e.problem, t.id, k.id, e.verdict, e.gain")
+    _, rows = run(ctx, "MATCH (e:Experiment)-[:AIMED_AT]->(t:ErrorType), (e)-[u:USED_FIX]->(k:FixKind) WHERE e.kind = 'fix' "
+                       "RETURN e.problem, t.id, k.id, e.verdict, e.gain, u.named, u.turned")
     agg: dict[tuple, dict] = {}
-    for prob, t, k, verdict, gain in rows:
-        a = agg.setdefault((prob, t, k), {"problem": prob, "error_type": t, "fix": k, "tried": 0, "accepted": 0, "gain": 0.0})
+    for prob, t, k, verdict, gain, named, turned in rows:
+        a = agg.setdefault((prob, t, k), {"problem": prob, "error_type": t, "fix": k, "tried": 0, "accepted": 0, "gain": 0.0,
+                                          "own_cells": 0, "own_turned": 0})
         a["tried"] += 1
+        if named:
+            a["own_cells"] += named
+            a["own_turned"] += turned or 0
         if verdict == "accepted":
             a["accepted"] += 1
             a["gain"] += gain if gain is not None and gain == gain else 0.0
