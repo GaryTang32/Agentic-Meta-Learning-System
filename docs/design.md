@@ -7,13 +7,14 @@ This document describes what was built in the `amls` package, how its parts conn
 | Built and run | Not built |
 | --- | --- |
 | All three agents on real models, the code skeleton, the gate, the label audit, the knowledge base, logging, verification, reporting | Reading PDFs, scans and Excel files (documents are plain text) |
-| Four synthetic problems with known ground truth, one of them built to be noisy at three levels | The real dataset and the existing bundle schema |
+| Five synthetic problems with known ground truth: one built to be noisy at three levels, and one written for a pre-registered test, where every seed is its own instance | The real dataset and the existing bundle schema |
 | A `claude -p` backend (used for every result here) and a deterministic simulator (used for tests) | The Bedrock backend is written but was not exercised: no AWS credentials were available |
 | Knowledge transfer from one problem to another, for lessons and for the method level of the journey graph | The operator queue; an embedding index |
 | The trainer's loop as an editable file; the trainer choosing its own moves; loadable skills; a required rethink after a failure; asking the senior | Structural moves beyond grouping: passes, ordering, a checking pass |
 | The blueprint's learning method: a note per error cell, then one consolidated rewrite per field, with an evidence bar | The student profile of the extractor |
 | Extraction groups, small-sample test runs, the senior's blind opinion, direction, escalation and coaching, lessons written by the trainer, a blind check of suspect labels | |
 | The journey graph, asking the senior when in doubt, and counting errors by pattern so that a fix is written for the pattern and a single case gets none | |
+| A pre-registered test with its analysis script, and an audit of the evidence computed from the records (section 13) | The fixes the audit points to: noise counted by case, lessons put in front of the trainer |
 
 ## 2. Components
 
@@ -71,7 +72,7 @@ flowchart TB
 
 | Module | Responsibility |
 | --- | --- |
-| `datagen.py`, `datagen_claims.py`, `datagen_invoices.py` | Generate the four synthetic problems and their sealed truth |
+| `datagen.py`, `datagen_claims.py`, `datagen_invoices.py`, `datagen_workorders.py` | Generate the five synthetic problems and their sealed truth (section 9) |
 | `dataset.py` | Read access to a problem. A `View` limited to the training split raises `AccessError` for any other case |
 | `scoring.py` | Exact match after trimming, collapsing whitespace and ignoring case |
 | `audit.py` | Label support classes, error hints, the pattern of each error (section 3.10), memory-key discovery, mapping detection, cell statuses |
@@ -87,6 +88,7 @@ flowchart TB
 | `senior.py` | The round digest, the senior's tools, validation of knowledge operations |
 | `kb.py` | Knowledge items as Markdown, checks, counts, search, transfer, the handbook |
 | `loop.py` | Orchestrates everything above |
+| `context.py`, `util.py` | One object that opens a workspace with its dataset, models, run cache and knowledge base; small helpers |
 | `llm.py` | Backends, cost tracking, the budget cap, and a record of every call |
 | `store.py` | The workspace: append-only logs, the hash-chained event log, stored prompts |
 | `graph.py` | The journey graph: a graph database rebuilt from the records, read by the trainer and the senior during a run (section 3.9) |
@@ -137,7 +139,7 @@ sequenceDiagram
     L->>L: validate evidence, run each check, write items
 ```
 
-In the `dynamic` flow two things are added to this picture. Before each step the trainer takes a planning turn and chooses its move (section 3.5). Inside any step it may load a skill, and it may ask the senior (section 3.6).
+This is a round in the fixed order of the `classic` flow, which is the skeleton every flow shares. In the `dynamic` flow two things are added. Before each step the trainer takes a planning turn and chooses its move (section 3.5). Inside any step it may load a skill, and it may ask the senior (section 3.6). The `full` flow, which is the default, adds the learning method inside each fix: notes, patterns, consolidation and code's check before the full run (sections 3.7 to 3.10). Its round is drawn in section 4 of the [README](../README.md#4-one-learning-round).
 
 ### 3.2 The protocol is tagged text
 
@@ -166,7 +168,6 @@ The trainer's `<form>` is the scientific-method template: claim, evidence, predi
 | `learn_mapping` | Code builds memory entries from training labels: key value → majority label |
 | `add_memory`, `remove_memory`, `remove_tool` | Single entries. A memory entry holds a keyed **value** ("for this vendor the code is V-1", which must agree with two training cases) or a keyed **rule** ("for this vendor the number is recorded without its prefix", whose key must be in three training cases and whose text may not contain an answer) |
 | `set_shared_rules` | Rules for every field (first step only) |
-
 | `split_group`, `join_group` | Move fields between extraction groups (section 3.8) |
 
 The first step may only write cards. Tools and memory come later, one field per step, so each change can be tested on its own. Code drops any edit that reaches outside the step's field. The one exception is the repair turn (section 4): there the fields the gate measured as damaged are in scope too.
@@ -194,7 +195,7 @@ When the bundle's plan has several extraction groups, the picture above happens 
 
 ### 3.5 The trainer's loop is a file
 
-Each workspace has a `flow.toml`. It says what the trainer may do, how often, and which skill files make up each prompt. A person edits it with a text editor. `amls init --flow dynamic|classic|<path>` writes the first version.
+Each workspace has a `flow.toml`. It says what the trainer may do, how often, and which skill files make up each prompt. A person edits it with a text editor. `amls init --flow full|dynamic|classic|<path>` writes the first version.
 
 ```mermaid
 flowchart TD
@@ -235,7 +236,7 @@ There are three presets. `full` is the default and is the merged design: the blu
 | `moves.*` | Which moves exist, their limits, and the guidance shown to the trainer for each | bootstrap, fix (up to 3 fields), survey, stop | the same | bootstrap, fix (1 field) |
 | `skills.trainer` | Skills the trainer may load and apply to itself | critical_thinking, grilling, socratic-tutor | the same | none |
 | `rethink.required_after_rejections` | When a written rethink is required | 1 | 1 | never |
-| `consult.*` | Whether the trainer may ask the senior, how often, and how many rounds | on, 2 per round, 3 rounds | the same | off |
+| `consult.*` | Whether the trainer may ask the senior, how often, and how many rounds | on, 3 per round, 3 rounds | on, 2 per round, 3 rounds | off |
 | `prompts.*` | The skill files that make up each system prompt, in order | | | |
 
 Rules that keep an edited flow safe:
@@ -252,18 +253,26 @@ Skills are Markdown files. A file `<workspace>/skills/<name>.md` replaces the bu
 
 **The fixed holdout.** In the `dynamic` flow the planning turn, the survey and the senior all read training cases, and a plan written from them is carried into later steps. If the gate's "unseen" cases changed at every step, some of them would already have been seen. So one third of the training cases is reserved for the whole run: no tool shows them, in any step, to the trainer or to the senior, and every proposal is tested on them.
 
-### 3.6 Three ways the trainer thinks harder
+### 3.6 Ways the trainer thinks harder
 
 ```mermaid
 flowchart LR
     T["The trainer<br/>in any step"] --> A["1 · Load a skill<br/>use_skill<br/>cheap, any time"]
     T --> B["2 · Rethink<br/>required after a failed proposal"]
-    T --> C["3 · Ask the senior<br/>ask_senior<br/>when it feels lost; a few per round"]
+    T --> C["3 · Ask the senior<br/>ask_senior<br/>whenever it is in doubt; a few per round"]
+    T --> D["4 · Try it small<br/>try<br/>draft edits on 8 cases"]
+    T --> E["5 · Read the journey graph<br/>playbook · trace · graph"]
     A --> P["Its proposal"]
     B --> P
     C --> P
+    D --> P
+    E --> P
     P --> G{"The gate<br/>judges the run, not the reasoning"}
 ```
+
+The first three are described here, small tests in section 3.8 and the graph in section 3.9.
+
+**What the records say about the five.** Over 171 steps of the 24 runs in which the trainer chooses its moves, it used what a rule requires and not what is only offered. It wrote all 28 required rethinks, and asked the senior in 51 steps. It loaded no skill, ran no small test of its own, and made no playbook or graph query; code ran 64 small tests and put the playbook into each fix step. Section 17.4 of the [results](results.md) has the counts. The practical rule that follows: a step that matters is made by code or required by a rule.
 
 **1. Skills it applies to itself.** The system prompt lists the skills of `skills.trainer`, one line each. `use_skill` returns the full text. Three ship with the system: `critical_thinking`, written for it, and two published skills, `grilling` and `socratic-tutor`, which the trainer applies to its own plan by playing both parts. To add a skill, put its file in the workspace and name it in the flow.
 
@@ -370,15 +379,16 @@ flowchart TD
     Q -- no --> G["Consolidation<br/>group the notes by cause, count the cases,<br/>resolve contradictions, choose the form"]
     G --> ED["Itemised edits,<br/>each naming its notes"]
     ED --> BAR{"Notes from at least<br/>3 different cases?"}
-    BAR -- no --> DROP["Edit dropped by code"]
-    BAR -- yes --> GATE["Lint, run, gate"]
+    BAR -- no --> BACK["The trainer is told,<br/>one turn to revise"]
+    BACK --> DROP["Still short: edit dropped by code"]
+    BAR -- yes --> GATE["Lint, small test, run, gate"]
     GATE --> SET["Each note is settled:<br/>cell now right, or the fix failed for it"]
     SET -- "failed" --> S
 ```
 
 - **A note** has a cause in a few words, the evidence, and a suggested kind of fix: `rule`, `tool`, `memory`, `mapping` or `none`. The trainer is told to reuse the same words for the same cause so that notes can be counted, and code shows it the causes already named for the field.
 - **A sample, in sittings.** At most twelve new notes per field per move, six cells to a sitting, sorted so that similar errors sit together.
-- **The evidence bar is checked by code.** An edit that writes a rule, a tool or a keyed rule must name notes from at least three different cases that show its cause. A cause seen in one or two cells is more likely a wrong label than a rule, and a rule written for it would fit noise.
+- **The evidence bar is checked by code.** An edit that writes a rule, a tool or a keyed rule must name notes from at least three different cases that show its cause. A cause seen in one or two cells is more likely a wrong label than a rule, and a rule written for it would fit noise. This was a judgement when the bar was set and has since been counted from the notes of 21 runs against the sealed truth: the label is wrong behind 78% of the causes that one case shows, 44% of those two cases show, and 16% of those three or more show (section 17.4 of the [results](results.md)). The count supports a bar above one. Whether three is better than two or four was never varied.
 - **Instances of one pattern count together.** Three causes of one case each, which share the form of their error, are one cause of three cases, and the fix is written for that form. A cause that stays alone in one case gets no fix. Section 3.10.
 - **Mappings and memory values keep their own bar.** For those, code counts from the labels how many training cases with the key agree, and two are enough. That count is the evidence, so notes are not asked for as well.
 - **After a direction from the senior, two cases are enough** in that step (`method.evidence_min_cases_after_direction`). The senior forms its diagnosis before it reads the trainer's, so it is one independent confirmation of the cause. This was added after three consultations in which the senior named a real two-case pattern and the bar stopped the trainer from testing it. The gate still decides.
@@ -442,6 +452,7 @@ flowchart LR
     end
     subgraph facts["Written by code · facts"]
         ET{{"Error type"}}
+        PA{{"Pattern<br/>with the instances seen"}}
         FK{{"Kind of fix"}}
         EX["Experiment<br/>verdict · gain"]
         BU[("Bundle version")]
@@ -449,6 +460,8 @@ flowchart LR
         LE["Lesson"]
     end
     NO -- "shows" --> CA
+    NO -- "matches" --> PA
+    CA -- "has pattern" --> PA
     CA -- "of type" --> ET
     CA -- "related to" --> CA
     EX -- "addressed" --> CA
@@ -617,6 +630,19 @@ The first design had a different answer for the first step only: drop the cards 
 
 At the end of a round the working bundle is validated three times. It replaces the shipped bundle only if it beats it on raw validation accuracy by more than two standard errors of the difference. If it is worse by more than that, the working bundle is rolled back.
 
+### 4.2 The gate, checked against its own records
+
+The thresholds above were set by reasoning. [`scripts/audit_evidence.py`](../scripts/audit_evidence.py) checks them against the records of all 29 runs, without calling a model. Section 17.3 of the [results](results.md) has the full account.
+
+| Question | Answer from the records |
+| --- | --- |
+| How often does the gate accept when nothing changed? | Runs of one problem instance start from the same empty bundle. Putting the repeats of one run through the gate against those of another, one field at a time: 3 of 834 comparisons accepted, 0.4% |
+| Is the standard error honest for one field? | Yes, within a tenth. The gain divided by its standard error has a root mean square of 1.10, and reaches 2 in 2.4% of the comparisons, against 2.3% for a normal distribution |
+| And for many fields at once? | No. With every field as the target the same ratio has a root mean square of 1.36, and 5 of 66 comparisons were accepted. Counted by case it is 0.96 |
+| How close to its line has the gate decided? | Seldom close. The median accepted gain is 16.5 times its threshold and the smallest 1.5 times. Seven of eleven rejections after a full run were for damage to a field while the target had gained |
+
+**The known gap.** `gate.std_error` adds up the variance of each cell as if the cells were independent. The fields of one case are filled by one model call and move together, so for a target of several fields the noise is understated by about a third. No decision so far turned on it: first bundles gained 15 to 74 times their threshold, and accepted fixes of two or three fields at least 2.5 times theirs. The repair is to sum by case before taking the variance. It is not made yet, because a change to the gate should be decided first and then tested on runs it was not shaped on.
+
 ## 5. Labels as evidence
 
 ```mermaid
@@ -752,11 +778,23 @@ runs/<name>/
 | A change known to be bad is caught | `amls probe` plants one and runs it through the same lint and gate | `test_planted_errors_are_caught_and_never_applied` | |
 | The locked test split is counted | `final_test`. The use is counted before the first test case is read; a test cut short and started again on the same bundle completes that use | `test_a_locked_test_cut_short_and_started_again_is_one_use` | Use counter equals test records |
 | No agent can write the name of a case it was not shown into the record | `protocol.case_guard` on every reply of the trainer and the senior: the name is replaced, the agent is told once, and the event log counts it without naming it | `test_an_agent_cannot_put_the_name_of_a_case_it_was_not_shown_into_the_record` | Stored trainer and senior prompts are scanned for the identifiers of validation and test cases |
+| The agents' instructions carry nothing from a problem they are tested on | The skill files, read by two tests | `test_the_instructions_name_no_pattern_that_a_test_problem_contains`, `test_the_agents_instructions_describe_none_of_its_conventions` | |
+| What is carried to another problem names none of the first problem's cases | `kb.import_from`, `graph.export_method`, `util.without_case_ids` | `test_what_is_carried_to_another_problem_names_no_case_of_the_one_it_came_from` | The prompt scan of the row on validation and test cases |
 | Everything is recorded | `store.py`, `llm.py` | `test_event_log_detects_*`, `test_a_run_resumes_from_its_records` | Hash chain intact |
 
 ## 9. The synthetic problems
 
-Both problems are generated by `datagen.py` from a seed. Each has 60 training, 30 validation and 30 test cases, with two to five text documents per case.
+There are five. Each is generated from a seed and has 60 training, 30 validation and 30 test cases of two to five text documents.
+
+| Problem | Fields | What it is for | What is special about it |
+| --- | --- | --- | --- |
+| `quotes` | 10 | The first problem; the source of the lessons carried into most later runs | The loop was adjusted on it |
+| `shipments` | 11 | Knowledge base on against off; the flows side by side | One convention is the reverse of the quotes problem's. The loop was adjusted on it |
+| `claims` | 11 | A problem the loop had not been adjusted on | Written after the loop was frozen, and run once |
+| `invoices` | 12 | Noisy labels and inconsistent documents | Three noise levels on the same cases: 3%, 8% and 15% of labels wrong. The later design changes were made on it |
+| `workorders` | 18 | The pre-registered test | Written for the test. Each seed draws its own sites, code tables, rates and conventions, so every seed is another instance. 6% of labels wrong |
+
+The first two are generated by `datagen.py` and share the features below. The other three have a generator each, with their planted features listed at the top of the file: `datagen_claims.py`, `datagen_invoices.py`, `datagen_workorders.py`.
 
 | Planted feature | `quotes` | `shipments` |
 | --- | --- | --- |
@@ -782,7 +820,10 @@ It tests the machinery: scoring, repeats, noise, lint, the gate, sealing, status
 
 ```
 amls data generate --problem quotes --out data/quotes
-amls init --problem data/quotes --workspace runs/A --backend claude-cli --kb on --flow dynamic
+amls data generate --problem invoices --noise medium --out data/invoices-medium
+amls data generate --problem workorders --seed 101 --out data/workorders-101   # every seed is its own instance
+amls init --problem data/quotes --workspace runs/A --backend claude-cli --kb on --flow full
+amls init --problem data/workorders-101 --workspace runs/W --backend claude-cli --kb-from runs/A   # start with what run A learned
 amls flow show --workspace runs/A            # the loop as it stands, and where each skill is read from
 amls flow check --workspace runs/A           # validate an edit to runs/A/flow.toml
 amls flow edit-skill trainer_role --workspace runs/A
@@ -825,3 +866,38 @@ amls query "select bundle, avg(correct) from cells group by 1" --workspace runs/
 ## 12. Running on Bedrock
 
 `llm.py` has a Bedrock backend that uses the Anthropic SDK's Bedrock client. It needs `pip install "anthropic[bedrock]"`, AWS credentials and `AWS_REGION`. Model identifiers default to `anthropic.claude-haiku-5-5`, `anthropic.claude-sonnet-5-5` and `anthropic.claude-opus-5-5` and can be overridden with `--model`. This path has not been run. Cost is recorded as zero on it, because Bedrock prices are set by AWS and were not looked up.
+
+## 13. Tests of the system, and the scripts that read the records
+
+A run is judged by code inside the run. A claim about the system needs more than one run, and criteria that were written before the result was seen. Two things were built for that.
+
+```mermaid
+flowchart LR
+    R["Registration<br/>questions · measure · test · pass marks<br/>docs/prereg/T1.md"] --> G["Fresh instances<br/>amls data generate --seed N"]
+    G --> P["scripts/t1_run_pair.sh<br/>one instance, two arms,<br/>safe to restart"]
+    P --> REC[("Run records")]
+    REC --> A["scripts/transfer_analysis.py<br/>the registered analysis,<br/>written before the runs"]
+    REC --> E["scripts/audit_evidence.py<br/>the audit, over every run"]
+    A --> V["Verdicts by the registered rules<br/>docs/results/T1/"]
+    E --> F["docs/results/audit/<br/>AUDIT.md · facts.json"]
+    F --> C["scripts/readme_charts.py<br/>every graph in the README"]
+```
+
+| Script | What it does | Calls a model |
+| --- | --- | --- |
+| `scripts/t1_run_pair.sh SEED ROUNDS STEPS BUDGET` | Runs one instance of a problem twice: with nothing carried in, and with what an earlier run left. Skips what is finished, so it can be started again after a usage limit | Yes |
+| `scripts/transfer_analysis.py` | The registered analysis: the measure per run, the paired sign-flip test, the four success criteria, the verdicts. Its thresholds are constants at the top of the file | No |
+| `scripts/audit_evidence.py [--verify]` | What was run and repeated; how far above its threshold the gate accepted; how often it accepts when nothing changed; how often the label is wrong behind a cause, by the number of cases; which tools the trainer used by its own choice; how good its predictions were. With `--verify`, the sixteen checks on every run | No |
+| `scripts/whatif_general_fix.py` | Applies a fix written for a whole pattern to the stored answers of the noisy runs, and counts what changes against the sealed truth | No |
+| `scripts/readme_charts.py` | Redraws every graph that spans several runs | No |
+| `scripts/plant_false_lessons.py` | Plants the two false lessons of the run `B-false-1` | No |
+
+Rules these follow, each learned from a mistake recorded in the results:
+
+- **Pass marks are written before the runs and are not reread afterwards.** A criterion that turns out to be faulty still gives its registered verdict, and the fault is reported beside it.
+- **Development data and confirmation data are separate.** A pilot runs on its own seed and is not counted.
+- **The code is frozen for the length of a test.** Each run records the commit it ran on.
+- **The agents' instructions carry no example from a problem they are tested on.** Two tests enforce it.
+- **Records of a flawed run are kept as they are.** The three runs that fail a verification check still fail it.
+- **A number in a document comes from a script.** The audit's figures are written by the script above, and the graphs are drawn from its output.
+

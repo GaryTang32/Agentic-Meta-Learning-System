@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from amls.report import C, GRID, INK, INK2, SURFACE, _pct, _plt  # noqa: E402
+from amls.report import C, GRID, INK, INK2, SEQ, SURFACE, _pct, _plt  # noqa: E402
 
 RES = ROOT / "docs" / "results"
 OUT = ROOT / "docs" / "img"
@@ -709,6 +709,139 @@ def transfer(plt):
     return True
 
 
+def _facts() -> dict | None:
+    """The audit's numbers, written by scripts/audit_evidence.py from the records."""
+    src = RES / "audit" / "facts.json"
+    return json.loads(src.read_text()) if src.exists() else None
+
+
+def gate_audit(plt):
+    """Left: every decision the gate made after a full run, as gain divided by threshold. Right: the gate's question put
+    to pairs of runs in which nothing differs, as gain divided by its standard error."""
+    f = _facts()
+    if not f:
+        return False
+    import math
+    import random
+    g, nl = f["gate"], f["gate_null"]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11.4, 4.3), gridspec_kw={"width_ratios": [1.25, 1]})
+    rnd = random.Random(7)
+    rows = [("Rejected", g["rejected_ratios"], C["orange"]), ("Accepted · a fix", g["accepted_fix_ratios"], C["blue"]),
+            ("Accepted · the first bundle", g["accepted_first_bundle_ratios"], SEQ[5])]
+    for y, (name, xs, col) in enumerate(rows):
+        ax.scatter(xs, [y + rnd.uniform(-0.22, 0.22) for _ in xs], s=26, color=col, edgecolor=SURFACE, linewidth=0.8, alpha=0.9, zorder=3)
+    ax.axvline(1, color=INK, linewidth=1.4, zorder=2)
+    ax.text(1.08, 2.62, "the threshold", fontsize=8.5, color=INK, va="center", ha="left")
+    ax.set_xscale("symlog", linthresh=1, linscale=0.6)
+    ax.set_xlim(-30, 150)
+    ax.set_xticks([-10, -1, 0, 1, 2, 5, 10, 30, 100])
+    ax.set_xticklabels(["−10", "−1", "0", "1", "2", "5", "10", "30", "100"])
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([f"{name}\n{len(xs)}" for name, xs, _ in rows], fontsize=9)
+    for lab in ax.get_yticklabels():
+        lab.set_color(INK)
+    ax.set_ylim(-0.6, 2.85)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Measured gain on the target, as a multiple of its threshold")
+    ax.set_title(f"Every decision after a full run: {g['accepted']} accepted, {g['rejected_after_a_run']} rejected", fontsize=10.5)
+    z = nl["z_values"]
+    w = 4 / 9                                  # bins centred on zero, with the gate's line at 2 on an edge
+    edges = [(i - 8.5) * w for i in range(18)]
+    counts = [sum(1 for v in z if lo <= v < lo + w) for lo in edges[:-1]]
+    bx.bar([lo + w / 2 for lo in edges[:-1]], counts, width=w * 0.92, color=[C["orange"] if lo >= 1.99 else GREY for lo in edges[:-1]], zorder=3)
+    xs = [-3.8 + 0.05 * i for i in range(153)]
+    bx.plot(xs, [len(z) * w * math.exp(-x * x / 2) / math.sqrt(2 * math.pi) for x in xs], color=INK, linewidth=1.3, zorder=4)
+    bx.axvline(2, color=INK, linewidth=1.0, linestyle=(0, (4, 3)), zorder=2)
+    top = max(counts)
+    bx.text(2.08, top * 0.97, "2 standard errors:\nthe gate's line", fontsize=8.5, color=INK, va="top", ha="left")
+    bx.text(-3.7, top * 0.97, "curve: what an exact\nnoise estimate gives", fontsize=8.5, color=INK2, va="top", ha="left")
+    bx.set_xlim(-3.9, 4.1)
+    bx.set_ylim(0, top * 1.08)
+    bx.grid(axis="x", visible=False)
+    bx.set_xlabel("Gain divided by its standard error, when nothing changed")
+    bx.set_ylabel("Comparisons", fontsize=9)
+    bx.set_title(f"Nothing changed: {nl['accepted']} of {nl['single_field_comparisons']} accepted", fontsize=10.5)
+    fig.suptitle("The gate, audited from the records: how far above its line it accepts, and how often it accepts noise",
+                 fontsize=11.5, fontweight="bold", x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.97), w_pad=3)
+    fig.savefig(OUT / "gate_audit.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
+def evidence_bar(plt):
+    """How often the label is wrong behind a cause, by how many cases show the cause. Notes read against the sealed truth."""
+    f = _facts()
+    if not f:
+        return False
+    nt = f["notes"]
+    keys = ["1", "2", "3 or more"]
+    fig, ax = plt.subplots(figsize=(8.6, 4.2))
+    w = 0.36
+    for i, (key, name, col) in enumerate((("all", "Every cause the trainer named", GREY), ("judged_real", "Causes it wanted to fix", C["blue"]))):
+        for x, k in enumerate(keys):
+            b = nt[key][k]
+            xx = x + (i - 0.5) * (w + 0.03)
+            ax.bar(xx, b["share_wrong"], width=w, color=col, zorder=3, label=name if x == 0 else None)
+            ax.text(xx, b["share_wrong"] + 0.015, f"{b['share_wrong']:.0%}\n{b['wrong_label']} of {b['cells']}", ha="center", va="bottom",
+                    fontsize=8.5, color=INK)
+    ax.axvline(1.5, color=INK, linewidth=1.0, linestyle=(0, (4, 3)), zorder=2)
+    ax.text(1.53, 0.93, "the evidence bar: three cases\n(two after a direction from the senior)", fontsize=8.5, color=INK, va="top", ha="left")
+    ax.set_xticks(range(len(keys)))
+    ax.set_xticklabels(["one case", "two cases", "three or more"])
+    ax.set_xlabel(f"Cases that show the cause, in one field of one run · notes of {len(nt['runs'])} runs")
+    ax.set_ylabel("Cells whose label is wrong in the sealed truth")
+    ax.set_ylim(0, 1.0)
+    _pct(ax)
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="upper center", ncol=2, fontsize=9, bbox_to_anchor=(0.5, -0.16))
+    ax.set_title("Why a rule needs several cases: how often the label behind a cause is wrong")
+    fig.tight_layout()
+    fig.savefig(OUT / "evidence_bar.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
+def own_accord(plt):
+    """What the trainer did with its optional tools, and what code did for it."""
+    f = _facts()
+    if not f:
+        return False
+    tu = f["tools"]
+    t = tu["tools"]
+    rows = [("Asked the senior before giving its answer", tu["asked_before_answering"], True),
+            ("Asked the senior after code sent its answer back", tu["asked_after_sent_back"], False),
+            ("Small tests of draft edits, run by code", tu["small_tests_by_code"], False),
+            ("Small tests of draft edits, run by the trainer", t["try"], True),
+            ("Consultations opened by code after repeated failures", tu["consultations"].get("code", 0), False),
+            ("Opened a lesson in the knowledge base", t["kb_open"], True),
+            ("Searched the knowledge base", t["kb_search"], True),
+            ("Traced a record in the journey graph", t["trace"], True),
+            ("Read the playbook or queried the graph", t["playbook"] + t["graph"], True),
+            ("Asked for the errors counted by pattern", t["patterns"], True),
+            ("Loaded a thinking skill", t["use_skill"], True)]
+    fig, ax = plt.subplots(figsize=(9.4, 4.9))
+    ys = list(range(len(rows)))[::-1]
+    for y, (name, n, own) in zip(ys, rows):
+        ax.barh(y, n, height=0.62, color=C["blue"] if own else GREY, zorder=3)
+        ax.text(n + 0.8, y, str(n), va="center", ha="left", fontsize=9.5, color=INK, fontweight="bold")
+    ax.set_yticks(ys)
+    ax.set_yticklabels([r[0] for r in rows], fontsize=9)
+    for lab in ax.get_yticklabels():
+        lab.set_color(INK)
+    ax.set_xlim(0, max(r[1] for r in rows) * 1.1)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel(f"Times, over {tu['steps']} steps of {len(tu['runs'])} runs in which the trainer chooses its moves")
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=C["blue"], label="The trainer's own choice"), Patch(color=GREY, label="Code made it happen")],
+              loc="lower right", fontsize=9)
+    ax.set_title("What the trainer did of its own accord, and what code did for it")
+    fig.tight_layout()
+    fig.savefig(OUT / "own_accord.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     plt = _plt()
@@ -717,7 +850,8 @@ def main() -> None:
     cost(rows, plt)
     audit(rows, plt)
     repair(plt)
-    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise, anatomy, codebase, transfer))
+    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise, anatomy, codebase, transfer,
+                                              gate_audit, evidence_bar, own_accord))
     print(f"wrote {made} graphs for {len(rows)} runs to {OUT.relative_to(ROOT)}")
 
 

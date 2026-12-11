@@ -1,0 +1,1942 @@
+{
+ "gate": {
+  "accepted": 116,
+  "accepted_below_1_5x": 0,
+  "accepted_below_2x": 1,
+  "accepted_closest": [
+   {
+    "gain": 3.0,
+    "id": "E-0007",
+    "ratio": 1.5,
+    "run": "T-103-warm",
+    "threshold": 2.0
+   },
+   {
+    "gain": 4.0,
+    "id": "E-0007",
+    "ratio": 2.0,
+    "run": "N-high",
+    "threshold": 2.0
+   },
+   {
+    "gain": 7.0,
+    "id": "E-0005",
+    "ratio": 2.22,
+    "run": "B-off-1",
+    "threshold": 3.16
+   },
+   {
+    "gain": 4.5,
+    "id": "E-0006",
+    "ratio": 2.25,
+    "run": "T-101-warm",
+    "threshold": 2.0
+   },
+   {
+    "gain": 4.5,
+    "id": "E-0004",
+    "ratio": 2.25,
+    "run": "T-103-cold",
+    "threshold": 2.0
+   }
+  ],
+  "accepted_first_bundle_ratios": [
+   14.75,
+   16.43,
+   17.16,
+   18.46,
+   19.08,
+   19.79,
+   20.17,
+   20.58,
+   21.73,
+   22.42,
+   26.3,
+   27.92,
+   27.92,
+   28.32,
+   29.79,
+   34.57,
+   37.36,
+   38.2,
+   40.49,
+   45.31,
+   46.18,
+   50.25,
+   52.46,
+   55.66,
+   56.13,
+   59.31,
+   60.0,
+   60.25,
+   73.99
+  ],
+  "accepted_fix_ratio_median": 10.25,
+  "accepted_fix_ratio_min": 1.5,
+  "accepted_fix_ratios": [
+   1.5,
+   2.0,
+   2.22,
+   2.25,
+   2.25,
+   2.5,
+   3.25,
+   3.5,
+   3.5,
+   3.75,
+   4.1,
+   4.12,
+   4.25,
+   4.5,
+   4.67,
+   4.69,
+   4.75,
+   4.91,
+   4.96,
+   5.0,
+   5.0,
+   5.0,
+   5.32,
+   5.73,
+   5.84,
+   5.85,
+   6.0,
+   6.03,
+   6.15,
+   6.5,
+   6.5,
+   6.76,
+   7.0,
+   7.01,
+   7.5,
+   8.12,
+   8.5,
+   8.5,
+   9.89,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.25,
+   10.5,
+   10.69,
+   12.0,
+   12.0,
+   12.0,
+   12.28,
+   13.25,
+   13.93,
+   14.0,
+   14.25,
+   16.25,
+   16.25,
+   16.5,
+   25.5,
+   26.5,
+   27.75,
+   28.0,
+   28.0,
+   28.0,
+   28.0,
+   28.0,
+   28.5,
+   29.5,
+   29.5,
+   32.0,
+   32.0,
+   32.0,
+   33.5,
+   35.5,
+   39.0,
+   39.5,
+   40.0,
+   53.0,
+   55.0,
+   71.75,
+   80.5,
+   81.5,
+   81.5,
+   81.5,
+   82.0,
+   82.75,
+   83.0,
+   83.0
+  ],
+  "accepted_fixes": 87,
+  "accepted_ratio_median": 16.5,
+  "accepted_ratio_min": 1.5,
+  "rejected_after_a_run": 11,
+  "rejected_gain_between_zero_and_threshold": [
+   {
+    "gain": 3.0,
+    "id": "E-0004",
+    "run": "G3-medium",
+    "threshold": 6.0
+   },
+   {
+    "gain": 1.5,
+    "id": "E-0006",
+    "run": "T-101-cold",
+    "threshold": 2.0
+   },
+   {
+    "gain": 2.0,
+    "id": "E-0007",
+    "run": "T-101-warm",
+    "threshold": 2.44
+   }
+  ],
+  "rejected_ratios": [
+   -18.0,
+   0.5,
+   0.75,
+   0.82,
+   6.86,
+   9.06,
+   20.99,
+   21.03,
+   26.5,
+   76.5,
+   81.5
+  ],
+  "rejected_why": {
+   "damage to a field only": 7,
+   "target below its threshold": 4
+  },
+  "verdicts": {
+   "accepted": 116,
+   "lint_failed": 5,
+   "no_change": 61,
+   "rejected": 11
+  }
+ },
+ "gate_null": {
+  "accept_rate": 0.0036,
+  "accepted": 3,
+  "accepted_rows": [
+   {
+    "accept": true,
+    "field": "due_date",
+    "gain": 2.75,
+    "instance": "invoices-medium",
+    "more_repeats": true,
+    "new": "G-medium",
+    "old": "G2-medium",
+    "se": 1.28,
+    "target_ok": true,
+    "threshold": 2.56,
+    "why": []
+   },
+   {
+    "accept": true,
+    "field": "currency",
+    "gain": 3.5,
+    "instance": "shipments",
+    "more_repeats": false,
+    "new": "B-off-1",
+    "old": "B-false-1",
+    "se": 1.12,
+    "target_ok": true,
+    "threshold": 2.24,
+    "why": []
+   },
+   {
+    "accept": true,
+    "field": "follow_up",
+    "gain": 2.5,
+    "instance": "workorders-101",
+    "more_repeats": false,
+    "new": "T-101-warm",
+    "old": "T-101-cold",
+    "se": 0.5,
+    "target_ok": true,
+    "threshold": 2.0,
+    "why": []
+   }
+  ],
+  "by_family": {
+   "invoices": {
+    "accepted": 1,
+    "comparisons": 288,
+    "instances": 3,
+    "runs": 9,
+    "target_reached": 2
+   },
+   "shipments": {
+    "accepted": 1,
+    "comparisons": 330,
+    "instances": 1,
+    "runs": 6,
+    "target_reached": 1
+   },
+   "workorders": {
+    "accepted": 1,
+    "comparisons": 216,
+    "instances": 6,
+    "runs": 12,
+    "target_reached": 1
+   }
+  },
+  "decided_on_more_repeats": 32,
+  "single_field_comparisons": 834,
+  "stopped_by": {
+   "a field lost cells": 1
+  },
+  "target_reached": 4,
+  "target_reached_rate": 0.0048,
+  "whole_bundle": {
+   "above_2_by_case": 1,
+   "above_2_by_cell": 6,
+   "accepted": 5,
+   "comparisons": 66,
+   "z_rms_by_case": 0.964,
+   "z_rms_by_cell": 1.355
+  },
+  "z": {
+   "n": 416,
+   "sd": 1.099,
+   "share_above_1": 0.1995,
+   "share_above_2": 0.024,
+   "zero_se": 418
+  },
+  "z_values": [
+   -5.0,
+   -3.12,
+   -3.0,
+   -3.0,
+   -3.0,
+   -3.0,
+   -2.4,
+   -2.22,
+   -2.13,
+   -2.08,
+   -2.0,
+   -1.89,
+   -1.89,
+   -1.89,
+   -1.89,
+   -1.86,
+   -1.85,
+   -1.73,
+   -1.72,
+   -1.72,
+   -1.72,
+   -1.72,
+   -1.67,
+   -1.64,
+   -1.64,
+   -1.6,
+   -1.57,
+   -1.52,
+   -1.52,
+   -1.51,
+   -1.51,
+   -1.51,
+   -1.5,
+   -1.47,
+   -1.42,
+   -1.42,
+   -1.42,
+   -1.41,
+   -1.41,
+   -1.41,
+   -1.41,
+   -1.41,
+   -1.41,
+   -1.41,
+   -1.41,
+   -1.41,
+   -1.41,
+   -1.41,
+   -1.41,
+   -1.41,
+   -1.39,
+   -1.34,
+   -1.34,
+   -1.27,
+   -1.27,
+   -1.27,
+   -1.26,
+   -1.16,
+   -1.16,
+   -1.16,
+   -1.16,
+   -1.14,
+   -1.07,
+   -1.07,
+   -1.03,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -0.97,
+   -0.9,
+   -0.9,
+   -0.87,
+   -0.83,
+   -0.82,
+   -0.82,
+   -0.82,
+   -0.78,
+   -0.78,
+   -0.77,
+   -0.77,
+   -0.73,
+   -0.71,
+   -0.71,
+   -0.71,
+   -0.68,
+   -0.67,
+   -0.63,
+   -0.63,
+   -0.63,
+   -0.63,
+   -0.6,
+   -0.59,
+   -0.58,
+   -0.58,
+   -0.58,
+   -0.58,
+   -0.58,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.57,
+   -0.53,
+   -0.53,
+   -0.53,
+   -0.53,
+   -0.51,
+   -0.48,
+   -0.48,
+   -0.47,
+   -0.45,
+   -0.45,
+   -0.45,
+   -0.43,
+   -0.42,
+   -0.36,
+   -0.34,
+   -0.33,
+   -0.33,
+   -0.33,
+   -0.33,
+   -0.33,
+   -0.32,
+   -0.32,
+   -0.3,
+   -0.3,
+   -0.3,
+   -0.3,
+   -0.3,
+   -0.3,
+   -0.3,
+   -0.28,
+   -0.28,
+   -0.28,
+   -0.28,
+   -0.28,
+   -0.28,
+   -0.28,
+   -0.28,
+   -0.26,
+   -0.2,
+   -0.16,
+   -0.14,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.14,
+   0.16,
+   0.2,
+   0.22,
+   0.23,
+   0.26,
+   0.28,
+   0.28,
+   0.28,
+   0.28,
+   0.28,
+   0.28,
+   0.28,
+   0.28,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.32,
+   0.32,
+   0.33,
+   0.33,
+   0.33,
+   0.33,
+   0.33,
+   0.34,
+   0.36,
+   0.42,
+   0.43,
+   0.44,
+   0.45,
+   0.45,
+   0.45,
+   0.47,
+   0.48,
+   0.48,
+   0.5,
+   0.51,
+   0.53,
+   0.53,
+   0.53,
+   0.53,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.57,
+   0.58,
+   0.58,
+   0.58,
+   0.58,
+   0.58,
+   0.59,
+   0.6,
+   0.63,
+   0.63,
+   0.63,
+   0.63,
+   0.65,
+   0.67,
+   0.68,
+   0.71,
+   0.71,
+   0.71,
+   0.73,
+   0.77,
+   0.77,
+   0.78,
+   0.78,
+   0.79,
+   0.8,
+   0.82,
+   0.82,
+   0.82,
+   0.83,
+   0.87,
+   0.88,
+   0.89,
+   0.9,
+   0.9,
+   0.96,
+   0.97,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.03,
+   1.07,
+   1.07,
+   1.09,
+   1.11,
+   1.13,
+   1.14,
+   1.16,
+   1.16,
+   1.16,
+   1.16,
+   1.24,
+   1.26,
+   1.27,
+   1.27,
+   1.27,
+   1.34,
+   1.34,
+   1.39,
+   1.41,
+   1.41,
+   1.41,
+   1.42,
+   1.47,
+   1.52,
+   1.52,
+   1.56,
+   1.56,
+   1.57,
+   1.6,
+   1.64,
+   1.72,
+   1.72,
+   1.72,
+   1.72,
+   1.85,
+   1.85,
+   1.85,
+   1.89,
+   2.1,
+   2.15,
+   2.17,
+   2.17,
+   2.4,
+   2.6,
+   2.86,
+   3.12,
+   3.29,
+   5.0
+  ]
+ },
+ "notes": {
+  "all": {
+   "1": {
+    "causes": 88,
+    "cells": 88,
+    "share_wrong": 0.784,
+    "wrong_label": 69
+   },
+   "2": {
+    "causes": 50,
+    "cells": 100,
+    "share_wrong": 0.44,
+    "wrong_label": 44
+   },
+   "3 or more": {
+    "causes": 191,
+    "cells": 1442,
+    "share_wrong": 0.162,
+    "wrong_label": 233
+   }
+  },
+  "judged_real": {
+   "1": {
+    "causes": 17,
+    "cells": 17,
+    "share_wrong": 0.176,
+    "wrong_label": 3
+   },
+   "2": {
+    "causes": 21,
+    "cells": 42,
+    "share_wrong": 0.071,
+    "wrong_label": 3
+   },
+   "3 or more": {
+    "causes": 134,
+    "cells": 1178,
+    "share_wrong": 0.02,
+    "wrong_label": 23
+   }
+  },
+  "runs": [
+   "G-medium",
+   "G2-medium",
+   "G3-medium",
+   "N-high",
+   "N-low",
+   "N-medium",
+   "N2-high",
+   "N2-low",
+   "N2-medium",
+   "T-101-cold",
+   "T-101-warm",
+   "T-102-cold",
+   "T-102-warm",
+   "T-103-cold",
+   "T-103-warm",
+   "T-104-cold",
+   "T-104-warm",
+   "T-105-cold",
+   "T-105-warm",
+   "T-pilot-cold",
+   "T-pilot-warm"
+  ]
+ },
+ "predictions": {
+  "correlation": 0.85,
+  "fix_proposals_measured": 96,
+  "measured_above_one_and_a_half": 43,
+  "measured_below_half": 1,
+  "measured_within_half_of_predicted": 52,
+  "pairs": [
+   [
+    45.0,
+    59.0
+   ],
+   [
+    14.0,
+    15.0
+   ],
+   [
+    10.0,
+    13.0
+   ],
+   [
+    45.0,
+    56.0
+   ],
+   [
+    18.0,
+    15.5
+   ],
+   [
+    14.0,
+    18.5
+   ],
+   [
+    10.0,
+    15.0
+   ],
+   [
+    50.0,
+    56.0
+   ],
+   [
+    9.0,
+    17.0
+   ],
+   [
+    11.0,
+    7.0
+   ],
+   [
+    6.0,
+    14.0
+   ],
+   [
+    50.0,
+    56.0
+   ],
+   [
+    12.0,
+    31.5
+   ],
+   [
+    10.0,
+    17.0
+   ],
+   [
+    45.0,
+    59.0
+   ],
+   [
+    8.0,
+    10.5
+   ],
+   [
+    50.0,
+    55.5
+   ],
+   [
+    15.0,
+    16.5
+   ],
+   [
+    10.0,
+    17.0
+   ],
+   [
+    50.0,
+    53.0
+   ],
+   [
+    50.0,
+    56.0
+   ],
+   [
+    22.0,
+    32.0
+   ],
+   [
+    45.0,
+    56.0
+   ],
+   [
+    14.0,
+    16.5
+   ],
+   [
+    20.0,
+    15.0
+   ],
+   [
+    16.0,
+    17.0
+   ],
+   [
+    4.0,
+    7.0
+   ],
+   [
+    25.0,
+    80.0
+   ],
+   [
+    7.0,
+    13.0
+   ],
+   [
+    14.0,
+    64.0
+   ],
+   [
+    7.0,
+    10.0
+   ],
+   [
+    15.0,
+    64.0
+   ],
+   [
+    6.0,
+    7.0
+   ],
+   [
+    3.0,
+    3.0
+   ],
+   [
+    8.0,
+    51.0
+   ],
+   [
+    12.0,
+    26.5
+   ],
+   [
+    2.0,
+    4.0
+   ],
+   [
+    6.0,
+    10.0
+   ],
+   [
+    35.0,
+    79.0
+   ],
+   [
+    11.0,
+    -36.0
+   ],
+   [
+    25.0,
+    64.0
+   ],
+   [
+    25.0,
+    28.5
+   ],
+   [
+    7.0,
+    14.0
+   ],
+   [
+    10.0,
+    37.0
+   ],
+   [
+    35.0,
+    71.0
+   ],
+   [
+    7.0,
+    9.0
+   ],
+   [
+    40.0,
+    67.0
+   ],
+   [
+    5.0,
+    6.5
+   ],
+   [
+    120.0,
+    166.0
+   ],
+   [
+    14.0,
+    33.0
+   ],
+   [
+    10.0,
+    24.0
+   ],
+   [
+    16.0,
+    21.0
+   ],
+   [
+    3.0,
+    1.5
+   ],
+   [
+    5.0,
+    7.5
+   ],
+   [
+    30.0,
+    166.0
+   ],
+   [
+    10.0,
+    32.5
+   ],
+   [
+    12.0,
+    24.0
+   ],
+   [
+    18.0,
+    20.5
+   ],
+   [
+    3.0,
+    4.5
+   ],
+   [
+    2.0,
+    2.0
+   ],
+   [
+    100.0,
+    164.0
+   ],
+   [
+    7.0,
+    17.0
+   ],
+   [
+    30.0,
+    39.5
+   ],
+   [
+    36.0,
+    35.0
+   ],
+   [
+    14.0,
+    20.0
+   ],
+   [
+    90.0,
+    161.0
+   ],
+   [
+    56.0,
+    57.0
+   ],
+   [
+    14.0,
+    20.0
+   ],
+   [
+    11.0,
+    18.5
+   ],
+   [
+    90.0,
+    163.0
+   ],
+   [
+    14.0,
+    35.5
+   ],
+   [
+    3.0,
+    4.5
+   ],
+   [
+    30.0,
+    163.0
+   ],
+   [
+    12.0,
+    24.0
+   ],
+   [
+    6.0,
+    10.0
+   ],
+   [
+    6.0,
+    3.0
+   ],
+   [
+    30.0,
+    143.5
+   ],
+   [
+    54.0,
+    78.0
+   ],
+   [
+    110.0,
+    165.5
+   ],
+   [
+    20.0,
+    27.5
+   ],
+   [
+    18.0,
+    20.0
+   ],
+   [
+    3.0,
+    5.0
+   ],
+   [
+    40.0,
+    27.5
+   ],
+   [
+    10.0,
+    28.0
+   ],
+   [
+    3.0,
+    20.5
+   ],
+   [
+    90.0,
+    106.0
+   ],
+   [
+    12.0,
+    32.5
+   ],
+   [
+    9.0,
+    12.0
+   ],
+   [
+    120.0,
+    163.0
+   ],
+   [
+    44.0,
+    53.0
+   ],
+   [
+    12.0,
+    34.0
+   ],
+   [
+    95.0,
+    110.0
+   ],
+   [
+    100.0,
+    153.0
+   ],
+   [
+    150.0,
+    163.0
+   ],
+   [
+    15.0,
+    20.0
+   ],
+   [
+    6.0,
+    15.0
+   ]
+  ]
+ },
+ "runs": [
+  {
+   "calls": 1119,
+   "carried_from": null,
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "09be732",
+   "cost": 1.82,
+   "cost_by_role": {
+    "extractor": 1.31,
+    "senior": 0.27,
+    "trainer": 0.24
+   },
+   "extractor_calls": 1110,
+   "family": "quotes",
+   "flow": "fixed order",
+   "instance": "quotes",
+   "kb": "on",
+   "run": "A-quotes",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1181,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "c116a65",
+   "cost": 1.83,
+   "cost_by_role": {
+    "extractor": 1.1,
+    "senior": 0.42,
+    "trainer": 0.3
+   },
+   "extractor_calls": 1170,
+   "family": "shipments",
+   "flow": "fixed order",
+   "instance": "shipments",
+   "kb": "on",
+   "run": "B-false-1",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1299,
+   "carried_from": null,
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "eb6b79e",
+   "cost": 1.57,
+   "cost_by_role": {
+    "extractor": 1.21,
+    "senior": 0,
+    "trainer": 0.36
+   },
+   "extractor_calls": 1291,
+   "family": "shipments",
+   "flow": "fixed order",
+   "instance": "shipments",
+   "kb": "off",
+   "run": "B-off-1",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 968,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "eb6b79e",
+   "cost": 1.58,
+   "cost_by_role": {
+    "extractor": 0.94,
+    "senior": 0.36,
+    "trainer": 0.28
+   },
+   "extractor_calls": 960,
+   "family": "shipments",
+   "flow": "fixed order",
+   "instance": "shipments",
+   "kb": "on",
+   "run": "B-on-1",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 852,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "341cb88",
+   "cost": 1.46,
+   "cost_by_role": {
+    "extractor": 0.86,
+    "senior": 0.2,
+    "trainer": 0.4
+   },
+   "extractor_calls": 840,
+   "family": "claims",
+   "flow": "dynamic",
+   "instance": "claims",
+   "kb": "on",
+   "run": "C-claims",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1091,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "341cb88",
+   "cost": 1.73,
+   "cost_by_role": {
+    "extractor": 1.06,
+    "senior": 0.35,
+    "trainer": 0.32
+   },
+   "extractor_calls": 1080,
+   "family": "shipments",
+   "flow": "classic",
+   "instance": "shipments",
+   "kb": "on",
+   "run": "D-classic-2",
+   "run_seed": 2,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1095,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "341cb88",
+   "cost": 1.7,
+   "cost_by_role": {
+    "extractor": 1.03,
+    "senior": 0.22,
+    "trainer": 0.44
+   },
+   "extractor_calls": 1080,
+   "family": "shipments",
+   "flow": "dynamic",
+   "instance": "shipments",
+   "kb": "on",
+   "run": "D-dyn-2",
+   "run_seed": 2,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1343,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "0becd92",
+   "cost": 2.31,
+   "cost_by_role": {
+    "extractor": 1.3,
+    "senior": 0.86,
+    "trainer": 0.15
+   },
+   "extractor_calls": 1290,
+   "family": "shipments",
+   "flow": "dynamic",
+   "instance": "shipments",
+   "kb": "on",
+   "run": "D-haiku-2",
+   "run_seed": 2,
+   "trainer": "haiku"
+  },
+  {
+   "calls": 1043,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "722863a",
+   "cost": 5.45,
+   "cost_by_role": {
+    "extractor": 0.96,
+    "senior": 2.18,
+    "trainer": 2.31
+   },
+   "extractor_calls": 960,
+   "family": "invoices",
+   "flow": "full",
+   "instance": "invoices-medium",
+   "kb": "on",
+   "run": "G-medium",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1388,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "1e84950",
+   "cost": 5.59,
+   "cost_by_role": {
+    "extractor": 1.33,
+    "senior": 2.3,
+    "trainer": 1.96
+   },
+   "extractor_calls": 1320,
+   "family": "invoices",
+   "flow": "full",
+   "instance": "invoices-medium",
+   "kb": "on",
+   "run": "G2-medium",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1154,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "37f5b17",
+   "cost": 5.1,
+   "cost_by_role": {
+    "extractor": 1.12,
+    "senior": 1.86,
+    "trainer": 2.12
+   },
+   "extractor_calls": 1088,
+   "family": "invoices",
+   "flow": "full",
+   "instance": "invoices-medium",
+   "kb": "on",
+   "run": "G3-medium",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1366,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "d64f4f2",
+   "cost": 4.76,
+   "cost_by_role": {
+    "extractor": 1.45,
+    "senior": 0.95,
+    "trainer": 2.36
+   },
+   "extractor_calls": 1290,
+   "family": "invoices",
+   "flow": "full",
+   "instance": "invoices-high",
+   "kb": "on",
+   "run": "N-high",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 869,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "d64f4f2",
+   "cost": 2.21,
+   "cost_by_role": {
+    "extractor": 0.88,
+    "senior": 0.49,
+    "trainer": 0.84
+   },
+   "extractor_calls": 840,
+   "family": "invoices",
+   "flow": "full",
+   "instance": "invoices-low",
+   "kb": "on",
+   "run": "N-low",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 874,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "284fc95",
+   "cost": 2.46,
+   "cost_by_role": {
+    "extractor": 0.87,
+    "senior": 0.47,
+    "trainer": 1.12
+   },
+   "extractor_calls": 840,
+   "family": "invoices",
+   "flow": "full",
+   "instance": "invoices-medium",
+   "kb": "on",
+   "run": "N-medium",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1024,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "a5fca89",
+   "cost": 4.34,
+   "cost_by_role": {
+    "extractor": 1.04,
+    "senior": 1.28,
+    "trainer": 2.02
+   },
+   "extractor_calls": 960,
+   "family": "invoices",
+   "flow": "full",
+   "instance": "invoices-high",
+   "kb": "on",
+   "run": "N2-high",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 868,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "a5fca89",
+   "cost": 1.73,
+   "cost_by_role": {
+    "extractor": 0.87,
+    "senior": 0.19,
+    "trainer": 0.67
+   },
+   "extractor_calls": 848,
+   "family": "invoices",
+   "flow": "full",
+   "instance": "invoices-low",
+   "kb": "on",
+   "run": "N2-low",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1019,
+   "carried_from": "runs/A-quotes",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "a5fca89",
+   "cost": 3.98,
+   "cost_by_role": {
+    "extractor": 1.0,
+    "senior": 1.55,
+    "trainer": 1.44
+   },
+   "extractor_calls": 960,
+   "family": "invoices",
+   "flow": "full",
+   "instance": "invoices-medium",
+   "kb": "on",
+   "run": "N2-medium",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1929,
+   "carried_from": null,
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "23dc95c",
+   "cost": 7.33,
+   "cost_by_role": {
+    "extractor": 2.38,
+    "senior": 2.26,
+    "trainer": 2.69
+   },
+   "extractor_calls": 1838,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-101",
+   "kb": "on",
+   "run": "T-101-cold",
+   "run_seed": 101,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1847,
+   "carried_from": "runs/G3-medium",
+   "checks": 16,
+   "checks_failed": [
+    "The locked test split was used only through `amls test`, and each use is counted"
+   ],
+   "checks_passed": 15,
+   "code": "23dc95c",
+   "cost": 8.17,
+   "cost_by_role": {
+    "extractor": 2.27,
+    "senior": 2.81,
+    "trainer": 3.1
+   },
+   "extractor_calls": 1748,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-101",
+   "kb": "on",
+   "run": "T-101-warm",
+   "run_seed": 101,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1839,
+   "carried_from": null,
+   "checks": 16,
+   "checks_failed": [
+    "No trainer or senior prompt contains validation or test content"
+   ],
+   "checks_passed": 15,
+   "code": "23dc95c",
+   "cost": 8.03,
+   "cost_by_role": {
+    "extractor": 2.02,
+    "senior": 2.91,
+    "trainer": 3.11
+   },
+   "extractor_calls": 1740,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-102",
+   "kb": "on",
+   "run": "T-102-cold",
+   "run_seed": 102,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1446,
+   "carried_from": "runs/G3-medium",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "23dc95c",
+   "cost": 9.17,
+   "cost_by_role": {
+    "extractor": 1.68,
+    "senior": 5.21,
+    "trainer": 2.27
+   },
+   "extractor_calls": 1380,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-102",
+   "kb": "on",
+   "run": "T-102-warm",
+   "run_seed": 102,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1109,
+   "carried_from": null,
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "23dc95c",
+   "cost": 4.19,
+   "cost_by_role": {
+    "extractor": 1.36,
+    "senior": 1.31,
+    "trainer": 1.52
+   },
+   "extractor_calls": 1058,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-103",
+   "kb": "on",
+   "run": "T-103-cold",
+   "run_seed": 103,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1597,
+   "carried_from": "runs/G3-medium",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "23dc95c",
+   "cost": 7.13,
+   "cost_by_role": {
+    "extractor": 1.88,
+    "senior": 2.8,
+    "trainer": 2.45
+   },
+   "extractor_calls": 1508,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-103",
+   "kb": "on",
+   "run": "T-103-warm",
+   "run_seed": 103,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 983,
+   "carried_from": null,
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "23dc95c",
+   "cost": 4.2,
+   "cost_by_role": {
+    "extractor": 1.19,
+    "senior": 1.67,
+    "trainer": 1.35
+   },
+   "extractor_calls": 930,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-104",
+   "kb": "on",
+   "run": "T-104-cold",
+   "run_seed": 104,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1454,
+   "carried_from": "runs/G3-medium",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "23dc95c",
+   "cost": 5.56,
+   "cost_by_role": {
+    "extractor": 1.68,
+    "senior": 1.84,
+    "trainer": 2.04
+   },
+   "extractor_calls": 1388,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-104",
+   "kb": "on",
+   "run": "T-104-warm",
+   "run_seed": 104,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1131,
+   "carried_from": null,
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "23dc95c",
+   "cost": 5.23,
+   "cost_by_role": {
+    "extractor": 1.42,
+    "senior": 1.49,
+    "trainer": 2.32
+   },
+   "extractor_calls": 1066,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-105",
+   "kb": "on",
+   "run": "T-105-cold",
+   "run_seed": 105,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1254,
+   "carried_from": "runs/G3-medium",
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "23dc95c",
+   "cost": 6.19,
+   "cost_by_role": {
+    "extractor": 1.5,
+    "senior": 2.14,
+    "trainer": 2.56
+   },
+   "extractor_calls": 1170,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-105",
+   "kb": "on",
+   "run": "T-105-warm",
+   "run_seed": 105,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1748,
+   "carried_from": null,
+   "checks": 16,
+   "checks_failed": [],
+   "checks_passed": 16,
+   "code": "403cafe",
+   "cost": 5.33,
+   "cost_by_role": {
+    "extractor": 1.83,
+    "senior": 1.27,
+    "trainer": 2.23
+   },
+   "extractor_calls": 1688,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-dev",
+   "kb": "on",
+   "run": "T-pilot-cold",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  },
+  {
+   "calls": 1586,
+   "carried_from": "runs/G3-medium",
+   "checks": 16,
+   "checks_failed": [
+    "No trainer or senior prompt contains validation or test content"
+   ],
+   "checks_passed": 15,
+   "code": "403cafe",
+   "cost": 7.09,
+   "cost_by_role": {
+    "extractor": 1.98,
+    "senior": 2.43,
+    "trainer": 2.68
+   },
+   "extractor_calls": 1508,
+   "family": "workorders",
+   "flow": "full",
+   "instance": "workorders-dev",
+   "kb": "on",
+   "run": "T-pilot-warm",
+   "run_seed": 1,
+   "trainer": "sonnet"
+  }
+ ],
+ "tools": {
+  "asked_after_sent_back": 16,
+  "asked_before_answering": 35,
+  "asked_by_escalation": 0,
+  "consultations": {
+   "code": 5,
+   "the trainer": 61,
+   "the trainer, in a planning turn": 2
+  },
+  "lessons_cited": 158,
+  "lessons_opened": 4,
+  "lessons_shown": 809,
+  "per_run": {
+   "C-claims": {},
+   "D-dyn-2": {},
+   "D-haiku-2": {
+    "kb_open": 1
+   },
+   "G-medium": {
+    "ask_senior": 5
+   },
+   "G2-medium": {
+    "ask_senior": 4
+   },
+   "G3-medium": {
+    "ask_senior": 4
+   },
+   "N-high": {},
+   "N-low": {},
+   "N-medium": {},
+   "N2-high": {},
+   "N2-low": {},
+   "N2-medium": {
+    "kb_open": 1
+   },
+   "T-101-cold": {
+    "ask_senior": 6
+   },
+   "T-101-warm": {
+    "ask_senior": 5,
+    "kb_open": 1
+   },
+   "T-102-cold": {
+    "ask_senior": 2,
+    "kb_open": 1,
+    "trace": 1
+   },
+   "T-102-warm": {
+    "ask_senior": 3
+   },
+   "T-103-cold": {
+    "ask_senior": 1
+   },
+   "T-103-warm": {
+    "ask_senior": 5,
+    "trace": 1
+   },
+   "T-104-cold": {
+    "ask_senior": 4
+   },
+   "T-104-warm": {
+    "ask_senior": 3
+   },
+   "T-105-cold": {
+    "ask_senior": 3
+   },
+   "T-105-warm": {
+    "ask_senior": 5
+   },
+   "T-pilot-cold": {
+    "ask_senior": 1
+   },
+   "T-pilot-warm": {
+    "ask_senior": 4,
+    "trace": 1
+   }
+  },
+  "runs": [
+   "C-claims",
+   "D-dyn-2",
+   "D-haiku-2",
+   "G-medium",
+   "G2-medium",
+   "G3-medium",
+   "N-high",
+   "N-low",
+   "N-medium",
+   "N2-high",
+   "N2-low",
+   "N2-medium",
+   "T-101-cold",
+   "T-101-warm",
+   "T-102-cold",
+   "T-102-warm",
+   "T-103-cold",
+   "T-103-warm",
+   "T-104-cold",
+   "T-104-warm",
+   "T-105-cold",
+   "T-105-warm",
+   "T-pilot-cold",
+   "T-pilot-warm"
+  ],
+  "small_tests_by_code": 64,
+  "steps": 171,
+  "tools": {
+   "ask_senior": 55,
+   "graph": 0,
+   "kb_open": 4,
+   "kb_search": 0,
+   "patterns": 0,
+   "playbook": 0,
+   "trace": 3,
+   "try": 0,
+   "use_skill": 0
+  }
+ }
+}

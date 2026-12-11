@@ -9,6 +9,8 @@
 | What was measured, run by run, with what it does and does not establish | [`results.md`](results.md) |
 | The original plan, kept as it was written | [`blueprint.md`](blueprint.md) |
 | A test whose criteria were written before it was run, and its outcome | [`prereg/T1.md`](prereg/T1.md), and section 16 of [`results.md`](results.md) |
+| How strongly each claim is supported, and what weakens the evidence | Section 17 of [`results.md`](results.md), and [`../README.md`, "How far the evidence goes"](../README.md#how-far-the-evidence-goes) |
+| The audit's numbers, as the script wrote them | [`results/audit/AUDIT.md`](results/audit/AUDIT.md) |
 | One run in full: its report, graphs and numbers | `results/<run>/REPORT.md` |
 | A conversation between the trainer and the senior, word for word | [`results/D-haiku-2/consultations.md`](results/D-haiku-2/consultations.md), [`results/consultation-example.md`](results/consultation-example.md) |
 
@@ -30,10 +32,15 @@
 | The records of a run | 11, "What is recorded" | 7 | 12 |
 | Where each hard rule is enforced | 11, "Where each rule lives in the code" | 8 | 6 |
 | Cost | 11, "Where a run's effort goes" | | 11 |
+| The gate, checked against its own records | 12, "How far the evidence goes" | 4.2 | 17.3 |
+| What the trainer does by its own choice | 3, 12 | 3.6 | 17.4 |
+| The synthetic problems | 12 | 9 | 1, 14, 16 |
+| A test with pass marks written first, and the scripts that read the records | 12, "A pre-registered test" | 13 | 16 |
+| What weakens the evidence, and what would settle each open question | 12, "How far the evidence goes" | | 17.5 to 17.7 |
 
 ## Graphs
 
-Every graph in the README is drawn from the committed records by [`../scripts/readme_charts.py`](../scripts/readme_charts.py), and can be redrawn at any time without calling a model.
+Every graph in the README is drawn from the committed records by [`../scripts/readme_charts.py`](../scripts/readme_charts.py), and can be redrawn at any time without calling a model. The three graphs of the audit read `results/audit/facts.json`, which [`../scripts/audit_evidence.py`](../scripts/audit_evidence.py) writes from the same records.
 
 | File | Shows |
 | --- | --- |
@@ -48,3 +55,6 @@ Every graph in the README is drawn from the committed records by [`../scripts/re
 | `img/journey_graph.png` | The journey graph of one real run |
 | `img/generalise.png` | A fix for the letters seen against a fix for the pattern |
 | `img/transfer.png` | The pre-registered test: a fresh problem learned with and without carried knowledge |
+| `img/gate_audit.png` | Every decision the gate made, as a multiple of its threshold, and the gate's question put to runs in which nothing changed |
+| `img/evidence_bar.png` | How often the label behind a cause is wrong, by the number of cases that show the cause |
+| `img/own_accord.png` | What the trainer did by its own choice, and what code did for it |
