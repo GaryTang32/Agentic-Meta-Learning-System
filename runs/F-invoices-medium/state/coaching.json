@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before closing a field, write a note for every stable error the errors tool lists and say how many you left unread; a sample of 6 of 11 does not close a field.",
+    "When you judge labels to be wrong, set each note's fix to \"none\" so the notes match the decision; a \"memory\" fix on a no-edit step misleads the next step.",
+    "To settle a disputed value with no grouping key, test it per case against arithmetic between other printed fields and quote the agreement count (e.g. 5 of 5)."
+  ],
+  "round": 2
+}

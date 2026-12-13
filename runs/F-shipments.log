@@ -1,0 +1,12 @@
+round 0: baseline train raw 53.9% · val raw 52.1% · 12 training cells flipped between identical runs · 85.9% of training labels have a known path from the documents
+   move  step 1: fix carrier_code (trainer) · carrier_code has the most stable errors (37 of 37 clean cells), all flagged label_not_in_docs. That points to 
+   move  step 2: fix currency,incoterm (trainer) · These two fields have the most stable errors on the board (9 and 10). All of those errors are hints of label_n
+round 1: 3 experiments · working v003 · train raw 98.0% clean 100.0% · val raw 92.9% · coverage 97.1%
+   E-0001 bootstrap booking_ref,carrier_name,carrier_c accepted    gain +202.0 (threshold 4.9) 
+   E-0002 fix       carrier_code                       accepted    gain +56.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0003 fix       currency,incoterm                  accepted    gain +32.0 (threshold 3.5)  [19 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+round 2: 0 experiments · working v003 · train raw 98.0% clean 100.0% · val raw 92.9% · coverage 97.1%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 1): shipped bundle v003 raw 92.7% · empty bundle 50.7%
+spent $1.80

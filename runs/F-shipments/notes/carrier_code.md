@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): The crosstab settled the mapping without the senior. The broken eta_date cell looks like noise, since carrier_code edits do not touch dates. If the gate reports eta_date damage, split carrier_code into its own group. Harbourgate has n=1 and is not mapped.

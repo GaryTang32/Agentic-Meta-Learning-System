@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): The INV- prefix is a per-vendor convention, and only Meridian and Ironbridge drop it. The remaining invoice_number errors (c0027, c0032, c0045, c0029) have labels that do not match the documents. Next, check whether the vendor_name memory fired and whether c0056-style B→8 misreads recur.

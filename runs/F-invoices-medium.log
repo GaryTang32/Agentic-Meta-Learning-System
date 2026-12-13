@@ -1,0 +1,26 @@
+round 0: baseline train raw 46.7% · val raw 44.2% · 63 training cells flipped between identical runs · 64.4% of training labels have a known path from the documents
+   move  step 1: fix vendor_code,currency,payment_terms (trainer) · All three have most errors hinted as label_not_in_docs, which suggests the labels follow a code or default tie
+   move  step 2: survey  (trainer) · More than three fields still have stable errors, with no proposal yet on most of them. I want to see which sha
+   move  step 3: fix invoice_number (trainer) · invoice_number has the most stable errors still unaddressed (12 of 40 clean cells). Seven of them are a wrong 
+   asked the senior C-0001 while fixing invoice_number (round 1): 'invoice_number labels not in docs' · 1 round(s) · closed by the trainer's step ending · $0.21
+   suspect labels: the trainer named 8, the senior's blind check agreed on 6
+round 1: 3 experiments · working v003 · train raw 87.5% clean 94.3% · val raw 86.0% · coverage 91.8%
+   E-0001 bootstrap invoice_number,vendor_name,vendor_ accepted    gain +205.5 (threshold 19.7) 
+          first try gained +205.8 but damaged invoice_number; repair: accepted after repair
+   E-0002 fix       vendor_code,currency,payment_terms accepted    gain +77.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   E-0003 fix       invoice_number                     accepted    gain +8.5 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix invoice_date (trainer) · invoice_date has the most stable errors (6 of 40 clean cells) and no proposal yet. Its causes are day-first ve
+   move  step 1: fix payment_terms (trainer) · payment_terms has the most open stable errors (4 of 38) among the fields I can still choose, since invoice_dat
+   move  step 2: stop  (trainer) · The remaining errors are mostly labels that the documents do not support. The few wrong-candidate cells have s
+   asked the senior C-0002 while fixing invoice_date (round 2): 'invoice_date: no edit, swapped labels' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 4, the senior's blind check agreed on 4
+round 2: 2 experiments · working v003 · train raw 87.5% clean 94.3% · val raw 86.0% · coverage 91.8%
+   E-0004 fix       invoice_date                       no_change    · the trainer proposed no edits [6 notes]
+   E-0005 fix       payment_terms                      no_change    · code ended the step after the notes: the open notes of payment_terms name 0 cell(s) a fix 
+   senior: 3 knowledge operations applied, 1 rejected by code
+   move  step 0: stop  (trainer) · The remaining stable errors are mostly labels that cannot be derived from the documents, or one-offs of one to
+round 3: 0 experiments · working v003 · train raw 87.5% clean 94.3% · val raw 86.0% · coverage 91.8%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v003 raw 85.1% · empty bundle 42.9%
+spent $3.78

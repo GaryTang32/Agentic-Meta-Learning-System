@@ -1,0 +1,31 @@
+{
+  "flips": {
+    "adjuster_code": 0,
+    "adjuster_name": 0,
+    "broker_ref": 0,
+    "claim_number": 0,
+    "claimed_amount": 0,
+    "days_to_settle": 5,
+    "incident_date": 0,
+    "loss_type": 0,
+    "policy_holder": 6,
+    "settled_amount": 0,
+    "status": 0
+  },
+  "floor": {
+    "__all__": 2.35,
+    "adjuster_code": 0.0,
+    "adjuster_name": 0.0,
+    "broker_ref": 0.0,
+    "claim_number": 0.0,
+    "claimed_amount": 0.0,
+    "days_to_settle": 1.58,
+    "incident_date": 0.0,
+    "loss_type": 0.0,
+    "policy_holder": 1.73,
+    "settled_amount": 0.0,
+    "status": 0.0
+  },
+  "net_spread": 1,
+  "repeats": 2
+}

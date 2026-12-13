@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Base each prediction on the size of the error class your mechanism covers, minus suspect labels, not on the cases you inspected: your last 7 predictions were all accepted and all too low.",
+    "Before closing a field as underivable, cite the crosstab consistency number that shows no key predicts it, as you did for broker_ref, and record it in the note.",
+    "Open the knowledge base items whose applies_when matches your next move before you propose it; K-0005 already described your prediction bias and went unread."
+  ],
+  "round": 1
+}

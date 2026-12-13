@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem claims · round 2 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v000 40% / 40% → v003 100% / 96% → v003 100% / 96%
+Stable errors per field now (of clean training cells): adjuster_code 0/59 · adjuster_name 0/59 · broker_ref 0/55 · claim_number 0/57 · claimed_amount 0/59 · days_to_settle 1/59 · incident_date 0/57 · loss_type 0/59 · policy_holder 0/59 · settled_amount 0/60 · status 0/57
+Noise: 2 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0001 claim_number,policy_holder,adjuster_name: predicted 150 fixed, measured 299 fixed / 0 broken, gain +305.0 → accepted
+  E-0002 adjuster_code: predicted 50 fixed, measured 59 fixed / 1 broken, gain +59.0 → accepted
+  E-0003 broker_ref,settled_amount: predicted 6 fixed, measured 10 fixed / 0 broken, gain +9.5 → accepted
+Your prediction record: predicted minus measured fixes averages -54.0 cells over 3 experiments; 3 of 3 proposals passed the gate.
+Bundle: 38 card lines · 1 tools · 8 memory entries · 4507 characters
+Knowledge base: 8 items (0 proven, 2 transferred and unverified here)
+Coaching from the senior after round 1: Base each prediction on the size of the error class your mechanism covers, minus suspect labels, not on the cases you inspected: your last 7 predictions were all accepted and all too low. · Before closing a field as underivable, cite the crosstab consistency number that shows no key predicts it, as you did for broker_ref, and record it in the note. · Open the knowledge base items whose applies_when matches your next move before you propose it; K-0005 already described your prediction bias and went unread.
+Budget: $1.91 of $4.00 spent

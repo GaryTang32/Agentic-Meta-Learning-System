@@ -1,0 +1,138 @@
+{
+  "cards": {
+    "adjuster_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "adjuster_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "broker_ref": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "claim_number": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "claimed_amount": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "days_to_settle": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "incident_date": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "loss_type": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "policy_holder": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "settled_amount": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "status": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "85a63ca0b54cc2c9",
+  "fields": [
+    "claim_number",
+    "policy_holder",
+    "adjuster_name",
+    "adjuster_code",
+    "incident_date",
+    "loss_type",
+    "claimed_amount",
+    "status",
+    "settled_amount",
+    "days_to_settle",
+    "broker_ref"
+  ],
+  "memory": [],
+  "parent": null,
+  "problem": "claims",
+  "provenance": {},
+  "sop": {
+    "goal": "Each case is the file for one insurance claim.",
+    "shared_rules": ""
+  },
+  "tools": {},
+  "version": "v000"
+}

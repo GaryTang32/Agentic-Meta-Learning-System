@@ -1,0 +1,1157 @@
+{
+ "instances": {
+  "F-claims": {
+   "fix1": [
+    {
+     "fields": 11,
+     "gain": 305.0,
+     "id": "E-0001",
+     "kind": "bootstrap",
+     "repeats": 2,
+     "target_rule_differs": false,
+     "threshold_by_case": 4.7,
+     "threshold_by_cell": 4.68,
+     "verdict": "accepted"
+    },
+    {
+     "fields": 2,
+     "gain": 9.5,
+     "id": "E-0003",
+     "kind": "fix",
+     "repeats": 2,
+     "target_rule_differs": false,
+     "threshold_by_case": 2.0,
+     "threshold_by_cell": 2.0,
+     "verdict": "accepted"
+    }
+   ],
+   "fix2": [],
+   "fix3": {
+    "calls": {
+     "(check of the final answer)": 1,
+     "ask_senior": 1,
+     "case": 3,
+     "crosstab": 2,
+     "errors": 1,
+     "label_profile": 5
+    },
+    "calls_to_a_tool_not_on_offer": {},
+    "errors": {},
+    "offered": []
+   },
+   "fix4": {
+    "ended_by_code": [],
+    "ended_by_code_cost": 0,
+    "fields_closed": {},
+    "fix_steps": 2
+   },
+   "fix5": {
+    "edits": 3,
+    "edits_in_accepted": 3,
+    "named": 26,
+    "none_turned_right": 0,
+    "none_turned_right_in_accepted": 0,
+    "shared": 14,
+    "turned_right": 26
+   },
+   "fix6": {
+    "lessons_carried_in": 5,
+    "opened": 0,
+    "printed_in_a_step": 15,
+    "said_to_be_used": 6,
+    "steps": 3,
+    "steps_with_a_lesson_printed": 3
+   },
+   "harm": [],
+   "new": {
+    "accepted": 3,
+    "checks": 16,
+    "checks_failed": [],
+    "checks_passed": 16,
+    "code": "336e141",
+    "consultations": 1,
+    "cost": 2.09,
+    "cost_by_role": {
+     "extractor": 0.86,
+     "senior": 0.42,
+     "trainer": 0.82
+    },
+    "flow": "full",
+    "model_calls": 865,
+    "no_edit": 0,
+    "no_edit_trainer_cost": 0,
+    "problem": "claims",
+    "proposals": 3,
+    "rounds_sealed": 2,
+    "run": "F-claims",
+    "shipped": "v003",
+    "test_labels": 0.9505,
+    "test_labels_empty_bundle": 0.3859,
+    "test_truth": 0.9778,
+    "val_by_field": {
+     "adjuster_code": 0.9,
+     "adjuster_name": 1.0,
+     "broker_ref": 0.9333,
+     "claim_number": 1.0,
+     "claimed_amount": 1.0,
+     "days_to_settle": 0.9667,
+     "incident_date": 1.0,
+     "loss_type": 1.0,
+     "policy_holder": 1.0,
+     "settled_amount": 1.0,
+     "status": 1.0
+    },
+    "val_by_field_against": "truth",
+    "val_labels_by_round": [
+     0.397,
+     0.9636,
+     0.9636
+    ],
+    "val_truth_by_round": [
+     0.401,
+     0.9818,
+     0.9818
+    ]
+   },
+   "stored": [
+    {
+     "accepted": 3,
+     "checks": 16,
+     "checks_failed": [],
+     "checks_passed": 16,
+     "code": "341cb88",
+     "consultations": 0,
+     "cost": 1.46,
+     "cost_by_role": {
+      "extractor": 0.86,
+      "senior": 0.2,
+      "trainer": 0.4
+     },
+     "flow": "dynamic",
+     "model_calls": 852,
+     "no_edit": 1,
+     "no_edit_trainer_cost": 0.09,
+     "problem": "claims",
+     "proposals": 4,
+     "rounds_sealed": 2,
+     "run": "C-claims",
+     "shipped": "v003",
+     "test_labels": 0.9364,
+     "test_labels_empty_bundle": 0.3869,
+     "test_truth": 0.9636,
+     "val_by_field": {
+      "adjuster_code": 0.9,
+      "adjuster_name": 1.0,
+      "broker_ref": 0.9333,
+      "claim_number": 1.0,
+      "claimed_amount": 1.0,
+      "days_to_settle": 0.9889,
+      "incident_date": 1.0,
+      "loss_type": 1.0,
+      "policy_holder": 1.0,
+      "settled_amount": 0.9333,
+      "status": 1.0
+     },
+     "val_by_field_against": "truth",
+     "val_labels_by_round": [
+      0.3899,
+      0.9596,
+      0.9596
+     ],
+     "val_truth_by_round": [
+      0.397,
+      0.9778,
+      0.9778
+     ]
+    }
+   ]
+  },
+  "F-invoices-medium": {
+   "fix1": [
+    {
+     "fields": 12,
+     "gain": 205.5,
+     "id": "E-0001",
+     "kind": "bootstrap",
+     "repeats": 2,
+     "target_rule_differs": false,
+     "threshold_by_case": 19.74,
+     "threshold_by_cell": 11.24,
+     "verdict": "accepted"
+    },
+    {
+     "fields": 3,
+     "gain": 77.0,
+     "id": "E-0002",
+     "kind": "fix",
+     "repeats": 2,
+     "target_rule_differs": false,
+     "threshold_by_case": 2.0,
+     "threshold_by_cell": 2.0,
+     "verdict": "accepted"
+    }
+   ],
+   "fix2": [
+    {
+     "for_a_loss": true,
+     "gain": 205.5,
+     "id": "E-0001",
+     "kind": "bootstrap",
+     "loss_stood_on_four_repeats": true,
+     "on_four_repeats": [
+      "target field invoice_number lost 1.5 cells (allowed 1.2, noise \u00b10.3)"
+     ],
+     "reasons": [],
+     "then": "accepted after repair",
+     "verdict": "accepted",
+     "why": [
+      "the loss in invoice_number was within one cell of what is allowed"
+     ]
+    }
+   ],
+   "fix3": {
+    "calls": {
+     "ask_senior": 1,
+     "case": 10,
+     "crosstab": 2,
+     "doc_search": 1,
+     "errors": 1,
+     "label_profile": 1
+    },
+    "calls_to_a_tool_not_on_offer": {},
+    "errors": {},
+    "offered": []
+   },
+   "fix4": {
+    "ended_by_code": [
+     "E-0005"
+    ],
+    "ended_by_code_cost": 0,
+    "fields_closed": {
+     "payment_terms": {
+      "by": "code",
+      "final_val": 0.9,
+      "open_cells": [
+       "c0032",
+       "c0055"
+      ],
+      "round": 2
+     }
+    },
+    "fix_steps": 4
+   },
+   "fix5": {
+    "edits": 5,
+    "edits_in_accepted": 5,
+    "named": 34,
+    "none_turned_right": 0,
+    "none_turned_right_in_accepted": 0,
+    "shared": 14,
+    "turned_right": 32
+   },
+   "fix6": {
+    "lessons_carried_in": 5,
+    "opened": 0,
+    "printed_in_a_step": 20,
+    "said_to_be_used": 4,
+    "steps": 5,
+    "steps_with_a_lesson_printed": 4
+   },
+   "harm": [],
+   "new": {
+    "accepted": 3,
+    "checks": 16,
+    "checks_failed": [],
+    "checks_passed": 16,
+    "code": "5c9d50c",
+    "consultations": 2,
+    "cost": 3.78,
+    "cost_by_role": {
+     "extractor": 1.22,
+     "senior": 1.11,
+     "trainer": 1.44
+    },
+    "flow": "full",
+    "model_calls": 1241,
+    "no_edit": 2,
+    "no_edit_trainer_cost": 0.4,
+    "problem": "invoices-medium",
+    "proposals": 5,
+    "rounds_sealed": 3,
+    "run": "F-invoices-medium",
+    "shipped": "v003",
+    "test_labels": 0.8509,
+    "test_labels_empty_bundle": 0.4287,
+    "test_truth": 0.9306,
+    "val_by_field": {
+     "currency": 0.9,
+     "due_date": 0.8667,
+     "gross_amount": 1.0,
+     "invoice_date": 1.0,
+     "invoice_number": 0.9889,
+     "net_amount": 1.0,
+     "payment_terms": 0.9,
+     "po_number": 0.7667,
+     "tax_amount": 1.0,
+     "total_quantity": 1.0,
+     "vendor_code": 0.9,
+     "vendor_name": 0.9889
+    },
+    "val_by_field_against": "truth",
+    "val_labels_by_round": [
+     0.4417,
+     0.8602,
+     0.8602,
+     0.8602
+    ],
+    "val_truth_by_round": [
+     0.4824,
+     0.9426,
+     0.9426,
+     0.9426
+    ]
+   },
+   "stored": [
+    {
+     "accepted": 3,
+     "checks": 16,
+     "checks_failed": [],
+     "checks_passed": 16,
+     "code": "722863a",
+     "consultations": 6,
+     "cost": 5.45,
+     "cost_by_role": {
+      "extractor": 0.96,
+      "senior": 2.18,
+      "trainer": 2.31
+     },
+     "flow": "full",
+     "model_calls": 1043,
+     "no_edit": 5,
+     "no_edit_trainer_cost": 0.74,
+     "problem": "invoices-medium",
+     "proposals": 8,
+     "rounds_sealed": 3,
+     "run": "G-medium",
+     "shipped": "v003",
+     "test_labels": 0.8435,
+     "test_labels_empty_bundle": 0.4306,
+     "test_truth": 0.9241,
+     "val_by_field": {
+      "currency": 0.9333,
+      "due_date": 0.8889,
+      "gross_amount": 1.0,
+      "invoice_date": 1.0,
+      "invoice_number": 0.8667,
+      "net_amount": 1.0,
+      "payment_terms": 0.9,
+      "po_number": 0.7667,
+      "tax_amount": 1.0,
+      "total_quantity": 0.9889,
+      "vendor_code": 0.9,
+      "vendor_name": 0.9778
+     },
+     "val_by_field_against": "truth",
+     "val_labels_by_round": [
+      0.4537,
+      0.8519,
+      0.8519,
+      0.8519
+     ],
+     "val_truth_by_round": [
+      0.4898,
+      0.9352,
+      0.9352,
+      0.9352
+     ]
+    },
+    {
+     "accepted": 3,
+     "checks": 16,
+     "checks_failed": [],
+     "checks_passed": 16,
+     "code": "1e84950",
+     "consultations": 4,
+     "cost": 5.59,
+     "cost_by_role": {
+      "extractor": 1.33,
+      "senior": 2.3,
+      "trainer": 1.96
+     },
+     "flow": "full",
+     "model_calls": 1388,
+     "no_edit": 4,
+     "no_edit_trainer_cost": 0.63,
+     "problem": "invoices-medium",
+     "proposals": 9,
+     "rounds_sealed": 3,
+     "run": "G2-medium",
+     "shipped": "v003",
+     "test_labels": 0.8407,
+     "test_labels_empty_bundle": 0.4148,
+     "test_truth": 0.9194,
+     "val_by_field": {
+      "currency": 1.0,
+      "due_date": 0.8667,
+      "gross_amount": 1.0,
+      "invoice_date": 1.0,
+      "invoice_number": 0.8111,
+      "net_amount": 1.0,
+      "payment_terms": 0.9,
+      "po_number": 0.7667,
+      "tax_amount": 1.0,
+      "total_quantity": 1.0,
+      "vendor_code": 0.9,
+      "vendor_name": 1.0
+     },
+     "val_by_field_against": "truth",
+     "val_labels_by_round": [
+      0.4435,
+      0.8537,
+      0.8537,
+      0.8537
+     ],
+     "val_truth_by_round": [
+      0.4769,
+      0.937,
+      0.937,
+      0.937
+     ]
+    },
+    {
+     "accepted": 3,
+     "checks": 16,
+     "checks_failed": [],
+     "checks_passed": 16,
+     "code": "37f5b17",
+     "consultations": 5,
+     "cost": 5.1,
+     "cost_by_role": {
+      "extractor": 1.12,
+      "senior": 1.86,
+      "trainer": 2.12
+     },
+     "flow": "full",
+     "model_calls": 1154,
+     "no_edit": 3,
+     "no_edit_trainer_cost": 0.42,
+     "problem": "invoices-medium",
+     "proposals": 7,
+     "rounds_sealed": 3,
+     "run": "G3-medium",
+     "shipped": "v003",
+     "test_labels": 0.8324,
+     "test_labels_empty_bundle": 0.4185,
+     "test_truth": 0.913,
+     "val_by_field": {
+      "currency": 1.0,
+      "due_date": 0.8667,
+      "gross_amount": 0.9889,
+      "invoice_date": 0.9889,
+      "invoice_number": 0.8667,
+      "net_amount": 0.9889,
+      "payment_terms": 0.9,
+      "po_number": 0.7667,
+      "tax_amount": 0.9889,
+      "total_quantity": 0.9889,
+      "vendor_code": 0.9,
+      "vendor_name": 0.9778
+     },
+     "val_by_field_against": "truth",
+     "val_labels_by_round": [
+      0.4463,
+      0.8537,
+      0.8537,
+      0.8537
+     ],
+     "val_truth_by_round": [
+      0.4824,
+      0.9352,
+      0.9352,
+      0.9352
+     ]
+    },
+    {
+     "accepted": 2,
+     "checks": 16,
+     "checks_failed": [],
+     "checks_passed": 16,
+     "code": "284fc95",
+     "consultations": 0,
+     "cost": 2.46,
+     "cost_by_role": {
+      "extractor": 0.87,
+      "senior": 0.47,
+      "trainer": 1.12
+     },
+     "flow": "full",
+     "model_calls": 874,
+     "no_edit": 2,
+     "no_edit_trainer_cost": 0.14,
+     "problem": "invoices-medium",
+     "proposals": 5,
+     "rounds_sealed": 2,
+     "run": "N-medium",
+     "shipped": "v002",
+     "test_labels": 0.838,
+     "test_labels_empty_bundle": 0.4306,
+     "test_truth": 0.9157,
+     "val_by_field": {
+      "currency": 1.0,
+      "due_date": 0.8556,
+      "gross_amount": 1.0,
+      "invoice_date": 1.0,
+      "invoice_number": 0.7,
+      "net_amount": 1.0,
+      "payment_terms": 0.9,
+      "po_number": 0.7667,
+      "tax_amount": 1.0,
+      "total_quantity": 0.9889,
+      "vendor_code": 0.9,
+      "vendor_name": 1.0
+     },
+     "val_by_field_against": "truth",
+     "val_labels_by_round": [
+      0.4231,
+      0.8454,
+      0.8454
+     ],
+     "val_truth_by_round": [
+      0.4565,
+      0.9259,
+      0.9259
+     ]
+    },
+    {
+     "accepted": 3,
+     "checks": 16,
+     "checks_failed": [],
+     "checks_passed": 16,
+     "code": "a5fca89",
+     "consultations": 2,
+     "cost": 3.98,
+     "cost_by_role": {
+      "extractor": 1.0,
+      "senior": 1.55,
+      "trainer": 1.44
+     },
+     "flow": "full",
+     "model_calls": 1019,
+     "no_edit": 9,
+     "no_edit_trainer_cost": 0.52,
+     "problem": "invoices-medium",
+     "proposals": 12,
+     "rounds_sealed": 3,
+     "run": "N2-medium",
+     "shipped": "v003",
+     "test_labels": 0.8407,
+     "test_labels_empty_bundle": 0.4185,
+     "test_truth": 0.9204,
+     "val_by_field": {
+      "currency": 0.9333,
+      "due_date": 0.8556,
+      "gross_amount": 1.0,
+      "invoice_date": 1.0,
+      "invoice_number": 0.8,
+      "net_amount": 1.0,
+      "payment_terms": 0.9,
+      "po_number": 0.7667,
+      "tax_amount": 1.0,
+      "total_quantity": 1.0,
+      "vendor_code": 0.9,
+      "vendor_name": 0.9889
+     },
+     "val_by_field_against": "truth",
+     "val_labels_by_round": [
+      0.4583,
+      0.8472,
+      0.8472,
+      0.8472
+     ],
+     "val_truth_by_round": [
+      0.4935,
+      0.9287,
+      0.9287,
+      0.9287
+     ]
+    }
+   ]
+  },
+  "F-quotes": {
+   "fix1": [
+    {
+     "fields": 10,
+     "gain": 180.5,
+     "id": "E-0001",
+     "kind": "bootstrap",
+     "repeats": 2,
+     "target_rule_differs": false,
+     "threshold_by_case": 9.7,
+     "threshold_by_cell": 9.06,
+     "verdict": "accepted"
+    },
+    {
+     "fields": 3,
+     "gain": 87.0,
+     "id": "E-0002",
+     "kind": "fix",
+     "repeats": 2,
+     "target_rule_differs": false,
+     "threshold_by_case": 2.0,
+     "threshold_by_cell": 2.0,
+     "verdict": "accepted"
+    }
+   ],
+   "fix2": [],
+   "fix3": {
+    "calls": {
+     "bash_placeholder": 1,
+     "crosstab": 4,
+     "errors": 3,
+     "label_profile": 2
+    },
+    "calls_to_a_tool_not_on_offer": {},
+    "errors": {
+     "bash_placeholder": 1
+    },
+    "offered": []
+   },
+   "fix4": {
+    "ended_by_code": [
+     "E-0003"
+    ],
+    "ended_by_code_cost": 0.14,
+    "fields_closed": {
+     "quote_date": {
+      "by": "code",
+      "final_val": 1.0,
+      "open_cells": [
+       "c0034",
+       "c0053",
+       "c0074",
+       "c0083",
+       "c0103"
+      ],
+      "round": 1
+     }
+    },
+    "fix_steps": 2
+   },
+   "fix5": {
+    "edits": 3,
+    "edits_in_accepted": 3,
+    "named": 22,
+    "none_turned_right": 0,
+    "none_turned_right_in_accepted": 0,
+    "shared": 0,
+    "turned_right": 22
+   },
+   "fix6": {
+    "lessons_carried_in": 0,
+    "opened": 0,
+    "printed_in_a_step": 0,
+    "said_to_be_used": 0,
+    "steps": 3,
+    "steps_with_a_lesson_printed": 0
+   },
+   "harm": [],
+   "new": {
+    "accepted": 2,
+    "checks": 16,
+    "checks_failed": [],
+    "checks_passed": 16,
+    "code": "336e141",
+    "consultations": 1,
+    "cost": 1.86,
+    "cost_by_role": {
+     "extractor": 0.64,
+     "senior": 0.54,
+     "trainer": 0.68
+    },
+    "flow": "full",
+    "model_calls": 744,
+    "no_edit": 1,
+    "no_edit_trainer_cost": 0.14,
+    "problem": "quotes",
+    "proposals": 3,
+    "rounds_sealed": 2,
+    "run": "F-quotes",
+    "shipped": "v002",
+    "test_labels": 0.9611,
+    "test_labels_empty_bundle": 0.5067,
+    "test_truth": 0.9744,
+    "val_by_field": {
+     "currency": 0.8889,
+     "lead_time_days": 1.0,
+     "payment_terms": 0.8667,
+     "quote_date": 1.0,
+     "quote_number": 1.0,
+     "rfq_reference": 0.8667,
+     "supplier_code": 0.9,
+     "supplier_name": 1.0,
+     "total_amount": 1.0,
+     "valid_until": 1.0
+    },
+    "val_by_field_against": "truth",
+    "val_labels_by_round": [
+     0.49,
+     0.9122,
+     0.9122
+    ],
+    "val_truth_by_round": [
+     0.5122,
+     0.9522,
+     0.9522
+    ]
+   },
+   "stored": [
+    {
+     "accepted": 4,
+     "checks": 16,
+     "checks_failed": [],
+     "checks_passed": 16,
+     "code": "09be732",
+     "consultations": 0,
+     "cost": 1.82,
+     "cost_by_role": {
+      "extractor": 1.31,
+      "senior": 0.27,
+      "trainer": 0.24
+     },
+     "flow": "fixed order",
+     "model_calls": 1119,
+     "no_edit": 0,
+     "no_edit_trainer_cost": 0,
+     "problem": "quotes",
+     "proposals": 4,
+     "rounds_sealed": 2,
+     "run": "A-quotes",
+     "shipped": "v004",
+     "test_labels": 0.9633,
+     "test_labels_empty_bundle": 0.5244,
+     "test_truth": 0.9767,
+     "val_by_field": {
+      "currency": 0.9,
+      "lead_time_days": 1.0,
+      "payment_terms": 0.8667,
+      "quote_date": 1.0,
+      "quote_number": 1.0,
+      "rfq_reference": 0.8667,
+      "supplier_code": 0.9,
+      "supplier_name": 1.0,
+      "total_amount": 1.0,
+      "valid_until": 1.0
+     },
+     "val_by_field_against": "truth",
+     "val_labels_by_round": [
+      0.4967,
+      0.9133,
+      0.9133
+     ],
+     "val_truth_by_round": [
+      0.5167,
+      0.9533,
+      0.9533
+     ]
+    }
+   ]
+  },
+  "F-shipments": {
+   "fix1": [
+    {
+     "fields": 11,
+     "gain": 202.0,
+     "id": "E-0001",
+     "kind": "bootstrap",
+     "repeats": 2,
+     "target_rule_differs": false,
+     "threshold_by_case": 4.9,
+     "threshold_by_cell": 4.9,
+     "verdict": "accepted"
+    },
+    {
+     "fields": 2,
+     "gain": 32.0,
+     "id": "E-0003",
+     "kind": "fix",
+     "repeats": 2,
+     "target_rule_differs": false,
+     "threshold_by_case": 3.46,
+     "threshold_by_cell": 3.46,
+     "verdict": "accepted"
+    }
+   ],
+   "fix2": [],
+   "fix3": {
+    "calls": {
+     "(check of the final answer)": 1,
+     "crosstab": 3,
+     "label_profile": 1
+    },
+    "calls_to_a_tool_not_on_offer": {},
+    "errors": {},
+    "offered": []
+   },
+   "fix4": {
+    "ended_by_code": [],
+    "ended_by_code_cost": 0,
+    "fields_closed": {},
+    "fix_steps": 2
+   },
+   "fix5": {
+    "edits": 3,
+    "edits_in_accepted": 3,
+    "named": 28,
+    "none_turned_right": 0,
+    "none_turned_right_in_accepted": 0,
+    "shared": 0,
+    "turned_right": 28
+   },
+   "fix6": {
+    "lessons_carried_in": 5,
+    "opened": 0,
+    "printed_in_a_step": 15,
+    "said_to_be_used": 7,
+    "steps": 3,
+    "steps_with_a_lesson_printed": 3
+   },
+   "harm": [],
+   "new": {
+    "accepted": 3,
+    "checks": 16,
+    "checks_failed": [],
+    "checks_passed": 16,
+    "code": "336e141",
+    "consultations": 0,
+    "cost": 1.8,
+    "cost_by_role": {
+     "extractor": 0.83,
+     "senior": 0.25,
+     "trainer": 0.72
+    },
+    "flow": "full",
+    "model_calls": 867,
+    "no_edit": 0,
+    "no_edit_trainer_cost": 0,
+    "problem": "shipments",
+    "proposals": 3,
+    "rounds_sealed": 2,
+    "run": "F-shipments",
+    "shipped": "v003",
+    "test_labels": 0.9273,
+    "test_labels_empty_bundle": 0.5071,
+    "test_truth": 0.9515,
+    "val_by_field": {
+     "booked_weight_kg": 1.0,
+     "booking_ref": 1.0,
+     "carrier_code": 0.9,
+     "carrier_name": 1.0,
+     "currency": 1.0,
+     "customs_ref": 0.9667,
+     "eta_date": 0.9556,
+     "freight_cost": 1.0,
+     "incoterm": 0.8667,
+     "ship_date": 1.0,
+     "transit_days": 1.0
+    },
+    "val_by_field_against": "truth",
+    "val_labels_by_round": [
+     0.5212,
+     0.9293,
+     0.9293
+    ],
+    "val_truth_by_round": [
+     0.5485,
+     0.9717,
+     0.9717
+    ]
+   },
+   "stored": [
+    {
+     "accepted": 3,
+     "checks": 16,
+     "checks_failed": [],
+     "checks_passed": 16,
+     "code": "341cb88",
+     "consultations": 0,
+     "cost": 1.7,
+     "cost_by_role": {
+      "extractor": 1.03,
+      "senior": 0.22,
+      "trainer": 0.44
+     },
+     "flow": "dynamic",
+     "model_calls": 1095,
+     "no_edit": 0,
+     "no_edit_trainer_cost": 0,
+     "problem": "shipments",
+     "proposals": 4,
+     "rounds_sealed": 2,
+     "run": "D-dyn-2",
+     "shipped": "v003",
+     "test_labels": 0.9273,
+     "test_labels_empty_bundle": 0.5152,
+     "test_truth": 0.9515,
+     "val_by_field": {
+      "booked_weight_kg": 1.0,
+      "booking_ref": 1.0,
+      "carrier_code": 0.9,
+      "carrier_name": 1.0,
+      "currency": 1.0,
+      "customs_ref": 0.9667,
+      "eta_date": 0.9889,
+      "freight_cost": 1.0,
+      "incoterm": 0.8667,
+      "ship_date": 1.0,
+      "transit_days": 1.0
+     },
+     "val_by_field_against": "truth",
+     "val_labels_by_round": [
+      0.5121,
+      0.9323,
+      0.9323
+     ],
+     "val_truth_by_round": [
+      0.5404,
+      0.9747,
+      0.9747
+     ]
+    }
+   ]
+  },
+  "F-workorders-dev": {
+   "fix1": [
+    {
+     "fields": 18,
+     "gain": 256.0,
+     "id": "E-0001",
+     "kind": "bootstrap",
+     "repeats": 2,
+     "target_rule_differs": false,
+     "threshold_by_case": 4.9,
+     "threshold_by_cell": 4.48,
+     "verdict": "accepted"
+    },
+    {
+     "fields": 3,
+     "gain": 108.5,
+     "id": "E-0002",
+     "kind": "fix",
+     "repeats": 2,
+     "target_rule_differs": false,
+     "threshold_by_case": 2.0,
+     "threshold_by_cell": 2.0,
+     "verdict": "accepted"
+    }
+   ],
+   "fix2": [
+    {
+     "for_a_loss": true,
+     "gain": 108.5,
+     "id": "E-0002",
+     "kind": "fix",
+     "loss_stood_on_four_repeats": true,
+     "on_four_repeats": [
+      "another field total_cost lost 2.2 cells (allowed 1.6, noise \u00b10.6)"
+     ],
+     "reasons": [],
+     "then": "accepted after repair",
+     "verdict": "accepted",
+     "why": [
+      "the loss in total_cost was within one cell of what is allowed"
+     ]
+    }
+   ],
+   "fix3": {
+    "calls": {
+     "(check of the final answer)": 2,
+     "ask_senior": 1,
+     "card": 1,
+     "case": 5,
+     "crosstab": 4,
+     "errors": 4,
+     "label_profile": 2,
+     "transcript": 5
+    },
+    "calls_to_a_tool_not_on_offer": {},
+    "errors": {},
+    "offered": []
+   },
+   "fix4": {
+    "ended_by_code": [
+     "E-0006"
+    ],
+    "ended_by_code_cost": 0.13,
+    "fields_closed": {
+     "fault_code": {
+      "by": "code",
+      "final_val": 1.0,
+      "open_cells": [
+       "c0027",
+       "c0041",
+       "c0049",
+       "c0057",
+       "c0062"
+      ],
+      "round": 3
+     }
+    },
+    "fix_steps": 5
+   },
+   "fix5": {
+    "edits": 6,
+    "edits_in_accepted": 6,
+    "named": 60,
+    "none_turned_right": 0,
+    "none_turned_right_in_accepted": 0,
+    "shared": 20,
+    "turned_right": 60
+   },
+   "fix6": {
+    "lessons_carried_in": 0,
+    "opened": 0,
+    "printed_in_a_step": 15,
+    "said_to_be_used": 4,
+    "steps": 6,
+    "steps_with_a_lesson_printed": 3
+   },
+   "harm": [],
+   "new": {
+    "accepted": 5,
+    "checks": 16,
+    "checks_failed": [],
+    "checks_passed": 16,
+    "code": "5c9d50c",
+    "consultations": 2,
+    "cost": 4.69,
+    "cost_by_role": {
+     "extractor": 2.11,
+     "senior": 0.93,
+     "trainer": 1.66
+    },
+    "flow": "full",
+    "model_calls": 1792,
+    "no_edit": 1,
+    "no_edit_trainer_cost": 0.13,
+    "problem": "workorders",
+    "proposals": 6,
+    "rounds_sealed": 4,
+    "run": "F-workorders-dev",
+    "shipped": "v005",
+    "test_labels": 0.8981,
+    "test_labels_empty_bundle": 0.4969,
+    "test_truth": 0.9574,
+    "val_by_field": {
+     "asset_tag": 1.0,
+     "completed_date": 0.9667,
+     "downtime_minutes": 1.0,
+     "fault_class": 1.0,
+     "fault_code": 1.0,
+     "follow_up": 1.0,
+     "labour_hours": 1.0,
+     "manufacturer": 1.0,
+     "parts_cost": 0.9778,
+     "priority": 1.0,
+     "reported_date": 0.9667,
+     "site_code": 0.9,
+     "site_name": 1.0,
+     "technician_id": 1.0,
+     "technician_name": 1.0,
+     "total_cost": 0.9778,
+     "warranty": 0.8667,
+     "work_order_number": 1.0
+    },
+    "val_by_field_against": "truth",
+    "val_labels_by_round": [
+     0.4809,
+     0.7944,
+     0.8796,
+     0.9012,
+     0.9012
+    ],
+    "val_truth_by_round": [
+     0.5265,
+     0.8667,
+     0.9556,
+     0.9809,
+     0.9809
+    ]
+   },
+   "stored": [
+    {
+     "accepted": 4,
+     "checks": 16,
+     "checks_failed": [],
+     "checks_passed": 16,
+     "code": "403cafe",
+     "consultations": 2,
+     "cost": 5.33,
+     "cost_by_role": {
+      "extractor": 1.83,
+      "senior": 1.27,
+      "trainer": 2.23
+     },
+     "flow": "full",
+     "model_calls": 1748,
+     "no_edit": 1,
+     "no_edit_trainer_cost": 0.15,
+     "problem": "workorders",
+     "proposals": 6,
+     "rounds_sealed": 4,
+     "run": "T-pilot-cold",
+     "shipped": "v004",
+     "test_labels": 0.8907,
+     "test_labels_empty_bundle": 0.5,
+     "test_truth": 0.9463,
+     "val_by_field": {
+      "asset_tag": 0.9778,
+      "completed_date": 0.9667,
+      "downtime_minutes": 1.0,
+      "fault_class": 1.0,
+      "fault_code": 1.0,
+      "follow_up": 0.8333,
+      "labour_hours": 1.0,
+      "manufacturer": 1.0,
+      "parts_cost": 0.9667,
+      "priority": 0.9889,
+      "reported_date": 0.9667,
+      "site_code": 0.9,
+      "site_name": 1.0,
+      "technician_id": 1.0,
+      "technician_name": 1.0,
+      "total_cost": 0.9667,
+      "warranty": 0.8667,
+      "work_order_number": 1.0
+     },
+     "val_by_field_against": "truth",
+     "val_labels_by_round": [
+      0.4827,
+      0.7006,
+      0.7864,
+      0.8895,
+      0.8895
+     ],
+     "val_truth_by_round": [
+      0.5265,
+      0.7617,
+      0.8623,
+      0.9685,
+      0.9685
+     ]
+    }
+   ]
+  }
+ },
+ "not_run": [],
+ "spent": 14.22,
+ "totals": {
+  "ended_by_code": 3,
+  "fix1_differs": 0,
+  "fix1_proposals": 10,
+  "fix2_for_a_loss": 2,
+  "fix2_loss_stood": 2,
+  "fix2_rows": 2,
+  "no_edit": 4,
+  "proposals": 20
+ }
+}

@@ -10,6 +10,7 @@
 | The original plan, kept as it was written | [`blueprint.md`](blueprint.md) |
 | A test whose criteria were written before it was run, and its outcome | [`prereg/T1.md`](prereg/T1.md), and section 16 of [`results.md`](results.md) |
 | The plan for the first real runs with the six fixes, written before they were started | [`prereg/F1.md`](prereg/F1.md) |
+| What those runs showed, fix by fix | [`results/F1/F1.md`](results/F1/F1.md), and section 17.9 of [`results.md`](results.md) |
 | The second transfer test, five new pairs, registered before its runs | [`prereg/T2.md`](prereg/T2.md) |
 | How strongly each claim is supported, and what weakens the evidence | Section 17 of [`results.md`](results.md), and [`../README.md`, "How far the evidence goes"](../README.md#how-far-the-evidence-goes) |
 | The six weaknesses the audit named, the fix for each, and what the records say about it | Section 17.8 of [`results.md`](results.md) |

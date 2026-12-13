@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before choosing a field by its error count, read its hint mix: if every remaining error is label_not_in_docs and no key separates those cells, skip the field, because code will end the step (E-0006).",
+    "When a rule is keyed on another field, predict fixed cells as the size of the groups it selects minus the cells already correct there, not as the number of error cases you have read.",
+    "When labels are all unique, so a per-value crosstab shows nothing, crosstab the label's shape (length or padding) against candidate keys before calling a format split noise."
+  ],
+  "round": 3
+}

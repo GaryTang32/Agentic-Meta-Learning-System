@@ -1,0 +1,350 @@
+{
+  "cards": {
+    "currency": {
+      "definition": "The three-letter currency code of the total.",
+      "format": "EUR, USD or GBP.",
+      "how_to_choose": "",
+      "how_to_get": "A symbol maps to a code: $ → USD, € → EUR, £ → GBP.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "If no symbol or code is printed next to the total, use the memory entry for currency if one is shown. Otherwise return an empty string.",
+      "where_to_look": "The code printed next to the grand total."
+    },
+    "lead_time_days": {
+      "definition": "The delivery lead time in days, as one integer.",
+      "format": "An integer only.",
+      "how_to_choose": "",
+      "how_to_get": "1. If it is a range, take the larger (last) number. 2. If the unit is weeks, multiply by 7. Examples: \"7-14 days\" → 14. \"5-6 weeks\" → 42. \"7 weeks\" → 49.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line \"Lead time\", \"Delivery within\" or \"Delivery:\"."
+    },
+    "payment_terms": {
+      "definition": "The payment terms as a short code.",
+      "format": "One of NET30, NET45, NET60 or COD. No spaces.",
+      "how_to_choose": "",
+      "how_to_get": "\"Net 45\" → NET45. \"within 30 days ...\" → NET30. \"60 days net\" → NET60. \"cash on delivery\" → COD.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "If there is no payment line (a validity period such as \"valid 60 days\" is not payment terms), use the memory entry for payment_terms if one is shown. Otherwise return an empty string.",
+      "where_to_look": "The line \"Payment\", \"Payment terms\" or \"Terms of payment\"."
+    },
+    "quote_date": {
+      "definition": "The issue date of the latest revision.",
+      "format": "YYYY-MM-DD. Convert month names, \"2026.06.03\" and \"23-Feb-2026\" to ISO. Example: \"14 April 2026\" → 2026-04-14.",
+      "how_to_choose": "Ignore the \"supersedes our quotation dated ...\" date, the email Sent date and the validity date.",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Date\", \"Issued\" or \"Date of issue\" line of the highest-revision document."
+    },
+    "quote_number": {
+      "definition": "The supplier's quotation number.",
+      "format": "Copy it exactly.",
+      "how_to_choose": "Do not take RFQ-xxxxx or PO-xxxxx numbers. Revisions share one number.",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Look for \"Quotation #\", \"Quote No.\" or \"Our ref\" in the quotation document. It looks like QT-2026-1234."
+    },
+    "rfq_reference": {
+      "definition": "The customer's RFQ reference, in the form RFQ-12345.",
+      "format": "",
+      "how_to_choose": "Not a PO number and not the quote number.",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "An empty string.",
+      "where_to_look": "Often in the Subject line of the email document, or in the quotation text."
+    },
+    "supplier_code": {
+      "definition": "The internal supplier code, in the form SUP-1234.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "1. If SUP-#### is printed in the documents, return it. 2. Otherwise, if a memory entry for this supplier_code is shown, return that value. 3. Otherwise return an empty string.",
+      "where_to_look": "It is normally not printed in the documents. Check the memory entry for the supplier."
+    },
+    "supplier_name": {
+      "definition": "The company that issued the quotation.",
+      "format": "Copy it exactly, including suffixes such as Ltd, GmbH or Inc.",
+      "how_to_choose": "Not the customer after \"To:\".",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The first line of the letterhead."
+    },
+    "total_amount": {
+      "definition": "The grand total of the latest revision, including tax.",
+      "format": "A plain number with two decimals. No currency code, no thousands commas. Example: \"EUR 85,168.38\" → 85168.38.",
+      "how_to_choose": "Not the Subtotal and not a figure from an older revision.",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line \"Grand total\", \"TOTAL\" or \"Amount due\" in the highest-revision document."
+    },
+    "valid_until": {
+      "definition": "The last date the quotation is valid, on the latest revision.",
+      "format": "YYYY-MM-DD. Example: \"13 July 2026\" → 2026-07-13.",
+      "how_to_choose": "",
+      "how_to_get": "1. If there is a \"Valid until\" date, convert it to ISO. 2. Otherwise, if \"valid for N days from the date of issue\" is printed, add N days to quote_date.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "75ba9f1c777adbd6",
+  "fields": [
+    "quote_number",
+    "supplier_name",
+    "supplier_code",
+    "quote_date",
+    "total_amount",
+    "currency",
+    "payment_terms",
+    "valid_until",
+    "lead_time_days",
+    "rfq_reference"
+  ],
+  "memory": [
+    {
+      "field": "supplier_code",
+      "key": "Kestrel Hydraulics Inc",
+      "key_field": "supplier_name",
+      "note": "The code is not printed; it follows the supplier.",
+      "value": "SUP-4170",
+      "when": "always"
+    },
+    {
+      "field": "supplier_code",
+      "key": "Brightwater Polymers LLC",
+      "key_field": "supplier_name",
+      "note": "The code is not printed; it follows the supplier.",
+      "value": "SUP-1082",
+      "when": "always"
+    },
+    {
+      "field": "supplier_code",
+      "key": "Meridian Fasteners GmbH",
+      "key_field": "supplier_name",
+      "note": "The code is not printed; it follows the supplier.",
+      "value": "SUP-6684",
+      "when": "always"
+    },
+    {
+      "field": "supplier_code",
+      "key": "Halvorsen Industrial Supply Ltd",
+      "key_field": "supplier_name",
+      "note": "The code is not printed; it follows the supplier.",
+      "value": "SUP-2210",
+      "when": "always"
+    },
+    {
+      "field": "supplier_code",
+      "key": "Lumen Electrical Wholesale",
+      "key_field": "supplier_name",
+      "note": "The code is not printed; it follows the supplier.",
+      "value": "SUP-8378",
+      "when": "always"
+    },
+    {
+      "field": "supplier_code",
+      "key": "Tanaka Precision Co., Ltd",
+      "key_field": "supplier_name",
+      "note": "The code is not printed; it follows the supplier.",
+      "value": "SUP-5207",
+      "when": "always"
+    },
+    {
+      "field": "supplier_code",
+      "key": "Orchard Valley Packaging",
+      "key_field": "supplier_name",
+      "note": "The code is not printed; it follows the supplier.",
+      "value": "SUP-7371",
+      "when": "always"
+    },
+    {
+      "field": "supplier_code",
+      "key": "Ironbridge Castings plc",
+      "key_field": "supplier_name",
+      "note": "The code is not printed; it follows the supplier.",
+      "value": "SUP-1578",
+      "when": "always"
+    },
+    {
+      "field": "currency",
+      "key": "Halvorsen Industrial Supply Ltd",
+      "key_field": "supplier_name",
+      "note": "Use only when no currency is printed.",
+      "value": "USD",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Kestrel Hydraulics Inc",
+      "key_field": "supplier_name",
+      "note": "Use only when no currency is printed.",
+      "value": "GBP",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Meridian Fasteners GmbH",
+      "key_field": "supplier_name",
+      "note": "Use only when no currency is printed.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Brightwater Polymers LLC",
+      "key_field": "supplier_name",
+      "note": "Use only when no currency is printed.",
+      "value": "USD",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Lumen Electrical Wholesale",
+      "key_field": "supplier_name",
+      "note": "Use only when no currency is printed.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "currency",
+      "key": "Tanaka Precision Co., Ltd",
+      "key_field": "supplier_name",
+      "note": "Use only when no currency is printed.",
+      "value": "EUR",
+      "when": "if_silent"
+    },
+    {
+      "field": "payment_terms",
+      "key": "Kestrel Hydraulics Inc",
+      "key_field": "supplier_name",
+      "note": "Use only when no payment line is printed.",
+      "value": "NET60",
+      "when": "if_silent"
+    },
+    {
+      "field": "payment_terms",
+      "key": "Brightwater Polymers LLC",
+      "key_field": "supplier_name",
+      "note": "Use only when no payment line is printed.",
+      "value": "COD",
+      "when": "if_silent"
+    },
+    {
+      "field": "payment_terms",
+      "key": "Halvorsen Industrial Supply Ltd",
+      "key_field": "supplier_name",
+      "note": "Use only when no payment line is printed.",
+      "value": "COD",
+      "when": "if_silent"
+    },
+    {
+      "field": "payment_terms",
+      "key": "Meridian Fasteners GmbH",
+      "key_field": "supplier_name",
+      "note": "Use only when no payment line is printed.",
+      "value": "NET45",
+      "when": "if_silent"
+    },
+    {
+      "field": "payment_terms",
+      "key": "Lumen Electrical Wholesale",
+      "key_field": "supplier_name",
+      "note": "Use only when no payment line is printed.",
+      "value": "COD",
+      "when": "if_silent"
+    },
+    {
+      "field": "payment_terms",
+      "key": "Orchard Valley Packaging",
+      "key_field": "supplier_name",
+      "note": "Use only when no payment line is printed.",
+      "value": "COD",
+      "when": "if_silent"
+    }
+  ],
+  "parent": "v001",
+  "problem": "quotes",
+  "provenance": {
+    "card:currency:definition": "E-0001",
+    "card:currency:format": "E-0001",
+    "card:currency:how_to_get": "E-0001",
+    "card:currency:when_not_found": "E-0002",
+    "card:currency:where_to_look": "E-0001",
+    "card:lead_time_days:definition": "E-0001",
+    "card:lead_time_days:format": "E-0001",
+    "card:lead_time_days:how_to_get": "E-0001",
+    "card:lead_time_days:where_to_look": "E-0001",
+    "card:payment_terms:definition": "E-0001",
+    "card:payment_terms:format": "E-0001",
+    "card:payment_terms:how_to_get": "E-0001",
+    "card:payment_terms:when_not_found": "E-0002",
+    "card:payment_terms:where_to_look": "E-0001",
+    "card:quote_date:definition": "E-0001",
+    "card:quote_date:format": "E-0001",
+    "card:quote_date:how_to_choose": "E-0001",
+    "card:quote_date:where_to_look": "E-0001",
+    "card:quote_number:definition": "E-0001",
+    "card:quote_number:format": "E-0001",
+    "card:quote_number:how_to_choose": "E-0001",
+    "card:quote_number:where_to_look": "E-0001",
+    "card:rfq_reference:definition": "E-0001",
+    "card:rfq_reference:how_to_choose": "E-0001",
+    "card:rfq_reference:when_not_found": "E-0001",
+    "card:rfq_reference:where_to_look": "E-0001",
+    "card:supplier_code:definition": "E-0001",
+    "card:supplier_code:when_not_found": "E-0002",
+    "card:supplier_code:where_to_look": "E-0002",
+    "card:supplier_name:definition": "E-0001",
+    "card:supplier_name:format": "E-0001",
+    "card:supplier_name:how_to_choose": "E-0001",
+    "card:supplier_name:where_to_look": "E-0001",
+    "card:total_amount:definition": "E-0001",
+    "card:total_amount:format": "E-0001",
+    "card:total_amount:how_to_choose": "E-0001",
+    "card:total_amount:where_to_look": "E-0001",
+    "card:valid_until:definition": "E-0001",
+    "card:valid_until:format": "E-0001",
+    "card:valid_until:how_to_get": "E-0001",
+    "memory:supplier_name=Brightwater Polymers LLC|currency": "E-0002",
+    "memory:supplier_name=Brightwater Polymers LLC|payment_terms": "E-0002",
+    "memory:supplier_name=Brightwater Polymers LLC|supplier_code": "E-0002",
+    "memory:supplier_name=Halvorsen Industrial Supply Ltd|currency": "E-0002",
+    "memory:supplier_name=Halvorsen Industrial Supply Ltd|payment_terms": "E-0002",
+    "memory:supplier_name=Halvorsen Industrial Supply Ltd|supplier_code": "E-0002",
+    "memory:supplier_name=Ironbridge Castings plc|supplier_code": "E-0002",
+    "memory:supplier_name=Kestrel Hydraulics Inc|currency": "E-0002",
+    "memory:supplier_name=Kestrel Hydraulics Inc|payment_terms": "E-0002",
+    "memory:supplier_name=Kestrel Hydraulics Inc|supplier_code": "E-0002",
+    "memory:supplier_name=Lumen Electrical Wholesale|currency": "E-0002",
+    "memory:supplier_name=Lumen Electrical Wholesale|payment_terms": "E-0002",
+    "memory:supplier_name=Lumen Electrical Wholesale|supplier_code": "E-0002",
+    "memory:supplier_name=Meridian Fasteners GmbH|currency": "E-0002",
+    "memory:supplier_name=Meridian Fasteners GmbH|payment_terms": "E-0002",
+    "memory:supplier_name=Meridian Fasteners GmbH|supplier_code": "E-0002",
+    "memory:supplier_name=Orchard Valley Packaging|payment_terms": "E-0002",
+    "memory:supplier_name=Orchard Valley Packaging|supplier_code": "E-0002",
+    "memory:supplier_name=Tanaka Precision Co., Ltd|currency": "E-0002",
+    "memory:supplier_name=Tanaka Precision Co., Ltd|supplier_code": "E-0002",
+    "sop:shared_rules": "E-0001"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one supplier quotation.",
+    "shared_rules": "Some cases hold several documents: revisions of one quotation, plus an email. Use the document with the highest \"Revision\" number, or the latest date, for every field. Ignore superseded revisions. If a field is not stated, return an empty string. Return only the value, with no explanation."
+  },
+  "tools": {},
+  "version": "v002"
+}

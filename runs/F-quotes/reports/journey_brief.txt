@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem quotes · round 2 · working bundle v002 · shipped bundle v002
+
+Accuracy by sealed bundle (training clean / validation raw): v000 52% / 49% → v002 100% / 91% → v002 100% / 91%
+Stable errors per field now (of clean training cells): currency 0/58 · lead_time_days 0/56 · payment_terms 0/56 · quote_date 0/55 · quote_number 0/59 · rfq_reference 0/57 · supplier_code 0/59 · supplier_name 0/60 · total_amount 0/59 · valid_until 0/58
+Noise: 0 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0001 quote_number,supplier_name,supplier_code: predicted 55 fixed, measured 160 fixed / 0 broken, gain +180.5 → accepted
+  E-0002 supplier_code,payment_terms,currency: predicted 40 fixed, measured 87 fixed / 0 broken, gain +87.0 → accepted
+  E-0003 quote_date: no_change (code ended the step after the notes: the open notes of quote_date name 0 cell(s) a fix could turn right (5 open note(s) )
+Your prediction record: predicted minus measured fixes averages -76.0 cells over 2 experiments; 2 of 2 proposals passed the gate.
+Bundle: 40 card lines · 0 tools · 20 memory entries · 4398 characters
+Knowledge base: 5 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 1: Before opening a fix step, look at the field's error-hint mix: if every remaining error is `label_not_in_docs` and no crosstab key reaches 80% consistency, skip the field, because code will end the step (E-0003). · Predict fixes from how many training cases match the edit's condition (format, key), not from how many notes you read; your last two predictions were 3× and 2× too low. · Try a one-line card rule before building a tool for conversions or arithmetic; build the tool only if a run shows the rule failing.
+Budget: $1.71 of $10.00 spent

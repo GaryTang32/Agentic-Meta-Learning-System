@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three fields are supplier-determined when the documents are silent. Check next whether the if_silent entries for payment_terms hold up on cases where a payment line is printed, and whether Halvorsen's one SUP-9551 label has a visible cause.

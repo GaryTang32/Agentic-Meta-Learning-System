@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The hours line explains 8 cells. The word≠label cases have no hours line and look like noise, so I added only a general P3 fallback. The P3 end of the hours mapping is untested, so check it if a case shows an hours line above 24.

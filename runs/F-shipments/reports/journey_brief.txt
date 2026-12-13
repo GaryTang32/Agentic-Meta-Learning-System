@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem shipments · round 2 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v000 54% / 52% → v003 100% / 93% → v003 100% / 93%
+Stable errors per field now (of clean training cells): booked_weight_kg 0/60 · booking_ref 0/59 · carrier_code 0/56 · carrier_name 0/60 · currency 0/59 · customs_ref 0/58 · eta_date 0/59 · freight_cost 0/59 · incoterm 0/60 · ship_date 0/58 · transit_days 0/59
+Noise: 0 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0001 booking_ref,carrier_name,carrier_code,sh: predicted 90 fixed, measured 195 fixed / 0 broken, gain +202.0 → accepted
+  E-0002 carrier_code: predicted 45 fixed, measured 56 fixed / 1 broken, gain +56.0 → accepted
+  E-0003 currency,incoterm: predicted 14 fixed, measured 32 fixed / 0 broken, gain +32.0 → accepted
+Your prediction record: predicted minus measured fixes averages -44.7 cells over 3 experiments; 3 of 3 proposals passed the gate.
+Bundle: 42 card lines · 0 tools · 20 memory entries · 4957 characters
+Knowledge base: 9 items (0 proven, 1 transferred and unverified here)
+Coaching from the senior after round 1: Before predicting, read how the last experiment's "fixed" count relates to its targeted cells (E-0003: 32 measured against 19 hinted), and predict in the gate's unit; your three predictions were 1.2 to 2.2 times too low. · Rules resting on one or two cases (the eta fallback in c0093, weight from the original document in c0012 and c0054) should be checked with a crosstab or label_profile before you build on them. · When a crosstab shows a key at 50–65% consistency, record those cells as not fixable by mapping and move on rather than adding a rule for them.
+Budget: $1.62 of $4.00 spent

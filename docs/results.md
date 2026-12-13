@@ -330,7 +330,8 @@ In the first eight runs the extractor makes 96 to 99% of the model calls and acc
 | Errors counted by pattern | 1 | 1,154 | $5.10 |
 | Pre-registered test: pilot pair | 2 | 3,334 | $12.42 |
 | Pre-registered test: five pairs | 10 | 14,589 | $65.20 |
-| **Total** | | 61,495 | **$156.18** |
+| The six fixes on fresh runs (F1) | 5 | 5,509 | $14.22 |
+| **Total** | | 67,004 | **$170.40** |
 
 A run that converges costs about $1.50 to $1.80: roughly $1.00 for about a thousand extractor calls, $0.30 to $0.45 for the trainer and $0.20 to $0.40 for the senior. The Haiku-trainer run cost $2.31: the trainer itself only $0.15, the senior $0.86, of which $0.28 was the two consultations. Runs are slow for a different reason: each extractor call starts a `claude` process, and four cores handle two to three calls a second in total.
 
@@ -967,22 +968,22 @@ The reading: with this trainer, a step that matters has to be made by code or re
 5. **Credit is shared.** A proposal with two edits is measured once, so the graph and the lessons credit both edits with the gain.
 6. **The noise of a multi-field target is counted by cell.** Section 17.3.
 
-None of these was fixed in the audit itself, because each changes how the system behaves. The owner then decided that they should be fixed. Section 17.8 has the fix for each, and what the stored records say about it. A test on runs the fixes were not shaped on is still to be made.
+None of these was fixed in the audit itself, because each changes how the system behaves. The owner then decided that they should be fixed. Section 17.8 has the fix for each, and what the stored records say about it. Five runs the fixes were not shaped on were made afterwards: section 17.9.
 
 ### 17.7 What would settle the open questions
 
 | Question | Test | Cost |
 | --- | --- | --- |
-| Does carried knowledge make learning faster? | Five more pairs under a new registration, on new instances | About $65 |
+| Does carried knowledge make learning faster? | Five more pairs under a new registration, on new instances. Registered as [`prereg/T2.md`](prereg/T2.md) | About $65 |
 | Does counting by pattern make the trainer write a general fix? | A replay of one stored fix step under the old and the new instructions, five times each | About $3 |
 | Does the senior help a trainer that gets stuck? | The four paused runs with the weaker trainer, with and without the senior | About $10 to $15 |
 | How often does the gate accept noise on a trained bundle? | Section 17.3 answers it for the empty bundle at no cost. A trained bundle run against itself twenty times would complete it | About $3 |
-| Do the six fixes of section 17.8 help on a real run? | One fresh run per problem family on the new code, read against the stored runs of the same instance | About $15 |
+| Do the six fixes of section 17.8 help on a real run? | One fresh run per problem family on the new code, read against the stored runs of the same instance. Made: section 17.9. They show the fixes work as built and do no harm, and cannot show a gain | $14.22, spent |
 | Does any of this hold on real documents? | The real dataset, which needs document reading first | Not estimated |
 
 ### 17.8 The six weaknesses, fixed
 
-The owner of the project asked for the six weaknesses of section 17.6 to be fixed. Each has a fix in the code now. The fixes were designed from the records, so the records cannot confirm them. What the records can say is written here: what each fix would have done on the 29 stored runs, computed by `scripts/audit_evidence.py` with no model call. A fresh real run has not been made.
+The owner of the project asked for the six weaknesses of section 17.6 to be fixed. Each has a fix in the code now. The fixes were designed from the records, so the records cannot confirm them. What the records can say is written here: what each fix would have done on the 29 stored runs, computed by `scripts/audit_evidence.py` with no model call. The fresh real runs made afterwards are in section 17.9.
 
 ![Three of the fixes, replayed on the stored records](img/fixes_replayed.png)
 
@@ -1001,4 +1002,39 @@ The owner of the project asked for the six weaknesses of section 17.6 to be fixe
 - **The evidence bar is where it was.** Three cases, or two after the senior's direction.
 - **The first diagnosis of a field is still a step.** 35 steps made no edit although their notes named two or more fixable cells. Those were the trainer's judgement, and three second looks at such a field were accepted. Code does not end them.
 
-**How this was tested.** The test suite has 181 tests, 16 of them for these fixes; they run on the simulator. The 16 verification checks give the same result on the 29 stored runs as before: 26 pass all of them, and the three failures are the ones recorded in section 16.5. No real-model run was made, because that spends the usage allowance and has not been asked for. Until one is made, read the fixes as tested code, not as measured improvements.
+**How this was tested.** The test suite has 181 tests, 16 of them for these fixes; they run on the simulator. The 16 verification checks give the same result on the 29 stored runs as before: 26 pass all of them, and the three failures are the ones recorded in section 16.5. When this section was written no real-model run had been made. Five have been made since: section 17.9.
+
+### 17.9 The six fixes on fresh real runs
+
+The owner approved about $15 for a first check on real models. The plan was written and committed before the runs: [`prereg/F1.md`](prereg/F1.md). It names the runs, what is counted for each fix, what counts as a sign of harm, and says in advance that one run per problem cannot show that accuracy improved. The counts are in [`results/F1/F1.md`](results/F1/F1.md), written by `scripts/f1_analysis.py` from the records.
+
+**What was run.** One run per problem family, each on an instance that already had a stored run, with that run's settings. All five were made and none was left out. They cost $14.22.
+
+| Run | Locked test, against the labels | Stored runs of the same instance | Cost | Cost of the stored runs | Checks |
+| --- | --- | --- | --- | --- | --- |
+| `F-invoices-medium` | 85.1% | 83.2% to 84.4% (five runs) | $3.78 | $2.46 to $5.59 | 16 of 16 |
+| `F-workorders-dev` | 89.8% | 89.1% | $4.69 | $5.33 | 16 of 16 |
+| `F-shipments` | 92.7% | 92.7% | $1.80 | $1.70 | 16 of 16 |
+| `F-claims` | 95.0% | 93.6% | $2.09 | $1.46 | 16 of 16 |
+| `F-quotes` | 96.1% | 96.3% | $1.86 | $1.82 | 16 of 16 |
+
+**Signs of harm, as the plan defined them: none.** No check failed. No locked test score is more than 3 points below the lowest stored run of its instance. The three fields that code closed end at the validation score they have in the stored runs.
+
+**What each fix did.**
+
+| Fix | Reached in a real run | What happened |
+| --- | --- | --- |
+| 1. Noise by case | Yes, 10 proposals with several target fields | The threshold was higher than under the old rule in four of the five first bundles (on the noisy invoices, 19.7 cells against 11.2). No verdict differed: every gain was far above both lines |
+| 2. A near loss is measured again | Yes, twice | Both losses stood on four repeats (1.5 cells lost against 1.2 allowed; 2.2 against 1.6). The repair turn followed, and both proposals were accepted after repair. Measuring again changed no verdict |
+| 3. Unused tools not offered | Yes, every step | No call to a tool that was not on offer. One call, in one run, to a name that is no tool; it was answered with an error and the step went on |
+| 4. A step ends after the notes | Yes, 3 of 15 fix steps | Code ended three steps and closed three fields. Each ends at the same validation score as in the stored runs (90.0%, 100%, 100%) |
+| 5. Credit by edit | Yes, 20 edits | 168 of the 170 cells the edits named turned right. No edit had none |
+| 6. Lessons in full | Yes, in the three runs that carried lessons | 50 lessons printed over 10 of their 11 steps. The trainer said it used 17. It opened none, and had no need to |
+
+**What this shows.**
+
+- **Works as built, for all six.** Each mechanism was reached on real models and did what the code says. No run broke a hard rule.
+- **Fix 2 found real damage both times.** In the replay of section 17.8, a near loss between two runs of one unchanged bundle was gone on four repeats in 5 of 5 cases. Here both near losses followed a real edit, and both stayed. So on these two cases the old rule would have been right to act on two repeats, and the new one paid for two more repeats to learn the same thing. Two cases do not say how often that will be so.
+- **Fix 1 changed no verdict.** It raised the bar where cells flip together, as designed. Whether it stops a false accept on a real run was not tested here, because no proposal came near the line.
+- **Not shown: any gain in accuracy or cost.** The new scores sit within a point or two of the stored ones, above in three instances, equal in one and below in one. Every stored run was made on older code, and three of them on another flow. The plan said this would not be claimed, and it is not.
+- **Fewer proposals with no edit, on too few to tell.** 4 of 20 proposals carried no edit, against 61 of 193 in the stored runs. Three of the four are the steps code ended, which cost $0.00 to $0.14 each.

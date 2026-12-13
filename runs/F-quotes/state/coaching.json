@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before opening a fix step, look at the field's error-hint mix: if every remaining error is `label_not_in_docs` and no crosstab key reaches 80% consistency, skip the field, because code will end the step (E-0003).",
+    "Predict fixes from how many training cases match the edit's condition (format, key), not from how many notes you read; your last two predictions were 3× and 2× too low.",
+    "Try a one-line card rule before building a tool for conversions or arithmetic; build the tool only if a run shows the rule failing."
+  ],
+  "round": 1
+}

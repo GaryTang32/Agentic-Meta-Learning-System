@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): The crosstab showed the whole field is a name-to-code function. Next, check that the mapping loads when the name is printed in a different form. A name seen only once, like Stefan Hristov, is skipped by the mapping.

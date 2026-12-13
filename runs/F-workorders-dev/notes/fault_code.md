@@ -1,0 +1,2 @@
+- E-0003 (round 2, accepted): fault_code is never printed. The fault class gives about 83% consistency, so the mapping is the right form; the rest looks like label noise (for example c0027). Check next whether the memory entries loaded for all classes, and whether SUPERSEDED cards led the extractor to the wrong class. Similar never-printed code fields may map from visible keys in the same way.
+- E-0006 (round 3, no_change): code ended the step after the notes: the open notes of fault_code name 0 cell(s) a fix could turn right (5 open note(s) in all), and a fix needs 2

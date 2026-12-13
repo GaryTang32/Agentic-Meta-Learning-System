@@ -1,0 +1,1 @@
+- E-0004 (round 2, no_change): invoice_date errors are swapped labels with no visible key. The check of due_date minus NETnn favours the extractor's reading in all five cases. Do not retry a vendor-keyed date rule. Next, look at payment_terms and the other open fields.

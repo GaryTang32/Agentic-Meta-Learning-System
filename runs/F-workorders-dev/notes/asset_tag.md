@@ -1,0 +1,1 @@
+- E-0005 (round 3, accepted): asset_tag zero-stripping is keyed on site; the shape crosstab separates the sites. Lint refuses concrete tag values in rules, so use descriptions only. c0065 is a one-off. Next, check whether the remaining errors sit at the mixed sites (Birchfield, Fenwick).

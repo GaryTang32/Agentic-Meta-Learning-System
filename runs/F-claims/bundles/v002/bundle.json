@@ -1,0 +1,248 @@
+{
+  "cards": {
+    "adjuster_code": {
+      "definition": "Internal adjuster code, of the form ADJ-123. It is never printed in the documents. It is determined by the adjuster's name.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the adjuster named in the ADJUSTER'S REPORT (\"Adjuster:\", \"Loss adjuster:\" or \"Assessed by:\"). Ignore the claims handler or signer of the letters.\n2. If a memory entry gives the code for that adjuster name, copy it exactly.\n3. Write it as ADJ- followed by three digits.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Return an empty value only if no memory entry matches the adjuster name. Never invent a code.",
+      "where_to_look": ""
+    },
+    "adjuster_name": {
+      "definition": "The loss adjuster who assessed the claim.",
+      "format": "\"First Last\".",
+      "how_to_choose": "Do not use the \"Claims handler\" who signs the letter.",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The ADJUSTER'S REPORT, on the line \"Adjuster:\", \"Assessed by:\" or \"Loss adjuster:\"."
+    },
+    "broker_ref": {
+      "definition": "The broker's reference.",
+      "format": "BRK-12345.",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "If no broker reference is printed, leave it empty. Do not use the bank reference (TRX-...).",
+      "where_to_look": "\"Broker reference:\" in the broker email."
+    },
+    "claim_number": {
+      "definition": "The insurer's claim number.",
+      "format": "Copy it exactly, in the form CL-2026-123456. Do not use the policy number (POL-...), broker reference (BRK-...) or police report number.",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "\"Claim no.\", \"Claim reference\", \"Our claim number\" or \"Our ref\" in any document."
+    },
+    "claimed_amount": {
+      "definition": "The amount the insured claimed.",
+      "format": "Digits with a decimal point and two decimals, with no £ sign and no thousands comma. For example £4,523.22 becomes 4523.22.",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "\"Sum claimed\", \"Amount claimed\" or \"Total claimed by the insured\" on the notification form. Do not use the adjuster's \"Revised estimate\"."
+    },
+    "days_to_settle": {
+      "definition": "Whole days from the notified or reported date to the date of the settlement letter.",
+      "format": "An integer, for example 40.",
+      "how_to_choose": "",
+      "how_to_get": "1. Only for PAID claims. 2. Take the \"Notified\" or \"Reported to us on\" date and the date at the top of the settlement letter. 3. Count the days between them.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Leave it empty for rejected or pending claims.",
+      "where_to_look": ""
+    },
+    "incident_date": {
+      "definition": "The date of the loss.",
+      "format": "YYYYMMDD with no separators, for example 20260504 for 04-May-2026 or \"May 4, 2026\".",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "\"Date of loss\", \"Date of incident\" or \"Incident occurred on\" on the notification form. Do not use the notified, reported, inspection or letter dates."
+    },
+    "loss_type": {
+      "definition": "The class of insurance. It is one of MOTOR, TRAVEL, PROPERTY or LIABILITY.",
+      "format": "One uppercase word from the four above.",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "policy_holder": {
+      "definition": "The insured person's full name.",
+      "format": "\"First Last\", for example Anna Berg. No comma, no title (Dr, Ms), no all caps.",
+      "how_to_choose": "",
+      "how_to_get": "1. Take the name. 2. If it is printed \"Surname, First\", reorder it to \"First Surname\". 3. Convert all-caps to normal capitalisation.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "\"Insured\", \"Insured person\" or \"Policyholder\" on the notification form, or the broker email subject \"New claim for ...\"."
+    },
+    "settled_amount": {
+      "definition": "The amount actually paid to the insured.",
+      "format": "Digits with a decimal point and two decimals, with no £ and no commas, for example 569.27.",
+      "how_to_choose": "Use the payment stated in the settlement letter. If the letter says payment was issued less an excess, use the net amount if it is printed. For a rejected claim write 0.00. If the claim is pending, leave it empty.",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "status": {
+      "definition": "The outcome of the claim. It is one of PAID, PENDING or REJECTED.",
+      "format": "One uppercase word from the three above.",
+      "how_to_choose": "Look at the latest letter to the insured. If it confirms settlement or payment, write PAID. If it declines or says no payment will be made, write REJECTED. If it says the claim is under review or awaiting documents, write PENDING.",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "ef8df3e19aa1dae6",
+  "fields": [
+    "claim_number",
+    "policy_holder",
+    "adjuster_name",
+    "adjuster_code",
+    "incident_date",
+    "loss_type",
+    "claimed_amount",
+    "status",
+    "settled_amount",
+    "days_to_settle",
+    "broker_ref"
+  ],
+  "memory": [
+    {
+      "field": "adjuster_code",
+      "key": "Rosalind Achebe",
+      "key_field": "adjuster_name",
+      "note": "Key on the adjuster named in the adjuster's report, not the claims handler or letter signer.",
+      "value": "ADJ-920",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Henrik Sorensen",
+      "key_field": "adjuster_name",
+      "note": "Key on the adjuster named in the adjuster's report, not the claims handler or letter signer.",
+      "value": "ADJ-879",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Maeve Corrigan",
+      "key_field": "adjuster_name",
+      "note": "Key on the adjuster named in the adjuster's report, not the claims handler or letter signer.",
+      "value": "ADJ-252",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Dario Bellini",
+      "key_field": "adjuster_name",
+      "note": "Key on the adjuster named in the adjuster's report, not the claims handler or letter signer.",
+      "value": "ADJ-755",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Farid Rahimi",
+      "key_field": "adjuster_name",
+      "note": "Key on the adjuster named in the adjuster's report, not the claims handler or letter signer.",
+      "value": "ADJ-845",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Callum Strachan",
+      "key_field": "adjuster_name",
+      "note": "Key on the adjuster named in the adjuster's report, not the claims handler or letter signer.",
+      "value": "ADJ-946",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Lotte Verhoeven",
+      "key_field": "adjuster_name",
+      "note": "Key on the adjuster named in the adjuster's report, not the claims handler or letter signer.",
+      "value": "ADJ-671",
+      "when": "always"
+    },
+    {
+      "field": "adjuster_code",
+      "key": "Joanna Wysocka",
+      "key_field": "adjuster_name",
+      "note": "Key on the adjuster named in the adjuster's report, not the claims handler or letter signer.",
+      "value": "ADJ-349",
+      "when": "always"
+    }
+  ],
+  "parent": "v001",
+  "problem": "claims",
+  "provenance": {
+    "card:adjuster_code:definition": "E-0002",
+    "card:adjuster_code:how_to_get": "E-0002",
+    "card:adjuster_code:when_not_found": "E-0002",
+    "card:adjuster_name:definition": "E-0001",
+    "card:adjuster_name:format": "E-0001",
+    "card:adjuster_name:how_to_choose": "E-0001",
+    "card:adjuster_name:where_to_look": "E-0001",
+    "card:broker_ref:definition": "E-0001",
+    "card:broker_ref:format": "E-0001",
+    "card:broker_ref:when_not_found": "E-0001",
+    "card:broker_ref:where_to_look": "E-0001",
+    "card:claim_number:definition": "E-0001",
+    "card:claim_number:format": "E-0001",
+    "card:claim_number:where_to_look": "E-0001",
+    "card:claimed_amount:definition": "E-0001",
+    "card:claimed_amount:format": "E-0001",
+    "card:claimed_amount:where_to_look": "E-0001",
+    "card:days_to_settle:definition": "E-0001",
+    "card:days_to_settle:format": "E-0001",
+    "card:days_to_settle:how_to_get": "E-0001",
+    "card:days_to_settle:when_not_found": "E-0001",
+    "card:incident_date:definition": "E-0001",
+    "card:incident_date:format": "E-0001",
+    "card:incident_date:where_to_look": "E-0001",
+    "card:loss_type:definition": "E-0001",
+    "card:loss_type:format": "E-0001",
+    "card:policy_holder:definition": "E-0001",
+    "card:policy_holder:format": "E-0001",
+    "card:policy_holder:how_to_get": "E-0001",
+    "card:policy_holder:where_to_look": "E-0001",
+    "card:settled_amount:definition": "E-0001",
+    "card:settled_amount:format": "E-0001",
+    "card:settled_amount:how_to_choose": "E-0001",
+    "card:status:definition": "E-0001",
+    "card:status:format": "E-0001",
+    "card:status:how_to_choose": "E-0001",
+    "memory:adjuster_name=Callum Strachan|adjuster_code": "E-0002",
+    "memory:adjuster_name=Dario Bellini|adjuster_code": "E-0002",
+    "memory:adjuster_name=Farid Rahimi|adjuster_code": "E-0002",
+    "memory:adjuster_name=Henrik Sorensen|adjuster_code": "E-0002",
+    "memory:adjuster_name=Joanna Wysocka|adjuster_code": "E-0002",
+    "memory:adjuster_name=Lotte Verhoeven|adjuster_code": "E-0002",
+    "memory:adjuster_name=Maeve Corrigan|adjuster_code": "E-0002",
+    "memory:adjuster_name=Rosalind Achebe|adjuster_code": "E-0002"
+  },
+  "sop": {
+    "goal": "Each case is the file for one insurance claim.",
+    "shared_rules": ""
+  },
+  "tools": {},
+  "version": "v002"
+}

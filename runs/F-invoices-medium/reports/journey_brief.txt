@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem invoices-medium · round 3 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v000 47% / 44% → v003 94% / 86% → v003 94% / 86% → v003 94% / 86%
+Stable errors per field now (of clean training cells): currency 4/56 · due_date 0/54 · gross_amount 1/55 · invoice_date 11/60 · invoice_number 2/54 · net_amount 1/57 · payment_terms 8/56 · po_number 4/56 · tax_amount 3/57 · total_quantity 0/57 · vendor_code 4/54 · vendor_name 0/52
+Noise: 0 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0002 vendor_code,currency,payment_terms: predicted 26 fixed, measured 78 fixed / 1 broken, gain +77.0 → accepted
+  E-0003 invoice_number: predicted 7 fixed, measured 9 fixed / 1 broken, gain +8.5 → accepted
+  E-0004 invoice_date: no_change (the trainer proposed no edits)
+  E-0005 payment_terms: no_change (code ended the step after the notes: the open notes of payment_terms name 0 cell(s) a fix could turn right (6 open note()
+Your prediction record: predicted minus measured fixes averages -46.3 cells over 3 experiments; 3 of 3 proposals passed the gate.
+Bundle: 46 card lines · 0 tools · 18 memory entries · 6056 characters
+Knowledge base: 10 items (0 proven, 2 transferred and unverified here)
+Coaching from the senior after round 2: Before closing a field, write a note for every stable error the errors tool lists and say how many you left unread; a sample of 6 of 11 does not close a field. · When you judge labels to be wrong, set each note's fix to "none" so the notes match the decision; a "memory" fix on a no-edit step misleads the next step. · To settle a disputed value with no grouping key, test it per case against arithmetic between other printed fields and quote the agreement count (e.g. 5 of 5).
+Budget: $3.59 of $7.00 spent

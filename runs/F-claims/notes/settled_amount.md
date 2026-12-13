@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): broker_ref is closed as underivable: the crosstab shows no keyed mapping. settled_amount is a derived value (approved minus excess by policy prefix), handled by a pre tool. The tool sandbox has no `format` builtin, so use Decimal.quantize and str. Check next whether status or days_to_settle errors move after this.

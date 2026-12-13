@@ -100,10 +100,20 @@ def fix1(ctx) -> list[dict]:
 
 
 def fix2(ctx) -> list[dict]:
-    return [{"id": e["id"], "kind": e["kind"], "why": e["more_repeats"], "verdict": e["verdict"],
-             "for_a_loss": any("loss" in w for w in e["more_repeats"]), "repeats": (e.get("result") or {}).get("repeats"),
-             "gain": (e.get("result") or {}).get("target_gain"), "reasons": e.get("reasons")}
-            for e in ctx.ws.read("experiments") if e.get("more_repeats")]
+    """Every proposal for which two more repeats were taken. For a near loss: `first_attempt` is recorded only when the loss
+    stood after the four repeats, and holds what was then measured; the repair turn follows it."""
+    rows = []
+    for e in ctx.ws.read("experiments"):
+        if not e.get("more_repeats"):
+            continue
+        fa, res = e.get("first_attempt"), e.get("result") or {}
+        for_a_loss = any("loss" in w for w in e["more_repeats"])
+        rows.append({"id": e["id"], "kind": e["kind"], "why": e["more_repeats"], "for_a_loss": for_a_loss,
+                     "loss_stood_on_four_repeats": bool(fa) if for_a_loss else None,
+                     "on_four_repeats": (fa or {}).get("reasons") if for_a_loss else None,
+                     "then": (e.get("repair") or {}).get("outcome"), "gain": res.get("target_gain"), "verdict": e["verdict"],
+                     "reasons": e.get("reasons")})
+    return rows
 
 
 def tool_logs(ctx):
@@ -218,12 +228,14 @@ def write_md(facts: dict, out: Path) -> None:
               f"under the two ways of counting in {t['fix1_differs']}.", "",
           "## Fix 2: a near loss is measured again", ""]
     if t["fix2_rows"]:
-        L += ["| Run | Proposal | Why two more repeats were taken | Repeats | Gain | Verdict | Reasons |", "| --- | --- | --- | --- | --- | --- | --- |"]
+        L += ["| Run | Proposal | Why two more repeats were taken | What the four repeats showed | Then | Verdict | Final gain |", "| --- | --- | --- | --- | --- | --- | --- |"]
         for name, block in facts["instances"].items():
             for r in block["fix2"]:
-                L.append(f"| `{name}` | {r['id']} {r['kind']} | {'; '.join(r['why'])} | {r['repeats']} | "
-                         f"{'n/a' if r['gain'] is None else format(r['gain'], '+.1f')} | {r['verdict']} | {'; '.join(r['reasons'] or []) or 'none'} |")
-        L += ["", f"Two more repeats were taken {t['fix2_rows']} times, {t['fix2_for_a_loss']} of them for a loss."]
+                four = "; ".join(r["on_four_repeats"] or []) or ("the loss was gone" if r["for_a_loss"] else "see the verdict")
+                L.append(f"| `{name}` | {r['id']} {r['kind']} | {'; '.join(r['why'])} | {four} | {r['then'] or 'no repair turn'} | {r['verdict']} | "
+                         f"{'n/a' if r['gain'] is None else format(r['gain'], '+.1f')} |")
+        L += ["", f"Two more repeats were taken {t['fix2_rows']} times, {t['fix2_for_a_loss']} of them for a loss. "
+                  f"The loss stood on four repeats in {t['fix2_loss_stood']} and was gone in {t['fix2_for_a_loss'] - t['fix2_loss_stood']}."]
     else:
         L.append("Two more repeats were never taken. These runs say nothing about this fix.")
     L += ["", "## Fix 3: unused tools not offered", "", "| Run | Tools on offer beyond the standing ones | Calls, by tool | Replies or calls that could not be used | Calls to a tool not on offer |",
@@ -278,6 +290,7 @@ def main() -> None:
                        "fix1_differs": sum(r["target_rule_differs"] for b in blocks for r in b["fix1"]),
                        "fix2_rows": sum(len(b["fix2"]) for b in blocks),
                        "fix2_for_a_loss": sum(r["for_a_loss"] for b in blocks for r in b["fix2"]),
+                       "fix2_loss_stood": sum(bool(r["loss_stood_on_four_repeats"]) for b in blocks for r in b["fix2"]),
                        "proposals": sum(b["new"]["proposals"] for b in blocks), "no_edit": sum(b["new"]["no_edit"] for b in blocks),
                        "ended_by_code": sum(len(b["fix4"]["ended_by_code"]) for b in blocks)}
     out = Path(a.out)

@@ -22,7 +22,7 @@ The problem it is designed for is document extraction: 400 cases, over 1,600 raw
 | | |
 | --- | --- |
 | **Design** | The blueprint in [`docs/blueprint.md`](docs/blueprint.md), merged with what the runs taught. This page explains the merged design; [section 13](#13-what-changed-since-the-blueprint) lists every difference. |
-| **Proof of concept** | Built and run with real models on five synthetic problems, 29 complete runs. Ten of them are a test whose pass marks were written before it was run. See [Proof of concept](#12-proof-of-concept). |
+| **Proof of concept** | Built and run with real models on five synthetic problems, 34 complete runs. Ten of them are a test whose pass marks were written before it was run, and five are a first check of the latest fixes. See [Proof of concept](#12-proof-of-concept). |
 | **How far the evidence goes** | An audit of every claim against the records. Inside one run the method is sound. Across runs the evidence is thin, and the claim in the name, that the system gets better at learning, is not shown. See [How far the evidence goes](#how-far-the-evidence-goes). |
 | **Noisy data** | The fourth problem has noise planted on purpose. With 15% of labels wrong the shipped bundle scores 88.8% against the true values and reproduces none of the wrong labels. See [The noisy problem](#the-noisy-problem). |
 | **Not built yet** | Reading PDFs, scans and Excel files; the Bedrock runtime; the real dataset. |
@@ -1786,7 +1786,7 @@ flowchart TB
 | Synthetic data, written by the builder of the system | Sealed truth files allow checks that real data would not | The real dataset |
 | The builder is also the analyst | Scripts and records are committed, the event log is hash-chained, one test was registered first | A replication by someone else |
 
-**Six weaknesses of the design, and the fix for each.** The audit named six. Each now has a fix in the code. The fixes were designed from these records, so the records cannot confirm them; the graph and the table say only what each fix would have done on the 29 stored runs. No real run has been made on the new code.
+**Six weaknesses of the design, and the fix for each.** The audit named six. Each now has a fix in the code. The fixes were designed from these records, so the records cannot confirm them; the graph and the table say what each fix would have done on the 29 stored runs. Five real runs were then made on the new code: each fix was reached and did what the code says, all five runs pass the 16 checks, and none shows a sign of harm. They cannot show a gain, and none is claimed. See section 17.9 of [`docs/results.md`](docs/results.md).
 
 ![Three of the fixes, replayed on the stored records](docs/img/fixes_replayed.png)
 
@@ -1823,10 +1823,10 @@ flowchart LR
 
 | Question | Test | Cost |
 | --- | --- | --- |
-| Does carried knowledge make learning faster? | Five more pairs under a new registration | About $65 |
+| Does carried knowledge make learning faster? | Five more pairs under a new registration: [`docs/prereg/T2.md`](docs/prereg/T2.md) | About $65 |
 | Does counting by pattern make the trainer write a general fix? | A replay of one stored fix step under the old and the new instructions | About $3 |
 | Does the senior help a trainer that gets stuck? | Four paused runs with the weaker trainer, with and without the senior | About $10 to $15 |
-| Do the six fixes help on a real run? | One fresh run per problem family on the new code | About $15 |
+| Do the six fixes help on a real run? | One fresh run per problem family on the new code. Made: they work as built and do no harm; a gain cannot be shown this way | $14.22, spent |
 | Does any of this hold on real documents? | The real dataset, which needs document reading first | Not estimated |
 
 The full audit, with every claim graded, the six weaknesses and the fix for each, is section 17 of [`docs/results.md`](docs/results.md). The numbers are in [`docs/results/audit/AUDIT.md`](docs/results/audit/AUDIT.md).

@@ -1,0 +1,28 @@
+round 0: baseline train raw 50.0% · val raw 48.1% · 10 training cells flipped between identical runs · 59.4% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id (trainer) · Both fields fail because the label is a code that is not in the documents but is mapped from a visible name (s
+round 1: 2 experiments · working v002 · train raw 84.2% clean 88.9% · val raw 79.4% · coverage 93.2%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +256.0 (threshold 4.9) 
+          first try gained +224.0 but damaged total_cost; repair: accepted after repair
+   E-0002 fix       site_code,technician_id            accepted    gain +108.5 (threshold 2.0)  [24 notes · 1 test run(s)]
+          first try gained +110.0 but damaged total_cost; repair: accepted after repair
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix fault_code (trainer) · All 40 fault_code errors are labels not found in the documents. The crosstab on fault_class gives about 83% co
+   move  step 1: fix priority (trainer) · Priority has the most stable errors (17 of 40 clean cells), and every one is flagged label_not_in_docs. The la
+   asked the senior C-0001 while fixing priority (round 2): 'Normal/Urgent labels as noise' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 4, the senior's blind check agreed on 3
+round 2: 2 experiments · working v004 · train raw 91.0% clean 96.6% · val raw 88.0% · coverage 92.9%
+   E-0003 fix       fault_code                         accepted    gain +53.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       priority                           accepted    gain +18.5 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag (trainer) · Add keyed rules on site_name for Kirkstead Sawmill and Inverloch Distillery to drop the leading zeros of the p
+   move  step 1: fix fault_code (trainer) · fault_code has the most stable errors on the cases I can see (5 of 40). All 5 are labelled "label_not_in_docs"
+   asked the senior C-0002 while fixing fault_code (round 3): 'fault_code residual errors look like label noise' · 1 round(s) · closed by the trainer's step ending · $0.11
+   suspect labels: the trainer named 5, the senior's blind check agreed on 1
+round 3: 2 experiments · working v005 · train raw 92.6% clean 98.7% · val raw 90.1% · coverage 92.6%
+   E-0005 fix       asset_tag                          accepted    gain +17.5 (threshold 2.0)  [11 notes · 1 test run(s)]
+   E-0006 fix       fault_code                         no_change    · code ended the step after the notes: the open notes of fault_code name 0 cell(s) a fix cou [4 notes]
+   senior: 3 knowledge operations applied, 0 rejected by code
+round 4: 0 experiments · working v005 · train raw 92.6% clean 98.7% · val raw 90.1% · coverage 92.6%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 1): shipped bundle v005 raw 89.8% · empty bundle 49.7%
+spent $4.69

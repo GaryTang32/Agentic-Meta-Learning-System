@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before predicting, read how the last experiment's \"fixed\" count relates to its targeted cells (E-0003: 32 measured against 19 hinted), and predict in the gate's unit; your three predictions were 1.2 to 2.2 times too low.",
+    "Rules resting on one or two cases (the eta fallback in c0093, weight from the original document in c0012 and c0054) should be checked with a crosstab or label_profile before you build on them.",
+    "When a crosstab shows a key at 50–65% consistency, record those cells as not fixable by mapping and move on rather than adding a rule for them."
+  ],
+  "round": 1
+}

@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): For unprinted fields, a crosstab on unexplained cases first, then if_silent mapping plus a card pointer. Coral Bay and Pelican are mixed for incoterm. Check whether the remaining errors concentrate there.

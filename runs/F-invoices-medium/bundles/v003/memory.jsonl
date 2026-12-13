@@ -1,0 +1,18 @@
+{"field": "vendor_code", "key": "Halvorsen Industrial Supply AS", "key_field": "vendor_name", "note": "vendor code is never printed; it follows the supplier", "value": "V-22537", "when": "always"}
+{"field": "vendor_code", "key": "Brightwater Polymers LLC", "key_field": "vendor_name", "note": "vendor code is never printed; it follows the supplier", "value": "V-69742", "when": "always"}
+{"field": "vendor_code", "key": "Meridian Fasteners GmbH", "key_field": "vendor_name", "note": "vendor code is never printed; it follows the supplier", "value": "V-25093", "when": "always"}
+{"field": "vendor_code", "key": "Kestrel Hydraulics Inc", "key_field": "vendor_name", "note": "vendor code is never printed; it follows the supplier", "value": "V-26114", "when": "always"}
+{"field": "vendor_code", "key": "Orchard Valley Packaging Ltd", "key_field": "vendor_name", "note": "vendor code is never printed; it follows the supplier", "value": "V-23081", "when": "always"}
+{"field": "vendor_code", "key": "Lumen Electrical Wholesale BV", "key_field": "vendor_name", "note": "vendor code is never printed; it follows the supplier", "value": "V-82936", "when": "always"}
+{"field": "vendor_code", "key": "Quillon Aerospace Parts SAS", "key_field": "vendor_name", "note": "vendor code is never printed; it follows the supplier", "value": "V-16167", "when": "always"}
+{"field": "vendor_code", "key": "Ironbridge Castings plc", "key_field": "vendor_name", "note": "vendor code is never printed; it follows the supplier", "value": "V-47970", "when": "always"}
+{"field": "currency", "key": "Halvorsen Industrial Supply AS", "key_field": "vendor_name", "note": "currency usually not printed; follows the supplier, not the country", "value": "EUR", "when": "always"}
+{"field": "currency", "key": "Brightwater Polymers LLC", "key_field": "vendor_name", "note": "currency usually not printed; follows the supplier, not the country", "value": "USD", "when": "always"}
+{"field": "currency", "key": "Meridian Fasteners GmbH", "key_field": "vendor_name", "note": "currency usually not printed; follows the supplier, not the country", "value": "EUR", "when": "always"}
+{"field": "currency", "key": "Kestrel Hydraulics Inc", "key_field": "vendor_name", "note": "currency usually not printed; follows the supplier, not the country", "value": "USD", "when": "always"}
+{"field": "currency", "key": "Orchard Valley Packaging Ltd", "key_field": "vendor_name", "note": "currency usually not printed; follows the supplier, not the country", "value": "GBP", "when": "always"}
+{"field": "currency", "key": "Lumen Electrical Wholesale BV", "key_field": "vendor_name", "note": "currency usually not printed; follows the supplier, not the country", "value": "EUR", "when": "always"}
+{"field": "currency", "key": "Quillon Aerospace Parts SAS", "key_field": "vendor_name", "note": "currency usually not printed; follows the supplier, not the country", "value": "EUR", "when": "always"}
+{"field": "currency", "key": "Ironbridge Castings plc", "key_field": "vendor_name", "note": "currency usually not printed; follows the supplier, not the country", "value": "GBP", "when": "always"}
+{"field": "invoice_number", "key": "Meridian Fasteners GmbH", "key_field": "vendor_name", "note": "Meridian labels are bare digits in 9 of 9 training cases.", "rule": "Write the invoice number WITHOUT the INV- prefix: digits only (printed INV-12345 becomes 12345).", "value": "", "when": "always"}
+{"field": "invoice_number", "key": "Ironbridge Castings plc", "key_field": "vendor_name", "note": "Ironbridge labels are bare digits in 2 of 3 training cases.", "rule": "Write the invoice number WITHOUT the INV- prefix: digits only (printed INV-12345 becomes 12345).", "value": "", "when": "always"}

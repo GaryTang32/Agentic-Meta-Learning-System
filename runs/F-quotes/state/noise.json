@@ -1,0 +1,29 @@
+{
+  "flips": {
+    "currency": 1,
+    "lead_time_days": 1,
+    "payment_terms": 0,
+    "quote_date": 4,
+    "quote_number": 0,
+    "rfq_reference": 0,
+    "supplier_code": 0,
+    "supplier_name": 0,
+    "total_amount": 18,
+    "valid_until": 17
+  },
+  "floor": {
+    "__all__": 4.53,
+    "currency": 0.71,
+    "lead_time_days": 0.71,
+    "payment_terms": 0.0,
+    "quote_date": 1.41,
+    "quote_number": 0.0,
+    "rfq_reference": 0.0,
+    "supplier_code": 0.0,
+    "supplier_name": 0.0,
+    "total_amount": 3.0,
+    "valid_until": 2.92
+  },
+  "net_spread": 5,
+  "repeats": 2
+}
