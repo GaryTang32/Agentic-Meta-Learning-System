@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41163
+Reported on: 10 April 2026
+Asset: AT-07226  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 19 April 2026
+Warranty: No
+Requested by: Lucia Ferrante

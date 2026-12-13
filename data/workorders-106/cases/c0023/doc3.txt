@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40392
+Reported on: 19 August 2026
+Asset: AT-02854  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 8 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 23 August 2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

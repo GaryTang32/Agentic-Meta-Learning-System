@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40648
+Site: Birchfield Foundry
+Technician: Goran Petrovic
+Work completed on: 3 July 2026
+Time on site: 8 h 00 min
+Rate: 110.00 per hour
+Downtime: 300 min
+Parts used:
+  1 x Fuse set 32A at 9.75
+Parts total: 9.75
+Remarks: Temporary repair only, a return visit is needed.

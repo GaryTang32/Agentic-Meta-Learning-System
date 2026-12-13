@@ -1,0 +1,15 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40127
+Raised: 9 March 2026
+Asset: AT-05728  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 8 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 5 h
+Planned completion: 16 March 2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

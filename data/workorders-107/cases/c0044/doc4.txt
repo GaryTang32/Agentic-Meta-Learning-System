@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40754
+Site: Kirkstead Sawmill
+Technician: Rhys Calloway
+Work completed on: 28 May 2026
+Time on site: 4 h 00 min
+Rate: 110.00 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Total charge: 613.20
+Remarks: Tested under load, all in order.

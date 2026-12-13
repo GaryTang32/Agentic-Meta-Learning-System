@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41787
+Date raised: 15.06.2026
+Asset: AT-06732  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 24.06.2026
+Requested by: Samuel Achterberg

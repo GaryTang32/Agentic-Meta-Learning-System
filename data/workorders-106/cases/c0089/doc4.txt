@@ -1,0 +1,15 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41515
+Raised: 9 July 2026
+Asset: AT-09005  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 17 July 2026
+Warranty: No
+Requested by: Aoife Brennan

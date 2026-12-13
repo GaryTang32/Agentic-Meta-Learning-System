@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41344
+Raised: 06.04.2026
+Asset: AT-01879  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 72 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 09.04.2026
+Requested by: Dmitri Volkov

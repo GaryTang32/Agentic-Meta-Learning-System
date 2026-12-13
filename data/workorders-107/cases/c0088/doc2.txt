@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41497
+Reported on: 03/21/2026
+Asset: AT-09099  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 4 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 03/25/2026
+Warranty: Yes
+Requested by: Ingrid Solberg

@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40159
+Reported on: 02/05/2026
+Asset: AT-02996  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Normal
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 02/09/2026
+Requested by: Tomasz Wieczorek

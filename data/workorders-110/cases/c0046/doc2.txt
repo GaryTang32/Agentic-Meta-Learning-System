@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40788
+Raised: 02/05/2026
+Asset: AT-05679  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 02/08/2026
+Requested by: Priya Raman

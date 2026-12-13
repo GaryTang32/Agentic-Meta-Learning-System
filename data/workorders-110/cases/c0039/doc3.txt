@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40665
+Raised: 18.04.2026
+Asset: AT-09479  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 18.04.2026
+Requested by: Lucia Ferrante

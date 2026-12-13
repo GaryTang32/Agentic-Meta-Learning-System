@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41844
+Date raised: 19 August 2026
+Asset: AT-05724  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 4 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 21 August 2026
+Warranty: Yes
+Requested by: Ingrid Solberg

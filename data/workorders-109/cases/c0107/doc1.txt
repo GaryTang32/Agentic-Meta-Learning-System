@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-41823
+Reported on: 26.05.2026
+Asset: AT-05249  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 1.25 h
+Planned completion: 04.06.2026
+Warranty: Yes
+Requested by: Helena Duarte

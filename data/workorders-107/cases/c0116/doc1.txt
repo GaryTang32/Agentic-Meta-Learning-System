@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41979
+Site: Eskdale Pumping Station
+Technician: Felix Aubert
+Work completed on: 28.06.2026
+Time on site: 2:00
+Rate: 62.00 per hour
+Downtime: 180 min
+Parts used:
+  4 x Proximity sensor M18 at 41.25
+  4 x Coupling insert 95A at 28.30
+  1 x Seal kit SK-12 at 37.90
+Total charge: 440.10
+Remarks: Temporary repair only, a return visit is needed.

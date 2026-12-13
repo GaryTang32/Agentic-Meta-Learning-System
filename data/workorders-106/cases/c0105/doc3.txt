@@ -1,0 +1,15 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41787
+Raised: 15.03.2026
+Asset: AT-00122  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 17.03.2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

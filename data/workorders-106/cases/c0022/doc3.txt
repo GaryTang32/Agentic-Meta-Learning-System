@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40377
+Raised: 23 May 2026
+Asset: AT-05067  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Rhys Calloway (Ashgrove Maintenance)
+Estimated labour: 3.5 h
+Planned completion: 31 May 2026
+Requested by: Lucia Ferrante

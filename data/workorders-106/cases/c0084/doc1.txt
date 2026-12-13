@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41430
+Site: Fenwick Cold Store
+Technician: Yusuf Demir
+Work completed on: 25.03.2026
+Time on site: 3:30
+Rate: 62.00 per hour
+Downtime: 120 min
+Parts used: none
+Follow-up required: [x]
+Remarks: Work carried out as described.

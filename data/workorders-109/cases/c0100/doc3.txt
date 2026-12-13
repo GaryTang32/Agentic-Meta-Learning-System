@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41703
+Site: Juniper Lane Bakery
+Technician: Elsie Thornbury
+Work completed on: 06/28/2026
+Time on site: 0.75 h
+Rate: 96.50 per hour
+Downtime: 240 min
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+Follow-up required: [ ]
+Remarks: Work carried out as described.

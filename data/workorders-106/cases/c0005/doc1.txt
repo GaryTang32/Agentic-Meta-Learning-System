@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40094
+Date raised: 08/05/2026
+Asset: AT-03787  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 4 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 08/07/2026
+Requested by: Helena Duarte

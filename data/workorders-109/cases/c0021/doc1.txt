@@ -1,0 +1,9 @@
+From: ingrid@kirkstead.example
+To: maintenance desk
+Subject: WO-40361
+
+The fault on AT-06224 was reported on 05/10/2026.
+The job took 6.5 hours and was finished on 05/17/2026.
+
+Regards,
+Ingrid Solberg

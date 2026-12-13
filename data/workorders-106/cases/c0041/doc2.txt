@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40702
+Raised: 14.07.2026
+Asset: AT-04834  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 18.07.2026
+Warranty: Yes
+Requested by: Helena Duarte

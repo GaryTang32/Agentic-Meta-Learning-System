@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40297
+Reported on: 26 June 2026
+Asset: AT-09675  Tannhauser Pumps TP 55
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 72 hours
+Assigned to: Rhys Calloway (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 30 June 2026
+Warranty: Yes
+Requested by: Priya Raman

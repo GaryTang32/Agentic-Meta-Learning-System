@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41436
+Site: Inverloch Distillery
+Technician: Nadia Okafor
+Work completed on: 29.03.2026
+Time on site: 1.5 h
+Rate: 74.00 per hour
+Downtime: 1.5 h
+Parts used: none
+Remarks: Recommend replacing the coupling at the next shutdown.

@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41802
+Site: Northgate Press Shop
+Technician: Oksana Bilyk
+Work completed on: 02/12/2026
+Time on site: 1:00
+Rate: 62.00 per hour
+Downtime: 240 min
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+Follow-up required: [x]
+Remarks: Work carried out as described.

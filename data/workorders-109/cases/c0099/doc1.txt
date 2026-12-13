@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41683
+Raised: 1 May 2026
+Asset: AT-07174  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 1.5 h
+Planned completion: 10 May 2026
+Warranty: No
+Requested by: Lucia Ferrante

@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41879
+Date raised: 03/10/2026
+Asset: AT-01065  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Urgent
+Assigned to: Rhys Calloway (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 03/12/2026
+Warranty: No
+Requested by: Lucia Ferrante

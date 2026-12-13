@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41862
+Date raised: 29.06.2026
+Asset: AT-04830  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Normal
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 02.07.2026
+Requested by: Priya Raman

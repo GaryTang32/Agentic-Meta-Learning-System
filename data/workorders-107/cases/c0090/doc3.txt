@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41532
+Date raised: 14.08.2026
+Asset: AT-04686  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 8 hours
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 18.08.2026
+Warranty: No
+Requested by: Priya Raman

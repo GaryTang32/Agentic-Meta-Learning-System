@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40995
+Date raised: 30.04.2026
+Asset: AT-06442  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 02.05.2026
+Requested by: Helena Duarte

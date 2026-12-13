@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40886
+Reported on: 23 July 2026
+Asset: AT-01011  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 2 hours
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 29 July 2026
+Warranty: Yes
+Requested by: Kenji Morita

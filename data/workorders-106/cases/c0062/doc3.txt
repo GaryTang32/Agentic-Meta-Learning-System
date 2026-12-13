@@ -1,0 +1,15 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41054
+Raised: 25.05.2026
+Asset: AT-06336  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 30.05.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

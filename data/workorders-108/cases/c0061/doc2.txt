@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41046
+Date raised: 12 August 2026
+Asset: AT-02013  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 4 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 13 August 2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

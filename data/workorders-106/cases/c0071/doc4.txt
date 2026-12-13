@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41213
+Site: Corran Bay Terminal
+Technician: Goran Petrovic
+Work completed on: 15.08.2026
+Time on site: 6.5 h
+Rate: 85.00 per hour
+Downtime: 300 min
+Parts used: see the parts list
+Parts total: 39.35
+Remarks: Part on order, a second visit is needed to fit it.

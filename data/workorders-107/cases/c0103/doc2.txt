@@ -1,0 +1,15 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41752
+Raised: 24 February 2026
+Asset: AT-05135  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 25 February 2026
+Warranty: Yes
+Requested by: Lucia Ferrante

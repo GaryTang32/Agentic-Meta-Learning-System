@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41768
+Date raised: 06/18/2026
+Asset: AT-03605  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 8 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 1.5 h
+Planned completion: 06/21/2026
+Warranty: Yes
+Requested by: Lucia Ferrante

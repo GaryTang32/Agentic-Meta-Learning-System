@@ -1,0 +1,15 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40123
+Site: Northgate Press Shop
+Technician: Joanna Meszaros
+Work completed on: 27.08.2026
+Time on site: 6 h 30 min
+Rate: 110.00 per hour
+Downtime: 420 min
+Parts used:
+  2 x Proximity sensor M18 at 41.25
+  1 x V-belt SPB 2000 at 23.60
+  1 x Contactor 24V 40A at 88.00
+Total charge: 909.10
+Follow-up required: [ ]
+Remarks: Work carried out as described.

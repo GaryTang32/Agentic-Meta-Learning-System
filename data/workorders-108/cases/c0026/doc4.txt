@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40445
+Reported on: 28 February 2026
+Asset: AT-08598  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 1.5 h
+Planned completion: 3 March 2026
+Requested by: Samuel Achterberg

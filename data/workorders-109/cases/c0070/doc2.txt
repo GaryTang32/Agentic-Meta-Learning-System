@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41199
+Site: Garrow Hill Quarry
+Technician: Yusuf Demir
+Work completed on: 8 May 2026
+Time on site: 1:30
+Rate: 68.50 per hour
+Downtime: 2.5 h
+Parts used:
+  4 x Bearing 6205-2RS at 14.80
+  2 x Proximity sensor M18 at 41.25
+Total charge: 244.45
+Remarks: Tested under load, all in order.

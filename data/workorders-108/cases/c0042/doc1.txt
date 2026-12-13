@@ -1,0 +1,15 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40723
+Raised: 02.02.2026
+Asset: AT-01316  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 8 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 05.02.2026
+Warranty: No
+Requested by: Helena Duarte

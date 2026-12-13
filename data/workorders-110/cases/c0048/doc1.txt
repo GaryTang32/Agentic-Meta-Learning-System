@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40817
+Raised: 11.05.2026
+Asset: AT-08104  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 13.05.2026
+Warranty: Yes
+Requested by: Dmitri Volkov

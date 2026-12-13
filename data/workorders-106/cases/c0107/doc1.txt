@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41826
+Date raised: 07/22/2026
+Asset: AT-05245  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 07/27/2026
+Warranty: No
+Requested by: Marcus Oyelaran

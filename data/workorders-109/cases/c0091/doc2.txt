@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41548
+Site: Fenwick Cold Store
+Technician: Oksana Bilyk
+Work completed on: 24.02.2026
+Time on site: 2 h 00 min
+Rate: 110.00 per hour
+Downtime: 0.75 h
+Parts used: none
+Remarks: Unit returned to service, nothing outstanding.

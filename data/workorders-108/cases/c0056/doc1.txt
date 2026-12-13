@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40957
+Date raised: 4 March 2026
+Asset: AT-01924  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 8 hours
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 6.5 h
+Planned completion: 10 March 2026
+Requested by: Kenji Morita

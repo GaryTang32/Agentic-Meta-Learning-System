@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41158
+Date raised: 25 April 2026
+Asset: AT-02415  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Urgent
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 1.5 h
+Planned completion: 4 May 2026
+Requested by: Helena Duarte

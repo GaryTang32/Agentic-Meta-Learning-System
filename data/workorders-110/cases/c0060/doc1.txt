@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41020
+Site: Inverloch Distillery
+Technician: Felix Aubert
+Work completed on: 06/29/2026
+Time on site: 1 h 30 min
+Rate: 68.50 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Remarks: Temporary repair only, a return visit is needed.

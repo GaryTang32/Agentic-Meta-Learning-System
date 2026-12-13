@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41657
+Date raised: 25.04.2026
+Asset: AT-08464  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 2 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 04.05.2026
+Warranty: No
+Requested by: Marcus Oyelaran

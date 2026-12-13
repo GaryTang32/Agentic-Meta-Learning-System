@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40479
+Date raised: 01.03.2026
+Asset: AT-03269  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 48 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 03.03.2026
+Warranty: No
+Requested by: Dmitri Volkov

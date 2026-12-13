@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40393
+Site: Juniper Lane Bakery
+Technician: Goran Petrovic
+Work completed on: 24 April 2026
+Time on site: 5:00
+Rate: 68.50 per hour
+Downtime: 60 min
+Parts used: see the parts list
+Parts total: 9.75
+Remarks: Recommend replacing the coupling at the next shutdown.

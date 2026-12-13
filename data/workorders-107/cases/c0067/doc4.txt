@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41141
+Reported on: 06/17/2026
+Asset: AT-05642  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 06/18/2026
+Requested by: Dmitri Volkov

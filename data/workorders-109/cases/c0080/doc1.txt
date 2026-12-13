@@ -1,0 +1,15 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41363
+Site: Kirkstead Sawmill
+Technician: Maeve Lindqvist
+Work completed on: 06/06/2026
+Time on site: 4 h 00 min
+Rate: 110.00 per hour
+Downtime: 7 h
+Parts used:
+  1 x Coupling insert 95A at 28.30
+  1 x Hydraulic hose 2m at 62.50
+Parts total: 90.80
+Total charge: 530.80
+Follow-up required: [x]
+Remarks: Work carried out as described.

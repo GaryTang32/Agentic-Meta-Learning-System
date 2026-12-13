@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40170
+Site: Garrow Hill Quarry
+Technician: Nadia Okafor
+Work completed on: 28 May 2026
+Time on site: 3:30
+Rate: 68.50 per hour
+Downtime: 1 h
+Parts used: see the parts list
+Parts total: 47.65
+Total charge: 287.40
+Remarks: Fault cleared and the job is closed.

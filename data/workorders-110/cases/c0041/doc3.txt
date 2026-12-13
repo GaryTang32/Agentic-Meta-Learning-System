@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40698
+Date raised: 24 July 2026
+Asset: AT-04650  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 29 July 2026
+Requested by: Kenji Morita

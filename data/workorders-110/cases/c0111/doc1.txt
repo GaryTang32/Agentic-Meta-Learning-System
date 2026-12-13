@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41888
+Reported on: 02/04/2026
+Asset: AT-00845  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 4 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 02/07/2026
+Requested by: Dmitri Volkov

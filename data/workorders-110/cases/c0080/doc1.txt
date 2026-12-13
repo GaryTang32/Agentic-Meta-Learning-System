@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41363
+Date raised: 25.04.2026
+Asset: AT-03303  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Urgent
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 27.04.2026
+Requested by: Priya Raman

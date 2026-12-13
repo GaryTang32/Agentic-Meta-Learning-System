@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40669
+Date raised: 02.03.2026
+Asset: AT-08371  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 08.03.2026
+Warranty: No
+Requested by: Aoife Brennan

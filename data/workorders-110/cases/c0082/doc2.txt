@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41396
+Site: Inverloch Distillery
+Technician: Joanna Meszaros
+Work completed on: 04/23/2026
+Time on site: 1.25 h
+Rate: 85.00 per hour
+Downtime: 2 h
+Parts used: see the parts list
+Remarks: Tested under load, all in order.

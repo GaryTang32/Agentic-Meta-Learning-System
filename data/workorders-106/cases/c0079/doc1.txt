@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41349
+Site: Fenwick Cold Store
+Technician: Felix Aubert
+Work completed on: 15.08.2026
+Time on site: 4 h
+Rate: 85.00 per hour
+Downtime: 180 min
+Parts used: see the parts list
+Total charge: 553.90
+Remarks: Monitor for a week and inspect again.

@@ -1,0 +1,15 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40632
+Raised: 16 February 2026
+Asset: AT-00966  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Normal
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 18 February 2026
+Warranty: No
+Requested by: Aoife Brennan

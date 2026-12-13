@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40399
+Raised: 07/02/2026
+Asset: AT-05681  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 24 hours
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 07/05/2026
+Warranty: Yes
+Requested by: Lucia Ferrante

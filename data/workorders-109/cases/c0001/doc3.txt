@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40023
+Date raised: 04.05.2026
+Asset: AT-07779  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 48 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 05.05.2026
+Warranty: Yes
+Requested by: Priya Raman

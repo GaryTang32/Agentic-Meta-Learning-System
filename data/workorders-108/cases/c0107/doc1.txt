@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41826
+Reported on: 21 June 2026
+Asset: AT-01756  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 21 June 2026
+Requested by: Marcus Oyelaran

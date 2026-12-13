@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40052
+Reported on: 25 June 2026
+Asset: AT-01196  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 3 July 2026
+Warranty: Yes
+Requested by: Lucia Ferrante

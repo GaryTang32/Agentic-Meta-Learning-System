@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40443
+Reported on: 06/03/2026
+Asset: AT-08017  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 06/04/2026
+Requested by: Helena Duarte

@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40961
+Date raised: 3 March 2026
+Asset: AT-06553  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: High
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 12 March 2026
+Warranty: No
+Requested by: Lucia Ferrante

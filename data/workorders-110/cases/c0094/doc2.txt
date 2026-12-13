@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41606
+Date raised: 26 July 2026
+Asset: AT-05033  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 4 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 3 August 2026
+Requested by: Lucia Ferrante

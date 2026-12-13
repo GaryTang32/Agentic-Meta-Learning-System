@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40413
+Date raised: 28.02.2026
+Asset: AT-07947  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 03.03.2026
+Warranty: No
+Requested by: Samuel Achterberg

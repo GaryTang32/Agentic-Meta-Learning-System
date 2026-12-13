@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41671
+Site: Birchfield Foundry
+Technician: Callum Reyes
+Work completed on: 03.04.2026
+Time on site: 6 h 30 min
+Rate: 85.00 per hour
+Downtime: 0.75 h
+Parts used:
+  2 x Contactor 24V 40A at 88.00
+  4 x Hydraulic hose 2m at 62.50
+  1 x Solenoid valve at 119.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

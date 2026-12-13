@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-42026
+Date raised: 8 March 2026
+Asset: AT-01825  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 1.5 h
+Planned completion: 11 March 2026
+Warranty: Yes
+Requested by: Aoife Brennan

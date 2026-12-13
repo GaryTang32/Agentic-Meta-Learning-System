@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41209
+Date raised: 28.06.2026
+Asset: AT-01388  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 29.06.2026
+Requested by: Dmitri Volkov

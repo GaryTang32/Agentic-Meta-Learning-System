@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41606
+Date raised: 13.08.2026
+Asset: AT-09027  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 24 hours
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 18.08.2026
+Requested by: Priya Raman

@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41046
+Site: Hollins Feed Mill
+Technician: Nadia Okafor
+Work completed on: 18 August 2026
+Time on site: 4 h
+Rate: 74.00 per hour
+Downtime: 5 h
+Parts used: none
+Remarks: Unit returned to service, nothing outstanding.

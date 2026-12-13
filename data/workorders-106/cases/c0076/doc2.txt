@@ -1,0 +1,15 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41292
+Site: Birchfield Foundry
+Technician: Callum Reyes
+Work completed on: 5 June 2026
+Time on site: 1 h 30 min
+Rate: 68.50 per hour
+Downtime: 30 min
+Parts used:
+  2 x Proximity sensor M18 at 41.25
+  4 x Bearing 6205-2RS at 14.80
+  1 x Grease cartridge EP2 at 6.40
+Total charge: 250.85
+Follow-up required: [ ]
+Remarks: Work carried out as described.

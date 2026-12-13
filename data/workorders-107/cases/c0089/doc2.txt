@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41520
+Site: Kirkstead Sawmill
+Technician: Nadia Okafor
+Work completed on: 15 May 2026
+Time on site: 5:00
+Rate: 62.00 per hour
+Downtime: 7 h
+Parts used: none
+Total charge: 310.00
+Remarks: No further action required.

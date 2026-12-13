@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-40154
+Reported on: 26.02.2026
+Asset: AT-02536  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 03.03.2026
+Warranty: No
+Requested by: Kenji Morita

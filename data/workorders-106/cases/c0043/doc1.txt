@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40731
+Date raised: 08/02/2026
+Asset: AT-00116  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 1.25 h
+Planned completion: 08/02/2026
+Warranty: No
+Requested by: Lucia Ferrante

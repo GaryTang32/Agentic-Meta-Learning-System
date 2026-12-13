@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41600
+Date raised: 26 February 2026
+Asset: AT-06832  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 6.5 h
+Planned completion: 1 March 2026
+Warranty: Yes
+Requested by: Dmitri Volkov

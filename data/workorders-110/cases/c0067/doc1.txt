@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41140
+Date raised: 21.05.2026
+Asset: AT-07870  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 72 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 28.05.2026
+Warranty: Yes
+Requested by: Helena Duarte

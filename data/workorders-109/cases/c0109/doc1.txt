@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41857
+Date raised: 09.07.2026
+Asset: AT-09404  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Urgent
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 16.07.2026
+Warranty: No
+Requested by: Priya Raman

@@ -1,0 +1,9 @@
+From: kenji@lowther.example
+To: maintenance desk
+Subject: WO-40886
+
+The fault on AT-01011 was reported on 23 July 2026.
+We were told to expect about 1 hours of work.
+
+Regards,
+Kenji Morita

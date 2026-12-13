@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41446
+Site: Fenwick Cold Store
+Technician: Rhys Calloway
+Work completed on: 02.06.2026
+Time on site: 4 h 00 min
+Rate: 110.00 per hour
+Downtime: 120 min
+Parts used: see the parts list
+Parts total: 119.00
+Total charge: 559.00
+Follow-up required: [x]
+Remarks: Work carried out as described.

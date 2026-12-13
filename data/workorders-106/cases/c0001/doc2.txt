@@ -1,0 +1,9 @@
+From: lucia@fenwick.example
+To: maintenance desk
+Subject: WO-40022
+
+The fault on AT-09310 was reported on 13.03.2026.
+The job took 2 hours and was finished on 13.03.2026.
+
+Regards,
+Lucia Ferrante

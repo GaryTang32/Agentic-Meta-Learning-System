@@ -1,0 +1,15 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41703
+Reported on: 06/24/2026
+Asset: AT-01278  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 48 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 06/28/2026
+Warranty: No
+Requested by: Tomasz Wieczorek

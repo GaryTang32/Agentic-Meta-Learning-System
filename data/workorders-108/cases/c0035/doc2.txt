@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-40595
+Reported on: 4 May 2026
+Asset: AT-03829  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 4 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 6 May 2026
+Requested by: Ingrid Solberg

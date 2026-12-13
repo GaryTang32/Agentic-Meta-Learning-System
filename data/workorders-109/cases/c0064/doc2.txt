@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-41092
+Reported on: 04/02/2026
+Asset: AT-08219  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 24 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 04/11/2026
+Requested by: Ingrid Solberg

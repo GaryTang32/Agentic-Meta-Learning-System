@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41280
+Site: Aldgate Bottling Plant
+Technician: Elsie Thornbury
+Work completed on: 03/08/2026
+Time on site: 1.5 h
+Rate: 85.00 per hour
+Downtime: 180 min
+Parts used: see the parts list
+Total charge: 253.10
+Remarks: Temporary repair only, a return visit is needed.

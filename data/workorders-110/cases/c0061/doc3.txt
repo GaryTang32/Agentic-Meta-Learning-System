@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41040
+Site: Juniper Lane Bakery
+Technician: Yusuf Demir
+Work completed on: 02/12/2026
+Time on site: 4 h
+Rate: 85.00 per hour
+Downtime: 150 min
+Parts used: none
+Follow-up required: [x]
+Remarks: Work carried out as described.

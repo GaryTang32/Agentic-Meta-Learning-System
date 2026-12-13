@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40036
+Raised: 04/06/2026
+Asset: AT-09580  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 2.5 h
+Planned completion: 04/13/2026
+Warranty: No
+Requested by: Aoife Brennan

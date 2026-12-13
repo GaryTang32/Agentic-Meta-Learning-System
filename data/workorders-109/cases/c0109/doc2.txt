@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41857
+Site: Marlow Creek Dairy
+Technician: Elsie Thornbury
+Work completed on: 15.07.2026
+Time on site: 3 h
+Rate: 96.50 per hour
+Downtime: 90 min
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+Parts total: 23.60
+Total charge: 313.10
+Remarks: No further action required.

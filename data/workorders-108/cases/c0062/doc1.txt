@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41062
+Date raised: 21 April 2026
+Asset: AT-00028  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 1.5 h
+Planned completion: 26 April 2026
+Warranty: No
+Requested by: Samuel Achterberg

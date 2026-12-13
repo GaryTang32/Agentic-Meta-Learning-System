@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41109
+Date raised: 01.08.2026
+Asset: AT-01924  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 06.08.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

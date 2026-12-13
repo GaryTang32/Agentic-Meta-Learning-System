@@ -1,0 +1,15 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41538
+Date raised: 10 April 2026
+Asset: AT-06051  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 8 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 16 April 2026
+Warranty: No
+Requested by: Ingrid Solberg

@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-40648
+Reported on: 28 June 2026
+Asset: AT-06073  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 3 July 2026
+Warranty: No
+Requested by: Kenji Morita

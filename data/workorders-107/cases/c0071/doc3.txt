@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41209
+Site: Fenwick Cold Store
+Technician: Nadia Okafor
+Work completed on: 29.06.2026
+Time on site: 4:00
+Rate: 62.00 per hour
+Downtime: 300 min
+Parts used: see the parts list
+Total charge: 348.80
+Remarks: Recommend replacing the coupling at the next shutdown.

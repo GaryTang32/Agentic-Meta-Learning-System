@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41991
+Site: Garrow Hill Quarry
+Technician: Oksana Bilyk
+Work completed on: 07/23/2026
+Time on site: 3:00
+Rate: 74.00 per hour
+Downtime: 1 h
+Parts used:
+  1 x Solenoid valve at 119.00
+Parts total: 119.00
+Total charge: 341.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

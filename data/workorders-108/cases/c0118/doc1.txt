@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-42014
+Date raised: 8 May 2026
+Asset: AT-03266  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 3.5 h
+Planned completion: 12 May 2026
+Warranty: Yes
+Requested by: Lucia Ferrante

@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41588
+Site: Birchfield Foundry
+Technician: Elsie Thornbury
+Work completed on: 13 June 2026
+Time on site: 6.5 h
+Rate: 85.00 per hour
+Downtime: 180 min
+Parts used: see the parts list
+Remarks: Recommend replacing the coupling at the next shutdown.

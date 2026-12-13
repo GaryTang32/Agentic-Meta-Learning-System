@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40230
+Date raised: 17.03.2026
+Asset: AT-05351  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 24 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 24.03.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

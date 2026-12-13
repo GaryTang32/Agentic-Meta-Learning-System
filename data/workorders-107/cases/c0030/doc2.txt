@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40510
+Date raised: 21.03.2026
+Asset: AT-06163  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Normal
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 2.5 h
+Planned completion: 25.03.2026
+Requested by: Tomasz Wieczorek

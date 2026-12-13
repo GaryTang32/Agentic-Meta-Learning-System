@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41855
+Site: Lowther Glassworks
+Technician: Bram Vandersteen
+Work completed on: 5 July 2026
+Time on site: 0 h 30 min
+Rate: 68.50 per hour
+Downtime: 4 h
+Parts used:
+  1 x Grease cartridge EP2 at 6.40
+Total charge: 40.65
+Remarks: Part on order, a second visit is needed to fit it.

@@ -1,0 +1,15 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40502
+Reported on: 05/30/2026
+Asset: AT-03566  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 06/01/2026
+Warranty: No
+Requested by: Kenji Morita

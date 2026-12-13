@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40224
+Date raised: 18 July 2026
+Asset: AT-04658  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 18 July 2026
+Warranty: No
+Requested by: Marcus Oyelaran

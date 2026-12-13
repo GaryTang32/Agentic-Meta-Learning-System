@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41775
+Date raised: 12 March 2026
+Asset: AT-08464  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 72 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 16 March 2026
+Requested by: Aoife Brennan

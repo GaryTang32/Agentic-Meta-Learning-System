@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-40280
+Reported on: 02/19/2026
+Asset: AT-00190  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 02/24/2026
+Warranty: Yes
+Requested by: Kenji Morita

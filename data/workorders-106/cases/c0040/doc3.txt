@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40681
+Date raised: 06/12/2026
+Asset: AT-08440  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 0.75 h
+Planned completion: 06/12/2026
+Requested by: Ingrid Solberg

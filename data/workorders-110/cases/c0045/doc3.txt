@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40768
+Date raised: 27 March 2026
+Asset: AT-02665  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 28 March 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

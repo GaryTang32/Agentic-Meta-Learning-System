@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41707
+Raised: 7 May 2026
+Asset: AT-06298  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 48 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 3.5 h
+Planned completion: 15 May 2026
+Requested by: Ingrid Solberg

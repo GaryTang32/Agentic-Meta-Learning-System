@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41193
+Reported on: 10 June 2026
+Asset: AT-05957  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 24 hours
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 14 June 2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41538
+Date raised: 10 April 2026
+Asset: AT-06051  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 2 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 13 April 2026
+Warranty: No
+Requested by: Ingrid Solberg

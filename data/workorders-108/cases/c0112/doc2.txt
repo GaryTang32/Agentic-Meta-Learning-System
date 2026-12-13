@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41905
+Raised: 28.07.2026
+Asset: AT-00531  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 4 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 01.08.2026
+Requested by: Dmitri Volkov

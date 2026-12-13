@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-42010
+Site: Kirkstead Sawmill
+Technician: Oksana Bilyk
+Work completed on: 03/11/2026
+Time on site: 1 h 30 min
+Rate: 110.00 per hour
+Downtime: 7 h
+Parts used:
+  1 x Coupling insert 95A at 28.30
+  4 x Solenoid valve at 119.00
+  1 x Grease cartridge EP2 at 6.40
+Total charge: 675.70
+Remarks: Temporary repair only, a return visit is needed.

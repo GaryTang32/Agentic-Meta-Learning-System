@@ -1,0 +1,15 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41073
+Site: Birchfield Foundry
+Technician: Callum Reyes
+Work completed on: 20 March 2026
+Time on site: 4 h 00 min
+Rate: 68.50 per hour
+Downtime: 180 min
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+  1 x Contactor 24V 40A at 88.00
+Parts total: 111.60
+Total charge: 385.60
+Follow-up required: [ ]
+Remarks: Work carried out as described.

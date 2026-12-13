@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41333
+Site: Birchfield Foundry
+Technician: Maeve Lindqvist
+Work completed on: 13.03.2026
+Time on site: 2 h
+Rate: 74.00 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Remarks: Unit returned to service, nothing outstanding.

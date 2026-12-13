@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40908
+Site: Lowther Glassworks
+Technician: Yusuf Demir
+Work completed on: 16 August 2026
+Time on site: 4:00
+Rate: 62.00 per hour
+Downtime: 3 h
+Parts used:
+  4 x Solenoid valve at 119.00
+  1 x Proximity sensor M18 at 41.25
+Parts total: 517.25
+Total charge: 765.25
+Remarks: Fault cleared and the job is closed.

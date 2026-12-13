@@ -1,0 +1,15 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41606
+Site: Eskdale Pumping Station
+Technician: Nadia Okafor
+Work completed on: 15.08.2026
+Time on site: 4:00
+Rate: 62.00 per hour
+Downtime: 90 min
+Parts used:
+  1 x Grease cartridge EP2 at 6.40
+  1 x Bearing 6205-2RS at 14.80
+Parts total: 21.20
+Total charge: 269.20
+Follow-up required: [x]
+Remarks: Work carried out as described.

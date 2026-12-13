@@ -1,0 +1,10 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40245
+Site: Birchfield Foundry
+Technician: Joanna Meszaros
+Work completed on: 7 May 2026
+Time on site: 0 h 45 min
+Rate: 68.50 per hour
+Downtime: 60 min
+Parts used: none
+Remarks: Fault cleared and the job is closed.

@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41787
+Site: Corran Bay Terminal
+Technician: Elsie Thornbury
+Work completed on: 15.03.2026
+Time on site: 3 h
+Rate: 85.00 per hour
+Downtime: 120 min
+Parts used:
+  1 x Grease cartridge EP2 at 6.40
+Total charge: 261.40
+Remarks: Tested under load, all in order.

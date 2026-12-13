@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41514
+Site: Aldgate Bottling Plant
+Technician: Bram Vandersteen
+Work completed on: 03.07.2026
+Time on site: 5 h
+Rate: 96.50 per hour
+Downtime: 120 min
+Parts used:
+  1 x Proximity sensor M18 at 41.25
+  1 x Solenoid valve at 119.00
+Remarks: Monitor for a week and inspect again.

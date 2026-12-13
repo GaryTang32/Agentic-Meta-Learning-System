@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-42012
+Raised: 25.02.2026
+Asset: AT-06487  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 27.02.2026
+Requested by: Ingrid Solberg

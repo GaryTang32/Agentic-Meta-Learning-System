@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40583
+Date raised: 16.06.2026
+Asset: AT-01208  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 22.06.2026
+Requested by: Lucia Ferrante

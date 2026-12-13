@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40871
+Site: Hollins Feed Mill
+Technician: Joanna Meszaros
+Work completed on: 21.07.2026
+Time on site: 3.5 h
+Rate: 74.00 per hour
+Downtime: 0.75 h
+Parts used:
+  4 x Bearing 6205-2RS at 14.80
+Parts total: 59.20
+Follow-up required: [x]
+Remarks: Work carried out as described.

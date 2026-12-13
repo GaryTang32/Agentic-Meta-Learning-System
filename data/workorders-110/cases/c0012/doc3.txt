@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40211
+Date raised: 15.06.2026
+Asset: AT-01181  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 15.06.2026
+Requested by: Helena Duarte

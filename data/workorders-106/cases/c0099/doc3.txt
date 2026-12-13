@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41685
+Site: Juniper Lane Bakery
+Technician: Bram Vandersteen
+Work completed on: 27 March 2026
+Time on site: 0 h 30 min
+Rate: 68.50 per hour
+Downtime: 240 min
+Parts used: see the parts list
+Follow-up required: [ ]
+Remarks: Work carried out as described.

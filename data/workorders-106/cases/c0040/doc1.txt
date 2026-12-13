@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40681
+Site: Kirkstead Sawmill
+Technician: Yusuf Demir
+Work completed on: 06/12/2026
+Time on site: 0:45
+Rate: 62.00 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Parts total: 16.15
+Total charge: 62.65
+Follow-up required: [ ]
+Remarks: Work carried out as described.

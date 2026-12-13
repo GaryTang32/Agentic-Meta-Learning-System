@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41193
+Site: Birchfield Foundry
+Technician: Nadia Okafor
+Work completed on: 14 June 2026
+Time on site: 3:30
+Rate: 62.00 per hour
+Downtime: 60 min
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  1 x Proximity sensor M18 at 41.25
+  1 x V-belt SPB 2000 at 23.60
+Parts total: 102.75
+Remarks: Unit returned to service, nothing outstanding.

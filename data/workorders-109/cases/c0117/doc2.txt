@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41998
+Reported on: 05/17/2026
+Asset: AT-03680  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Normal
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 05/26/2026
+Requested by: Lucia Ferrante

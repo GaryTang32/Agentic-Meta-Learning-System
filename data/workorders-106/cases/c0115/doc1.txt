@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41964
+Date raised: 18 May 2026
+Asset: AT-04418  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 23 May 2026
+Warranty: No
+Requested by: Samuel Achterberg

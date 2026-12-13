@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-42048
+Reported on: 25.04.2026
+Asset: AT-08804  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 25.04.2026
+Requested by: Tomasz Wieczorek

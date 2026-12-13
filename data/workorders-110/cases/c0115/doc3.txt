@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41964
+Raised: 20.07.2026
+Asset: AT-02670  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 72 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 25.07.2026
+Requested by: Ingrid Solberg

@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40816
+Date raised: 04.05.2026
+Asset: AT-01187  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 09.05.2026
+Warranty: No
+Requested by: Aoife Brennan

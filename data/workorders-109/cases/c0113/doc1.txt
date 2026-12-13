@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41922
+Site: Juniper Lane Bakery
+Technician: Maeve Lindqvist
+Work completed on: 08/06/2026
+Time on site: 0 h 30 min
+Rate: 110.00 per hour
+Downtime: 180 min
+Parts used:
+  1 x Coupling insert 95A at 28.30
+Parts total: 28.30
+Remarks: Recommend replacing the coupling at the next shutdown.

@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41380
+Date raised: 18.08.2026
+Asset: AT-08959  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 8 hours
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 27.08.2026
+Requested by: Dmitri Volkov

@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40939
+Reported on: 05/31/2026
+Asset: AT-01327  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 2 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 06/01/2026
+Requested by: Tomasz Wieczorek

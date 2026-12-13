@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-41006
+Reported on: 24.06.2026
+Asset: AT-01522  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 25.06.2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

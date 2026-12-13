@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41488
+Date raised: 17.06.2026
+Asset: AT-04828  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 20.06.2026
+Requested by: Marcus Oyelaran

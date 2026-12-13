@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41870
+Site: Aldgate Bottling Plant
+Technician: Yusuf Demir
+Work completed on: 22.06.2026
+Time on site: 0.5 h
+Rate: 85.00 per hour
+Downtime: 5 h
+Parts used: see the parts list
+Follow-up required: [x]
+Remarks: Work carried out as described.

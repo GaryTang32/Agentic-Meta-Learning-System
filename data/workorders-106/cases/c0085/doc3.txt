@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41450
+Reported on: 8 July 2026
+Asset: AT-04470  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 24 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 1.5 h
+Planned completion: 15 July 2026
+Requested by: Priya Raman

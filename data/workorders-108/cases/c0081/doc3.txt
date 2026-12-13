@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-41383
+Reported on: 8 February 2026
+Asset: AT-07557  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 48 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 8 February 2026
+Warranty: No
+Requested by: Priya Raman

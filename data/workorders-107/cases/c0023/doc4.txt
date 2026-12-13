@@ -1,0 +1,9 @@
+From: priya@fenwick.example
+To: maintenance desk
+Subject: WO-40400
+
+The fault on AT-03617 was reported on 09.05.2026.
+We were told to expect about 1 hours of work.
+
+Regards,
+Priya Raman

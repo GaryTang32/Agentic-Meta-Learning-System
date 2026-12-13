@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41125
+Date raised: 09.07.2026
+Asset: AT-07788  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 09.07.2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

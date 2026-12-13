@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41333
+Date raised: 07.03.2026
+Asset: AT-00513  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: High
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 13.03.2026
+Warranty: No
+Requested by: Dmitri Volkov

@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41292
+Raised: 27 February 2026
+Asset: AT-00638  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 6 March 2026
+Warranty: Yes
+Requested by: Helena Duarte

@@ -1,0 +1,15 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41639
+Date raised: 05.03.2026
+Asset: AT-07250  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 2 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 1.5 h
+Planned completion: 14.03.2026
+Warranty: No
+Requested by: Ingrid Solberg

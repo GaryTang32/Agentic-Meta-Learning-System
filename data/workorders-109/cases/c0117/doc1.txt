@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-41998
+Reported on: 05/17/2026
+Asset: AT-03680  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 05/25/2026
+Requested by: Lucia Ferrante

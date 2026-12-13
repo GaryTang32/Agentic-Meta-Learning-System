@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40561
+Date raised: 14.06.2026
+Asset: AT-04884  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 22.06.2026
+Requested by: Helena Duarte

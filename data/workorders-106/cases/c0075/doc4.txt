@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-41280
+Reported on: 03/06/2026
+Asset: AT-07557  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 72 hours
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 03/15/2026
+Warranty: Yes
+Requested by: Ingrid Solberg

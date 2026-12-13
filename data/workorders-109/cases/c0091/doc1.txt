@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-41548
+Reported on: 18.02.2026
+Asset: AT-04385  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 4 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 21.02.2026
+Warranty: Yes
+Requested by: Dmitri Volkov

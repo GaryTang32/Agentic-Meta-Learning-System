@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40578
+Raised: 06/24/2026
+Asset: AT-00292  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 1.25 h
+Planned completion: 06/30/2026
+Requested by: Samuel Achterberg

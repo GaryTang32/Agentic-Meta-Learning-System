@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41277
+Site: Kirkstead Sawmill
+Technician: Bram Vandersteen
+Work completed on: 04/25/2026
+Time on site: 0.5 h
+Rate: 96.50 per hour
+Downtime: 2 h
+Parts used: see the parts list
+Parts total: 170.50
+Total charge: 218.75
+Remarks: Monitor for a week and inspect again.

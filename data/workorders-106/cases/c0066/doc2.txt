@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41128
+Site: Lowther Glassworks
+Technician: Goran Petrovic
+Work completed on: 16 February 2026
+Time on site: 1.5 h
+Rate: 85.00 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Parts total: 82.50
+Total charge: 210.00
+Remarks: No further action required.

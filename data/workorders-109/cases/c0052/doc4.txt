@@ -1,0 +1,15 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40886
+Reported on: 07/18/2026
+Asset: AT-09160  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 2.5 h
+Planned completion: 07/19/2026
+Warranty: Yes
+Requested by: Ingrid Solberg

@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40974
+Site: Juniper Lane Bakery
+Technician: Callum Reyes
+Work completed on: 12 April 2026
+Time on site: 2 h 30 min
+Rate: 85.00 per hour
+Downtime: 120 min
+Parts used: see the parts list
+Parts total: 225.45
+Total charge: 437.95
+Remarks: Fault cleared and the job is closed.

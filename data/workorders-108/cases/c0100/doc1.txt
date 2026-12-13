@@ -1,0 +1,15 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41704
+Date raised: 20.06.2026
+Asset: AT-04606  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 8 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 22.06.2026
+Warranty: No
+Requested by: Marcus Oyelaran

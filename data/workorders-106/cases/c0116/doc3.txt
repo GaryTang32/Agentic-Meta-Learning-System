@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41977
+Reported on: 12 June 2026
+Asset: AT-03689  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 12 June 2026
+Warranty: No
+Requested by: Priya Raman

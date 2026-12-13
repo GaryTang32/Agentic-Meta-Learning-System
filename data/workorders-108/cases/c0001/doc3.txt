@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40019
+Date raised: 14 August 2026
+Asset: AT-07876  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 72 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 14 August 2026
+Requested by: Lucia Ferrante

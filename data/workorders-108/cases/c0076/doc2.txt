@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41299
+Raised: 21.02.2026
+Asset: AT-09789  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 02.03.2026
+Requested by: Tomasz Wieczorek

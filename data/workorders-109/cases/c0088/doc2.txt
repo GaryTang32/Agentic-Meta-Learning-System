@@ -1,0 +1,16 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41498
+Site: Kirkstead Sawmill
+Technician: Yusuf Demir
+Work completed on: 05/09/2026
+Time on site: 4:00
+Rate: 68.50 per hour
+Downtime: 2 h
+Parts used:
+  4 x Bearing 6205-2RS at 14.80
+  4 x Fuse set 32A at 9.75
+  4 x Proximity sensor M18 at 41.25
+Parts total: 263.20
+Total charge: 537.20
+Follow-up required: [ ]
+Remarks: Work carried out as described.

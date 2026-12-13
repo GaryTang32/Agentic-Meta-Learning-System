@@ -1,0 +1,15 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40110
+Reported on: 03/14/2026
+Asset: AT-02622  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 48 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 03/22/2026
+Warranty: Yes
+Requested by: Ingrid Solberg

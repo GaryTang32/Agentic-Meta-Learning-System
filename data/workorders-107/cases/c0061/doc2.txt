@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41046
+Date raised: 26.05.2026
+Asset: AT-00465  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 26.05.2026
+Warranty: No
+Requested by: Helena Duarte

@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40102
+Site: Corran Bay Terminal
+Technician: Bram Vandersteen
+Work completed on: 07.05.2026
+Time on site: 1 h 30 min
+Rate: 68.50 per hour
+Downtime: 420 min
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+Remarks: Part on order, a second visit is needed to fit it.

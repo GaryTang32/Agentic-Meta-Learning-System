@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40227
+Date raised: 12.06.2026
+Asset: AT-08939  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 16.06.2026
+Warranty: Yes
+Requested by: Helena Duarte

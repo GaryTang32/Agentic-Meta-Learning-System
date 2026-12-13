@@ -1,0 +1,15 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40123
+Date raised: 06/09/2026
+Asset: AT-07477  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 8 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 06/12/2026
+Warranty: Yes
+Requested by: Helena Duarte

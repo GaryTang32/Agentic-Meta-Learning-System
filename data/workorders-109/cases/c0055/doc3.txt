@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40942
+Date raised: 06.08.2026
+Asset: AT-05510  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Normal
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 07.08.2026
+Requested by: Tomasz Wieczorek

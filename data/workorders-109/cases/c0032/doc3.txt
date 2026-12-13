@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40551
+Date raised: 06.02.2026
+Asset: AT-09389  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 24 hours
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 07.02.2026
+Warranty: No
+Requested by: Aoife Brennan

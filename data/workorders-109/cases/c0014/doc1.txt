@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40243
+Date raised: 12.08.2026
+Asset: AT-05259  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 8 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 15.08.2026
+Warranty: No
+Requested by: Ingrid Solberg

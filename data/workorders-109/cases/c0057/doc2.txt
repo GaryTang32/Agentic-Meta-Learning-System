@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40973
+Date raised: 05.02.2026
+Asset: AT-00447  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 05.02.2026
+Warranty: No
+Requested by: Aoife Brennan

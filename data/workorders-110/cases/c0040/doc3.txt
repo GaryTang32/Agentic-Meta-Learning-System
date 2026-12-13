@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40683
+Date raised: 6 August 2026
+Asset: AT-02869  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 8 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 13 August 2026
+Warranty: Yes
+Requested by: Lucia Ferrante

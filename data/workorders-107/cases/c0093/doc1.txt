@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41584
+Date raised: 10.02.2026
+Asset: AT-02520  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 8 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 15.02.2026
+Requested by: Kenji Morita

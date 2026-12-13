@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41298
+Site: Eskdale Pumping Station
+Technician: Yusuf Demir
+Work completed on: 30 March 2026
+Time on site: 5 h
+Rate: 85.00 per hour
+Downtime: 30 min
+Parts used:
+  4 x Contactor 24V 40A at 88.00
+Parts total: 352.00
+Total charge: 777.00
+Follow-up required: [x]
+Remarks: Work carried out as described.

@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40428
+Site: Garrow Hill Quarry
+Technician: Joanna Meszaros
+Work completed on: 28 June 2026
+Time on site: 3 h 00 min
+Rate: 110.00 per hour
+Downtime: 5 h
+Parts used: see the parts list
+Total charge: 512.40
+Remarks: Recommend replacing the coupling at the next shutdown.

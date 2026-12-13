@@ -1,0 +1,15 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41519
+Date raised: 26 May 2026
+Asset: AT-08060  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 2 June 2026
+Warranty: No
+Requested by: Priya Raman

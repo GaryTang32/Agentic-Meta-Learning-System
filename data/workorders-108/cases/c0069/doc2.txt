@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-41175
+Reported on: 28 February 2026
+Asset: AT-08213  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 28 February 2026
+Requested by: Tomasz Wieczorek

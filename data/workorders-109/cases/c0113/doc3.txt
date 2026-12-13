@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41922
+Reported on: 08/05/2026
+Asset: AT-04384  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Normal
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 08/13/2026
+Requested by: Dmitri Volkov

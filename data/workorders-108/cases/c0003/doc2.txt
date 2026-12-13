@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40053
+Raised: 21.04.2026
+Asset: AT-05668  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 22.04.2026
+Warranty: Yes
+Requested by: Helena Duarte

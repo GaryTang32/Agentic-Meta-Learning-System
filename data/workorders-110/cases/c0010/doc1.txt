@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40171
+Date raised: 2 April 2026
+Asset: AT-00484  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 9 April 2026
+Requested by: Samuel Achterberg

@@ -1,0 +1,15 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41196
+Date raised: 02/13/2026
+Asset: AT-00490  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 1.5 h
+Planned completion: 02/20/2026
+Warranty: Yes
+Requested by: Ingrid Solberg

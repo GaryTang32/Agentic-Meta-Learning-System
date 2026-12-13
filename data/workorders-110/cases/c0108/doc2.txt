@@ -1,0 +1,15 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41841
+Site: Juniper Lane Bakery
+Technician: Tariq Haddad
+Work completed on: 08/15/2026
+Time on site: 0:45
+Rate: 74.00 per hour
+Downtime: 90 min
+Parts used:
+  1 x Solenoid valve at 119.00
+  1 x Proximity sensor M18 at 41.25
+Parts total: 160.25
+Total charge: 215.75
+Follow-up required: [ ]
+Remarks: Work carried out as described.

@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40852
+Date raised: 29 July 2026
+Asset: AT-01477  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 4 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 5 h
+Planned completion: 29 July 2026
+Warranty: No
+Requested by: Lucia Ferrante

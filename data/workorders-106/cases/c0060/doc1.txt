@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41023
+Site: Juniper Lane Bakery
+Technician: Goran Petrovic
+Work completed on: 8 July 2026
+Time on site: 2 h
+Rate: 85.00 per hour
+Downtime: 60 min
+Parts used: see the parts list
+Parts total: 279.75
+Total charge: 449.75
+Remarks: Fault cleared and the job is closed.

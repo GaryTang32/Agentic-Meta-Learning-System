@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41382
+Site: Juniper Lane Bakery
+Technician: Elsie Thornbury
+Work completed on: 11 June 2026
+Time on site: 4 h
+Rate: 85.00 per hour
+Downtime: 180 min
+Parts used:
+  2 x Fuse set 32A at 9.75
+  1 x V-belt SPB 2000 at 23.60
+Parts total: 43.10
+Total charge: 383.10
+Remarks: Recommend replacing the coupling at the next shutdown.

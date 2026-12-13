@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40261
+Date raised: 18 February 2026
+Asset: AT-02397  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 27 February 2026
+Warranty: No
+Requested by: Marcus Oyelaran

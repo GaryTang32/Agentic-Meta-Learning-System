@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40858
+Date raised: 17 July 2026
+Asset: AT-02737  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 24 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 19 July 2026
+Warranty: Yes
+Requested by: Aoife Brennan

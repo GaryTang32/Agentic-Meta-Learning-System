@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-40393
+Reported on: 23 April 2026
+Asset: AT-01868  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 8 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 5 h
+Planned completion: 24 April 2026
+Requested by: Ingrid Solberg

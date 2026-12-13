@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41921
+Site: Lowther Glassworks
+Technician: Callum Reyes
+Work completed on: 22 February 2026
+Time on site: 1 h 15 min
+Rate: 68.50 per hour
+Downtime: 5 h
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+Parts total: 23.60
+Remarks: Unit returned to service, nothing outstanding.

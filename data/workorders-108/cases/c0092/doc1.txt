@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41572
+Raised: 20.06.2026
+Asset: AT-05389  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 23.06.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

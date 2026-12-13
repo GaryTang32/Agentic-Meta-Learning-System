@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-42026
+Date raised: 02.07.2026
+Asset: AT-05235  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 24 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 10.07.2026
+Requested by: Tomasz Wieczorek

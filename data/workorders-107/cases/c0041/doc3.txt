@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40702
+Reported on: 10 June 2026
+Asset: AT-08410  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Urgent
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 13 June 2026
+Requested by: Marcus Oyelaran

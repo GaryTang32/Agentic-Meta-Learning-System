@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41980
+Reported on: 05/11/2026
+Asset: AT-08815  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 05/14/2026
+Warranty: No
+Requested by: Dmitri Volkov

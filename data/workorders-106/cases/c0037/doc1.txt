@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40632
+Site: Birchfield Foundry
+Technician: Joanna Meszaros
+Work completed on: 22 February 2026
+Time on site: 2 h 30 min
+Rate: 68.50 per hour
+Downtime: 90 min
+Parts used:
+  2 x Grease cartridge EP2 at 6.40
+Total charge: 184.05
+Remarks: Tested under load, all in order.

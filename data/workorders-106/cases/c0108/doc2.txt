@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41841
+Site: Juniper Lane Bakery
+Technician: Elsie Thornbury
+Work completed on: 6 April 2026
+Time on site: 1.25 h
+Rate: 85.00 per hour
+Downtime: 150 min
+Parts used: none
+Total charge: 106.25
+Remarks: Fault cleared and the job is closed.

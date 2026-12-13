@@ -1,0 +1,9 @@
+From: dmitri@inverloch.example
+To: maintenance desk
+Subject: WO-41401
+
+The fault on AT-05335 was reported on 04/11/2026.
+The job took 3 hours and was finished on 04/11/2026.
+
+Regards,
+Dmitri Volkov

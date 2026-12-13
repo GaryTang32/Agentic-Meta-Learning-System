@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41480
+Site: Juniper Lane Bakery
+Technician: Joanna Meszaros
+Work completed on: 18 July 2026
+Time on site: 3 h 00 min
+Rate: 68.50 per hour
+Downtime: 45 min
+Parts used: see the parts list
+Parts total: 139.40
+Remarks: Fault cleared and the job is closed.

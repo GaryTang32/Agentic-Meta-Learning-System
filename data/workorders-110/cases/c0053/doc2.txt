@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40906
+Date raised: 7 March 2026
+Asset: AT-08415  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: High
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 14 March 2026
+Requested by: Samuel Achterberg

@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41757
+Reported on: 11.07.2026
+Asset: AT-05242  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 17.07.2026
+Requested by: Samuel Achterberg

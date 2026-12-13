@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40109
+Reported on: 03/19/2026
+Asset: AT-00044  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 03/22/2026
+Requested by: Priya Raman

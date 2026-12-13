@@ -1,0 +1,15 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40961
+Date raised: 3 March 2026
+Asset: AT-06553  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 6 March 2026
+Warranty: No
+Requested by: Lucia Ferrante

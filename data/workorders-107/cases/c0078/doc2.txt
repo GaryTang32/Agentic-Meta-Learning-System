@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41328
+Site: Hollins Feed Mill
+Technician: Tariq Haddad
+Work completed on: 23.06.2026
+Time on site: 1 h 00 min
+Rate: 110.00 per hour
+Downtime: 0.75 h
+Parts used: see the parts list
+Parts total: 369.30
+Total charge: 479.30
+Follow-up required: [x]
+Remarks: Work carried out as described.

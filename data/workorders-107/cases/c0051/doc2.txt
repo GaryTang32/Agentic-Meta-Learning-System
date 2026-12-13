@@ -1,0 +1,9 @@
+From: helena@hollins.example
+To: maintenance desk
+Subject: WO-40871
+
+The fault on AT-03390 was reported on 18.07.2026.
+We were told to expect about 8 hours of work.
+
+Regards,
+Helena Duarte

@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-41735
+Reported on: 02/27/2026
+Asset: AT-01164  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Rhys Calloway (Ashgrove Maintenance)
+Estimated labour: 6.5 h
+Planned completion: 03/08/2026
+Requested by: Samuel Achterberg

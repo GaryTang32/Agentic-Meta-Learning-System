@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40788
+Date raised: 9 April 2026
+Asset: AT-03496  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 13 April 2026
+Warranty: Yes
+Requested by: Aoife Brennan

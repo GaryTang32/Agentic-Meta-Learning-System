@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41739
+Site: Juniper Lane Bakery
+Technician: Joanna Meszaros
+Work completed on: 06/30/2026
+Time on site: 2 h
+Rate: 85.00 per hour
+Downtime: 180 min
+Parts used:
+  4 x Coupling insert 95A at 28.30
+  1 x Solenoid valve at 119.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

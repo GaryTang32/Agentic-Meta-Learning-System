@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41533
+Reported on: 05/10/2026
+Asset: AT-08822  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 5 h
+Planned completion: 05/19/2026
+Requested by: Marcus Oyelaran

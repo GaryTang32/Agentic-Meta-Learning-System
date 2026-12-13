@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41400
+Date raised: 30.04.2026
+Asset: AT-05847  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 05.05.2026
+Requested by: Samuel Achterberg

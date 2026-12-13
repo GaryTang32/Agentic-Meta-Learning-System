@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41266
+Reported on: 04/27/2026
+Asset: AT-08099  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 05/02/2026
+Requested by: Dmitri Volkov

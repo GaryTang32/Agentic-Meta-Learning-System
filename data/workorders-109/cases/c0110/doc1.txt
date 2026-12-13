@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41878
+Raised: 2 February 2026
+Asset: AT-07236  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 8 February 2026
+Requested by: Helena Duarte

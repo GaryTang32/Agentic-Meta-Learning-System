@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41173
+Raised: 07/16/2026
+Asset: AT-09422  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 07/24/2026
+Warranty: Yes
+Requested by: Priya Raman

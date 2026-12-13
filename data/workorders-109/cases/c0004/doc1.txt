@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40076
+Date raised: 14.07.2026
+Asset: AT-04020  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 16.07.2026
+Requested by: Kenji Morita

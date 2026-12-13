@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41569
+Date raised: 18.08.2026
+Asset: AT-07382  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 24 hours
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 22.08.2026
+Requested by: Priya Raman

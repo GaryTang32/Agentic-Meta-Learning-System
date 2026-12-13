@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41877
+Date raised: 09.08.2026
+Asset: AT-03451  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: High
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 16.08.2026
+Requested by: Dmitri Volkov

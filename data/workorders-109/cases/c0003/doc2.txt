@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40058
+Date raised: 28.05.2026
+Asset: AT-03144  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 2.5 h
+Planned completion: 06.06.2026
+Warranty: No
+Requested by: Helena Duarte

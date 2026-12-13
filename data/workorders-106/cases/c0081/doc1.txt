@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41382
+Date raised: 7 June 2026
+Asset: AT-06792  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 14 June 2026
+Warranty: No
+Requested by: Lucia Ferrante

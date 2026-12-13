@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41158
+Site: Kirkstead Sawmill
+Technician: Oksana Bilyk
+Work completed on: 04/08/2026
+Time on site: 1 h 30 min
+Rate: 110.00 per hour
+Downtime: 4 h
+Parts used: see the parts list
+Parts total: 113.20
+Remarks: Part on order, a second visit is needed to fit it.

@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40957
+Date raised: 10.02.2026
+Asset: AT-01795  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 12.02.2026
+Warranty: No
+Requested by: Priya Raman

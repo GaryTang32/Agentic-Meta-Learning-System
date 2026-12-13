@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40069
+Site: Kirkstead Sawmill
+Technician: Joanna Meszaros
+Work completed on: 07/24/2026
+Time on site: 4 h 00 min
+Rate: 68.50 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Parts total: 28.30
+Total charge: 302.30
+Remarks: Temporary repair only, a return visit is needed.

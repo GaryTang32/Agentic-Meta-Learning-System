@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41215
+Site: Aldgate Bottling Plant
+Technician: Joanna Meszaros
+Work completed on: 20.06.2026
+Time on site: 1.25 h
+Rate: 85.00 per hour
+Downtime: 4 h
+Parts used: see the parts list
+Total charge: 153.90
+Follow-up required: [x]
+Remarks: Work carried out as described.

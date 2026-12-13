@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-40906
+Reported on: 2 June 2026
+Asset: AT-05508  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 3 June 2026
+Warranty: No
+Requested by: Marcus Oyelaran

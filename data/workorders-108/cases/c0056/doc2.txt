@@ -1,0 +1,9 @@
+From: kenji@garrow.example
+To: maintenance desk
+Subject: WO-40957
+
+The fault on AT-01924 was reported on 4 March 2026.
+We were told to expect about 6.5 hours of work.
+
+Regards,
+Kenji Morita

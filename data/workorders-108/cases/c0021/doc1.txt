@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40366
+Date raised: 05.05.2026
+Asset: AT-04034  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 07.05.2026
+Warranty: Yes
+Requested by: Priya Raman

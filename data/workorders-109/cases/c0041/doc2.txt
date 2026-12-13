@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40701
+Raised: 08/08/2026
+Asset: AT-05843  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 8 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 6.5 h
+Planned completion: 08/12/2026
+Requested by: Dmitri Volkov

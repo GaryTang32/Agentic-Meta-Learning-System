@@ -1,0 +1,15 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41667
+Date raised: 10.04.2026
+Asset: AT-06711  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 2 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 15.04.2026
+Warranty: No
+Requested by: Helena Duarte

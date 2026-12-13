@@ -1,0 +1,9 @@
+From: kenji@fenwick.example
+To: maintenance desk
+Subject: WO-41060
+
+The fault on AT-01717 was reported on 03.05.2026.
+The job took 8 hours and was finished on 11.05.2026.
+
+Regards,
+Kenji Morita

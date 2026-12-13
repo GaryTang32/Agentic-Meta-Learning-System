@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41585
+Date raised: 15.04.2026
+Asset: AT-05703  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Urgent
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 15.04.2026
+Warranty: No
+Requested by: Samuel Achterberg

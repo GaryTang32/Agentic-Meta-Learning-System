@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41292
+Site: Garrow Hill Quarry
+Technician: Yusuf Demir
+Work completed on: 2 March 2026
+Time on site: 3:00
+Rate: 68.50 per hour
+Downtime: 4 h
+Parts used:
+  4 x Fuse set 32A at 9.75
+  2 x Grease cartridge EP2 at 6.40
+  1 x Contactor 24V 40A at 88.00
+Parts total: 139.80
+Remarks: Tested under load, all in order.

@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40325
+Date raised: 18 July 2026
+Asset: AT-02643  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 8 hours
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 1.5 h
+Planned completion: 24 July 2026
+Warranty: No
+Requested by: Lucia Ferrante

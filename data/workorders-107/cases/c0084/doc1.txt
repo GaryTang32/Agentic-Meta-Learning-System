@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41435
+Site: Birchfield Foundry
+Technician: Nadia Okafor
+Work completed on: 29 July 2026
+Time on site: 8:00
+Rate: 62.00 per hour
+Downtime: 180 min
+Parts used:
+  1 x Coupling insert 95A at 28.30
+Parts total: 28.30
+Follow-up required: [x]
+Remarks: Work carried out as described.

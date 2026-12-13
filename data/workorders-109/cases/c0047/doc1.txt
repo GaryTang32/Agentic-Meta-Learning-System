@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40807
+Date raised: 07.06.2026
+Asset: AT-03941  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 24 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 09.06.2026
+Requested by: Helena Duarte

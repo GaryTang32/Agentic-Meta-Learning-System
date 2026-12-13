@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41888
+Site: Inverloch Distillery
+Technician: Elsie Thornbury
+Work completed on: 02/09/2026
+Time on site: 3 h 00 min
+Rate: 68.50 per hour
+Downtime: 7 h
+Parts used: none
+Remarks: Unit returned to service, nothing outstanding.

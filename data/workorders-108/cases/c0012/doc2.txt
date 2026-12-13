@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-40209
+Reported on: 7 March 2026
+Asset: AT-09061  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 15 March 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

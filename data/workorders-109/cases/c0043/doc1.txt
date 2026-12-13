@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40738
+Site: Eskdale Pumping Station
+Technician: Yusuf Demir
+Work completed on: 06.06.2026
+Time on site: 1:15
+Rate: 68.50 per hour
+Downtime: 5 h
+Parts used: see the parts list
+Follow-up required: [ ]
+Remarks: Work carried out as described.

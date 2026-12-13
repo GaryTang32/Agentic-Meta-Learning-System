@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41411
+Date raised: 06/27/2026
+Asset: AT-01060  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 8 hours
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 06/30/2026
+Warranty: Yes
+Requested by: Aoife Brennan

@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-40855
+Reported on: 13 April 2026
+Asset: AT-05328  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: High
+Assigned to: Rhys Calloway (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 15 April 2026
+Requested by: Kenji Morita

@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41020
+Reported on: 06/25/2026
+Asset: AT-08853  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 24 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 06/29/2026
+Warranty: Yes
+Requested by: Aoife Brennan

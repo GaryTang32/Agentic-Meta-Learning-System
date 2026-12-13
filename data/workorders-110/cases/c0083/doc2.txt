@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41416
+Site: Birchfield Foundry
+Technician: Elsie Thornbury
+Work completed on: 27.07.2026
+Time on site: 1 h 15 min
+Rate: 68.50 per hour
+Downtime: 5 h
+Parts used: see the parts list
+Parts total: 90.60
+Remarks: Tested under load, all in order.

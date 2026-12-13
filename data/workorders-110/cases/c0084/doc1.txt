@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41435
+Site: Juniper Lane Bakery
+Technician: Tariq Haddad
+Work completed on: 04/27/2026
+Time on site: 3:30
+Rate: 74.00 per hour
+Downtime: 150 min
+Parts used:
+  4 x Bearing 6205-2RS at 14.80
+Parts total: 59.20
+Remarks: Monitor for a week and inspect again.

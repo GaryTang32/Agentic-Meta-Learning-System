@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41689
+Reported on: 08/10/2026
+Asset: AT-03438  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 4 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 08/15/2026
+Warranty: Yes
+Requested by: Lucia Ferrante

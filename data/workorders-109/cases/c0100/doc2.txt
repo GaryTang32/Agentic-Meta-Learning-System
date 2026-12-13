@@ -1,0 +1,9 @@
+From: tomasz@juniper.example
+To: maintenance desk
+Subject: WO-41703
+
+The fault on AT-01278 was reported on 06/24/2026.
+The job took 0.75 hours and was finished on 06/26/2026.
+
+Regards,
+Tomasz Wieczorek

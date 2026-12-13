@@ -1,0 +1,15 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41535
+Site: Birchfield Foundry
+Technician: Bram Vandersteen
+Work completed on: 9 April 2026
+Time on site: 6 h 30 min
+Rate: 68.50 per hour
+Downtime: 240 min
+Parts used:
+  4 x Grease cartridge EP2 at 6.40
+  2 x V-belt SPB 2000 at 23.60
+  4 x Seal kit SK-12 at 37.90
+Parts total: 224.40
+Total charge: 669.65
+Remarks: Part on order, a second visit is needed to fit it.

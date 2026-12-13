@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41535
+Reported on: 03/29/2026
+Asset: AT-06959  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 4 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 1.25 h
+Planned completion: 04/01/2026
+Warranty: Yes
+Requested by: Helena Duarte

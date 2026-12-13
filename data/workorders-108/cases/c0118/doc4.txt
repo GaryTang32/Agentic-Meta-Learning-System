@@ -1,0 +1,15 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-42014
+Date raised: 8 May 2026
+Asset: AT-03266  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 8 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 3.5 h
+Planned completion: 13 May 2026
+Warranty: Yes
+Requested by: Lucia Ferrante

@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41955
+Site: Eskdale Pumping Station
+Technician: Elsie Thornbury
+Work completed on: 21.06.2026
+Time on site: 1.5 h
+Rate: 96.50 per hour
+Downtime: 1.5 h
+Parts used:
+  1 x Fuse set 32A at 9.75
+  2 x Bearing 6205-2RS at 14.80
+  1 x V-belt SPB 2000 at 23.60
+Follow-up required: [x]
+Remarks: Work carried out as described.

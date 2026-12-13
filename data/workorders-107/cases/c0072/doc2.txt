@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41229
+Site: Kirkstead Sawmill
+Technician: Goran Petrovic
+Work completed on: 21 May 2026
+Time on site: 8 h 00 min
+Rate: 110.00 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Parts total: 64.70
+Total charge: 944.70
+Remarks: Fault cleared and the job is closed.

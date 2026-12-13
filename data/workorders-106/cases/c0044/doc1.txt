@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40750
+Date raised: 7 March 2026
+Asset: AT-03613  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 2 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 9 March 2026
+Requested by: Marcus Oyelaran

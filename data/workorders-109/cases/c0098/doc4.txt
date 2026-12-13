@@ -1,0 +1,9 @@
+From: helena@northgate.example
+To: maintenance desk
+Subject: WO-41667
+
+The fault on AT-06711 was reported on 10.04.2026.
+The job took 8 hours and was finished on 18.04.2026.
+
+Regards,
+Helena Duarte

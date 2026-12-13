@@ -1,0 +1,15 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41451
+Date raised: 06.08.2026
+Asset: AT-00916  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 12.08.2026
+Warranty: No
+Requested by: Helena Duarte

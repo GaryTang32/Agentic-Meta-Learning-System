@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40750
+Date raised: 7 March 2026
+Asset: AT-03613  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 7 March 2026
+Requested by: Marcus Oyelaran

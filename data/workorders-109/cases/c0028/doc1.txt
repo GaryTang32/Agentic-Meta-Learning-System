@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40480
+Raised: 17 May 2026
+Asset: AT-03171  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: High
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 26 May 2026
+Requested by: Marcus Oyelaran

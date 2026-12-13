@@ -1,0 +1,15 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41879
+Date raised: 03/10/2026
+Asset: AT-01065  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Rhys Calloway (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 03/18/2026
+Warranty: No
+Requested by: Lucia Ferrante

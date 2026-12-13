@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40532
+Date raised: 19.02.2026
+Asset: AT-02910  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 23.02.2026
+Warranty: No
+Requested by: Marcus Oyelaran

@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40672
+Date raised: 08.08.2026
+Asset: AT-09007  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 24 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 15.08.2026
+Requested by: Ingrid Solberg

@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40090
+Date raised: 11.02.2026
+Asset: AT-00865  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 15.02.2026
+Requested by: Tomasz Wieczorek

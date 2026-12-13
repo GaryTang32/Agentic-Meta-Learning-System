@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40701
+Date raised: 18 March 2026
+Asset: AT-09143  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 18 March 2026
+Requested by: Dmitri Volkov

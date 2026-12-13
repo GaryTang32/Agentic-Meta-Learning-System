@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40630
+Reported on: 03/02/2026
+Asset: AT-04555  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 5 h
+Planned completion: 03/07/2026
+Requested by: Dmitri Volkov

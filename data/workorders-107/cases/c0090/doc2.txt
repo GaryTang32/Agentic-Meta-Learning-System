@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41532
+Site: Eskdale Pumping Station
+Technician: Nadia Okafor
+Work completed on: 18.08.2026
+Time on site: 8:00
+Rate: 62.00 per hour
+Downtime: 120 min
+Parts used: see the parts list
+Total charge: 609.85
+Follow-up required: [ ]
+Remarks: Work carried out as described.

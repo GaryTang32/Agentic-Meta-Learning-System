@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41673
+Site: Hollins Feed Mill
+Technician: Rhys Calloway
+Work completed on: 21 May 2026
+Time on site: 1:15
+Rate: 62.00 per hour
+Downtime: 2.5 h
+Parts used: see the parts list
+Remarks: Unit returned to service, nothing outstanding.

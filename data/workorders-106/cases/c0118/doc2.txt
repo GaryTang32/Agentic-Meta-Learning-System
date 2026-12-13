@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-42009
+Site: Fenwick Cold Store
+Technician: Rhys Calloway
+Work completed on: 24.07.2026
+Time on site: 1:15
+Rate: 62.00 per hour
+Downtime: 420 min
+Parts used:
+  2 x Bearing 6205-2RS at 14.80
+  1 x V-belt SPB 2000 at 23.60
+  1 x Fuse set 32A at 9.75
+Total charge: 140.45
+Remarks: No further action required.

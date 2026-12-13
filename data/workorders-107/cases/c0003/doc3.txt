@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40053
+Site: Northgate Press Shop
+Technician: Rhys Calloway
+Work completed on: 03/30/2026
+Time on site: 4 h 00 min
+Rate: 110.00 per hour
+Downtime: 300 min
+Parts used: see the parts list
+Parts total: 9.75
+Total charge: 449.75
+Remarks: Part on order, a second visit is needed to fit it.

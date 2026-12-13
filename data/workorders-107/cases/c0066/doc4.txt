@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41131
+Reported on: 4 June 2026
+Asset: AT-08139  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 2 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 13 June 2026
+Requested by: Helena Duarte

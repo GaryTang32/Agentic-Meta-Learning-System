@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41332
+Date raised: 14.04.2026
+Asset: AT-07794  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 4 hours
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 20.04.2026
+Warranty: Yes
+Requested by: Kenji Morita

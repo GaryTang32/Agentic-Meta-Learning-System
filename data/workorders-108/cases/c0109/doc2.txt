@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41861
+Site: Garrow Hill Quarry
+Technician: Maeve Lindqvist
+Work completed on: 24 May 2026
+Time on site: 1.25 h
+Rate: 74.00 per hour
+Downtime: 7 h
+Parts used:
+  4 x Fuse set 32A at 9.75
+  1 x Bearing 6205-2RS at 14.80
+Remarks: No further action required.

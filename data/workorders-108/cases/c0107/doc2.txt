@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41826
+Site: Corran Bay Terminal
+Technician: Callum Reyes
+Work completed on: 21 June 2026
+Time on site: 1 h 30 min
+Rate: 85.00 per hour
+Downtime: 300 min
+Parts used: see the parts list
+Follow-up required: [x]
+Remarks: Work carried out as described.

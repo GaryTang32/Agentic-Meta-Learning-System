@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40195
+Raised: 7 June 2026
+Asset: AT-01949  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 9 June 2026
+Warranty: Yes
+Requested by: Kenji Morita

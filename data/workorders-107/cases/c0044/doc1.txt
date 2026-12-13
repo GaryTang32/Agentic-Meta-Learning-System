@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40754
+Raised: 24 May 2026
+Asset: AT-04766  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 48 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 28 May 2026
+Warranty: No
+Requested by: Kenji Morita

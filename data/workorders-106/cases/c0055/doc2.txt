@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-40944
+Reported on: 04/11/2026
+Asset: AT-00057  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 04/16/2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

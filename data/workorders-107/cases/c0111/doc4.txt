@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41895
+Raised: 07/29/2026
+Asset: AT-01204  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 5 h
+Planned completion: 08/05/2026
+Requested by: Tomasz Wieczorek

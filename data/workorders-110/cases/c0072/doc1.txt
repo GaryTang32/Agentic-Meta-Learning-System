@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41225
+Reported on: 11.03.2026
+Asset: AT-05299  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 13.03.2026
+Warranty: No
+Requested by: Marcus Oyelaran

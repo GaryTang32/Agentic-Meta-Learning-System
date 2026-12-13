@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41740
+Site: Marlow Creek Dairy
+Technician: Oksana Bilyk
+Work completed on: 10.03.2026
+Time on site: 1 h 00 min
+Rate: 110.00 per hour
+Downtime: 90 min
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+  1 x Solenoid valve at 119.00
+Remarks: Tested under load, all in order.

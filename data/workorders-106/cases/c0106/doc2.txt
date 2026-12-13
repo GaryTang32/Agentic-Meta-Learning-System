@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41806
+Date raised: 9 May 2026
+Asset: AT-09516  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: High
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 17 May 2026
+Warranty: Yes
+Requested by: Dmitri Volkov

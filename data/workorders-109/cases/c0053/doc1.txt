@@ -1,0 +1,9 @@
+From: marcus@kirkstead.example
+To: maintenance desk
+Subject: WO-40908
+
+The fault on AT-06715 was reported on 03/03/2026.
+We were told to expect about 6.5 hours of work.
+
+Regards,
+Marcus Oyelaran

@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41230
+Date raised: 28 July 2026
+Asset: AT-00015  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 24 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 29 July 2026
+Requested by: Kenji Morita

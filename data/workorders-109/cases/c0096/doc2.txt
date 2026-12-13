@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41637
+Site: Garrow Hill Quarry
+Technician: Nadia Okafor
+Work completed on: 10 February 2026
+Time on site: 6:30
+Rate: 68.50 per hour
+Downtime: 0.5 h
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+Parts total: 23.60
+Remarks: No further action required.

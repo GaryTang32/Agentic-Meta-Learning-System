@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40460
+Date raised: 1 April 2026
+Asset: AT-09281  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 3.5 h
+Planned completion: 7 April 2026
+Warranty: No
+Requested by: Kenji Morita

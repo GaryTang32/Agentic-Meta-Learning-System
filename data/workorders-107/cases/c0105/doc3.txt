@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41789
+Reported on: 08/14/2026
+Asset: AT-06010  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 08/23/2026
+Warranty: No
+Requested by: Helena Duarte

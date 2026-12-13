@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41667
+Site: Northgate Press Shop
+Technician: Joanna Meszaros
+Work completed on: 12.04.2026
+Time on site: 8 h 00 min
+Rate: 110.00 per hour
+Downtime: 150 min
+Parts used: see the parts list
+Parts total: 532.05
+Follow-up required: [ ]
+Remarks: Work carried out as described.

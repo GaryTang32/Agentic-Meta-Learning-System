@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41668
+Reported on: 02/28/2026
+Asset: AT-03229  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 4 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 02/28/2026
+Requested by: Ingrid Solberg

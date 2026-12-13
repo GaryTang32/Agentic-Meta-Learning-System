@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40187
+Raised: 06/11/2026
+Asset: AT-00322  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Urgent
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 06/14/2026
+Warranty: Yes
+Requested by: Lucia Ferrante

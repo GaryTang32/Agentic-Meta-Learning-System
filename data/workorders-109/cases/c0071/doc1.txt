@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41207
+Date raised: 25.02.2026
+Asset: AT-05215  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 24 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 28.02.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

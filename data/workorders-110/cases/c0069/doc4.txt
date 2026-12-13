@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41174
+Date raised: 17 July 2026
+Asset: AT-06453  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 48 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 6.5 h
+Planned completion: 26 July 2026
+Requested by: Tomasz Wieczorek

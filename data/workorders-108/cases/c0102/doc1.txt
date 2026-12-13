@@ -1,0 +1,15 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41740
+Date raised: 12 May 2026
+Asset: AT-01565  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Urgent
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 1.5 h
+Planned completion: 18 May 2026
+Warranty: Yes
+Requested by: Kenji Morita

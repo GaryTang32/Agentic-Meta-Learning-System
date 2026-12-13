@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40751
+Date raised: 7 March 2026
+Asset: AT-06379  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 10 March 2026
+Requested by: Marcus Oyelaran

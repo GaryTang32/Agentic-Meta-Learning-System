@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41213
+Raised: 11.08.2026
+Asset: AT-07190  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: High
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 13.08.2026
+Warranty: No
+Requested by: Dmitri Volkov

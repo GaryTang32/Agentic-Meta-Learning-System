@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41080
+Site: Garrow Hill Quarry
+Technician: Bram Vandersteen
+Work completed on: 7 August 2026
+Time on site: 1.25 h
+Rate: 96.50 per hour
+Downtime: 5 h
+Parts used:
+  1 x Solenoid valve at 119.00
+  2 x Fuse set 32A at 9.75
+Total charge: 259.12
+Follow-up required: [ ]
+Remarks: Work carried out as described.

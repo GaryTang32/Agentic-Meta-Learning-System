@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41293
+Date raised: 07.05.2026
+Asset: AT-07696  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 11.05.2026
+Requested by: Lucia Ferrante

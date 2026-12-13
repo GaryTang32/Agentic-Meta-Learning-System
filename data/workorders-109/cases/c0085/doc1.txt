@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41451
+Site: Northgate Press Shop
+Technician: Elsie Thornbury
+Work completed on: 10.08.2026
+Time on site: 2 h
+Rate: 96.50 per hour
+Downtime: 120 min
+Parts used: see the parts list
+Parts total: 23.60
+Remarks: Recommend replacing the coupling at the next shutdown.

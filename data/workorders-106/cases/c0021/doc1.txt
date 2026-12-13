@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40360
+Reported on: 04/01/2026
+Asset: AT-09524  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: High
+Assigned to: Rhys Calloway (Ashgrove Maintenance)
+Estimated labour: 0.5 h
+Planned completion: 04/02/2026
+Warranty: Yes
+Requested by: Priya Raman

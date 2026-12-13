@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41465
+Site: Inverloch Distillery
+Technician: Rhys Calloway
+Work completed on: 08/04/2026
+Time on site: 4 h 00 min
+Rate: 110.00 per hour
+Downtime: 1 h
+Parts used: see the parts list
+Total charge: 649.70
+Remarks: Recommend replacing the coupling at the next shutdown.

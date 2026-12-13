@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41921
+Reported on: 19 February 2026
+Asset: AT-05477  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 2 hours
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 1.25 h
+Planned completion: 21 February 2026
+Warranty: No
+Requested by: Priya Raman

@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41040
+Raised: 02/10/2026
+Asset: AT-05516  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 4 hours
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 02/12/2026
+Warranty: Yes
+Requested by: Helena Duarte

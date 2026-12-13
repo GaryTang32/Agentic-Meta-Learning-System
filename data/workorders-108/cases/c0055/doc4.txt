@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40941
+Site: Fenwick Cold Store
+Technician: Goran Petrovic
+Work completed on: 07.08.2026
+Time on site: 0:45
+Rate: 68.50 per hour
+Downtime: 420 min
+Parts used: see the parts list
+Total charge: 163.18
+Remarks: Monitor for a week and inspect again.

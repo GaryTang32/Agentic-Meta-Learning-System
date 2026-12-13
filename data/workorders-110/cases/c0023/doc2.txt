@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40394
+Date raised: 09.02.2026
+Asset: AT-02132  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 72 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 14.02.2026
+Requested by: Samuel Achterberg

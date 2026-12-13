@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41368
+Raised: 5 May 2026
+Asset: AT-09369  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 8 May 2026
+Requested by: Samuel Achterberg

@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40561
+Date raised: 14.02.2026
+Asset: AT-02932  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 1.25 h
+Planned completion: 18.02.2026
+Warranty: No
+Requested by: Helena Duarte

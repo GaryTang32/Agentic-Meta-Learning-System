@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41468
+Date raised: 01.05.2026
+Asset: AT-09106  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 72 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 07.05.2026
+Requested by: Priya Raman

@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40751
+Raised: 07/05/2026
+Asset: AT-09243  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: High
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 1.25 h
+Planned completion: 07/09/2026
+Requested by: Kenji Morita

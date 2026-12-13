@@ -1,0 +1,9 @@
+From: marcus@northgate.example
+To: maintenance desk
+Subject: WO-40227
+
+The fault on AT-01596 was reported on 11.03.2026.
+We were told to expect about 6 hours of work.
+
+Regards,
+Marcus Oyelaran

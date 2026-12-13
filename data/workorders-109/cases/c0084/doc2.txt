@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41432
+Raised: 04/21/2026
+Asset: AT-07255  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 5 h
+Planned completion: 04/26/2026
+Warranty: Yes
+Requested by: Samuel Achterberg

@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41140
+Site: Fenwick Cold Store
+Technician: Felix Aubert
+Work completed on: 26.05.2026
+Time on site: 0 h 30 min
+Rate: 68.50 per hour
+Downtime: 1 h
+Parts used: see the parts list
+Remarks: Tested under load, all in order.

@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41465
+Reported on: 07/31/2026
+Asset: AT-00560  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 4 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 08/06/2026
+Warranty: Yes
+Requested by: Priya Raman

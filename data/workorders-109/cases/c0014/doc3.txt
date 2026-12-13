@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40243
+Site: Marlow Creek Dairy
+Technician: Bram Vandersteen
+Work completed on: 15.08.2026
+Time on site: 1 h
+Rate: 96.50 per hour
+Downtime: 300 min
+Parts used: see the parts list
+Total charge: 276.30
+Remarks: Monitor for a week and inspect again.

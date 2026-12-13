@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40127
+Site: Kirkstead Sawmill
+Technician: Tariq Haddad
+Work completed on: 13 March 2026
+Time on site: 5 h 00 min
+Rate: 110.00 per hour
+Downtime: 7 h
+Parts used: see the parts list
+Parts total: 12.80
+Total charge: 562.80
+Follow-up required: [x]
+Remarks: Work carried out as described.

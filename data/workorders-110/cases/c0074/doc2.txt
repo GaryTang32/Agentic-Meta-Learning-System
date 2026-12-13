@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41267
+Raised: 09.05.2026
+Asset: AT-02393  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 12.05.2026
+Requested by: Kenji Morita

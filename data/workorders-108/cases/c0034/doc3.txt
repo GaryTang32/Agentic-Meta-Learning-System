@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40582
+Date raised: 17.03.2026
+Asset: AT-03182  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Urgent
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 17.03.2026
+Requested by: Priya Raman

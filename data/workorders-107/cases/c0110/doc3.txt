@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41871
+Site: Kirkstead Sawmill
+Technician: Oksana Bilyk
+Work completed on: 23 April 2026
+Time on site: 1:00
+Rate: 62.00 per hour
+Downtime: 0.5 h
+Parts used:
+  2 x Hydraulic hose 2m at 62.50
+  4 x Seal kit SK-12 at 37.90
+  4 x V-belt SPB 2000 at 23.60
+Parts total: 371.00
+Remarks: Temporary repair only, a return visit is needed.

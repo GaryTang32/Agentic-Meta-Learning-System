@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40123
+Date raised: 21.08.2026
+Asset: AT-00775  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 6.5 h
+Planned completion: 27.08.2026
+Warranty: Yes
+Requested by: Samuel Achterberg

@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41556
+Site: Birchfield Foundry
+Technician: Goran Petrovic
+Work completed on: 14.04.2026
+Time on site: 2:00
+Rate: 68.50 per hour
+Downtime: 7 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  2 x Bearing 6205-2RS at 14.80
+Remarks: Monitor for a week and inspect again.

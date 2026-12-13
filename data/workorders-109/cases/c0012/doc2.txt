@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40210
+Date raised: 05.02.2026
+Asset: AT-06312  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 07.02.2026
+Warranty: Yes
+Requested by: Priya Raman

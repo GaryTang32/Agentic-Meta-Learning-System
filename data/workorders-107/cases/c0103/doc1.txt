@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41752
+Site: Kirkstead Sawmill
+Technician: Nadia Okafor
+Work completed on: 28 February 2026
+Time on site: 6:30
+Rate: 62.00 per hour
+Downtime: 5 h
+Parts used:
+  1 x Solenoid valve at 119.00
+Parts total: 119.00
+Remarks: Fault cleared and the job is closed.

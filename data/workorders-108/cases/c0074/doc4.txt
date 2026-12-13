@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+Work request
+Reference: WO-41262
+Reported on: 08.06.2026
+Asset: AT-02766  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Normal
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 5 h
+Planned completion: 11.06.2026
+Warranty: No
+Requested by: Dmitri Volkov

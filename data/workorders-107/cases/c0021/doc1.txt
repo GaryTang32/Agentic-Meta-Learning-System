@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40364
+Date raised: 03.02.2026
+Asset: AT-08637  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 24 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 09.02.2026
+Warranty: No
+Requested by: Dmitri Volkov

@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40632
+Raised: 16 February 2026
+Asset: AT-00966  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 22 February 2026
+Warranty: No
+Requested by: Aoife Brennan

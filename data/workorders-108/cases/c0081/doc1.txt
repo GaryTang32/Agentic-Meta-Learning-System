@@ -1,0 +1,15 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41383
+Site: Juniper Lane Bakery
+Technician: Nadia Okafor
+Work completed on: 9 February 2026
+Time on site: 3 h
+Rate: 74.00 per hour
+Downtime: 90 min
+Parts used:
+  1 x Bearing 6205-2RS at 14.80
+  1 x Fuse set 32A at 9.75
+  4 x V-belt SPB 2000 at 23.60
+Parts total: 118.95
+Total charge: 340.95
+Remarks: Unit returned to service, nothing outstanding.

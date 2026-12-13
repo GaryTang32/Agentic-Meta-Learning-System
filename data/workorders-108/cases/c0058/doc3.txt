@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40989
+Date raised: 17 April 2026
+Asset: AT-07748  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 4 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 17 April 2026
+Warranty: Yes
+Requested by: Samuel Achterberg

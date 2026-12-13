@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-40349
+Reported on: 24.04.2026
+Asset: AT-08728  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 8 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 27.04.2026
+Warranty: Yes
+Requested by: Ingrid Solberg

@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40052
+Reported on: 25 June 2026
+Asset: AT-01196  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Goran Petrovic (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 2 July 2026
+Warranty: Yes
+Requested by: Lucia Ferrante

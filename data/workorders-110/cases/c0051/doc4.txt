@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-40871
+Reported on: 28.05.2026
+Asset: AT-09734  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 72 hours
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 28.05.2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

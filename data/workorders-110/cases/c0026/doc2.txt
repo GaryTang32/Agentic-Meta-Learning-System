@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40446
+Reported on: 04/21/2026
+Asset: AT-03526  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 24 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 04/22/2026
+Warranty: Yes
+Requested by: Ingrid Solberg

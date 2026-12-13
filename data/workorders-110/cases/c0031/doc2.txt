@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40536
+Date raised: 31.07.2026
+Asset: AT-04662  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Normal
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 01.08.2026
+Requested by: Helena Duarte

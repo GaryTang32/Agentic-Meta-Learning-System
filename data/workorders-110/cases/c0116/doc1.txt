@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41980
+Site: Inverloch Distillery
+Technician: Rhys Calloway
+Work completed on: 05/13/2026
+Time on site: 0.5 h
+Rate: 85.00 per hour
+Downtime: 4 h
+Parts used:
+  4 x Coupling insert 95A at 28.30
+Follow-up required: [ ]
+Remarks: Work carried out as described.

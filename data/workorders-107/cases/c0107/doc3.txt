@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41823
+Date raised: 16.08.2026
+Asset: AT-01790  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 24 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 17.08.2026
+Requested by: Dmitri Volkov

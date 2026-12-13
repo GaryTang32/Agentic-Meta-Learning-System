@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40227
+Raised: 11.03.2026
+Asset: AT-01596  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 16.03.2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

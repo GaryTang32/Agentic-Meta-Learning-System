@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40939
+Site: Inverloch Distillery
+Technician: Elsie Thornbury
+Work completed on: 06/01/2026
+Time on site: 3 h 30 min
+Rate: 68.50 per hour
+Downtime: 4 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  1 x Grease cartridge EP2 at 6.40
+Parts total: 44.30
+Total charge: 284.05
+Remarks: Fault cleared and the job is closed.

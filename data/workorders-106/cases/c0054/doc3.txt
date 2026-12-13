@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40926
+Date raised: 16 April 2026
+Asset: AT-06732  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 8 hours
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 19 April 2026
+Warranty: Yes
+Requested by: Ingrid Solberg

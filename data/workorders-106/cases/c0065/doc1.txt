@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+Work request
+Reference: WO-41106
+Reported on: 10 May 2026
+Asset: AT-05777  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 72 hours
+Assigned to: Rhys Calloway (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 19 May 2026
+Requested by: Helena Duarte

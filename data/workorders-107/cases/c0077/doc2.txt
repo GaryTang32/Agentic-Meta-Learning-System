@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41309
+Date raised: 28.07.2026
+Asset: AT-01100  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 48 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 03.08.2026
+Warranty: Yes
+Requested by: Helena Duarte

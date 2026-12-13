@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40867
+Reported on: 08/02/2026
+Asset: AT-06870  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Bram Vandersteen (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 08/08/2026
+Requested by: Aoife Brennan

@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41877
+Site: Birchfield Foundry
+Technician: Nadia Okafor
+Work completed on: 15.08.2026
+Time on site: 5 h
+Rate: 74.00 per hour
+Downtime: 3 h
+Parts used: none
+Remarks: Fault cleared and the job is closed.

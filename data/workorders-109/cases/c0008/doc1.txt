@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40139
+Raised: 18 June 2026
+Asset: AT-05673  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 1.25 h
+Planned completion: 20 June 2026
+Warranty: No
+Requested by: Dmitri Volkov

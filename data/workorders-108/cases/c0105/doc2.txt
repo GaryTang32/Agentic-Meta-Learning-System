@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41786
+Site: Garrow Hill Quarry
+Technician: Yusuf Demir
+Work completed on: 29 July 2026
+Time on site: 6:30
+Rate: 68.50 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Total charge: 778.05
+Remarks: Fault cleared and the job is closed.

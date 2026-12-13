@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40034
+Reported on: 06/20/2026
+Asset: AT-08428  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 2 hours
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 06/20/2026
+Requested by: Aoife Brennan

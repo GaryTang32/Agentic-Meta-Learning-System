@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41109
+Site: Garrow Hill Quarry
+Technician: Goran Petrovic
+Work completed on: 18 June 2026
+Time on site: 2:30
+Rate: 68.50 per hour
+Downtime: 3 h
+Parts used:
+  2 x Coupling insert 95A at 28.30
+  2 x Contactor 24V 40A at 88.00
+Parts total: 232.60
+Remarks: Fault cleared and the job is closed.

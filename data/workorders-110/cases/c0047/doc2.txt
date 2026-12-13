@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+Work request
+Reference: WO-40801
+Reported on: 06/17/2026
+Asset: AT-09489  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 2 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 06/21/2026
+Requested by: Kenji Morita

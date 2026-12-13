@@ -1,0 +1,9 @@
+From: priya@eskdale.example
+To: maintenance desk
+Subject: WO-41979
+
+The fault on AT-02097 was reported on 26.06.2026.
+We were told to expect about 2 hours of work.
+
+Regards,
+Priya Raman

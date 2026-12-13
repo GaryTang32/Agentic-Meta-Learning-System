@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-41721
+Reported on: 5 June 2026
+Asset: AT-02652  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: High
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 12 June 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

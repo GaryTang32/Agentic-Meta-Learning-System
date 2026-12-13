@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41029
+Site: Juniper Lane Bakery
+Technician: Yusuf Demir
+Work completed on: 07/28/2026
+Time on site: 1:15
+Rate: 68.50 per hour
+Downtime: 420 min
+Parts used: see the parts list
+Parts total: 14.80
+Remarks: No further action required.

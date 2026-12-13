@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40834
+Site: Aldgate Bottling Plant
+Technician: Bram Vandersteen
+Work completed on: 07/22/2026
+Time on site: 2 h 30 min
+Rate: 68.50 per hour
+Downtime: 240 min
+Parts used:
+  1 x Grease cartridge EP2 at 6.40
+Parts total: 6.40
+Remarks: No further action required.

@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41861
+Date raised: 21 May 2026
+Asset: AT-03148  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 1.25 h
+Planned completion: 24 May 2026
+Warranty: Yes
+Requested by: Priya Raman

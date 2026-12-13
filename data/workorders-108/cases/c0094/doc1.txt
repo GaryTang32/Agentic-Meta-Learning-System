@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41600
+Site: Garrow Hill Quarry
+Technician: Rhys Calloway
+Work completed on: 1 March 2026
+Time on site: 6:30
+Rate: 68.50 per hour
+Downtime: 4 h
+Parts used: see the parts list
+Parts total: 274.30
+Follow-up required: [x]
+Remarks: Work carried out as described.

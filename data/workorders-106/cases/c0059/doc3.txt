@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-41004
+Reported on: 07/03/2026
+Asset: AT-07373  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 48 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 07/09/2026
+Warranty: No
+Requested by: Dmitri Volkov

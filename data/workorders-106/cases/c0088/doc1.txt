@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41496
+Site: Birchfield Foundry
+Technician: Yusuf Demir
+Work completed on: 8 August 2026
+Time on site: 0:45
+Rate: 62.00 per hour
+Downtime: 240 min
+Parts used: see the parts list
+Remarks: Tested under load, all in order.

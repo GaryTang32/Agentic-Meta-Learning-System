@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40889
+Site: Juniper Lane Bakery
+Technician: Nadia Okafor
+Work completed on: 02/15/2026
+Time on site: 3:30
+Rate: 74.00 per hour
+Downtime: 90 min
+Parts used: see the parts list
+Parts total: 41.25
+Total charge: 300.25
+Remarks: No further action required.

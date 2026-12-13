@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40551
+Site: Marlow Creek Dairy
+Technician: Callum Reyes
+Work completed on: 11.02.2026
+Time on site: 0.5 h
+Rate: 96.50 per hour
+Downtime: 420 min
+Parts used:
+  4 x Fuse set 32A at 9.75
+Remarks: Temporary repair only, a return visit is needed.

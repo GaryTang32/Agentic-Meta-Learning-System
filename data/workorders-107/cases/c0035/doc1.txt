@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40596
+Date raised: 09.02.2026
+Asset: AT-06117  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 2 hours
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 09.02.2026
+Requested by: Lucia Ferrante

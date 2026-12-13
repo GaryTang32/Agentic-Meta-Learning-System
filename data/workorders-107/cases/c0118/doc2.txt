@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-42012
+Site: Hollins Feed Mill
+Technician: Felix Aubert
+Work completed on: 28.02.2026
+Time on site: 2:30
+Rate: 62.00 per hour
+Downtime: 4 h
+Parts used:
+  1 x Hydraulic hose 2m at 62.50
+  4 x Coupling insert 95A at 28.30
+  1 x Contactor 24V 40A at 88.00
+Remarks: Fault cleared and the job is closed.

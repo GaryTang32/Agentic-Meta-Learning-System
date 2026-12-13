@@ -1,0 +1,15 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40332
+Date raised: 08.02.2026
+Asset: AT-04471  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 48 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 11.02.2026
+Warranty: No
+Requested by: Priya Raman

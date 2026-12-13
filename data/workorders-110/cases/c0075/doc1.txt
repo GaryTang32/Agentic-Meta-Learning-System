@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41278
+Site: Fenwick Cold Store
+Technician: Oksana Bilyk
+Work completed on: 21.08.2026
+Time on site: 3:00
+Rate: 74.00 per hour
+Downtime: 7 h
+Parts used:
+  1 x Bearing 6205-2RS at 14.80
+Follow-up required: [x]
+Remarks: Work carried out as described.

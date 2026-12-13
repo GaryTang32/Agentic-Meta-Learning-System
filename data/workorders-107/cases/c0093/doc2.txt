@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41584
+Site: Fenwick Cold Store
+Technician: Felix Aubert
+Work completed on: 15.02.2026
+Time on site: 0:30
+Rate: 62.00 per hour
+Downtime: 420 min
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  4 x Hydraulic hose 2m at 62.50
+Total charge: 318.90
+Remarks: Recommend replacing the coupling at the next shutdown.

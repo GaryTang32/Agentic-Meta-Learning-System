@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40495
+Reported on: 04/30/2026
+Asset: AT-05694  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 5 h
+Planned completion: 05/05/2026
+Requested by: Helena Duarte

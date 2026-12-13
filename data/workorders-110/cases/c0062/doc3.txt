@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41054
+Date raised: 16.06.2026
+Asset: AT-02192  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Urgent
+Assigned to: Nadia Okafor (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 19.06.2026
+Warranty: No
+Requested by: Marcus Oyelaran

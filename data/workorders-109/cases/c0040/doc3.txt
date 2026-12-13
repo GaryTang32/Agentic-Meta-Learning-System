@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40689
+Raised: 22 March 2026
+Asset: AT-05169  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 23 March 2026
+Requested by: Ingrid Solberg

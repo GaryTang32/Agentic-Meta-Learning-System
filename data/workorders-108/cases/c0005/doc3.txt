@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40087
+Date raised: 20.02.2026
+Asset: AT-04032  Tannhauser Pumps TP 55
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 2 hours
+Assigned to: Tariq Haddad (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 25.02.2026
+Warranty: No
+Requested by: Lucia Ferrante

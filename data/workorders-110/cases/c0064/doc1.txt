@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41089
+Date raised: 16.07.2026
+Asset: AT-01698  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 2 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 20.07.2026
+Requested by: Marcus Oyelaran

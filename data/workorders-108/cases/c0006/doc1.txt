@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40107
+Date raised: 15 February 2026
+Asset: AT-08540  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Normal
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 3.5 h
+Planned completion: 20 February 2026
+Warranty: No
+Requested by: Priya Raman

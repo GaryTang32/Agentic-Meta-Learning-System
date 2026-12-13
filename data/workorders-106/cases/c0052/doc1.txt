@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40886
+Site: Lowther Glassworks
+Technician: Joanna Meszaros
+Work completed on: 29 July 2026
+Time on site: 3 h 00 min
+Rate: 68.50 per hour
+Downtime: 2 h
+Parts used:
+  4 x Seal kit SK-12 at 37.90
+  4 x Contactor 24V 40A at 88.00
+Remarks: Fault cleared and the job is closed.

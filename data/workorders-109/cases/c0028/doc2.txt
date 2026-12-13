@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40480
+Site: Garrow Hill Quarry
+Technician: Elsie Thornbury
+Work completed on: 18 May 2026
+Time on site: 8 h
+Rate: 96.50 per hour
+Downtime: 4 h
+Parts used:
+  2 x Proximity sensor M18 at 41.25
+Parts total: 82.50
+Remarks: Fault cleared and the job is closed.

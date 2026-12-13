@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41106
+Site: Lowther Glassworks
+Technician: Rhys Calloway
+Work completed on: 16 May 2026
+Time on site: 8:00
+Rate: 62.00 per hour
+Downtime: 7 h
+Parts used: see the parts list
+Parts total: 154.85
+Total charge: 650.85
+Follow-up required: [x]
+Remarks: Work carried out as described.

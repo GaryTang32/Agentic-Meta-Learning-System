@@ -1,0 +1,9 @@
+From: kenji@inverloch.example
+To: maintenance desk
+Subject: WO-41313
+
+The fault on AT-09739 was reported on 14.05.2026.
+We were told to expect about 8 hours of work.
+
+Regards,
+Kenji Morita

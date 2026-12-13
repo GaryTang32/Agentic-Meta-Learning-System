@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41450
+Site: Northgate Press Shop
+Technician: Nadia Okafor
+Work completed on: 18.06.2026
+Time on site: 1.5 h
+Rate: 74.00 per hour
+Downtime: 90 min
+Parts used: see the parts list
+Parts total: 125.00
+Total charge: 236.00
+Remarks: No further action required.

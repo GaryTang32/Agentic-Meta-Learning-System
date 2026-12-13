@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41823
+Site: Fenwick Cold Store
+Technician: Maeve Lindqvist
+Work completed on: 31.05.2026
+Time on site: 1 h 15 min
+Rate: 110.00 per hour
+Downtime: 2.5 h
+Parts used: see the parts list
+Parts total: 326.00
+Remarks: Temporary repair only, a return visit is needed.

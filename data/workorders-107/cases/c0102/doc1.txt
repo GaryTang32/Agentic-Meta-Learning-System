@@ -1,0 +1,9 @@
+From: tomasz@fenwick.example
+To: maintenance desk
+Subject: WO-41743
+
+The fault on AT-05873 was reported on 16.02.2026.
+We were told to expect about 2 hours of work.
+
+Regards,
+Tomasz Wieczorek

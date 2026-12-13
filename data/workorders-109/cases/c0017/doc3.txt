@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40290
+Reported on: 06/06/2026
+Asset: AT-08147  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 06/08/2026
+Requested by: Lucia Ferrante

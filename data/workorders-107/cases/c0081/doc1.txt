@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41384
+Reported on: 1 August 2026
+Asset: AT-01748  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 4 hours
+Assigned to: Nadia Okafor (Trident Plant Services)
+Estimated labour: 0.75 h
+Planned completion: 7 August 2026
+Warranty: No
+Requested by: Samuel Achterberg

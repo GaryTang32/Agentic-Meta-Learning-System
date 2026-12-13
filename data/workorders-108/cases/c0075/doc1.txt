@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41275
+Reported on: 3 February 2026
+Asset: AT-06316  Tannhauser Pumps TP 55
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Urgent
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 2.5 h
+Planned completion: 4 February 2026
+Warranty: No
+Requested by: Samuel Achterberg

@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41634
+Site: Corran Bay Terminal
+Technician: Bram Vandersteen
+Work completed on: 05.02.2026
+Time on site: 8 h 00 min
+Rate: 68.50 per hour
+Downtime: 420 min
+Parts used: see the parts list
+Parts total: 119.00
+Total charge: 667.00
+Remarks: Unit returned to service, nothing outstanding.

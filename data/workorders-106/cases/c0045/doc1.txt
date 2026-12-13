@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40766
+Date raised: 22 July 2026
+Asset: AT-04814  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Urgent
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 25 July 2026
+Requested by: Priya Raman

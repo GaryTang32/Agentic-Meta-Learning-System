@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41160
+Date raised: 29 March 2026
+Asset: AT-08604  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 4 April 2026
+Warranty: Yes
+Requested by: Ingrid Solberg

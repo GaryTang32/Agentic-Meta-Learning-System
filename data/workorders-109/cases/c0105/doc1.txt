@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41787
+Date raised: 15.06.2026
+Asset: AT-06732  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Normal
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 19.06.2026
+Requested by: Samuel Achterberg

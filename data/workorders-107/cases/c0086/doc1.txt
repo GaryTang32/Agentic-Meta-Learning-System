@@ -1,0 +1,9 @@
+From: priya@inverloch.example
+To: maintenance desk
+Subject: WO-41465
+
+The fault on AT-00560 was reported on 07/31/2026.
+The job took 4 hours and was finished on 08/06/2026.
+
+Regards,
+Priya Raman

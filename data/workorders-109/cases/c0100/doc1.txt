@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+Work request
+Reference: WO-41703
+Reported on: 06/24/2026
+Asset: AT-01278  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 24 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 06/26/2026
+Warranty: No
+Requested by: Tomasz Wieczorek

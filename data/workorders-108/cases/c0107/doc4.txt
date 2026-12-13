@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41826
+Reported on: 21 June 2026
+Asset: AT-01756  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 29 June 2026
+Requested by: Marcus Oyelaran

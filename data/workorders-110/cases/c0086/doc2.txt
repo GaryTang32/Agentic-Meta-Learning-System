@@ -1,0 +1,15 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41464
+Site: Corran Bay Terminal
+Technician: Oksana Bilyk
+Work completed on: 29.04.2026
+Time on site: 2:30
+Rate: 74.00 per hour
+Downtime: 1 h
+Parts used:
+  1 x Hydraulic hose 2m at 62.50
+  2 x Proximity sensor M18 at 41.25
+Parts total: 145.00
+Total charge: 330.00
+Follow-up required: [x]
+Remarks: Work carried out as described.

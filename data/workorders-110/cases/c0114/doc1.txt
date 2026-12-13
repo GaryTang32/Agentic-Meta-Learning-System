@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41945
+Date raised: 8 April 2026
+Asset: AT-05639  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 48 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 11 April 2026
+Warranty: Yes
+Requested by: Dmitri Volkov

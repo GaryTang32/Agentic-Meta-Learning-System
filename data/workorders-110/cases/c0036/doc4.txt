@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40620
+Date raised: 20.03.2026
+Asset: AT-01775  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 2 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 5 h
+Planned completion: 27.03.2026
+Warranty: No
+Requested by: Aoife Brennan

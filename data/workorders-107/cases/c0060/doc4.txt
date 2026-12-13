@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41029
+Raised: 05/09/2026
+Asset: AT-05008  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Joanna Meszaros (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 05/17/2026
+Requested by: Aoife Brennan

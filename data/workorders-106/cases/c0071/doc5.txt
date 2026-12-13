@@ -1,0 +1,9 @@
+From: dmitri@corran.example
+To: maintenance desk
+Subject: WO-41213
+
+The fault on AT-07190 was reported on 11.08.2026.
+We were told to expect about 6 hours of work.
+
+Regards,
+Dmitri Volkov

@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40257
+Date raised: 27.05.2026
+Asset: AT-01813  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Yusuf Demir (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 01.06.2026
+Warranty: No
+Requested by: Samuel Achterberg

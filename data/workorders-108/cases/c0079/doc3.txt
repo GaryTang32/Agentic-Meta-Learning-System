@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41349
+Raised: 12.05.2026
+Asset: AT-01578  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 1.5 h
+Planned completion: 17.05.2026
+Warranty: No
+Requested by: Marcus Oyelaran

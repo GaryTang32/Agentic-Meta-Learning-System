@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40208
+Date raised: 16 June 2026
+Asset: AT-09007  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 2 hours
+Assigned to: Elsie Thornbury (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 16 June 2026
+Warranty: Yes
+Requested by: Kenji Morita

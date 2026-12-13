@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41131
+Site: Birchfield Foundry
+Technician: Tariq Haddad
+Work completed on: 9 June 2026
+Time on site: 1 h 15 min
+Rate: 110.00 per hour
+Downtime: 30 min
+Parts used: see the parts list
+Parts total: 25.60
+Remarks: Fault cleared and the job is closed.

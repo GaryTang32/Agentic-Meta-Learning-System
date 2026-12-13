@@ -1,0 +1,9 @@
+From: priya@juniper.example
+To: maintenance desk
+Subject: WO-41130
+
+The fault on AT-09134 was reported on 06/10/2026.
+The job took 0.75 hours and was finished on 06/13/2026.
+
+Regards,
+Priya Raman

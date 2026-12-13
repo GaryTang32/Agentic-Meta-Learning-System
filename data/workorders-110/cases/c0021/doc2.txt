@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40361
+Date raised: 20 August 2026
+Asset: AT-02734  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 4 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 25 August 2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

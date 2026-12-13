@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41471
+Site: Kirkstead Sawmill
+Technician: Joanna Meszaros
+Work completed on: 07/06/2026
+Time on site: 1 h 00 min
+Rate: 110.00 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Parts total: 304.00
+Remarks: Part on order, a second visit is needed to fit it.

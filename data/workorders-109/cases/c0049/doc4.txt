@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40839
+Site: Juniper Lane Bakery
+Technician: Callum Reyes
+Work completed on: 07/09/2026
+Time on site: 5 h
+Rate: 96.50 per hour
+Downtime: 300 min
+Parts used: see the parts list
+Total charge: 520.40
+Remarks: Fault cleared and the job is closed.

@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41488
+Date raised: 04.08.2026
+Asset: AT-09683  Vossloh-Kern VK-220
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Urgent
+Assigned to: Elsie Thornbury (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 07.08.2026
+Warranty: Yes
+Requested by: Helena Duarte

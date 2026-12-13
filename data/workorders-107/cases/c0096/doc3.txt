@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41634
+Site: Hollins Feed Mill
+Technician: Oksana Bilyk
+Work completed on: 14.04.2026
+Time on site: 3:30
+Rate: 62.00 per hour
+Downtime: 5 h
+Parts used: see the parts list
+Parts total: 223.10
+Total charge: 440.10
+Remarks: Fault cleared and the job is closed.

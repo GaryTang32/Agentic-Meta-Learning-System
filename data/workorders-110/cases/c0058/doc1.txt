@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40992
+Raised: 03/01/2026
+Asset: AT-08488  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 03/06/2026
+Warranty: No
+Requested by: Helena Duarte

@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41944
+Site: Northgate Press Shop
+Technician: Nadia Okafor
+Work completed on: 02.03.2026
+Time on site: 1 h
+Rate: 74.00 per hour
+Downtime: 150 min
+Parts used:
+  1 x Solenoid valve at 119.00
+  4 x Seal kit SK-12 at 37.90
+  1 x Bearing 6205-2RS at 14.80
+Remarks: No further action required.
