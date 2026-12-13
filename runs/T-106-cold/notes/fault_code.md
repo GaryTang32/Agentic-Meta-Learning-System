@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three code fields are name→code lookups with about 80–100% consistency, so memory mappings are the right form. The c0110 total_cost break looks like run noise, and the run will show whether it recurs. The same pattern probably applies to other keyed fields such as manufacturer and asset_tag, which a later move could take together.

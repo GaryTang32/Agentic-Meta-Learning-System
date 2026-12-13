@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three fields are pure lookups from printed names. Check after the run whether names without enough training cases stay empty (expected). Consider that sibling code fields in other tables may follow the same pattern (manufacturer, asset_tag). c0026 and c0040 are suspect labels, left alone.

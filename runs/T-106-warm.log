@@ -1,0 +1,31 @@
+round 0: baseline train raw 50.3% · val raw 50.1% · 13 training cells flipped between identical runs · 55.4% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · All three miss on every clean training cell, and the labels are not in the documents. They look like codes tha
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 84.4% clean 90.6% · val raw 85.2% · coverage 93.2%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +206.5 (threshold 6.2) 
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +163.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority,warranty (trainer) · These two have the most stable errors (priority 21, warranty 17). Both are labelled with values that are not s
+   move  step 1: survey  (trainer) · Four fields still have errors (asset_tag, warranty, site_code, priority), all flagged label_not_in_docs. I wan
+   move  step 2: fix asset_tag (trainer) · asset_tag has the most stable errors (11). The cases shown look like one padding difference ("AT-2397" vs "AT-
+   asked the senior C-0001 while fixing priority, warranty (round 2): 'warranty YES labels unsupported' · 1 round(s) · closed by the trainer's step ending · $0.35
+   asked the senior C-0002 while fixing asset_tag (round 2): 'asset_tag leading zeros' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 8, the senior's blind check agreed on 3
+round 2: 2 experiments · working v004 · train raw 88.9% clean 97.3% · val raw 88.7% · coverage 91.7%
+   E-0003 fix       priority,warranty                  accepted    gain +38.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0004 fix       asset_tag                          accepted    gain +9.0 (threshold 2.0)  [11 notes · 1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority,site_code (trainer) · Both fields keep the most stable errors (priority 10, site_code 9). The survey found most of them are empty an
+   move  step 1: fix site_code (trainer) · These two fields have the most stable errors left (site_code 9, priority 10 of the clean training cells). The 
+   asked the senior C-0003 while fixing priority, site_code (round 3): 'site_code minority labels' · 1 round(s) · closed by the trainer's step ending · $0.12
+   asked the senior C-0004 while fixing site_code (round 3): 'Corran Bay empties and stray site_code labels' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 3: 2 experiments · working v005 · train raw 89.3% clean 98.0% · val raw 88.8% · coverage 91.5%
+   E-0005 fix       priority,site_code                 accepted    gain +7.0 (threshold 2.0)  [7 notes · 1 test run(s)]
+   E-0006 fix       site_code                          no_change    · the trainer proposed no edits
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Remaining stable errors are one-offs or closed (site_code, C-0003). follow_up has a single stable error, and n
+round 4: 0 experiments · working v005 · train raw 89.3% clean 98.0% · val raw 88.8% · coverage 91.5%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 85.6% · empty bundle 49.2%
+spent $5.79

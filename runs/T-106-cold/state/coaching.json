@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before you close a field as unfixable, open every case in its error list. In E-0007 you opened 2 of 6 and named the unopened ones as your own disproof.",
+    "When the remaining errors are empty answers, write down how many cells an edit confined to them could break before you predict 0. Key consistency is not the same as breakage risk.",
+    "Open each knowledge base item before you cite it. You cited K-0010 in E-0007 with kb_opened empty, the same slip as in E-0005 and E-0006."
+  ],
+  "round": 4
+}

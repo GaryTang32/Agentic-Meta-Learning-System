@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): The absent-line cases split roughly evenly (9 NO, 8 YES) and nothing printed separates them. The default NO takes the larger half and caps this field at about 9 more cells. The only_unexplained crosstab is biased toward YES for this field, so check how "unexplained" is defined before trusting it on YES/NO fields.

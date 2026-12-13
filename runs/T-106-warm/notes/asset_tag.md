@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The padding difference is keyed by site: Juniper Lane Bakery strips, six other sites keep the zeros, and Corran Bay Terminal is mixed with no visible separator. The lint refuses any rule that contains training values, so write a rule with placeholders only. Next, check whether Corran Bay's stripped cases share a layout or a date format.

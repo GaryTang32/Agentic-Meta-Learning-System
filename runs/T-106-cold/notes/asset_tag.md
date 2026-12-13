@@ -1,0 +1,2 @@
+- E-0005 (round 3, accepted): Juniper is 8 of 8 stripped and other clean sites are padded. Corran Bay is mixed with no visible cause, so it is left alone. Keep rule text free of example values to pass the lint. The three suspect labels get no fix.
+- E-0006 (round 3, accepted): The empty priority cells came from windows the table lacked (4 h and 72 h). Corran Bay has no stable site code: only 4 of 7 cases agree, so the memory lint refuses it. Next, compare the Corran documents of padded and stripped asset tags for a printed separator before writing any keyed rule.
