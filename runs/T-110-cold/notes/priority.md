@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The 10 empty answers share one cause: response hours with no P-code. The word-to-code mismatches (c0052, c0072) are 2 cases with no visible key, so I left them alone. Next time, check with crosstab whether any visible key splits the "High" cases between P1 and P2, and count the remaining stable errors after this card runs.

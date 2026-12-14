@@ -1,0 +1,19 @@
+round 0: baseline train raw 51.0% · val raw 48.9% · 3 training cells flipped between identical runs · 58.0% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · These three fields fail on every clean cell with the hint label_not_in_docs. site_name and technician_name are
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 86.6% clean 92.2% · val raw 83.0% · coverage 93.2%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +217.5 (threshold 3.0) 
+   E-0002 fix       site_code,technician_id,fault_code accepted    gain +162.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+          first try gained +162.0 but damaged total_cost; repair: accepted after repair
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority,asset_tag (trainer) · Priority is wrong in all 40 cells because the extractor returns an empty string. The case documents print a wo
+   move  step 1: stop  (trainer) · The remaining stable errors are few. Priority has 5 cells and total_cost has 4, and the board marks 7 of those
+   suspect labels: the trainer named 1, the senior's blind check agreed on 1
+round 2: 1 experiments · working v003 · train raw 92.2% clean 98.5% · val raw 89.6% · coverage 92.6%
+   E-0003 fix       priority,asset_tag                 accepted    gain +64.0 (threshold 2.0)  [23 notes · 1 test run(s)]
+   senior: 3 knowledge operations applied, 1 rejected by code
+   move  step 0: stop  (trainer) · The 9 remaining stable errors (priority and total_cost) have no visible cause in the documents. They look like
+round 3: 0 experiments · working v003 · train raw 92.2% clean 98.5% · val raw 89.6% · coverage 92.6%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v003 raw 89.2% · empty bundle 48.8%
+spent $3.23

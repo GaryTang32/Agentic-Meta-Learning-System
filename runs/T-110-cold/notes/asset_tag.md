@@ -1,0 +1,1 @@
+- E-0003 (round 2, no_change): asset_tag: about 77% of labels keep the printed zero-padded form, and 14 are stripped with no visible key. Unless a pre-tool check on document features finds a separator, leave the field. If the five held-back errors turn out to be the same stripping, that confirms the noise reading.

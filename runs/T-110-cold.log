@@ -1,0 +1,20 @@
+round 0: baseline train raw 50.9% · val raw 49.4% · 9 training cells flipped between identical runs · 58.0% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · All three fail the same way: the label is not in the documents (40/40, 39/39 and 37/37 stable errors). Their k
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 88.1% clean 93.7% · val raw 86.2% · coverage 93.2%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +246.5 (threshold 4.7) 
+   E-0002 fix       site_code,technician_id,fault_code accepted    gain +160.5 (threshold 3.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag (trainer) · asset_tag has 11 stable errors, flagged label_not_in_docs. I'll check whether the tag is printed in a variant 
+   move  step 1: fix priority (trainer) · Priority has the most stable errors (18 of 40 clean cells) and has had no proposal yet. All 18 are hinted `lab
+   asked the senior C-0001 while fixing asset_tag (round 2): 'asset_tag stripped zeros, no edit' · 1 round(s) · closed by the trainer's step ending · $0.10
+   suspect labels: the trainer named 3, the senior's blind check agreed on 2
+round 2: 2 experiments · working v003 · train raw 90.9% clean 97.9% · val raw 87.8% · coverage 92.2%
+   E-0003 fix       asset_tag                          no_change    · the trainer proposed no edits [11 notes]
+   E-0004 fix       priority                           accepted    gain +23.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The remaining stable errors are mostly label_not_in_docs. asset_tag is closed after the senior's check (C-0001
+round 3: 0 experiments · working v003 · train raw 90.9% clean 97.9% · val raw 87.8% · coverage 92.2%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v003 raw 88.3% · empty bundle 48.5%
+spent $3.07

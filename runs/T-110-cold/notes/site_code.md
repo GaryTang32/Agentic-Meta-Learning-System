@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three codes behave as lookups from a printed key; the same pattern may hold for other fields whose label is not printed. Mechanical → fault_code (57%) and Fenwick → site_code (71%) are the weak keys. Check them after the run for any visible separator.

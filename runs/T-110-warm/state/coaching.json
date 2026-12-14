@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Write prediction_fixed as the full error-class count from the board times the mechanism's expected hit rate, and show that multiplication in the prediction. Three predictions in a row came in 46–131 cells too low.",
+    "When a \"label not in docs\" field returns empty, search the documents for words or numbers that translate one-to-one into the label codes before reaching for a key-based lookup.",
+    "Before stopping with stable errors left, open at least two of the remaining cells and record whether each is a mapping gap or a suspect label, so the stop decision rests on evidence."
+  ],
+  "round": 2
+}

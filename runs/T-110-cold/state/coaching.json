@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Training clean is 98% but validation raw is 88%. Pick next steps by unseen gain and validation errors, not by training stable errors, which are mostly label noise now.",
+    "When a field's remaining errors are all label_not_in_docs and four key crosstabs show no split, record it as noise in one line and move on. Do not open a no-edit experiment.",
+    "Before relying on a lookup table built from notes, count how many held-back error cells it would cover. Put that number in the prediction."
+  ],
+  "round": 2
+}
