@@ -603,11 +603,11 @@ JOBS = [
      ["trainer.py", "senior.py", "consult.py", "extractor.py", "protocol.py", "llm.py", "skills/*.md"]),
     ("The code skeleton: what no agent can change", C["blue"],
      ["loop.py", "gate.py", "audit.py", "bundle.py", "scoring.py", "flow.py", "sandbox.py", "runner.py", "dataset.py", "context.py",
-      "brief.py", "flows/*.toml"]),
+      "brief.py", "util.py", "flows/*.toml"]),
     ("Records and memory", C["aqua"], ["store.py", "kb.py", "graph.py", "index.py"]),
     ("Checking and reporting", C["yellow"], ["verify.py", "report.py", "cli.py"]),
     ("Test rig: simulator, synthetic problems, tests", GREY,
-     ["sim.py", "datagen.py", "datagen_claims.py", "datagen_invoices.py", "../tests/*.py"]),
+     ["sim.py", "datagen.py", "datagen_claims.py", "datagen_invoices.py", "datagen_workorders.py", "../tests/*.py"]),
 ]
 
 

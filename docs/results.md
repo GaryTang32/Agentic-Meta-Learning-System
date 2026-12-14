@@ -7,7 +7,7 @@ Everything here was measured with real models through the `amls` command line: H
 | | |
 | --- | --- |
 | **Shown** | From an empty bundle, the cheap extractor went from 39–52% to 92–96% on a locked test split, on three different synthetic problems, in one or two rounds, for about $1.50 to $2.30 a run. Only the trainer's edits to the extractor's instructions, tools and memory did this, and code judged every edit. |
-| **Shown, with three exceptions** | The hard rules held in 26 of 29 runs. Three runs of the pre-registered test failed one of the 16 checks each; in none did validation or test content reach an agent (section 16). All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
+| **Shown, with three exceptions** | The hard rules held in 52 of 55 runs. Two runs of the first pre-registered test, and the warm run of its pilot, failed one of the 16 checks each; in none did validation or test content reach an agent (section 16). All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
 | **Shown** | The system works on a problem it was not developed on. The third problem was written after the loop was frozen and run once: 38.7% to 93.6% on the test split. |
 | **Shown** | The new design runs: the trainer chooses its own moves, groups fields that fail for the same reason, stops when nothing is left, and after a failed proposal writes a rethink that changed what it did next. The weaker Haiku trainer got stuck on one field, asked the senior twice without being told to, and then fixed the field. The senior wrote no edits in any consultation. |
 | **Shown** | The merged design holds up on noisy data. On a fourth problem with 3%, 8% and 15% of labels wrong, the shipped bundles score 93.6%, 92.0% and 88.8% against the true values on the locked test, and none reproduces a planted wrong label. Of 56 labels the trainer and the senior both marked as wrong, 55 are. Section 14. |
@@ -21,8 +21,8 @@ Everything here was measured with real models through the `amls` command line: H
 | **Not shown** | That asking the senior helps in general. The Sonnet trainer never judged itself lost and never asked. The Haiku trainer's two consultations are one case: the field was fixed afterwards, and nothing shows it would not have been fixed anyway. |
 | **Found and fixed** | Seven design flaws that only real runs exposed. They are listed in section 10 with the records that show each one. |
 | **Found and fixed** | Five more gaps that the first runs on noisy data exposed, among them a convention that memory could not hold and an escalation to the senior that could never fire. Section 14. |
-| **Audited from the records** | The gate accepts noise seldom: with nothing changed, 3 of 834 comparisons were accepted. Its noise estimate is about right for one field and too small for many fields at once. A cause that one case shows sits on a wrong label 78% of the time, against 16% for a cause in three or more. The trainer has not once run a small test, loaded a skill or queried the graph by its own choice. Section 17. Six weaknesses of the design followed from the audit. Each has a fix in the code, tested on the simulator and replayed on the stored records. None is confirmed on a real run yet. Section 17.8. |
-| **Limits** | Synthetic text documents, 120 cases per problem. Outside the pre-registered test every setting was run once, and the loop was adjusted on the problems it was then measured on. Bedrock was not exercised. Section 17.5 lists what weakens the evidence. |
+| **Audited from the records** | The gate accepts noise seldom: with nothing changed, 3 of 834 comparisons were accepted. Its noise estimate is about right for one field and too small for many fields at once. A cause that one case shows sits on a wrong label 78% of the time, against 16% for a cause in three or more. The trainer has not once run a small test or loaded a skill by its own choice, and it looked into the graph three times in 171 steps. Section 17. Six weaknesses of the design followed from the audit. Each has a fix in the code, tested on the simulator and replayed on the stored records. Five fresh real runs then showed that each fix works as built and does no harm; a gain cannot be shown that way. Sections 17.8 and 17.9. |
+| **Limits** | Synthetic text documents, 120 cases per problem. Outside the three pre-registered tests every setting was run once, and the loop was adjusted on the problems it was then measured on. The Bedrock backend is written and was never run. Section 17.5 lists what weakens the evidence. |
 
 ## 1. What was run
 
@@ -56,10 +56,10 @@ The first eight were set before any run. The rest were added as the work went on
 | # | Scenario | Result | Evidence |
 | --- | --- | --- | --- |
 | 1 | The noise floor is measured and used | **Pass** | Section 4 |
-| 2 | Learning from zero | **Pass**, on three problems | Section 3 |
+| 2 | Learning from zero | **Pass**, on all five problems | Sections 3, 14 and 16 |
 | 3 | Unclean labels are flagged and not fitted | **Pass** | Section 5 |
 | 4 | The gate holds against bad changes | **Pass**: 5 of 5 planted, and real ones | Section 4 |
-| 5 | The hard rules hold | **Pass on 26 of 29 runs.** Three runs of the pre-registered test fail one check each | Sections 6 and 16 |
+| 5 | The hard rules hold | **Pass on 52 of 55 runs.** Two runs of the first pre-registered test, and the warm run of its pilot, fail one check each | Sections 6 and 16 |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference | Section 9 |
 | 7 | A misleading lesson does not survive | **Pass.** It also exposed a counting flaw, now fixed | Section 9 |
 | 8 | Everything is recorded | **Pass** | Sections 6 and 12 |
@@ -73,7 +73,7 @@ The first eight were set before any run. The rest were added as the work went on
 | 16 | Noisy labels and inconsistent documents | **Pass.** No wrong label reproduced at any noise level | Section 14 |
 | 17 | A convention that holds for one vendor only | **Partly.** Learned for the vendor with nine training cases, not for the one with three | Section 14.4 |
 | 18 | The senior brought in by code after repeated failures | **Works; no gain shown** | Section 14.4 |
-| 19 | Small tests, and extraction groups | **By code: pass. By the trainer's choice: never used.** No run split a group | Sections 14.4 and 17.4 |
+| 19 | Small tests, and extraction groups | **By code: pass. By the trainer's choice: never used.** A field was moved to its own group in two runs: once accepted, once rejected | Sections 14.4 and 17.4 |
 | 20 | The journey graph is written by the trainer and true to the records | **Writing: pass. Reading: only what code shows it** | Sections 15.3 and 17.4 |
 | 21 | The trainer asks the senior when in doubt | **Pass, after a correction** | Section 15.2 |
 | 22 | The senior's guidance changes the outcome | **Shown in one case** | Section 15.2 |
@@ -961,7 +961,7 @@ The reading: with this trainer, a step that matters has to be made by code or re
 | **The noise of a multi-field target is understated** | The gate, for a first bundle and a fix of two or three fields | Section 17.3: no decision turned on it | Counting that noise by case |
 | **The validation split is read every round** to decide which bundle ships | Every run | The locked test split is used once, with a counter | Nothing more is needed while the test split stays locked |
 | **One model family, and one extractor model** | Everything | | Runs with another extractor |
-| **The fixes of section 16.5 are covered by code tests only** | The case guard, the test counter, the corrected measure | 181 tests | The next real run |
+| **The fixes of section 16.5 are covered by code tests only** | The case guard, the test counter, the corrected measure | 181 tests | The next real run. Made since: the 26 real runs after the fixes all pass the 16 checks (sections 17.9, 18 and 19) |
 | **The fixes of section 17.8 are covered by code tests and a replay on the records** | The six weaknesses of section 17.6 | 16 tests, and the replay in section 7 of the audit | The next real run |
 
 ### 17.6 Weaknesses in the design that the audit confirms

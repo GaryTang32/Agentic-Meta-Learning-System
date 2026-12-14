@@ -25,9 +25,9 @@ The problem it is designed for is document extraction: 400 cases, over 1,600 raw
 | **Proof of concept** | Built and run with real models on five synthetic problems, 55 complete runs. Thirty of them are three tests whose pass marks were written before the runs, and five are a first check of the latest fixes. See [Proof of concept](#12-proof-of-concept). |
 | **How far the evidence goes** | An audit of every claim against the records. Inside one run the method is sound. Across runs the evidence is thin, and the claim in the name, that the system gets better at learning, is not shown. See [How far the evidence goes](#how-far-the-evidence-goes). |
 | **Noisy data** | The fourth problem has noise planted on purpose. With 15% of labels wrong the shipped bundle scores 88.8% against the true values and reproduces none of the wrong labels. See [The noisy problem](#the-noisy-problem). |
-| **Not built yet** | Reading PDFs, scans and Excel files; the Bedrock runtime; the real dataset. |
+| **Not built yet** | Reading PDFs, scans and Excel files; the real dataset. The Bedrock backend is written and has never been run. |
 
-**The result so far, in one graph.** Each row is one of the 17 runs made before the pre-registered test, with real models: where the cheap extractor starts with nothing, and where it ends with the bundle the trainer wrote for it. The ten runs of the test have [their own graph](#a-pre-registered-test-a-fresh-problem-and-transfer). The black tick is the most a bundle could score against the labels. In the rows for the invoices problem many labels are wrong on purpose, so the tick is lower; scored against the true values those runs reach 88 to 94%.
+**The result so far, in one graph.** Each row is one of the 17 runs made before the pre-registered tests, with real models: where the cheap extractor starts with nothing, and where it ends with the bundle the trainer wrote for it. The 30 runs of the three tests have [their own graphs](#a-pre-registered-test-a-fresh-problem-and-transfer). The black tick is the most a bundle could score against the labels. In the rows for the invoices problem many labels are wrong on purpose, so the tick is lower; scored against the true values those runs reach 88 to 94%.
 
 ![Every run, from an empty bundle to the shipped bundle](img/overview.png)
 
@@ -107,7 +107,7 @@ flowchart LR
     S -- "the outcome of every proposal" --> JG
     JG -- "what worked on this kind of error" --> T
     SR -- "distils lessons" --> KB
-    KB -- "searched by" --> T
+    KB -- "lessons put into each step" --> T
     T -- "asks when in doubt" --> SR
     SR -- "questions, then a direction to test" --> T
     OP -. "approves releases and method changes" .-> S
@@ -174,6 +174,8 @@ The working view is that the first loop proposed changes but had no selection st
 | **Code skeleton** | ❌ | Applies accepted edits | ✅ | Scores only | ✅ | Counts and tests |
 | **Operator** | ❌ | Releases | ❌ | ❌ | Method changes | ❌ |
 
+The operator's release step is planned and not built. In the proof of concept, code promotes a bundle at the seal.
+
 The senior has three jobs. After each round it distils the record into the knowledge base and writes up to three coaching notes for the trainer. During a round it answers when the trainer asks, or when code sees the trainer fail twice on one field: with questions, and with a direction to test. Code removes any edit it writes, and it reads nothing the trainer may not read. It also checks, blind, the labels the trainer suspects are wrong.
 
 ### Seven principles
@@ -200,7 +202,7 @@ flowchart LR
     R -. "scores the prediction" .-> P
 ```
 
-Code checks that the form is complete and that the evidence it names exists. It also removes, from everything an agent writes, the name of any case that agent was not shown. The run does the criticising.
+Code reads the form, requires the rethink after a failure, and checks that the notes and cases behind each edit exist. It also removes, from everything an agent writes, the name of any case that agent was not shown. The run does the criticising.
 
 After a failed proposal the form is not enough. The next proposal for that field must carry a written **rethink**: what was believed, what the run measured, which assumption the result contradicts, at least three rival explanations, what was checked just now to tell them apart, and the decision.
 
@@ -225,11 +227,11 @@ flowchart LR
 | --- | --- | --- |
 | **Skills** | Written procedures for thinking that the trainer loads on demand: `critical_thinking`, and two it applies to its own plan, `grilling` and `socratic-tutor` | `critical_thinking` was written for this system. The other two are published skills, copied unchanged |
 | **Rethink** | The block described above, required after a failure | The `critical_thinking` skill |
-| **The journey graph** | A graph database of the run that the trainer queries: for an error type, which kinds of fix were tried and accepted, which causes were found, what was proposed for each, and how the accepted fixes were approached | Built for this system on LadybugDB, an open-source embedded graph database |
+| **The journey graph** | A graph database of the run. Code reads it for the trainer at every step, and the senior can query it: for an error type, which kinds of fix were tried and accepted, which causes were found, what was proposed for each, and how the accepted fixes were approached | Built for this system on LadybugDB, an open-source embedded graph database |
 | **Trying it small** | The `try` tool runs the extractor with the trainer's draft edits on eight training cases and shows, per field, how many cells were right before and after and which broke | Built for this system. It is how the trainer manages side effects inside one extraction group |
 | **Asking the senior** | A conversation of a few rounds. The senior first writes its own diagnosis without reading the trainer's. It then interviews the trainer about its plan and, where an answer shows a gap, teaches by asking one question at a time. It may end with a direction: the smallest next experiment, with the result it predicts. It keeps a skill map of the trainer from one consultation to the next | [`grill-me`](https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md) by Matt Pocock and [`socratic-tutor`](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) by Jane Street, both MIT licensed |
 
-**How the five were used.** Over 171 steps of 24 runs the trainer did what a rule requires and left alone what is only offered. It wrote all 28 required rethinks and asked the senior in 51 steps. It loaded no skill, ran no small test of its own and never queried the graph; code ran the small tests and put the graph's playbook in front of it. So the tools that went unused are no longer offered by default: the flow file lists them under `trainer.offers`, and code keeps doing what they were for. The counts are [below](#how-far-the-evidence-goes).
+**How the five were used.** Over 171 steps of 24 runs the trainer did what a rule requires and left alone what is only offered. It wrote all 28 required rethinks and asked the senior in 51 steps. It loaded no skill, ran no small test of its own, and made three `trace` calls and no other query of the graph; code ran the small tests and put the graph's playbook in front of it. So the tools that went unused are no longer offered by default: the flow file lists them under `trainer.offers`, and code keeps doing what they were for. The counts are [below](#how-far-the-evidence-goes).
 
 Which skills exist, when a rethink is required, how many small tests a step gets, how often the trainer may ask and whether the graph is kept are settings in the flow file. Details are in [`docs/design.md`](design.md), sections 3.6 to 3.9.
 
@@ -332,6 +334,8 @@ flowchart TD
     ST --> J
     J --> B
 ```
+
+Code also ends a fix step by itself. When the notes cover every open error of the field and name fewer than two cells a fix could turn right, the step stops after the notes, and the field closes until a new error appears.
 
 ### Notes first, rules after
 
@@ -441,20 +445,23 @@ flowchart TD
     L -- yes --> E{"Evidence bar met?<br/>each edit names notes<br/>from 3 or more cases"}
     E -. "first miss: the trainer may revise once" .-> P
     E -- no --> RJ
-    E -- yes --> RUN["Replay old bundle against new<br/>equal repeats · every field checked"]
-    RUN --> G1{"Target field gains<br/>more than the noise floor?"}
+    E -- yes --> RUN["Replay old bundle against new<br/>equal repeats · every field checked<br/>two more repeats when a result is near its limit"]
+    RUN --> G1{"Target gains more than two standard errors,<br/>counted by case, and at least 2 cells?"}
     G1 -- no --> RJ
     G1 -- yes --> G2{"Holds on cases the trainer<br/>was not shown?"}
     G2 -- no --> RJ
     G2 -- yes --> G3{"Another field broken<br/>beyond noise?"}
-    G3 -- no --> AC["Accepted into the working bundle"]
+    G3 -- no --> G4{"Total over all fields<br/>higher than before?"}
+    G4 -- no --> RJ
+    G4 -- yes --> AC["Accepted into the working bundle"]
     G3 -- "yes, first time" --> RP["Repair turn, once<br/>trainer sees the damaged cells,<br/>may edit the damaged field<br/>or move a field to its own group"]
     RP --> RUN
     G3 -- "yes, after a repair" --> RJ
     AC --> SEAL["Seal · validate three times"]
-    SEAL --> CH{"Beats the shipped bundle<br/>on raw validation accuracy?"}
+    SEAL --> CH{"Beats the shipped bundle on validation<br/>by more than two standard errors?"}
     CH -- yes --> SHIP["Becomes the shipped bundle"]
     CH -- no --> KEEP["Shipped bundle unchanged"]
+    CH -- "worse by that much" --> RB["Working bundle goes back<br/>to the shipped one"]
 ```
 
 A rejected change is not thrown away. It is logged with its prediction and its measured result, so the same idea is not tried again.
@@ -471,9 +478,8 @@ flowchart TD
     R --> W{"Can wording keep<br/>the two fields apart?"}
     W -- "yes" --> ED["Edit the damaged field too"]
     W -- "no, and the proposal is ahead<br/>over all fields" --> SPLIT["Split the group<br/>the target field gets its own extractor call<br/>and sees only its own cards"]
-    ED --> TRY["Try it small<br/>8 cases, per-field before and after"]
-    SPLIT --> TRY
-    TRY --> GATE["Same gate, every case twice"]
+    ED --> GATE["Same gate, every case twice"]
+    SPLIT --> GATE
     GATE -- "no field loses beyond noise" --> OK["Accepted"]
     GATE -- "still damaged" --> NO["Rejected and logged"]
 ```
@@ -491,7 +497,7 @@ flowchart LR
     end
 ```
 
-- **Inside a group** the trainer manages the error, the fix and the disturbance itself, with small tests before the full run. If it does not test its final edits, code does: every fix is tried on eight cases before the full run, and a field that breaks there goes back to the trainer for one revision.
+- **Inside a group** the trainer manages the error, the fix and the disturbance itself. Code tries every fix on eight cases before the full run, and a field that breaks there goes back to the trainer for one revision. The trainer can run such a test itself only if the flow file offers the `try` tool.
 - **Between groups** nothing can leak: wording in one call is never read by the other.
 - **A group costs a model call per case**, so the flow file caps the number of groups, and a split is offered only when the proposal is ahead over all fields.
 
@@ -620,6 +626,10 @@ mindmap
       Suspect labels
     Prompts
       Skill files per agent
+    Trainer
+      Further tools on offer
+    Rethink
+      Required after a failure
 ```
 
 | Preset | The loop | Used for |
@@ -690,9 +700,9 @@ Round 0 runs before any learning and answers two questions: how noisy is the mea
 
 | Measurement | How | What it is for |
 | --- | --- | --- |
-| Noise floor | Run the same bundle twice and count the cells that flip | The gate accepts no gain smaller than this |
-| Model gap | Run the same bundle once with a stronger extractor | What no rule can fix on the cheap model |
-| Student profile | Probe the cheap extractor's limits | Sets the length budget for the bundle |
+| Noise floor | Run the same bundle twice and count, case by case, the cells that flip | The gate accepts no gain smaller than two standard errors of this, and none below 2 cells |
+| Model gap | Optional (`--model-gap`): run the same bundle once with a stronger extractor | What no rule can fix on the cheap model |
+| Student profile | Probe the cheap extractor's limits. Planned, not built | Sets the length budget for the bundle |
 | Error hints | Compare label, output and document text by string matching | A first guess at each error's type |
 | Label audit | Classify every label by how the documents support it | The ceiling, and which labels to learn from first |
 
@@ -706,6 +716,7 @@ Round 0 runs before any learning and answers two questions: how noisy is the mea
 | Label and output both appear in the documents | Wrong candidate chosen | Rule or memory entry |
 | Label appears in the documents, output does not | Reading error | Tool |
 | Output is empty | Value not located | Tool or rule |
+| Output has a value where the label is empty | Should be empty | Rule |
 | Label appears nowhere in the documents | See the label audit | See the label audit |
 
 ### The label audit
@@ -767,7 +778,7 @@ The bundle is everything the extractor is given. It has two levels of procedure,
 flowchart TB
     subgraph SOP["Task SOP · one per problem"]
         direction LR
-        g["Goal"] --- i["Inputs"] --- o["Order of work"] --- sr["Shared rules"] --- oc["Output contract"] --- fc["Final check"]
+        g["Goal"] --- sr["Shared rules"] --- oc["Output contract<br/>fixed by code"]
     end
     subgraph CARD["Output card · one per field"]
         direction LR
@@ -782,10 +793,10 @@ flowchart TB
 
 | Kind of work | Form in the bundle |
 | --- | --- |
-| Deterministic: parsing, dates, currency, arithmetic, lookups | A tool. The extractor only has to call it. |
+| Deterministic: parsing, dates, currency, arithmetic, lookups | A tool. Code runs it before or after the extractor's call. |
 | Multi-step reasoning | A numbered procedure: steps, not principles |
 | Judgement that remains | Worked examples from training cases |
-| Output format | A validator that returns a specific error so the extractor can retry |
+| Output format | A fixed output contract, and a format line on each card. A validator with a retry is planned |
 
 The trainer does not imagine how the cheap model thinks. It observes and tests it. If a rule was ignored, change its form; if it was followed and gave the wrong answer, the rule is wrong.
 
@@ -880,11 +891,13 @@ led to:       rule R-031, heuristic H-009
 
 *(Values are illustrative.)*
 
+A lesson the senior writes carries such a test. A lesson the trainer writes with a proposal has none: its evidence is the verdict of that proposal.
+
 ```mermaid
 stateDiagram-v2
-    [*] --> Seed: given in the starter kit
+    [*] --> Unverified: carried in from an earlier run
     [*] --> Candidate: distilled by the senior
-    Seed --> Candidate: first measured use
+    Unverified --> Candidate: used here and passed the gate
     Candidate --> Proven: works on several clusters in two or more fields
     Proven --> Candidate: a re-test fails
     [*] --> Candidate: written by the trainer, proposal accepted
@@ -906,7 +919,7 @@ Plain versioned files are the record. Two small embedded databases are rebuilt f
 
 | View | Holds | Role |
 | --- | --- | --- |
-| **Quantitative** | Each cell's result across bundle versions, counts, accuracy per field, noise floor, cost | The only judge. It feeds the gate. |
+| **Quantitative** | Each cell's result across bundle versions, counts, accuracy per field, noise floor, cost | The numbers the gate judges by. The gate reads them from the records; the SQL tables are for a person. |
 | **Graph** | The journey graph: error types, causes, solutions, approaches, experiments, lessons and how they are joined | What the agents read to decide what to try next. Described below. |
 | **Semantic** | A meaning-based index of diagnoses, rules and lessons | Retrieval and grouping. It proposes; the trainer decides. Keyword search stands in for it. |
 
@@ -959,9 +972,9 @@ flowchart LR
 | **How to think about it and tackle it** | The trainer's account of the checks it made, in order, beside the tools it in fact called. Rival explanations with what ruled each out. Links between causes that share a mechanism |
 | **What an earlier problem learned** | The method level of that problem's graph, marked with its name. Its notes and cases stay behind |
 
-**Writing.** The trainer ends each fix with a journey entry: the causes, its approach, one solution per cause (or "none", with the reason), rivals it ruled out, and how causes relate. It never writes an outcome. The verdict and gain on a solution are the experiment's, attached by code.
+**Writing.** The trainer ends each fix with a journey entry: the causes, its approach, one solution per cause (or "none", with the reason), rivals it ruled out, and how causes relate. It never writes an outcome. The verdict and gain on a solution are the experiment's, attached by code. Code also credits each edit on its own: the cells its notes named, and how many of them turned right.
 
-**Reading.** Each fix step opens with a few lines from the graph about the error types it faces. For depth the trainer and the senior have three tools:
+**Reading.** Each fix step opens with a few lines from the graph about the error types it faces. For depth the senior has three tools. The trainer has them only if the flow file offers them:
 
 | Tool | Answers |
 | --- | --- |
@@ -1033,11 +1046,13 @@ An agent has no memory between sessions, and loading everything would bury it. S
 
 The first version pushed one line per lesson and left the content to be pulled. The audit of the records showed that the pull did not happen: the trainer opened 4 of 809 pointers and cited lessons 158 times from the pointers alone, and a pointer cut the rule short in almost every lesson. The lessons that match a step are now printed whole.
 
+**Lessons from an earlier run.** `amls init --kb-from` carries lessons in. From a different problem only the general form of a lesson travels. From another instance of the same problem, with the same fields, the whole lesson travels: the source's case names, its own codes and its record numbers are taken out, a check that reads only the data is run again on the new instance, and the lesson arrives unverified with the result of that check beside it. `--kb-carry general` keeps to general forms.
+
 ```mermaid
 flowchart LR
     subgraph pushed["Put into every step by code"]
         JB["Journey brief<br/>one page of facts from the log"]
-        HL["Matching lessons<br/>up to 5, each in full"]
+        HL["Matching lessons<br/>up to 5, each in full<br/>8 for the first bundle"]
         GR["From the graph<br/>the playbook and the pattern rows"]
     end
     subgraph pulled["Pulled when detail is needed"]
@@ -1068,7 +1083,7 @@ This is the least certain part of the design, and the plan says so.
 
 | Level | The expectation when the plan was written | What the runs have shown since |
 | --- | --- | --- |
-| Learning the task from zero | Probably, if Round 0 is favourable | **Shown** on five synthetic problems, in 29 runs |
+| Learning the task from zero | Probably, if Round 0 is favourable | **Shown** on five synthetic problems, in 55 runs |
 | Learning what works here | Yes, but modestly, and mainly as saved effort | **Not shown.** With and without the knowledge base, runs end within noise of each other |
 | Transfer to a new problem | Unproven. One dataset cannot show it | **Tested three times, with pass marks written first, and not shown.** First test: +1.5 points, four of five pairs in favour, p = 0.094. Second test, on the system as it is now: -0.5 points, one of five in favour, which the registered rule reads as evidence against. Third test, with whole lessons carried between instances of one problem: +0.8 points, three of five in favour, p = 0.125 |
 | Inventing new methods | Unproven | Not attempted |
@@ -1096,7 +1111,7 @@ quadrantChart
 
 ```mermaid
 flowchart LR
-    A["6,400 labelled cells<br/>task level"] --> B["A few hundred experiments<br/>fix level"] --> C["A handful of trials<br/>per lesson"] --> D["5 pairs of runs so far<br/>transfer level"]
+    A["6,400 labelled cells<br/>task level"] --> B["A few hundred experiments<br/>fix level"] --> C["A handful of trials<br/>per lesson"] --> D["15 pairs of runs so far<br/>transfer level"]
 ```
 
 The training set holds roughly 40 to 70 error clusters. That is the whole sample for everything the knowledge base learns on one problem, so most meta-knowledge stays "candidate" for a long time.
@@ -1122,7 +1137,7 @@ Three more changes follow from the same doubts:
 - **Distrust small counts.** A lesson keeps its starting rating until it has enough trials, and old results fade.
 - **More problems.** Learning to learn needs a population of tasks, not one plus a second.
 
-**Where this stands.** The coin flip per step is built (`amls init --kb random`) and has not been run. The transfer test in [section 12](#a-pre-registered-test-a-fresh-problem-and-transfer) compares whole runs instead: five instances of a new problem, each learned once with nothing carried in and once with what an earlier problem left. Randomised exploration and fading counts are not built.
+**Where this stands.** The coin flip per step is built (`amls init --kb random`) and has not been run. The three transfer tests in [section 12](#a-pre-registered-test-a-fresh-problem-and-transfer) compare whole runs instead: each has five instances of a new problem, learned once with nothing carried in and once with what an earlier run left. Randomised exploration and fading counts are not built.
 
 ---
 
@@ -1140,7 +1155,7 @@ flowchart LR
 
 Each component added after step 3 must earn its place in a with-and-without test.
 
-**Where the build stands.** Steps 1, 3, 4 and 5 are built and were run on synthetic data. Of step 2 the label audit is built and the nonsense-label test is not. Of step 6 the journey brief is built and the operator page is not. Of step 7 the semantic view is not built. Step 8 was run as a transfer test on a second family of problems; the held-out-fields test was not. A with-and-without comparison has been made for the knowledge base, the repair turn and carried knowledge, and for no other component. The rest of this section is the plan for the real dataset, as it was written.
+**Where the build stands.** Steps 1, 3, 4 and 5 are built and were run on synthetic data. Of step 2 the label audit is built and the nonsense-label test is not. Of step 6 the journey brief is built and the operator page is not. Of step 7 the semantic view is not built. Step 8 was run as three transfer tests, two across problems and one within a family of problems; the held-out-fields test was not. A with-and-without comparison has been made for the knowledge base, the repair turn and carried knowledge, and for no other component. The rest of this section is the plan for the real dataset, as it was written.
 
 ### Expected lifecycle of the trainer
 
@@ -1157,10 +1172,10 @@ timeline
 | Decision | Value |
 | --- | --- |
 | Splits | 240 training, 80 validation, 80 locked test cases, split by case and frozen |
-| Repeats | Two per change, two more near the threshold; three at every sealed bundle |
+| Repeats | Two per change, two more when a gain or a loss is near its limit; three at every sealed bundle |
 | Evidence bar | A support path, at least 3 consistent cases, and a pass on cases the fix was not derived from |
 | Funding | Round 0 plus three rounds first; no accuracy target until Round 0 shows the ceiling |
-| Stop rule | A field is stopped after two rounds with no accepted change |
+| Stop rule | A field is stopped after two failed proposals in a row, or when its notes leave fewer than two cells a fix could turn right |
 
 ### Still needed before building on the real data
 
@@ -1182,7 +1197,7 @@ timeline
 
 ## 11. How it is built
 
-The proof of concept is one Python package, `amls`: about 9,900 lines of Python, 500 lines of written instructions for the agents, and 2,700 lines of tests. It needs Python 3.11 and one package, the embedded graph database. Charts need `matplotlib`. Real models are reached through the `claude` command line; without it a simulator stands in for the three models, which is how the 181 tests run.
+The proof of concept is one Python package, `amls`: about 9,900 lines of Python, 500 lines of written instructions for the agents, and 2,700 lines of tests. It needs Python 3.11 and one package, the embedded graph database. Charts need `matplotlib`. Real models are reached through the `claude` command line; without it a simulator stands in for the three models, which is how the 187 tests run.
 
 ### Four layers
 
@@ -1230,19 +1245,19 @@ flowchart TB
     WS --> GR
     WS --> IX
     GR -. "read by" .-> TR
-    KB -. "searched by" .-> TR
+    KB -. "lessons put into each step" .-> TR
     WS --> VER
     WS --> REP
 ```
 
 | Layer | Files | What it owns |
 | --- | --- | --- |
-| **Code skeleton** | `loop.py`, `gate.py`, `audit.py`, `bundle.py`, `scoring.py`, `flow.py`, `runner.py`, `sandbox.py`, `dataset.py`, `context.py` | The order of work, scoring, the label audit, the patterns, the lint, the gate, the split guard, safe execution of tools the trainer wrote |
+| **Code skeleton** | `loop.py`, `gate.py`, `audit.py`, `bundle.py`, `scoring.py`, `flow.py`, `runner.py`, `sandbox.py`, `dataset.py`, `context.py`, `util.py` | The order of work, scoring, the label audit, the patterns, the lint, the gate, the split guard, safe execution of tools the trainer wrote |
 | **Agents** | `trainer.py`, `senior.py`, `consult.py`, `extractor.py`, `protocol.py`, `llm.py`, `skills/*.md` | What each agent is shown, which tools it may call, how its answer is parsed and checked. The written instructions are Markdown files a person can edit |
 | **Records and memory** | `store.py`, `kb.py`, `graph.py`, `index.py` | Append-only logs with a hash chain, knowledge items, the journey graph, tables for SQL |
 | **Checking and reporting** | `verify.py`, `report.py`, `brief.py`, `cli.py` | Sixteen checks of a finished run against the hard rules, charts and summaries, the journey brief, the command line |
 | **Test rig** | `sim.py`, `datagen*.py`, `tests/` | A deterministic stand-in for the models, five synthetic problems with sealed truth, the tests |
-| **Analysis** | `scripts/` | The registered analysis of the transfer test, the audit of the evidence, the graphs on this page. They read stored records and call no model |
+| **Analysis** | `scripts/` | The registered analyses of the three tests and of the check of the fixes, the audit of the evidence, the graphs, and the builder of the HTML pages. These read stored records and call no model. Two shell scripts start the registered runs |
 
 ![What the system is made of](img/codebase.png)
 
@@ -1274,7 +1289,7 @@ sequenceDiagram
     A->>L: The parsed proposal, with edits, form, notes named and journey entry
 ```
 
-The model is reached through one function. The `claude-cli` backend runs `claude -p` once per call and records the cost it reports. The `sim` backend returns deterministic answers.
+The model is reached through one function. The `claude-cli` backend runs `claude -p` once per call and records the cost it reports. The `sim` backend returns deterministic answers. A `bedrock` backend is written and has not been run.
 
 | What an agent may look at | Tools | Trainer | Senior, in a consultation |
 | --- | --- | :---: | :---: |
@@ -1298,6 +1313,7 @@ A run is a folder of plain files. Logs are appended to and never edited. The two
 runs/<name>/
   config.json            settings, and the commit of the code that made the run
   flow.toml              the trainer's loop for this run
+  flow_history/          every earlier version of the flow file
   bundles/v000 … vNNN/   every bundle version: cards, tools, memory, the extractor's prompt
   log/
     events.jsonl         the timeline; each line carries the hash of the line before
@@ -1306,18 +1322,22 @@ runs/<name>/
     extractions.jsonl    every extractor run: values, sources, what the tools did
     moves.jsonl          every move chosen, and by whom
     notes.jsonl          one note per error cell, with its patterns
-    experiments.jsonl    every proposal: prediction, edits, check, measured result, verdict
+    experiments.jsonl    every proposal: prediction, edits, check, measured result, verdict, credit per edit
     trials.jsonl         every small test
     consults.jsonl       every conversation with the senior, word for word
     journey.jsonl        the trainer's own account of each fix
     seals.jsonl          accuracy at every sealed bundle
     ledger_changes.jsonl every change of a label's status
     kb_ops.jsonl         every knowledge operation, applied or refused
+    kb_access.jsonl      every time lessons were put into a step, opened or searched
     tests.jsonl          every use of the locked test split
   state/                 where the run stands: pointers, noise floor, label ledger, note statuses
   kb/items/K-*.md        the knowledge items
+  kb/prior_graph.json    the method-level graph carried in with --kb-from
+  notes/                 the open notes of each field, as the trainer reads them
+  reports/               the handbook and the journey brief
   graph.lbug             the journey graph, rebuilt from the logs
-  index.sqlite           tables for SQL, rebuilt from the logs
+  index.sqlite           tables for SQL, built on demand by `amls index` and not stored
 ```
 
 The records are joined by their ids, which is what lets a fix be traced in both directions:
@@ -1361,14 +1381,15 @@ One run on the full flow, taken apart call by call from `log/llm_calls.jsonl`:
 | See where it stands | `amls status`, `amls log experiments`, `amls consult --id C-0001` |
 | Read the journey graph | `amls graph playbook wrong_candidate`, `amls trace E-0005`, `amls graph query "MATCH ..."` |
 | Check the run against the hard rules | `amls verify` |
-| Plant a change known to be bad, and see what catches it | `amls probe` |
+| Plant a change known to be bad, and see what catches it | `amls probe --kind harm` (kinds: `leak`, `answers`, `caseid`, `unsafe_tool`, `harm`) |
 | Charts and a written summary | `amls report --out docs/results/A` |
 | Change the loop | Edit `runs/A/flow.toml`, then `amls flow check` |
-| Start a new problem with what an earlier run learned | `amls init --problem data/B --workspace runs/B --kb-from runs/A` |
-| Audit the evidence over every run, and run the sixteen checks on each | `python scripts/audit_evidence.py --verify` |
+| Start a run with what an earlier run learned. From another instance of the same problem whole lessons are carried; `--kb-carry general` carries general forms only | `amls init --problem data/B --workspace runs/B --kb-from runs/A` |
+| Audit the evidence over the 29 runs made before the audit, and run the sixteen checks on each | `python scripts/audit_evidence.py --verify` |
 | Redraw the graphs on this page | `python scripts/readme_charts.py` |
+| Build the HTML pages from the Markdown documents | `python scripts/build_docs.py` |
 
-Each `amls` command after `init` takes `--workspace runs/A`. The two scripts read every run under `runs/`.
+Each `amls` command after `init` takes `--workspace runs/A`. The audit script reads those runs under `runs/`. The chart script reads the stored summaries under `docs/results/`.
 
 ### Where each rule lives in the code
 
@@ -1451,7 +1472,7 @@ flowchart LR
 
 ![Accuracy per field by bundle version](results/C-claims/fields_heatmap.png)
 
-**What every proposal came to, up to this point.** All 124 proposals of the eight runs above and of the 11 archived runs from before the repair turn existed. Most of the plain rejections on the right are from those archived runs. Over all 29 complete runs the count is 193 proposals: 116 accepted, 61 that proposed no edit, 11 rejected after a full run and 5 stopped by lint.
+**What every proposal came to, up to this point.** All 124 proposals of the eight runs above and of the 11 archived runs from before the repair turn existed. Most of the plain rejections on the right are from those archived runs. Over all 55 complete runs the count is 328 proposals: 218 accepted, 89 that proposed no edit, 14 rejected after a full run, 6 stopped by lint and 1 cut off.
 
 ```mermaid
 sankey-beta
@@ -1707,39 +1728,39 @@ It also found a fault in one of its own criteria: on a yes-or-no field, any wron
 | 2 | Learning from zero | **Pass**, on five problems |
 | 3 | Unclean labels | **Pass.** 80–92% of the cells set aside are planted problems; no shipped bundle reproduces a planted wrong label |
 | 4 | The gate holds | **Pass.** 5 of 5 planted bad changes caught, four by lint and one by measurement |
-| 5 | The hard rules hold | **Pass on 26 of 29 runs.** Three runs of the pre-registered test fail one of the 16 checks each. In none did validation or test content reach an agent |
+| 5 | The hard rules hold | **Pass on 52 of 55 runs.** Two runs of the first registered test, and the warm run of its pilot, fail one of the 16 checks each. In none did validation or test content reach an agent |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference. The problems are solved in one or two rounds without lessons |
 | 7 | A misleading lesson | **Pass.** The trainer contradicted one planted lesson from the evidence and ignored the other. It exposed a flaw in how lesson use was counted, now fixed |
 | 8 | Everything is recorded | **Pass.** Scores recompute from stored outputs; the event log is hash-chained |
 | 9 | A problem the system was not developed on | **Pass.** Problem C, run once: 38.7% → 93.6% on the test split |
 | 10 | A fix for one field that damages another | **Pass after a redesign.** Two earlier runs stalled at 67% and 75% on the test split. The same problem, seed and models now reach 92–93% |
-| 11 | The trainer chooses its own moves | **Pass.** Code overruled none of its choices |
-| 12 | The trainer rethinks after a failure | **Pass**, on the three cases that arose. In one: same fix, a quarter of the card edit, and the next run passed |
+| 11 | The trainer chooses its own moves | **Pass.** Of 383 moves code overruled 5: two replies named no move, and three chose a field with fewer than three stable errors |
+| 12 | The trainer rethinks after a failure | **Pass**, on all 28 cases that arose in the audited runs. In one: same fix, a quarter of the card edit, and the next run passed |
 | 13 | The trainer asks the senior when lost | **Works; value shown in one case only.** The Sonnet trainer never asked. The weaker Haiku trainer got stuck on one field, asked twice unprompted, and then fixed it: [word for word](results/D-haiku-2/consultations.md). A longer conversation, triggered on purpose, is [here](results/consultation-example.md) |
-| 14 | A run cut off by a usage limit resumes from its records | **Pass**, three runs |
+| 14 | A run cut off by a usage limit resumes from its records | **Pass**, nine runs: six after a usage limit, three after the job that ran them was stopped |
 | 15 | The merged design: notes before rules, the evidence bar, lessons by the trainer, suspect labels checked blind, the senior's coaching | **Pass**, six runs. 441 notes were written; about four in ten said "this label is wrong, write no rule" |
 | 16 | Noisy labels and inconsistent documents | **Pass.** With 15% of labels wrong: 88.8% against the truth, no wrong label reproduced, 16 of 16 marked suspects truly wrong |
 | 17 | A convention that holds for one vendor only | **Partly.** Learned for the vendor with nine training cases, not for the one with three |
 | 18 | The senior brought in by code after repeated failures | **Works; no gain shown.** Four consultations, each agreeing that nothing was left to fix |
-| 19 | Small tests, and extraction groups to keep fields apart | **Small tests by code: pass. By the trainer, and groups: not exercised.** Over all runs code ran 64 small tests and the trainer none. No run needed a split |
+| 19 | Small tests, and extraction groups to keep fields apart | **Small tests by code: pass. By the trainer: not exercised. Groups: used twice.** Over the 29 audited runs code ran 64 small tests and the trainer none. A field was moved to its own extraction group in two runs: once accepted, once rejected |
 | 20 | The journey graph: written by the trainer, read during the run, true to the records | **Writing: pass. Reading: as far as code shows it.** In two real runs the trainer wrote a journey entry with every fix: 35 causes, 45 solutions and 10 rivals in all, each joined to its measured outcome. In the second run it was shown the graph's playbook at five of six fix steps. It called none of the graph tools itself; the senior queried the graph twice |
 | 21 | The trainer asks the senior when in doubt and does not guess | **Pass, after a correction.** With only a doubt line the trainer wrote "none" every time. With code reading the proposal, 10 of the 11 fix proposals that needed the senior went to it over two runs, 8 of them before the trainer was told to; one had no consultation left. Conversations took 1 or 2 rounds of a limit of 3 |
 | 22 | The senior's guidance changes the outcome | **Shown in one case.** The trainer was about to dismiss a vendor's convention as label noise; the senior's question turned it round and the fix was accepted. Five of its six predictions matched what followed. Three more fixes it named, each resting on one or two cases, were not tested: two stopped by the evidence bar and one for want of a tool. The total is no higher than in runs where the trainer found the convention alone, and these runs cost about 40% more |
 | 23 | One fix for a pattern, none for a single label | **Built; not yet tested.** Over the eight earlier runs, a fix written for the pattern would have turned 11 more cells right and broken none. Five of six trainers had written it that way unprompted. One run with the step on kept the same accuracy for $0.49 less, but could not test it: the first bundle had already handled the pattern, and the instructions had named it. The wording is fixed |
 | 24 | A problem the system has never seen, with pass marks written first | **Does not pass, by the registered rule.** All five instances were learned to 90 to 98% of the answerable test cells. One run reproduced 2 of 31 wrong labels, and two runs failed one verification check each |
-| 25 | Transfer: learning with knowledge carried from an earlier problem | **Not shown at this sample size.** +1.5 points on the registered measure, four of five pairs in favour, p = 0.094 against a required 0.05, at a quarter more cost A second registered test, made afterwards on the code as it is now, gives evidence against: -0.5 points, one of five pairs in favour. A third, with whole lessons carried between instances of one problem, is again not shown: +0.8 points, three of five pairs in favour, p = 0.125 |
+| 25 | Transfer: learning with knowledge carried from an earlier problem | **Not shown at this sample size.** +1.5 points on the registered measure, four of five pairs in favour, p = 0.094 against a required 0.05, at a quarter more cost. A second registered test, made afterwards on the code as it is now, gives evidence against: -0.5 points, one of five pairs in favour. A third, with whole lessons carried between instances of one problem, is again not shown: +0.8 points, three of five pairs in favour, p = 0.125 |
 | 26 | The gate does not accept noise | **Measured from the records, at no cost.** Runs that start from the same empty bundle were put through the gate against each other: 3 of 834 comparisons accepted with nothing changed. The noise estimate is about right for one field and about a third too small for many fields at once |
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](results.md), sections 7 and 10.
 
-**What is not shown.** That the knowledge base or the senior's help makes learning faster or better in general. On problems A to C the trainer is seldom stuck, so the meta level has little to add, and on the noisy problem the senior's consultations confirmed decisions without changing them. Outside the pre-registered test, every result here rests on one run per setting. The next section grades each claim.
+**What is not shown.** That the knowledge base or the senior's help makes learning faster or better in general. On problems A to C the trainer is seldom stuck, so the meta level has little to add, and on the noisy problem the senior's consultations confirmed decisions without changing them. Outside the three pre-registered tests, every result here rests on one run per setting. The next section grades each claim.
 
 ### How far the evidence goes
 
 The owner of this project asked whether the idea is scientific enough. This is the answer, from an audit of the records of all 29 runs. Every number in it is written by `python scripts/audit_evidence.py`, which reads stored records and calls no model.
 
 - **Inside one run the method is sound.** Each change is a prediction written before a run, tested by a paired comparison with repeats, checked on cases the trainer was not shown, and kept or dropped by code.
-- **Across runs the evidence is thin.** Outside the pre-registered test, every setting was run once, on problems the design had been adjusted on, and judged after the result was seen.
+- **Across runs the evidence is thin.** Outside the pre-registered tests, every setting was run once, on problems the design had been adjusted on, and judged after the result was seen.
 - **The claim in the name is not shown.** When the audit was written it rested on one registered test: +1.5 points, four of five pairs in favour, p = 0.094. A second registered test, made since, gives evidence against: -0.5 points, one of five pairs in favour. A third, on knowledge carried within one family of problems, is not shown: +0.8 points, three of five pairs in favour.
 
 Each claim, by the strongest kind of evidence behind it. What was seen in one run or repeated in several was judged after the result was known. *Counted* is a measurement made on stored records. *Registered* means the pass marks were written before the runs.
@@ -1776,7 +1797,7 @@ flowchart TB
 - **The threshold has seldom decided anything.** The median accepted gain is 16.5 times its threshold and the smallest is 1.5 times. Of 11 rejections after a full run, 7 were for damage to another field while the target had gained.
 - **It seldom accepts noise.** With one field as the target and nothing changed, 3 of 834 comparisons were accepted: 0.4%.
 - **Its noise estimate is honest for one field.** The gain reaches two standard errors in 2.4% of those comparisons, against the 2.3% an exact estimate would give.
-- **For many fields at once the noise is understated by about a third.** The fields of one case come from one model call and move together, and the gate adds them up as if they did not. With every field as the target, 5 of 66 comparisons were accepted. No decision so far turned on this: first bundles gained 15 to 74 times their threshold. The gate now counts by case, and with that it accepts 1 of the same 66.
+- **For many fields at once the noise is understated by about a third.** The fields of one case come from one model call and move together, and the gate added them up as if they did not. With every field as the target, 5 of 66 comparisons were accepted. No decision so far turned on this: first bundles gained 15 to 74 times their threshold. The gate now counts by case, and with that it accepts 1 of the same 66.
 
 **Why a rule needs several cases.** The bar of three cases was set by judgement. The trainer's notes from 21 runs can now be read against the sealed truth.
 
@@ -1791,19 +1812,19 @@ flowchart TB
 ![What the trainer did of its own accord](img/own_accord.png)
 
 - **A rule gets followed.** The trainer asked the senior in 51 steps, in 35 of them before giving its answer.
-- **An offer gets ignored.** In 171 steps it ran no small test of its own, loaded no thinking skill, never searched the knowledge base and never queried the graph. It opened 4 of the 809 lesson pointers it was shown, and cited lessons 158 times from the pointers alone.
+- **An offer gets ignored.** In 171 steps it ran no small test of its own, loaded no thinking skill, never searched the knowledge base, and made three `trace` calls and no other query of the graph. It opened 4 of the 809 lesson pointers it was shown, and cited lessons 158 times from the pointers alone.
 - **So code does it.** Code ran 64 small tests and puts the playbook and the pattern rows into every fix step. With this trainer, a step that matters has to be made by code or required by a rule. The unused tools are now out of the default prompt.
 
 **What weakens the evidence.**
 
 | Weakness | What limits it now | What would settle it |
 | --- | --- | --- |
-| One run per setting, outside the registered test. The same empty bundle scores one to three points apart between two runs | Totals are called "within noise"; only the cells a change was aimed at are read as evidence | Several instances per setting |
+| One run per setting, outside the registered tests. The same empty bundle scores one to three points apart between two runs | Totals are called "within noise"; only the cells a change was aimed at are read as evidence | Several instances per setting |
 | The gate, the label audit and the evidence bar were adjusted on the problems they were then measured on | Two problems were written after the design they tested was frozen | A registered test for each later change |
-| Most scenarios were judged after the result was seen | One test had its pass marks written first | The same |
+| Most scenarios were judged after the result was seen | Three tests had their pass marks written first | The same |
 | The instructions can carry the answer. It happened once | A test fails if the agents' instructions name a pattern or convention of a test problem | A fresh problem for each test of the instructions |
 | Synthetic data, written by the builder of the system | Sealed truth files allow checks that real data would not | The real dataset |
-| The builder is also the analyst | Scripts and records are committed, the event log is hash-chained, one test was registered first | A replication by someone else |
+| The builder is also the analyst | Scripts and records are committed, the event log is hash-chained, three tests were registered first | A replication by someone else |
 
 **Six weaknesses of the design, and the fix for each.** The audit named six. Each now has a fix in the code. The fixes were designed from these records, so the records cannot confirm them; the graph and the table say what each fix would have done on the 29 stored runs. Five real runs were then made on the new code: each fix was reached and did what the code says, all five runs pass the 16 checks, and none shows a sign of harm. They cannot show a gain, and none is claimed. See section 17.9 of [`docs/results.md`](results.md).
 
@@ -1835,7 +1856,7 @@ flowchart LR
 | A large gain could be discarded for a small loss | A loss within one cell of the allowance is measured on two more repeats before the verdict. A confirmed loss still rejects | With nothing changed, a field lost too much in 6 of 66 comparisons. On four repeats 0 of the 5 near losses remained. 5 of 7 real rejections were that near |
 | Steps were spent confirming a plateau | Code ends a fix step after the notes when they cover every open error and name fewer than two cells a fix could turn right, and closes the field until a new error appears | No step that made an edit had fewer than two. 24 of the 59 steps without an edit did, and code would have ended 23 of them |
 | Carried lessons were not read | The step prints each matching lesson whole | The one-line pointer had cut the rule short in 335 of 339 lessons |
-| Offered tools went unused | The flow lists what is offered, and by default offers none of the seven unused tools | Nothing to replay: a prompt without them has not been run |
+| Offered tools went unused | The flow lists what is offered, and by default offers none of the seven unused tools | Nothing to replay. The five fresh runs of the fix check made no call to a tool that was not on offer |
 | Credit was shared between the edits of a proposal | Each edit is counted on the cells its notes named | 856 of 899 named cells turned right, and no edit failed while its proposal passed. The shared credit misled nothing here |
 
 **Open questions, and what each would cost to settle.**
@@ -1897,7 +1918,7 @@ timeline
 | Label statuses | Stable, document-backed disagreement marks a label conflicting | The same, with three limits against hiding fixable errors | The same, with the limits made robust to heavy noise |
 | Kinds of knowledge | Bundle rules plus "in this scenario, do this" heuristics | Five kinds: data, extractor, fixing, generalising, behaviour | The same |
 | Health signs | Senior calls falling, prediction hit rate rising | Randomised knowledge base on/off | The same, built and not yet run. Transfer was tested on whole runs, with and without carried knowledge |
-| How a claim is tested | A with-and-without test per component | One run per setting, judged afterwards | One registered test, with the questions, the measure and the pass marks committed before the runs, and an audit that grades every claim from the records |
+| How a claim is tested | A with-and-without test per component | One run per setting, judged afterwards | Three registered tests, each with its questions, measure and pass marks committed before the runs, and an audit that grades every claim from the records |
 
 **In the blueprint and not built**
 
@@ -1912,7 +1933,7 @@ timeline
 
 - The repair turn, the written rethink, and the `critical_thinking` skill.
 - The flow file, with the survey, multi-field fix and stop moves, and a fixed set of held-back cases.
-- Small test runs the trainer can ask for, and the senior's prediction recorded beside the measured result.
+- A small test run before every full run, made by code, and by the trainer if the flow offers the tool. The senior's prediction recorded beside the measured result.
 - Code's check of every proposal before the full run, and keyed rules in memory. Both came from the first runs on noisy data.
 - The journey entry the trainer writes with each fix, and the playbook: for one error type, every kind of fix tried and how it fared.
 - The doubt line on every proposal, and sending an unasked doubt back.
@@ -1925,6 +1946,8 @@ timeline
 - A guard on every reply of the trainer and the senior that removes the name of any case the agent was not shown.
 - An audit script that recomputes from stored records how the gate decided, how often it accepts when nothing changed, and what the trainer did by its own choice.
 - Six fixes that followed from that audit: noise counted by case, a loss near the allowance measured again, a step ended by code when its notes leave nothing to fix, lessons printed in full, unused tools taken out of the default prompt, and each edit counted on its own cells.
+- Whole lessons carried between instances of one problem: the source's own names and values are taken out, and each lesson's data check is run again on the new instance.
+- HTML pages built from the Markdown documents, with the diagrams drawn in.
 
 ---
 
@@ -1933,9 +1956,9 @@ timeline
 | Risk | Guard | Where it lives |
 | --- | --- | --- |
 | The base is unmeasured: noise, fixes that never land, unfixable errors | Round 0 before any learning | Code |
-| Labels are not clean | Label audit, raw and clean scores with coverage, nonsense-label test, labels never edited | Code, agents |
+| Labels are not clean | Label audit, raw and clean scores with coverage, nonsense-label test (planned), labels never edited | Code, agents |
 | The trainer games the clean score | Raw accuracy is the headline; coverage must not fall; only code changes a status | Code |
-| A strong trainer writes for a weak extractor | Student profile, tests on the cheap model, tools over prose | Code, trainer |
+| A strong trainer writes for a weak extractor | Student profile (planned), tests on the cheap model, tools over prose | Code, trainer |
 | Rules pile up | Notes first and consolidation after, a length budget, memory kept separate | Trainer, code |
 | Rules that fit noise in the labels | An evidence bar of three cases per edit, held-back cases at the gate, suspect labels checked blind | Code, senior |
 | A fix lists the instances seen and misses the next one | Code counts the errors by pattern and shows the instances; the fix is written for the pattern; the gate tests it on held-back cases | Code, trainer |
@@ -1943,11 +1966,11 @@ timeline
 | The trainer decides alone that labels are wrong | Proposing no edit, or dismissing a cause that three cases show, goes to the senior whatever the trainer says about its doubt | Code, senior |
 | A fix for one field damages another | Small tests, one repair turn, and extraction groups with a cap on their number | Trainer, code |
 | The senior's advice is wrong | Its edits are stripped; its direction carries a prediction that the next run scores | Code |
-| Memory that validation never touches | Count how often each entry is used and correct | Code |
+| Memory that validation never touches | Count how often each entry is used and correct (planned) | Code |
 | New suppliers or products | Report seen-key and unseen-key accuracy separately | Code |
 | Validation wears out | Locked test split with a use counter | Code |
 | False lessons in the knowledge base | Proven only after several clusters in two fields; failures recorded; demotion | Code, senior |
-| The trainer weakens its own method | Staging, repeated evidence, operator approval; the skeleton is not editable | Operator, code |
+| The trainer weakens its own method | Staging, repeated evidence, operator approval (planned); the skeleton is not editable | Operator, code |
 | "Trainer never extracts" is vague | Bundle lint: no case identifiers, memory keys only from approved visible types | Code |
 | Stored knowledge is never used | Log every search and open; report items nobody opens | Code |
 | The universal claim is unproven | The unchanged system run on five instances of a fresh problem, with pass marks written first. Holding out fields is not built | Code, operator |
@@ -1956,7 +1979,7 @@ timeline
 | An agent writes the name of a case it was not shown | A guard on every reply removes the name before any code reads it | Code |
 | The gate's noise estimate is wrong | Checked against runs in which nothing changed. Right for one field. It was too small for several, and is now counted by case | Code |
 | A tool the trainer is offered is never used | The audit counts what the trainer did by its own choice. Small tests and the graph's playbook are run by code, and the tools that went unused are offered only if the flow file names them | Code |
-| A fix made after an audit is taken as an improvement | The six fixes are tested on the simulator and replayed on stored records, and are written up as unconfirmed until a real run on runs they were not shaped on | Operator |
+| A fix made after an audit is taken as an improvement | The six fixes are tested on the simulator and replayed on stored records, and were then checked on five fresh real runs. Those show each fix works as built and does no harm. A gain cannot be shown that way | Operator |
 
 ---
 
@@ -1987,7 +2010,8 @@ The full list, with notes on which were read directly, is in the [blueprint](blu
 | **Bundle** | Everything the extractor is given: procedure, output cards, tools and memory |
 | **Cell** | One field of one case. The real dataset has 6,400; a synthetic problem has 1,200 to 2,160 |
 | **Stable error** | A cell that is wrong in every repeat of the same bundle |
-| **Noise floor** | How many cells flip between two runs of the same bundle |
+| **Noise floor** | The spread of the score between repeats of the same bundle, counted by case. A gain must beat two standard errors of it, and be at least 2 cells |
+| **Plateau rule** | Code ends a fix step when the notes cover every open error and name fewer than two cells a fix could turn right. The field closes until a new error appears |
 | **Sealed bundle** | A numbered, frozen snapshot. Scores are compared only between sealed bundles. |
 | **Raw score** | Accuracy against every label as given |
 | **Clean score** | Accuracy leaving out unsupported and conflicting cells |
@@ -1999,7 +2023,7 @@ The full list, with notes on which were read directly, is in the [blueprint](blu
 | **Consolidation** | Turning all open notes of a field into one set of edits. The blueprint called it the dream phase |
 | **Evidence bar** | The rule, checked by code, that a rule, tool or keyed rule must name notes from at least three cases that show its cause, two of them cells it would turn right. Two cases are enough after a direction from the senior. Mappings and memory values are counted from the labels instead |
 | **Pattern** | The general form of the difference between an answer and its label, named by code from the strings: a letter where the label has a digit, a prefix the label lacks. Fifteen exist |
-| **Instance** | What one cell shows of a pattern: `O→0`, `INV-`. Instances of one pattern count together towards the evidence bar |
+| **Instance of a pattern** | What one cell shows of a pattern: `O→0`, `INV-`. Instances of one pattern count together towards the evidence bar |
 | **One-off** | A cause that a single open case shows, after pooling. It gets no fix and no question to the senior |
 | **Keyed rule** | A memory entry that says how a field is recorded when its key is visible, as opposed to a keyed value, which is the answer itself |
 | **Journey graph** | A graph database in the workspace that joins what the trainer wrote (causes, approach, solutions, rivals) to what was measured (verdict and gain), and error types to kinds of fix. Rebuilt from the records before every read |
@@ -2013,9 +2037,9 @@ The full list, with notes on which were read directly, is in the [blueprint](blu
 | **Flow file** | `flow.toml`, the editable description of the trainer's loop for one run |
 | **Direction** | The senior's suggestion of the next experiment, with the result it predicts. Never an edit |
 | **Sealed truth** | The true values of a synthetic problem. No agent reads it; it is used only to check the result |
-| **Instance** | One draw of a synthetic problem from a seed. For the work-orders problem every seed has its own sites, code tables and conventions |
+| **Problem instance** | One draw of a synthetic problem from a seed. For the work-orders problem every seed has its own sites, code tables and conventions |
 | **Pre-registration** | Writing down the questions, the measure, the statistical test and the pass marks, and committing them, before the runs are made |
-| **Cold and warm run** | The same instance learned with nothing carried in, and with the lessons and method-level graph an earlier problem left |
+| **Cold and warm run** | The same instance learned with nothing carried in, and with what an earlier run left: lessons in their general form and a method-level graph from another problem, or whole lessons from another instance of the same problem |
 | **Case guard** | The code that removes, from every reply of the trainer and the senior, the name of a case that agent was not shown |
 | **False acceptance** | The gate keeping a change when nothing changed. Measured by putting two runs of the same bundle through it |
 
