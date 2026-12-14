@@ -80,7 +80,10 @@ def init(problem_root: str, workspace: str, **overrides) -> Context:
     ws.event("bundle_created", version="v000", hash=b.content_hash(), note="field names only: zero task knowledge")
     ctx = Context.open(workspace)
     if cfg.get("kb_from") and cfg["kb"] != "off":
-        ids = ctx.kb.import_from(Path(cfg["kb_from"]))
+        # "auto": a source with this problem's name and fields is another instance of it, and its lessons come with their
+        # statements. "general": only general forms come, as from another problem.
+        family = cfg.get("kb_carry", "auto") == "auto"
+        ids = ctx.kb.import_from(Path(cfg["kb_from"]), here=ctx.train if family else None, ledger=ctx.ledger)
         ws.event("knowledge_imported", source=str(cfg["kb_from"]), items=ids,
                  note="transferred lessons arrive as hypotheses with their counts reset")
         if ctx.flow["graph"]["enabled"]:

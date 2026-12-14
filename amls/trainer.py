@@ -290,7 +290,7 @@ class TrainerTools:
                 + (f"General form: {it['general']}\n" if it.get("general") else "")
                 + (f"Check: {chk.get('detail', '')}\n" if chk else "")
                 + (f"Evidence: {', '.join(it.get('evidence', []))}\n" if it.get("evidence") else "")
-                + (f"Origin: transferred from problem {it['origin']['problem']}; there it was used {it['origin']['tried']} times and passed the gate {it['origin']['worked']} times. "
+                + (f"Origin: {'carried from another instance of this problem' if kbmod.same_family(it) else 'transferred from problem ' + it['origin']['problem']}; there it was used {it['origin']['tried']} times and passed the gate {it['origin']['worked']} times. "
                    "Treat it as a hypothesis to test here.\n" if it.get("origin") else ""))
 
     def use_skill(self, a, body):
@@ -422,6 +422,9 @@ def _hit_list(ctx, tools: TrainerTools, query: str, k: int) -> str:
     return ("## Knowledge base: the lessons that match this step\nEach is given in full, so read them here. Items marked "
             "unverified come from a different problem and are hypotheses to test, not facts. `kb_open` adds an item's evidence "
             "and where it came from. On the `kb_used:` line name only the lessons your proposal rests on.\n"
+            + ("A lesson marked \"from another instance of this problem\" was learned on these same fields with other names, codes "
+               "and tables. Where code's check of it on this instance is given, that is measured here. Test the rest before you rely on it.\n"
+               if any(kbmod.same_family(h) for h in hits) else "")
             + "\n".join("- " + ctx.kb.rule_lines(h) for h in hits) + "\n")
 
 

@@ -83,3 +83,29 @@ def without_case_ids(text: str, case_ids) -> str:
     point the reader at the wrong case, and it trips the check that no prompt names a validation or test case."""
     ids = set(case_ids)
     return re.sub(r"\b[cC]\d{3,6}\b", lambda m: "a case of that problem" if m.group(0).lower() in ids else m.group(0), text or "")
+
+
+_NUMBERISH = re.compile(r"[\d\s.,:/\-+%]+")
+
+
+def without_instance_values(text: str, there, here) -> str:
+    """Text carried to another instance of the same problem must not pass the earlier instance's own values off as
+    this one's. The fields are the same; the names, the codes and the tables behind them are drawn again. A label value
+    of the earlier instance that is no label value here is replaced. A value both instances use stays: it is this
+    problem's vocabulary. Short numbers stay too, because they are mostly counts in the prose and not values."""
+    drop = [v for v in set(there) - set(here) if len(v) >= 3 and not (len(v) < 6 and _NUMBERISH.fullmatch(v))]
+    for v in sorted(drop, key=lambda v: (-len(v), v)):
+        text = re.sub(r"(?<![\w-])" + re.escape(v) + r"(?![\w-])", "(a value of that instance)", text or "")
+    return text or ""
+
+
+def without_record_ids(text: str) -> str:
+    """Text carried from another run names that run's experiments and lessons by number. The same numbers mean other
+    records here, so they are replaced. Lists of replaced names, cases and values are then shortened to one mention."""
+    text = re.sub(r"\bE-\d{4}\b", "an experiment there", text or "")
+    text = re.sub(r"\bK-\d{4}\b", "another lesson there", text)
+    for one, many in (("a case of that problem", "several cases of that problem"), ("(a value of that instance)", "(values of that instance)"),
+                      ("an experiment there", "experiments there")):
+        e = re.escape(one)
+        text = re.sub(e + r"(?:(?:,| and|, and| or|, or) " + e + r")+(?: and others)?", many, text)
+    return text

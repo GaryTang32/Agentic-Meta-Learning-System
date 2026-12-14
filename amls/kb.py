@@ -21,7 +21,7 @@ from collections import Counter
 from pathlib import Path
 
 from . import audit
-from .util import clip, tokens, without_case_ids
+from .util import clip, tokens, without_case_ids, without_instance_values, without_record_ids
 
 KINDS = ["data", "extractor", "fixing", "generalising", "behaviour"]
 SCOPES = ["problem", "domain", "universal"]
@@ -124,17 +124,31 @@ class KB:
             tag += " · your own lesson"
         if it.get("contradicted"):
             tag += f", found false here {it['contradicted']} time(s)"
-        body = it["general"] if (it.get("origin") and it.get("general")) else it["statement"]
-        return f"{it['id']} [{tag}] applies when: {clip(it.get('applies_when', ''), 110)} — {clip(body, 170)}"
+        if same_family(it):
+            tag += " · from another instance of this problem"
+        return f"{it['id']} [{tag}] applies when: {clip(it.get('applies_when', ''), 110)} — {clip(KB.body(it)[1], 170)}"
+
+    @staticmethod
+    def body(it: dict) -> tuple[str, str]:
+        """What of a lesson is put in front of the trainer. A lesson made here: its statement. One from another problem:
+        only its general form, because its statement is about other fields. One from another instance of this problem:
+        its statement again, because the fields are the same."""
+        if it.get("origin") and it.get("general") and not same_family(it):
+            return "general form", it["general"]
+        return ("lesson from that instance" if same_family(it) else "lesson"), it["statement"]
 
     @staticmethod
     def rule_lines(it: dict) -> str:
         """A lesson as it is put in front of the trainer: the tag, then the whole rule. A pointer that has to be opened is
         a lesson that is not read: in 24 runs the trainer was shown 809 pointers and opened 4."""
         head = KB.index_line(it).split("] applies when:", 1)[0] + "]"
-        body = it["general"] if (it.get("origin") and it.get("general")) else it["statement"]
+        label, body = KB.body(it)
+        chk = it.get("check_result") or {}
+        here = (f"\n  code's check of it on this instance: {'holds' if chk.get('passed') else 'does not hold'} ({chk.get('detail', '')})"
+                if same_family(it) and chk else "")
+        # A lesson from another instance is worth its detail: which field follows which line. It is given more room.
         return (f"{head}\n  applies when: {clip(it.get('applies_when', ''), 300)}\n"
-                f"  {'general form' if it.get('origin') and it.get('general') else 'lesson'}: {clip(body, 600)}")
+                f"  {label}: {clip(body, 900 if same_family(it) else 600)}{here}")
 
     def search(self, query: str, k: int = 5, kind: str | None = None) -> list[dict]:
         items = [i for i in self.items() if i["status"] != "note" or True]
@@ -185,12 +199,16 @@ class KB:
                 self.save(it)
 
     # ---- import for transfer ------------------------------------------------------
-    def import_from(self, src_root: Path, scopes=("domain", "universal")) -> list[str]:
-        """Bring lessons from another problem in as hypotheses. Counts restart here.
+    def import_from(self, src_root: Path, scopes=("domain", "universal"), here=None, ledger: dict | None = None) -> list[str]:
+        """Bring lessons from another run in as hypotheses. Counts restart here.
 
-        An item transfers if the senior scoped it beyond its own problem, or if it is a
-        problem-scoped fact whose general form is free of that problem's own words.
-        Only the general form crosses over."""
+        From another problem: an item transfers if the senior scoped it beyond its own problem, or if it is a
+        problem-scoped fact whose general form is free of that problem's own words. Only the general form crosses over.
+
+        From another instance of this problem (`here` is this run's training view, and the source has the same name and
+        the same fields): every live item transfers with its statement, because the fields it speaks of are the fields
+        here. The earlier instance's cases and its own values are taken out of the text. A check that reads only the
+        data (a mapping, a support rate) is run again on this instance, and its result here travels with the lesson."""
         from .dataset import Dataset
         src_root = Path(src_root)
         cfg = json.loads((src_root / "config.json").read_text())
@@ -198,23 +216,42 @@ class KB:
         src_train = src.view("train")
         src_cases = {c for cs in src.splits.values() for c in cs}
         src_keys = json.loads((src_root / "state" / "ledger.json").read_text()).get("keys", [])
+        family = here is not None and src.name == here.name and list(src.fields) == list(here.fields)
+        if family:
+            there_values = {v for c in src_train.case_ids for v in src_train.labels(c).values() if v}
+            here_values = {v for c in here.case_ids for v in here.labels(c).values() if v}
+
+        def carried(text: str) -> str:
+            text = without_case_ids((text or "").strip(), src_cases)       # a case named there is another case here
+            return without_record_ids(without_instance_values(text, there_values, here_values)) if family else text
+
         ids = []
         for p in sorted((src_root / "kb" / "items").glob("K-*.md")):
             it = md_to_item(p.read_text(encoding="utf-8"))
-            general = without_case_ids(it.get("general", "").strip(), src_cases)      # a case named there is another case here
-            it["applies_when"] = without_case_ids(it.get("applies_when", ""), src_cases)
-            if it["status"] in ("retired", "note", "failed") or not general:
+            general = carried(it.get("general", ""))
+            if it["status"] in ("retired", "note", "failed"):
                 continue
-            if it["scope"] not in scopes and general_form_problems(general, src_train, src_keys):
-                continue
-            new = {"id": self.ws.next_id("K"), "kind": it["kind"], "scope": it["scope"] if it["scope"] in scopes else "domain",
-                   "status": "unverified", "tried": 0, "worked": 0, "worked_fields": [], "created_round": 0,
-                   "origin": {"problem": cfg["problem_name"], "id": it["id"], "tried": it.get("tried", 0), "worked": it.get("worked", 0),
-                              "scope_there": it["scope"]},
-                   "evidence": [], "supersedes": [],
-                   "applies_when": it["applies_when"] if it["scope"] in scopes else "a situation like the one this lesson came from (read the lesson)",
-                   "statement": "(Transferred from another problem as a hypothesis; not yet verified here.) " + general,
-                   "general": general}
+            origin = {"problem": cfg["problem_name"], "id": it["id"], "tried": it.get("tried", 0), "worked": it.get("worked", 0),
+                      "scope_there": it["scope"]}
+            if family:
+                statement = carried(it.get("statement", ""))
+                if not statement:
+                    continue
+                new = {"scope": it["scope"], "origin": {**origin, "same_family": True}, "applies_when": carried(it.get("applies_when", "")),
+                       "statement": statement, "general": general}
+                if (it.get("check") or {}).get("type") in ("mapping", "support_rate") and ledger is not None:
+                    new["check"] = it["check"]
+                    new["check_result"] = run_check(it["check"], here, ledger, [])
+            else:
+                if not general or (it["scope"] not in scopes and general_form_problems(general, src_train, src_keys)):
+                    continue
+                new = {"scope": it["scope"] if it["scope"] in scopes else "domain", "origin": origin,
+                       "applies_when": carried(it.get("applies_when", "")) if it["scope"] in scopes
+                       else "a situation like the one this lesson came from (read the lesson)",
+                       "statement": "(Transferred from another problem as a hypothesis; not yet verified here.) " + general,
+                       "general": general}
+            new = {"id": self.ws.next_id("K"), "kind": it["kind"], "status": "unverified", "tried": 0, "worked": 0, "worked_fields": [],
+                   "created_round": 0, "evidence": [], "supersedes": [], **new}
             self.save(new)
             ids.append(new["id"])
         return ids
@@ -325,6 +362,11 @@ CHECK_HELP = """Check types (code runs them on the training split and the experi
   <check type="experiments" fix_type="rule|tool|memory|mapping" hint="format|wrong_candidate|reading|empty_output|should_be_empty|label_not_in_docs"
          op=">=|<=" min_accept_rate="0.6" min_n="2"/>                       gate outcomes of matching experiments
   <check type="prediction_bias" op=">=|<=" bias="1.0" min_n="3"/>         mean of predicted minus measured fixes"""
+
+
+def same_family(it: dict) -> bool:
+    """The lesson was carried from another instance of this problem, and so speaks of this problem's fields."""
+    return bool((it.get("origin") or {}).get("same_family"))
 
 
 def general_form_problems(general: str, ds_view, approved_keys: list[str]) -> list[str]:

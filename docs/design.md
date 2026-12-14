@@ -734,6 +734,8 @@ Status moves to `proven` only when an item was cited in at least three accepted 
 
 **Transfer.** `amls init --kb-from <workspace>` copies items scoped `domain` or `universal`, and items scoped `problem` whose general form passes the same test as any general form: no field name, key value or problem name in it. Only the general form travels. Each item arrives with status `unverified`, counts at zero, and a note of where it came from and how it did there.
 
+**Transfer within one family.** When the source run has this problem's name and the same fields, it is another instance of the problem, and more can travel. Every live lesson comes with its statement, because the fields it names are the fields here. Three things are taken out of the text: the names of the source's cases, label values of the source that are not label values here (its codes and names), and the numbers of its experiments and lessons. A lesson's check, if it reads only the data, is run again on this instance, and the step shows the trainer whether it holds here. The lesson arrives `unverified`, marked "from another instance of this problem", and is printed with its statement and not its general form. `--kb-carry general` turns this off and carries general forms only. The import from a different problem is unchanged. [`prereg/T3.md`](prereg/T3.md) is the test of it.
+
 ## 7. Records
 
 ```
@@ -881,7 +883,8 @@ amls query "select bundle, avg(correct) from cells group by 1" --workspace runs/
 | `--flow full\|dynamic\|classic\|<path>` | The trainer's loop; `full` is the default. It is copied to `<workspace>/flow.toml` |
 | `--approve-key <field>` | A field the operator approves as a memory key although the audit did not find it |
 | `--kb on\|off\|random` | Knowledge base for the trainer; `random` flips a coin per step |
-| `--kb-from <workspace>` | Import transferable lessons from another run |
+| `--kb-from <workspace>` | Import lessons from another run: general forms from another problem, whole lessons from another instance of this problem |
+| `--kb-carry general` | With `--kb-from`: carry general forms only, even from an instance of this problem |
 | `--no-senior` | Do not run the senior |
 | `--no-repair` | No repair turn: a proposal that damages another field is simply rejected |
 | `--seed` | Decides which training cases are held back and shown at each step |

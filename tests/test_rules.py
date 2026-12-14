@@ -238,7 +238,8 @@ def test_senior_operations_are_validated_by_code(finished):
 
 
 def test_transferred_lessons_arrive_as_unverified_hypotheses(finished, problem, tmp_path):
-    ctx = loop.init(str(problem), str(tmp_path / "b"), backend="sim", flow="classic", kb_from=str(finished.ws.root))
+    # "general": what comes from another problem. The source here is the same problem, used as a stand-in for one.
+    ctx = loop.init(str(problem), str(tmp_path / "b"), backend="sim", flow="classic", kb_from=str(finished.ws.root), kb_carry="general")
     items = ctx.kb.items()
     assert items and all(i["status"] == "unverified" and i["tried"] == 0 and i["origin"]["problem"] == "quotes" for i in items)
     assert not [i for i in items if i["scope"] == "problem"]

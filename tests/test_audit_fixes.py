@@ -174,7 +174,7 @@ def test_what_the_tools_gave_is_still_put_in_the_step_by_code(full):
 # ---- 2. a carried lesson is in front of the trainer, not behind a pointer --------------------------------------
 
 def test_the_step_prints_each_matching_lesson_in_full(finished, problem, tmp_path):
-    ctx = loop.init(str(problem), str(tmp_path / "b"), backend="sim", flow="classic", kb_from=str(finished.ws.root))
+    ctx = loop.init(str(problem), str(tmp_path / "b"), backend="sim", flow="classic", kb_from=str(finished.ws.root), kb_carry="general")
     it = ctx.kb.items()[0]
     long_rule = ("When the documents print a value in one form and the labels hold it in another, compare the shape of every label "
                  "of that field before writing a rule, and state the rule for the shape and not for the values seen. ") * 2

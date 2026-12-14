@@ -41,7 +41,7 @@ def cmd_init(a) -> None:
     ctx = loop.init(a.problem, a.workspace, backend=a.backend, kb=a.kb, senior=not a.no_senior, kb_from=a.kb_from,
                     budget_usd=a.budget, steps_per_round=a.steps, seed=a.seed, concurrency=a.concurrency,
                     models=models or None, model_gap=a.model_gap or None, trainer_turns=a.trainer_turns,
-                    repair=False if a.no_repair else None, flow=a.flow, approve_keys=a.approve_key or None)
+                    repair=False if a.no_repair else None, flow=a.flow, approve_keys=a.approve_key or None, kb_carry=a.kb_carry)
     led = ctx.ledger
     fl = ctx.flow
     print(f"workspace {a.workspace} created for problem {ctx.ds.name!r}")
@@ -364,7 +364,11 @@ def main(argv=None) -> None:
     i.add_argument("--no-senior", action="store_true")
     i.add_argument("--no-repair", action="store_true",
                    help="do not give the trainer a repair turn when a proposal reaches its target and damages another field")
-    i.add_argument("--kb-from", help="workspace to import domain and universal lessons from")
+    i.add_argument("--kb-from", help="workspace to import lessons from: general forms from another problem, whole lessons from "
+                                     "another instance of this problem")
+    i.add_argument("--kb-carry", default=None, choices=["auto", "general"],
+                   help="what --kb-from carries: 'auto' (default) carries whole lessons when the source has this problem's name and "
+                        "fields; 'general' carries only general forms, as from another problem")
     i.add_argument("--budget", type=float, default=25.0, help="spending cap in US dollars")
     i.add_argument("--flow", default="full",
                    help="the trainer's loop: 'full' (notes then consolidation, test runs, extraction groups, the trainer chooses "

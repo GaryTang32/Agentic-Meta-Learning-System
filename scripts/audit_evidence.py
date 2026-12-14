@@ -47,7 +47,7 @@ def family(root: str) -> str:
 
 # The audit is of the runs made before the fixes it led to. Runs made afterwards have their own analysis
 # (scripts/f1_analysis.py, and scripts/transfer_analysis.py for the second transfer test) and are left out here.
-MADE_AFTER_THE_AUDIT = ("F-", "T-106", "T-107", "T-108", "T-109", "T-110")
+MADE_AFTER_THE_AUDIT = ("F-", "T-106", "T-107", "T-108", "T-109", "T-110", "T-111", "T-112", "T-113", "T-114", "T-115", "T3-")
 
 
 def workspaces() -> list[Path]:
