@@ -1,0 +1,1 @@
+- E-0005 (round 3, no_change): total_cost is closed with no edit. Both causes have 2 cases each. Next time, count the computed totals ending in an exact 5 before opening this field again. Other fields are at 0 to 2 stable errors, so little is left to fix.

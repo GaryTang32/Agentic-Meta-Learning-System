@@ -1,0 +1,1 @@
+- E-0005 (round 3, accepted): The convention is keyed by site: two sites strip zeros and the others keep five digits. c0009 and c0109 have a different number and are left alone as suspect labels. If the gate shows 5-digit cells at other sites still failing, check whether the document template is the real key.

@@ -1,0 +1,2 @@
+- E-0003 (round 2, accepted): The blanket manufacturer mapping broke two NO cells, so unvetted keys are risky even with the 2-case floor. Keep value entries only for keys that crosstab at 100% on silent cases. c0071 and c0044 stay unexplained.
+- E-0008 (round 5, no_change): code ended the step after the notes: the open notes of warranty name 0 cell(s) a fix could turn right (4 open note(s) in all), and a fix needs 2

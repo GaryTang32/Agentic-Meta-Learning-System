@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three fields are pure lookups from a printed key. Check next whether the memory entries load and whether the less consistent keys (Lubrication, Callum Reyes) give wrong values. The superseded-document problem with fault_class (c0026) belongs to a later move on that field.

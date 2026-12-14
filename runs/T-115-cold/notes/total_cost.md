@@ -1,0 +1,1 @@
+- E-0007 (round 4, no_change): total_cost has only 2 + 2 stable errors, in two separate causes. Before reopening, tabulate hours × rate + parts to three decimals over every case with no printed total, including the correct ones. That would settle truncation versus float rounding. Otherwise move on to warranty.

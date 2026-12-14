@@ -1,0 +1,27 @@
+round 0: baseline train raw 49.7% · val raw 48.1% · 12 training cells flipped between identical runs · 67.1% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · These three fields are wrong on nearly every clean cell, and the labels are not in the documents. They look li
+round 1: 2 experiments · working v002 · train raw 89.1% clean 92.9% · val raw 85.2% · coverage 94.3%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +253.5 (threshold 6.0) 
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +170.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty,asset_tag,priority (trainer) · These three fields hold most of the remaining stable errors (14, 13 and 11), and all of them are flagged label
+   move  step 1: fix warranty,priority (trainer) · These two have the most stable errors on the board (5 and 3). Both are mostly labels that the documents don't 
+   asked the senior C-0001 while fixing warranty, asset_tag, priority (round 2): 'warranty absent-line cases without key' · 1 round(s) · closed by the trainer's step ending · $0.35
+   asked the senior C-0002 while fixing warranty, priority (round 2): 'leave alone: warranty absent-line, priority contradictions' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 8, the senior's blind check agreed on 4
+round 2: 2 experiments · working v003 · train raw 93.4% clean 98.5% · val raw 88.9% · coverage 93.3%
+   E-0003 fix       warranty,asset_tag,priority        accepted    gain +43.0 (threshold 2.0)  [35 notes · 1 test run(s)]
+   E-0004 fix       warranty,priority                  rejected    gain +0.0 (threshold 2.4) · target gain +0.0 cells is below the threshold 2.4 (noise ±1.2 cells) [1 notes · 1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix total_cost (trainer) · total_cost has the most stable errors (4 of 40 clean cells), with mixed hints (wrong_candidate, reading, label
+   move  step 1: stop  (trainer) · The remaining stable errors are one-offs (at most 1 per open field, mostly label_not_in_docs), and total_cost 
+   asked the senior C-0003 while fixing total_cost (round 3): 'total_cost: no edit, two 2-case causes' · 1 round(s) · closed by the trainer's step ending · $0.20
+   suspect labels: the trainer named 3, the senior's blind check agreed on 0
+round 3: 1 experiments · working v003 · train raw 93.4% clean 98.5% · val raw 88.9% · coverage 93.3%
+   E-0005 fix       total_cost                         no_change    · the trainer proposed no edits [4 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Each open field has at most one stable error, which is a one-off, and `total_cost` was closed after the senior
+round 4: 0 experiments · working v003 · train raw 93.4% clean 98.5% · val raw 88.9% · coverage 93.3%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v003 raw 91.1% · empty bundle 50.4%
+spent $4.89

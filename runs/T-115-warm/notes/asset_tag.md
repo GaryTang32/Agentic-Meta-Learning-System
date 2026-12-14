@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): The lint refuses worked examples that are a training answer inside a keyed rule, so state such rules in words only. Next, check whether any key separates the Bexley and Calder absent-line cases, and the c0009 and c0109 tags.

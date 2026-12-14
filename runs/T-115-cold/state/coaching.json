@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before choosing \"stop\", run `errors` on every field that still has stable errors and make sure each listed case has a note from this round. In round 5, c0001 had none, the same slip as round 4.",
+    "Before you note an error as \"fix none\", count how many cells the opposite edit would fix and how many it would break (keep against drop, map against default). Write both numbers in the note, so the stop rests on a measured wa …[truncated]",
+    "When two cases share a small numeric discrepancy, name two competing rules that both produce it (truncation against a rounding rule, for example). Then run doc_search on the other derived values to find a case that separates  …[truncated]"
+  ],
+  "round": 5
+}

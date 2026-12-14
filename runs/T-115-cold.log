@@ -1,0 +1,68 @@
+round 0: baseline train raw 49.7% · val raw 47.8% · 10 training cells flipped between identical runs · 67.1% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · All three fields have labels that are not printed in the documents, and each is determined by a visible key (s
+round 1: 2 experiments · working v002 · train raw 88.5% clean 92.0% · val raw 84.2% · coverage 94.2%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +247.5 (threshold 4.5) 
+   E-0002 fix       site_code,technician_id,fault_code accepted    gain +170.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty (trainer) · The manufacturer crosstab on unexplained warranty cases gives 100% YES for Tannhauser Pumps, Orsini Motori and
+   move  step 1: fix priority (trainer) · Priority has the most stable errors (20 of 40 clean cells), and every one is flagged label_not_in_docs. In the
+   asked the senior C-0001 while fixing warranty (round 2): 'warranty non-derivable' · 2 round(s) · closed by the trainer's step ending · $0.18
+   suspect labels: the trainer named 3, the senior's blind check agreed on 1
+round 2: 2 experiments · working v004 · train raw 91.4% clean 95.2% · val raw 85.4% · coverage 94.9%
+   E-0003 fix       warranty                           accepted    gain +10.5 (threshold 2.2)  [12 notes · 1 test run(s)]
+   E-0004 fix       priority                           accepted    gain +18.5 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag (trainer) · asset_tag has the most stable errors (13 of 40 clean cells, all hinted label_not_in_docs). The senior's coachi
+   move  step 1: fix priority (trainer) · Priority has the most remaining stable errors (8 clean cells), and the earlier accepted proposal shows it resp
+   asked the senior C-0002 while fixing priority (round 3): 'priority: hours-only cases' · 1 round(s) · closed by the trainer's step ending · $0.24
+   suspect labels: the trainer named 4, the senior's blind check agreed on 2
+round 3: 2 experiments · working v006 · train raw 93.7% clean 98.3% · val raw 87.8% · coverage 94.3%
+   E-0005 fix       asset_tag                          accepted    gain +17.5 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0006 fix       priority                           accepted    gain +6.0 (threshold 2.0)  [4 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix total_cost (trainer) · total_cost has the most stable errors left (hints: wrong_candidate, reading, label_not_in_docs) and no proposa
+   move  step 1: stop  (trainer) · Only one-off errors remain (1–2 cells per field), below the noise floor of 3 flipped cells. The one field with
+   asked the senior C-0003 while fixing total_cost (round 4): 'total_cost: no edit?' · 1 round(s) · closed by the trainer's step ending · $0.28
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 4: 1 experiments · working v006 · train raw 93.7% clean 98.3% · val raw 87.8% · coverage 94.3%
+   E-0007 fix       total_cost                         no_change    · the trainer proposed no edits [4 notes]
+   senior: 1 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty (trainer) · Both fields have stable errors with a "reading" hint, so they may share a cause in how the extractor reads yes
+   move  step 1: stop  (trainer) · The bundle scores 98% on training. Every field except the two closed ones has at most one stable error, and a 
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 5: 1 experiments · working v006 · train raw 93.7% clean 98.3% · val raw 87.8% · coverage 94.3%
+   E-0008 fix       warranty                           no_change    · code ended the step after the notes: the open notes of warranty name 0 cell(s) a fix could [2 notes]
+   senior: 2 knowledge operations applied, 0 rejected by code
+{
+  "version": "v006",
+  "use": 1,
+  "test_raw": 0.9142,
+  "test_totals": [
+    494,
+    494,
+    493
+  ],
+  "cells": 540,
+  "coverage": 0.9833,
+  "fields": {
+    "work_order_number": 0.9667,
+    "site_name": 0.9,
+    "site_code": 0.8667,
+    "asset_tag": 0.8778,
+    "manufacturer": 1.0,
+    "fault_class": 1.0,
+    "fault_code": 0.9,
+    "priority": 0.9,
+    "reported_date": 0.9667,
+    "completed_date": 0.8,
+    "technician_name": 0.9333,
+    "technician_id": 1.0,
+    "labour_hours": 0.9,
+    "downtime_minutes": 0.9,
+    "parts_cost": 0.9,
+    "total_cost": 0.8444,
+    "warranty": 0.8667,
+    "follow_up": 0.9333
+  },
+  "test_raw_v000": 0.4994
+}

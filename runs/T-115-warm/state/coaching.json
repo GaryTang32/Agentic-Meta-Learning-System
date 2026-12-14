@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before closing a field with no edit, list every case in its errors table and give each a cause or \"suspect label\"; quote the table's count in your move text.",
+    "When an edit fixes a whole class of cases, predict fixed cells by counting every case its condition matches, roughly double your count of noted cases; for a default limited to one value, predict broken cells as that value's minority count.",
+    "With most fields at 0–2 stable errors, check which past experiments had the largest unseen gain, and spend the next step on the fix types that produced it rather than on single training cells."
+  ],
+  "round": 3
+}

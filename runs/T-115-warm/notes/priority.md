@@ -1,0 +1,2 @@
+- E-0003 (round 2, accepted): The lint refuses worked examples that are a training answer inside a keyed rule, so state such rules in words only. Next, check whether any key separates the Bexley and Calder absent-line cases, and the c0009 and c0109 tags.
+- E-0004 (round 2, rejected): c0027 and c0067 are labelled YES and flip between runs, so the Orsini memory is right but not reliably followed. Next: count absent-line cases per manufacturer directly, not through only_unexplained. Priority has 3 suspect-label cells and gets no edit.

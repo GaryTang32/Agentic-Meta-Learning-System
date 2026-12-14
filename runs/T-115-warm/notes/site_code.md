@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three code fields are pure lookups from a visible key. Check next that the mappings load for every case and that c0026 (superseded card) picks the right class. Minority labels under Callum Reyes and Tariq Haddad stay as suspect labels. asset_tag and manufacturer may have the same shape and could be taken together in a later move.

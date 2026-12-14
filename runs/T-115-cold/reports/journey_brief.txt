@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 5 · working bundle v006 · shipped bundle v006
+
+Accuracy by sealed bundle (training clean / validation raw): v000 50% / 48% → v002 92% / 84% → v004 95% / 85% → v006 98% / 88% → v006 98% / 88% → v006 98% / 88%
+Stable errors per field now (of clean training cells): asset_tag 0/56 · completed_date 1/53 · downtime_minutes 0/57 · fault_class 0/58 · fault_code 0/53 · follow_up 2/59 · labour_hours 2/57 · manufacturer 0/58 · parts_cost 0/57 · priority 0/56 · reported_date 1/57 · site_code 0/58 · site_name 0/59 · technician_id 0/59 · technician_name 0/57 · total_cost 6/60 · warranty 4/56 · work_order_number 0/57
+Noise: 3 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0005 asset_tag: predicted 8 fixed, measured 17 fixed / 0 broken, gain +17.5 → accepted
+  E-0006 priority: predicted 4 fixed, measured 6 fixed / 0 broken, gain +6.0 → accepted
+  E-0007 total_cost: no_change (the trainer proposed no edits)
+  E-0008 warranty: no_change (code ended the step after the notes: the open notes of warranty name 0 cell(s) a fix could turn right (4 open note(s) in)
+Your prediction record: predicted minus measured fixes averages -32.2 cells over 6 experiments; 6 of 6 proposals passed the gate.
+Bundle: 63 card lines · 0 tools · 27 memory entries · 6491 characters
+Knowledge base: 10 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 5: Before choosing "stop", run `errors` on every field that still has stable errors and make sure each listed case has a note from this round. In round 5, c0001 had none, the same slip as round 4. · Before you note an error as "fix none", count how many cells the opposite edit would fix and how many it would break (keep against drop, map against default). Write both numbers in the note, so the stop rests on a measured wa …[truncated] · When two cases share a small numeric discrepancy, name two competing rules that both produce it (truncation against a rounding rule, for example). Then run doc_search on the other derived values to find a case that separates  …[truncated]
+Budget: $6.09 of $10.00 spent

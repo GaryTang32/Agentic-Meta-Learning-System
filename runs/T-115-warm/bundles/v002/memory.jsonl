@@ -1,0 +1,22 @@
+{"field": "site_code", "key": "Lowther Glassworks", "key_field": "site_name", "note": "Site code from site name.", "value": "S-2604", "when": "always"}
+{"field": "site_code", "key": "Marlow Creek Dairy", "key_field": "site_name", "note": "Site code from site name.", "value": "S-8473", "when": "always"}
+{"field": "site_code", "key": "Corran Bay Terminal", "key_field": "site_name", "note": "Site code from site name.", "value": "S-9922", "when": "always"}
+{"field": "site_code", "key": "Birchfield Foundry", "key_field": "site_name", "note": "Site code from site name.", "value": "S-8533", "when": "always"}
+{"field": "site_code", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "Site code from site name.", "value": "S-9239", "when": "always"}
+{"field": "site_code", "key": "Inverloch Distillery", "key_field": "site_name", "note": "Site code from site name.", "value": "S-7802", "when": "always"}
+{"field": "site_code", "key": "Juniper Lane Bakery", "key_field": "site_name", "note": "Site code from site name.", "value": "S-8151", "when": "always"}
+{"field": "site_code", "key": "Hollins Feed Mill", "key_field": "site_name", "note": "Site code from site name.", "value": "S-9738", "when": "always"}
+{"field": "fault_code", "key": "Mechanical", "key_field": "fault_class", "note": "Fault code from fault class.", "value": "F-49", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "Fault code from fault class.", "value": "F-89", "when": "always"}
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "Fault code from fault class.", "value": "F-21", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "Fault code from fault class.", "value": "F-19", "when": "always"}
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "Fault code from fault class.", "value": "F-43", "when": "always"}
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "Fault code from fault class.", "value": "F-54", "when": "always"}
+{"field": "technician_id", "key": "Elsie Thornbury", "key_field": "technician_name", "note": "Technician id from technician name.", "value": "T-762", "when": "always"}
+{"field": "technician_id", "key": "Tariq Haddad", "key_field": "technician_name", "note": "Technician id from technician name.", "value": "T-324", "when": "always"}
+{"field": "technician_id", "key": "Felix Aubert", "key_field": "technician_name", "note": "Technician id from technician name.", "value": "T-264", "when": "always"}
+{"field": "technician_id", "key": "Callum Reyes", "key_field": "technician_name", "note": "Technician id from technician name.", "value": "T-405", "when": "always"}
+{"field": "technician_id", "key": "Maeve Lindqvist", "key_field": "technician_name", "note": "Technician id from technician name.", "value": "T-121", "when": "always"}
+{"field": "technician_id", "key": "Joanna Meszaros", "key_field": "technician_name", "note": "Technician id from technician name.", "value": "T-620", "when": "always"}
+{"field": "technician_id", "key": "Oksana Bilyk", "key_field": "technician_name", "note": "Technician id from technician name.", "value": "T-812", "when": "always"}
+{"field": "technician_id", "key": "Bram Vandersteen", "key_field": "technician_name", "note": "Technician id from technician name.", "value": "T-983", "when": "always"}
