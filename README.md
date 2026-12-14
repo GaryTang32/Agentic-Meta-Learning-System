@@ -22,7 +22,7 @@ The problem it is designed for is document extraction: 400 cases, over 1,600 raw
 | | |
 | --- | --- |
 | **Design** | The blueprint in [`docs/blueprint.md`](docs/blueprint.md), merged with what the runs taught. This page explains the merged design; [section 13](#13-what-changed-since-the-blueprint) lists every difference. |
-| **Proof of concept** | Built and run with real models on five synthetic problems, 44 complete runs. Twenty of them are two tests whose pass marks were written before the runs, and five are a first check of the latest fixes. See [Proof of concept](#12-proof-of-concept). |
+| **Proof of concept** | Built and run with real models on five synthetic problems, 55 complete runs. Thirty of them are three tests whose pass marks were written before the runs, and five are a first check of the latest fixes. See [Proof of concept](#12-proof-of-concept). |
 | **How far the evidence goes** | An audit of every claim against the records. Inside one run the method is sound. Across runs the evidence is thin, and the claim in the name, that the system gets better at learning, is not shown. See [How far the evidence goes](#how-far-the-evidence-goes). |
 | **Noisy data** | The fourth problem has noise planted on purpose. With 15% of labels wrong the shipped bundle scores 88.8% against the true values and reproduces none of the wrong labels. See [The noisy problem](#the-noisy-problem). |
 | **Not built yet** | Reading PDFs, scans and Excel files; the Bedrock runtime; the real dataset. |
@@ -1070,7 +1070,7 @@ This is the least certain part of the design, and the plan says so.
 | --- | --- | --- |
 | Learning the task from zero | Probably, if Round 0 is favourable | **Shown** on five synthetic problems, in 29 runs |
 | Learning what works here | Yes, but modestly, and mainly as saved effort | **Not shown.** With and without the knowledge base, runs end within noise of each other |
-| Transfer to a new problem | Unproven. One dataset cannot show it | **Tested twice, with pass marks written first, and not shown.** First test: +1.5 points, four of five pairs in favour, p = 0.094. Second test, on the system as it is now: -0.5 points, one of five in favour, which the registered rule reads as evidence against |
+| Transfer to a new problem | Unproven. One dataset cannot show it | **Tested three times, with pass marks written first, and not shown.** First test: +1.5 points, four of five pairs in favour, p = 0.094. Second test, on the system as it is now: -0.5 points, one of five in favour, which the registered rule reads as evidence against. Third test, with whole lessons carried between instances of one problem: +0.8 points, three of five in favour, p = 0.125 |
 | Inventing new methods | Unproven | Not attempted |
 
 ```mermaid
@@ -1182,7 +1182,7 @@ timeline
 
 ## 11. How it is built
 
-The proof of concept is one Python package, `amls`: about 9,800 lines of Python, 500 lines of written instructions for the agents, and 2,600 lines of tests. It needs Python 3.11 and one package, the embedded graph database. Charts need `matplotlib`. Real models are reached through the `claude` command line; without it a simulator stands in for the three models, which is how the 181 tests run.
+The proof of concept is one Python package, `amls`: about 9,900 lines of Python, 500 lines of written instructions for the agents, and 2,700 lines of tests. It needs Python 3.11 and one package, the embedded graph database. Charts need `matplotlib`. Real models are reached through the `claude` command line; without it a simulator stands in for the three models, which is how the 181 tests run.
 
 ### Four layers
 
@@ -1397,7 +1397,7 @@ The whole design was built and run end to end on synthetic data, with real model
 
 | | |
 | --- | --- |
-| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 181 tests, the run records and the reports. The same content is on `main` |
+| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 187 tests, the run records and the reports. The same content is on `main` |
 | **Data** | Five synthetic problems with a sealed ground truth, so planted label errors and conventions can be checked. The fifth was written for a test whose pass marks were set first |
 | **Models** | Extractor on Haiku, trainer on Sonnet (Haiku in some runs), senior on Opus, through the `claude` command line |
 | **Out of scope** | PDFs and scans (documents are text), Bedrock, the operator queue |
@@ -1681,6 +1681,16 @@ flowchart LR
 
 All ten runs of the second test pass the 16 checks. It cost $46.75. Section 18 of [`docs/results.md`](docs/results.md) has every run.
 
+**The third test.** The first two tests carried knowledge from a different problem, so only the general form of a lesson could travel. The owner asked for the nearer case: knowledge carried between instances of one problem, as when new batches of the same kinds of document arrive. For that the import was extended. A lesson from another instance of the same problem arrives whole, with the fields it names. The source's own case names, codes and record numbers are taken out. Code runs the lesson's data check again on the new instance and shows the trainer the result. The test ran under a third registration, [`docs/prereg/T3.md`](docs/prereg/T3.md), on five new instances.
+
+![Three registered tests of carried knowledge](docs/img/transfer_tests.png)
+
+| Question | Verdict by the registered rule | What happened |
+| --- | --- | --- |
+| **Does knowledge carried within one family of problems make learning faster?** Third test | **Not shown at this sample size** | The registered measure was 0.8 points higher with carried knowledge, in three of five pairs (differences -0.4, +2.1, -0.5, +1.6, +1.2 points). p = 0.125 and 0.05 was required. The trainer named 19 of the 45 carried lessons as what a proposal rested on. Code's check held for 31 of the 35 lessons it could check, and the trainer named none of the four that failed. Both arms cost the same |
+
+The registration said beforehand how "not shown" would be read here: this is the most favourable case for carried knowledge, and if no gain shows in it, a strong trainer finds these things for itself in the first round. The runs with nothing carried in reached 89.6% to 93.9% after one round. All ten runs pass the 16 checks. The test cost $58.52. Section 19 of [`docs/results.md`](docs/results.md) has every run.
+
 Three things this test found that no earlier run had:
 
 - **A case the trainer named in its reasoning was not checked.** In one run the trainer cited a case it had never been shown, and that identifier belongs to a test case. No test content reached it, but code let the reference through. *Fixed:* every reply now passes through a guard that removes such a name before any code reads it, and tells the agent once.
@@ -1717,7 +1727,7 @@ It also found a fault in one of its own criteria: on a yes-or-no field, any wron
 | 22 | The senior's guidance changes the outcome | **Shown in one case.** The trainer was about to dismiss a vendor's convention as label noise; the senior's question turned it round and the fix was accepted. Five of its six predictions matched what followed. Three more fixes it named, each resting on one or two cases, were not tested: two stopped by the evidence bar and one for want of a tool. The total is no higher than in runs where the trainer found the convention alone, and these runs cost about 40% more |
 | 23 | One fix for a pattern, none for a single label | **Built; not yet tested.** Over the eight earlier runs, a fix written for the pattern would have turned 11 more cells right and broken none. Five of six trainers had written it that way unprompted. One run with the step on kept the same accuracy for $0.49 less, but could not test it: the first bundle had already handled the pattern, and the instructions had named it. The wording is fixed |
 | 24 | A problem the system has never seen, with pass marks written first | **Does not pass, by the registered rule.** All five instances were learned to 90 to 98% of the answerable test cells. One run reproduced 2 of 31 wrong labels, and two runs failed one verification check each |
-| 25 | Transfer: learning with knowledge carried from an earlier problem | **Not shown at this sample size.** +1.5 points on the registered measure, four of five pairs in favour, p = 0.094 against a required 0.05, at a quarter more cost A second registered test, made afterwards on the code as it is now, gives evidence against: -0.5 points, one of five pairs in favour |
+| 25 | Transfer: learning with knowledge carried from an earlier problem | **Not shown at this sample size.** +1.5 points on the registered measure, four of five pairs in favour, p = 0.094 against a required 0.05, at a quarter more cost A second registered test, made afterwards on the code as it is now, gives evidence against: -0.5 points, one of five pairs in favour. A third, with whole lessons carried between instances of one problem, is again not shown: +0.8 points, three of five pairs in favour, p = 0.125 |
 | 26 | The gate does not accept noise | **Measured from the records, at no cost.** Runs that start from the same empty bundle were put through the gate against each other: 3 of 834 comparisons accepted with nothing changed. The noise estimate is about right for one field and about a third too small for many fields at once |
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](docs/results.md), sections 7 and 10.
@@ -1730,7 +1740,7 @@ The owner of this project asked whether the idea is scientific enough. This is t
 
 - **Inside one run the method is sound.** Each change is a prediction written before a run, tested by a paired comparison with repeats, checked on cases the trainer was not shown, and kept or dropped by code.
 - **Across runs the evidence is thin.** Outside the pre-registered test, every setting was run once, on problems the design had been adjusted on, and judged after the result was seen.
-- **The claim in the name is not shown.** When the audit was written it rested on one registered test: +1.5 points, four of five pairs in favour, p = 0.094. A second registered test, made since, gives evidence against: -0.5 points, one of five pairs in favour.
+- **The claim in the name is not shown.** When the audit was written it rested on one registered test: +1.5 points, four of five pairs in favour, p = 0.094. A second registered test, made since, gives evidence against: -0.5 points, one of five pairs in favour. A third, on knowledge carried within one family of problems, is not shown: +0.8 points, three of five pairs in favour.
 
 Each claim, by the strongest kind of evidence behind it. What was seen in one run or repeated in several was judged after the result was known. *Counted* is a measurement made on stored records. *Registered* means the pass marks were written before the runs.
 
@@ -1832,7 +1842,8 @@ flowchart LR
 
 | Question | Test | Cost |
 | --- | --- | --- |
-| Does carried knowledge make learning faster? | Five more pairs under a new registration: [`docs/prereg/T2.md`](docs/prereg/T2.md). Made: the verdict is evidence against. What is left untested is a larger store of knowledge, and knowledge carried within one family of problems | $46.75, spent |
+| Does carried knowledge make learning faster? | Five more pairs under a new registration: [`docs/prereg/T2.md`](docs/prereg/T2.md). Made: the verdict is evidence against | $46.75, spent |
+| Does knowledge carried within one family of problems make learning faster? | Five pairs under a third registration: [`docs/prereg/T3.md`](docs/prereg/T3.md). Made: not shown, +0.8 points in three of five pairs. A gain of that size would need about 15 pairs to show. What is left untested is a store built up over many instances, a harder problem, and a weaker trainer | $58.52, spent |
 | Does counting by pattern make the trainer write a general fix? | A replay of one stored fix step under the old and the new instructions | About $3 |
 | Does the senior help a trainer that gets stuck? | Four paused runs with the weaker trainer, with and without the senior | About $10 to $15 |
 | Do the six fixes help on a real run? | One fresh run per problem family on the new code. Made: they work as built and do no harm; a gain cannot be shown this way | $14.22, spent |
@@ -1864,6 +1875,7 @@ timeline
     Six fixes : Noise by case, near losses measured again : Unused tools dropped, lessons shown in full
     Fixes on real runs : Five runs, one per problem : Each fix works as built, no harm, no gain claimed
     Second transfer test : Five new pairs, pass mark written first : Evidence against a gain from carried knowledge
+    Third transfer test : Whole lessons carried within one problem family : A gain is not shown, +0.8 points in three of five pairs
 ```
 
 | Topic | Blueprint | First proof of concept | Now · the `full` flow |

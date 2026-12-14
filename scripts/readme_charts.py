@@ -709,6 +709,52 @@ def transfer(plt):
     return True
 
 
+def transfer_tests(plt):
+    """The three registered tests of carried knowledge side by side: the paired difference in the registered measure,
+    with carried knowledge minus without, for each of the five instances of each test, and the mean. Read from the
+    analysis.json each registered analysis wrote."""
+    tests = [("T1", "Lessons from another problem,\nshown as one cut line each"),
+             ("T2", "Lessons from another problem,\nprinted in full"),
+             ("T3", "Lessons from another instance\nof the same problem, in full")]
+    data = []
+    for name, what in tests:
+        src = RES / name / "analysis.json"
+        if not src.exists():
+            return False
+        a = json.loads(src.read_text())
+        data.append((name, what, [pr["data_seed"] for pr in a["pairs"]], a["transfer"]))
+    lo = min(d * 100 for _, _, _, t in data for d in t["differences"])
+    hi = max(d * 100 for _, _, _, t in data for d in t["differences"])
+    fig, axes = plt.subplots(1, 3, figsize=(11.4, 4.3), sharey=True)
+    for ax, (name, what, seeds, t) in zip(axes, data):
+        diffs = [d * 100 for d in t["differences"]]
+        xs = range(len(diffs))
+        ax.bar(xs, diffs, width=0.58, color=[C["blue"] if d > 0 else GREY for d in diffs], zorder=3)
+        for x, d in zip(xs, diffs):
+            ax.text(x, d + (0.15 if d >= 0 else -0.15), f"{d:+.1f}", ha="center", va="bottom" if d >= 0 else "top", fontsize=8.5, color=INK)
+        mean = t["mean_difference"] * 100
+        ax.axhline(0, color=INK2, linewidth=0.8, zorder=2)
+        at = len(diffs) + 0.35                                   # the mean has its own place, right of the instances
+        ax.plot([at - 0.38, at + 0.38], [mean, mean], color=INK, linewidth=2.2, zorder=4, solid_capstyle="butt")
+        ax.text(at, mean + (0.15 if mean >= 0 else -0.15), f"{mean:+.1f}", ha="center", va="bottom" if mean >= 0 else "top",
+                fontsize=8.5, color=INK, fontweight="bold")
+        ax.set_xticks(list(xs) + [at])
+        ax.set_xticklabels([str(s) for s in seeds] + ["mean"], fontsize=8.5)
+        ax.set_xlim(-0.6, at + 0.65)
+        ax.set_xlabel("Instance", fontsize=8.5)
+        ax.set_ylim(lo - 1.2, hi + 1.4)
+        ax.grid(axis="x", visible=False)
+        verdict = t["verdict"].replace(" at this sample size", "")
+        ax.set_title(f"{name} · {what}\n{t['positive']} of {t['pairs']} positive · p = {t['p_one_sided_sign_flip']:.3f} · {verdict}", fontsize=9.2)
+    axes[0].set_ylabel("Points, with carried knowledge minus without", fontsize=8.5)
+    fig.suptitle("Three registered tests of carried knowledge: the difference it made on each instance",
+                 fontsize=11.5, fontweight="bold", x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.savefig(OUT / "transfer_tests.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
 def _facts() -> dict | None:
     """The audit's numbers, written by scripts/audit_evidence.py from the records."""
     src = RES / "audit" / "facts.json"
@@ -904,7 +950,7 @@ def main() -> None:
     cost(rows, plt)
     audit(rows, plt)
     repair(plt)
-    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise, anatomy, codebase, transfer,
+    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise, anatomy, codebase, transfer, transfer_tests,
                                               gate_audit, evidence_bar, own_accord, fixes_replayed))
     print(f"wrote {made} graphs for {len(rows)} runs to {OUT.relative_to(ROOT)}")
 

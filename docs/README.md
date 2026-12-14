@@ -13,7 +13,8 @@
 | What those runs showed, fix by fix | [`results/F1/F1.md`](results/F1/F1.md), and section 17.9 of [`results.md`](results.md) |
 | The second transfer test, five new pairs, registered before its runs | [`prereg/T2.md`](prereg/T2.md) |
 | The outcome of that test, run by run | [`results/T2/analysis.md`](results/T2/analysis.md), and section 18 of [`results.md`](results.md) |
-| The third transfer test: knowledge carried within one family of problems | [`prereg/T3.md`](prereg/T3.md) |
+| The third transfer test: knowledge carried within one family of problems, registered before its runs | [`prereg/T3.md`](prereg/T3.md) |
+| The outcome of that test, run by run | [`results/T3/analysis.md`](results/T3/analysis.md), [`results/T3/facts.md`](results/T3/facts.md), and section 19 of [`results.md`](results.md) |
 | How strongly each claim is supported, and what weakens the evidence | Section 17 of [`results.md`](results.md), and [`../README.md`, "How far the evidence goes"](../README.md#how-far-the-evidence-goes) |
 | The six weaknesses the audit named, the fix for each, and what the records say about it | Section 17.8 of [`results.md`](results.md) |
 | The audit's numbers, as the script wrote them | [`results/audit/AUDIT.md`](results/audit/AUDIT.md) |
@@ -61,6 +62,7 @@ Every graph in the README is drawn from the committed records by [`../scripts/re
 | `img/journey_graph.png` | The journey graph of one real run |
 | `img/generalise.png` | A fix for the letters seen against a fix for the pattern |
 | `img/transfer.png` | The pre-registered test: a fresh problem learned with and without carried knowledge |
+| `img/transfer_tests.png` | The three registered tests of carried knowledge: the difference it made on each instance |
 | `img/gate_audit.png` | Every decision the gate made, as a multiple of its threshold, and the gate's question put to runs in which nothing changed |
 | `img/evidence_bar.png` | How often the label behind a cause is wrong, by the number of cases that show the cause |
 | `img/own_accord.png` | What the trainer did by its own choice, and what code did for it |
