@@ -15,6 +15,7 @@ Everything here was measured with real models through the `amls` command line: H
 | **Counted, not yet tested** | One fix for a pattern, none for a single label. Over the eight earlier runs on noisy data, a fix written for the whole pattern would have turned 11 more cells right and broken none; five of the six trainers that wrote this fix had written it that way unprompted. One run was made with the step on: same accuracy, a little cheaper, and no test of the step, because the first bundle had already handled the pattern and the instructions had named it. Sections 15.6 and 15.7. |
 | **Pre-registered: not passed** | A fresh problem, five instances, criteria written first. The unchanged system learned every instance to 90 to 98% of the answerable test cells. By the registered rule the test does not pass: one run reproduced 2 of 31 wrong labels where 5% was the limit, and two runs failed one verification check each. Section 16. |
 | **Pre-registered: not shown** | Transfer. With knowledge carried from an earlier problem the registered measure was 1.5 points higher on average, in four of five pairs, at a quarter more cost. The paired test gives p = 0.094 where 0.05 was required. Section 16. |
+| **Pre-registered, second test: evidence against** | Transfer again, on five new instances and the code as it is now, where carried lessons are printed in full. The registered measure was 0.5 points lower with carried knowledge, and lower in four of five pairs. Over the ten pairs of both tests the difference is +0.5 points with five of ten in favour. Carried knowledge has not been shown to make learning faster, and the second test points the other way. Section 18. |
 | **Not shown** | That the knowledge base makes learning faster or better. With and without it, runs end within noise of each other. These problems are solved in one or two rounds without any lessons, so there is no room for lessons to help. |
 | **Not shown** | That asking the senior helps in general. The Sonnet trainer never judged itself lost and never asked. The Haiku trainer's two consultations are one case: the field was fixed afterwards, and nothing shows it would not have been fixed anyway. |
 | **Found and fixed** | Seven design flaws that only real runs exposed. They are listed in section 10 with the records that show each one. |
@@ -331,7 +332,8 @@ In the first eight runs the extractor makes 96 to 99% of the model calls and acc
 | Pre-registered test: pilot pair | 2 | 3,334 | $12.42 |
 | Pre-registered test: five pairs | 10 | 14,589 | $65.20 |
 | The six fixes on fresh runs (F1) | 5 | 5,509 | $14.22 |
-| **Total** | | 67,004 | **$170.40** |
+| Second transfer test (T2): five pairs | 10 | 12,240 | $46.75 |
+| **Total** | | 79,244 | **$217.15** |
 
 A run that converges costs about $1.50 to $1.80: roughly $1.00 for about a thousand extractor calls, $0.30 to $0.45 for the trainer and $0.20 to $0.40 for the senior. The Haiku-trainer run cost $2.31: the trainer itself only $0.15, the senior $0.86, of which $0.28 was the two consultations. Runs are slow for a different reason: each extractor call starts a `claude` process, and four cores handle two to three calls a second in total.
 
@@ -829,7 +831,7 @@ The pilot pair ran on a development copy and is not counted. It did find a defec
 ### 16.4 What this does and does not establish
 
 - **Established:** on five instances of a problem it had never seen, the unchanged system learned to 90 to 98% of the answerable test cells in three to five rounds, for $4 to $8 a run.
-- **Not established:** that carried knowledge makes learning faster. The estimate is +1.5 points with four of five in favour, which is a reason to test further and not a result. A registered follow-up with more pairs would settle it either way; with differences like these, a few more pairs could move the test across its line in either direction.
+- **Not established:** that carried knowledge makes learning faster. The estimate is +1.5 points with four of five in favour, which is a reason to test further and not a result. A registered follow-up with more pairs would settle it either way; with differences like these, a few more pairs could move the test across its line in either direction. That follow-up was made: section 18. Its verdict is evidence against.
 - **Shown false:** that the hard rules hold without exception. Over all 29 runs with real models, 26 pass all 16 checks and 3 fail one check each: the pilot's warm run and the two above. None of the three let validation or test content reach an agent. All three are gaps in bookkeeping that the checks were right to flag.
 - **Deviations from the registration:** none in what was run or how it was analysed. One pair was stopped once by the usage limit and resumed from its records, which the registration provides for. No run reached its budget cap. No run was left out.
 - **Limits:** synthetic text documents, one family of problems, five pairs, and carried knowledge that amounts to eleven lessons and a method-level graph from one earlier run.
@@ -864,7 +866,7 @@ The owner of the project asked whether the idea is scientific enough. This secti
 
 - **Inside one run the method is sound.** Each change is a prediction written before a run, tested by a paired comparison with repeats, checked on cases the trainer was not shown, and kept or dropped by code. Every score can be recomputed from stored outputs.
 - **Across runs the evidence is thin.** Outside section 16, every setting was run once, on problems the design had been adjusted on, and was judged after the result was seen. Section 16 is the one test with its criteria written first and with several instances. By its own rule it did not pass.
-- **The claim in the name is not shown.** That the system gets better at learning rests on one registered test: +1.5 points, four of five pairs in favour, p = 0.094.
+- **The claim in the name is not shown.** When this audit was written, that the system gets better at learning rested on one registered test: +1.5 points, four of five pairs in favour, p = 0.094. A second registered test has been made since, and its verdict is evidence against: section 18.
 
 ### 17.2 Each claim, and what it rests on
 
@@ -974,7 +976,7 @@ None of these was fixed in the audit itself, because each changes how the system
 
 | Question | Test | Cost |
 | --- | --- | --- |
-| Does carried knowledge make learning faster? | Five more pairs under a new registration, on new instances. Registered as [`prereg/T2.md`](prereg/T2.md) | About $65 |
+| Does carried knowledge make learning faster? | Five more pairs under a new registration, on new instances: [`prereg/T2.md`](prereg/T2.md). Made: section 18. The verdict is evidence against | $46.75, spent |
 | Does counting by pattern make the trainer write a general fix? | A replay of one stored fix step under the old and the new instructions, five times each | About $3 |
 | Does the senior help a trainer that gets stuck? | The four paused runs with the weaker trainer, with and without the senior | About $10 to $15 |
 | How often does the gate accept noise on a trained bundle? | Section 17.3 answers it for the empty bundle at no cost. A trained bundle run against itself twenty times would complete it | About $3 |
@@ -1038,3 +1040,52 @@ The owner approved about $15 for a first check on real models. The plan was writ
 - **Fix 1 changed no verdict.** It raised the bar where cells flip together, as designed. Whether it stops a false accept on a real run was not tested here, because no proposal came near the line.
 - **Not shown: any gain in accuracy or cost.** The new scores sit within a point or two of the stored ones, above in three instances, equal in one and below in one. Every stored run was made on older code, and three of them on another flow. The plan said this would not be claimed, and it is not.
 - **Fewer proposals with no edit, on too few to tell.** 4 of 20 proposals carried no edit, against 61 of 193 in the stored runs. Three of the four are the steps code ended, which cost $0.00 to $0.14 each.
+
+## 18. The second transfer test
+
+The first registered test left the claim in the system's name open: +1.5 points with carried knowledge, four of five pairs in favour, p = 0.094 (section 16.1). The owner asked for five more pairs. They were run under a new registration, [`prereg/T2.md`](prereg/T2.md), whose draft and final versions were committed before the first run. The table of every run is [`results/T2/analysis.md`](results/T2/analysis.md), written by the script of the first test, unchanged.
+
+**What was the same, and what was not.** The question, the problem family, the two arms, the source of the carried knowledge, the settings, the measure, the test and the verdict rule are those of T1. The instances are new (data seeds 106 to 110). The code is the code as it is now, with the three defects and the six weaknesses fixed. One of those fixes bears on the question: a carried lesson is now printed whole in the step it matches. In T1 the warm runs opened none of their 11 carried lessons.
+
+### 18.1 The verdict
+
+| | |
+| --- | --- |
+| **Verdict by the registered rule** | **Evidence against** |
+| Mean difference in the registered measure, warm minus cold | -0.5 points |
+| Pairs in which the warm run scored higher | 1 of 5 |
+| One-sided p for "warm is higher" | 0.875 |
+
+| Data seed | Cold: validation by round, against the truth | Mean (the measure) | Warm: validation by round | Mean | Difference |
+| --- | --- | --- | --- | --- | --- |
+| 106 | 89.4% → 91.6% → 93.2% → 93.2% → 93.2% | 92.1% | 88.9% → 92.4% → 92.5% → 92.5% → 92.5% | 91.8% | -0.3 |
+| 107 | 89.2% → 94.7% → 94.7% → 94.7% → 94.7% | 93.6% | 87.2% → 92.5% → 92.5% → 92.5% → 92.5% | 91.5% | -2.1 |
+| 108 | 90.7% → 97.2% → 97.2% → 97.2% → 97.2% | 95.9% | 91.2% → 97.0% → 97.0% → 97.0% → 97.0% | 95.9% | -0.1 |
+| 109 | 94.4% → 96.8% → 96.8% → 96.8% → 96.8% | 96.3% | 92.5% → 94.6% → 96.2% → 96.2% → 96.2% | 95.2% | -1.2 |
+| 110 | 91.2% → 92.8% → 92.8% → 92.8% → 92.8% | 92.5% | 87.5% → 95.1% → 95.1% → 95.1% → 95.1% | 93.5% | +1.1 |
+
+The rule for "evidence against" is a mean difference at or below zero with all pairs but at most one negative. Both hold.
+
+### 18.2 What this does and does not say
+
+- **It says that carrying this knowledge did not make learning faster.** On five new instances the run that started with nothing did as well or slightly better in four pairs. The registered claim was that the warm arm is higher, and the data go the other way.
+- **It does not say that carried knowledge does harm.** The mean is half a point, the largest difference is two points, and the test was registered to detect a gain, not a loss.
+- **The warm runs were shown the lessons this time.** Each had 11 carried lessons, printed whole in the steps they matched, and in each run the trainer named 4 or 5 of the 11 as what a proposal rested on. In T1 it named 3 to 5 while seeing only a cut line of each. So the result is not that the knowledge went unread.
+- **The two tests together.** Over all ten pairs the mean difference is +0.5 points, five of ten pairs are positive, and the sign-flip p is 0.29. No verdict rests on this number: the second test was decided on after the first was seen, and the two ran different code. It is given because it is the plainest summary: across ten instances, no effect of carried knowledge can be seen.
+- **The locked test, reported and not tested.** On the cells a document can answer, the cold runs reach 95.0% to 97.4% and the warm runs 94.2% to 97.7%. The means are 96.0% and 96.5%.
+- **Cost.** The two arms cost the same: $23.28 for the five cold runs and $23.47 for the five warm ones. In T1 the warm runs cost a quarter more.
+
+### 18.3 What else the ten runs show
+
+Reported as the registration said, and not judged by it.
+
+- **All ten runs pass 16 of 16 checks.** In T1 two of ten failed one check each; the defects behind those were fixed afterwards (section 16.5).
+- **The four criteria of the fresh-problem test are met in all five cold runs.** T1 judged them and failed two. They are not judged here, and criterion S2 has the fault described in section 16.5.
+- **Of 24 labels the trainer and the senior both marked as wrong, 24 are wrong in the sealed truth.**
+
+### 18.4 Deviations and limits
+
+- **Deviations from the registration: none in what was run or how it was analysed.** Pair 107 was stopped once by the usage limit and resumed. The records of each pair were committed as it finished; those commits hold records only, and every run records the frozen commit `7368fad` in its `config.json`.
+- **Limits:** synthetic text documents; one family of problems; five pairs; a strong trainer that may not need the help; and carried knowledge that amounts to eleven lessons and a method-level graph, left by one run on another problem made with older code. A larger or better store of knowledge was not tested. Nor was knowledge carried between instances of the same family, which is the nearer case for the real dataset.
+- **What it means for the project.** Inside one run the method learns: every one of the ten runs went from 51 to 56% of the test cells against the truth to between 93% and 96%. The claim that the system gets better at learning from one problem to the next has now been tested twice with the pass mark written first, and has not been shown either time.
+
