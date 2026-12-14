@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before proposing no edit, list every stable error on the board and give each one a cause in your diagnosis. E-0006 covered 5 of 7 and missed one that fit its own pattern.",
+    "If a search tool returns fewer hits than it reports in total, your reopen test has not run: write \"untested\" and get the full count by another route before closing.",
+    "Keep predicting over held-back cells that share the cause; in E-0005 this brought your prediction from about half of the measured fixes to 85% (17 against 20)."
+  ],
+  "round": 3
+}

@@ -1,0 +1,1 @@
+- E-0005 (round 3, no_change): The 8h→P2 row holds for 4 of 6 visible live cases. Revisit the 4h→P1 row if a third 4-hour case appears. total_cost labels that omit labour on non-decimal times look like noise, because three other cases of the same format include labour.

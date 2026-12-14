@@ -1,0 +1,27 @@
+round 0: baseline train raw 49.2% · val raw 49.4% · 15 training cells flipped between identical runs · 58.1% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · These three fields are wrong on nearly every clean cell, and every error is labelled "label_not_in_docs". That
+round 1: 2 experiments · working v002 · train raw 87.2% clean 91.6% · val raw 86.7% · coverage 95.0%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +244.0 (threshold 6.2) 
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +163.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty (trainer) · Warranty has the most stable errors where the extractor left the field empty (8 empty_output hints out of 15).
+   move  step 1: fix priority (trainer) · Priority has the most stable errors (16 of 40 clean cells) and no proposal yet. Asset_tag is close behind with
+   asked the senior C-0001 while fixing warranty (round 2): 'warranty absent line, mixed labels' · 2 round(s) · closed by the trainer's step ending · $0.44
+   suspect labels: the trainer named 2, the senior's blind check agreed on 1
+round 2: 2 experiments · working v004 · train raw 91.1% clean 96.5% · val raw 91.0% · coverage 94.2%
+   E-0003 fix       warranty                           accepted    gain +20.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       priority                           accepted    gain +22.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag (trainer) · asset_tag has 14 of the remaining stable errors, the most of any field, and all 14 are hinted label_not_in_doc
+   move  step 1: fix total_cost (trainer) · Largest remaining stable-error count on the board (5), with two 'reading' hints that a card or tool can addres
+   asked the senior C-0002 while fixing total_cost (round 3): 'total_cost: no edit?' · 1 round(s) · closed by the trainer's step ending · $0.34
+   suspect labels: the trainer named 3, the senior's blind check agreed on 2
+round 3: 2 experiments · working v005 · train raw 93.0% clean 98.8% · val raw 92.4% · coverage 93.8%
+   E-0005 fix       asset_tag                          accepted    gain +20.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0006 fix       total_cost                         no_change    · the trainer proposed no edits [5 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The only field with several stable errors, total_cost, is closed after the senior's check, and the other open 
+round 4: 0 experiments · working v005 · train raw 93.0% clean 98.8% · val raw 92.4% · coverage 93.8%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v005 raw 91.3% · empty bundle 49.4%
+spent $4.90

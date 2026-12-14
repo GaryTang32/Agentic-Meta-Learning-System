@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three fields are lookups on a visible name or class. Next check: whether parts_cost and total_cost really lose cells after this change or only flip as noise, and the low-consistency keys (Callum Reyes, Fenwick Cold Store, Eskdale). Priority and other unprinted codes may map the same way.

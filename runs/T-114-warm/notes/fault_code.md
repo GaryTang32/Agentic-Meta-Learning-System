@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three code fields are lookups on a printed key. Minority labels under a key, such as the S-2211 shared by two sites, are left alone as suspect labels. Check the stable errors again after the run for sites with under two agreeing labels.

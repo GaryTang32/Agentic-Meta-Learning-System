@@ -1,0 +1,22 @@
+{"field": "site_code", "key": "Garrow Hill Quarry", "key_field": "site_name", "note": "Site code follows the site name.", "value": "S-8390", "when": "always"}
+{"field": "site_code", "key": "Hollins Feed Mill", "key_field": "site_name", "note": "Site code follows the site name.", "value": "S-9568", "when": "always"}
+{"field": "site_code", "key": "Kirkstead Sawmill", "key_field": "site_name", "note": "Site code follows the site name.", "value": "S-4211", "when": "always"}
+{"field": "site_code", "key": "Marlow Creek Dairy", "key_field": "site_name", "note": "Site code follows the site name.", "value": "S-3832", "when": "always"}
+{"field": "site_code", "key": "Fenwick Cold Store", "key_field": "site_name", "note": "Site code follows the site name.", "value": "S-2211", "when": "always"}
+{"field": "site_code", "key": "Corran Bay Terminal", "key_field": "site_name", "note": "Site code follows the site name.", "value": "S-6296", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "Fault code follows the fault class of the live (non-superseded) document.", "value": "F-89", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "Fault code follows the fault class of the live (non-superseded) document.", "value": "F-50", "when": "always"}
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "Fault code follows the fault class of the live (non-superseded) document.", "value": "F-98", "when": "always"}
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "Fault code follows the fault class of the live (non-superseded) document.", "value": "F-63", "when": "always"}
+{"field": "fault_code", "key": "Mechanical", "key_field": "fault_class", "note": "Fault code follows the fault class of the live (non-superseded) document.", "value": "F-38", "when": "always"}
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "Fault code follows the fault class of the live (non-superseded) document.", "value": "F-76", "when": "always"}
+{"field": "technician_id", "key": "Rhys Calloway", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-942", "when": "always"}
+{"field": "technician_id", "key": "Bram Vandersteen", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-216", "when": "always"}
+{"field": "technician_id", "key": "Callum Reyes", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-654", "when": "always"}
+{"field": "technician_id", "key": "Goran Petrovic", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-810", "when": "always"}
+{"field": "technician_id", "key": "Joanna Meszaros", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-132", "when": "always"}
+{"field": "technician_id", "key": "Tariq Haddad", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-278", "when": "always"}
+{"field": "technician_id", "key": "Felix Aubert", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-806", "when": "always"}
+{"field": "technician_id", "key": "Maeve Lindqvist", "key_field": "technician_name", "note": "Technician id follows the technician name.", "value": "T-981", "when": "always"}
+{"field": "warranty", "key": "Sumida Pneumatics", "key_field": "manufacturer", "note": "Applies only when no warranty wording appears in the documents.", "value": "YES", "when": "if_silent"}
+{"field": "warranty", "key": "Hartwell Dynamics", "key_field": "manufacturer", "note": "Applies only when no warranty wording appears in the documents.", "value": "YES", "when": "if_silent"}

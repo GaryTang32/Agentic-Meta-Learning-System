@@ -1,0 +1,1 @@
+- E-0006 (round 3, no_change): total_cost errors are 2 suspect labels on a labour-dropping pattern and 3 one-offs. The senior agreed to close with no edit. Reopen only if a full count of the "Response required within" hits shows labour dropped in most of them. Next field: asset_tag, where I should count the held-back errors that fit a cause before predicting.

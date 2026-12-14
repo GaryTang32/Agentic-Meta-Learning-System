@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 4 · working bundle v005 · shipped bundle v005
+
+Accuracy by sealed bundle (training clean / validation raw): v000 50% / 49% → v002 92% / 87% → v004 96% / 91% → v005 99% / 92% → v005 99% / 92%
+Stable errors per field now (of clean training cells): asset_tag 0/57 · completed_date 0/58 · downtime_minutes 0/57 · fault_class 0/58 · fault_code 0/54 · follow_up 1/55 · labour_hours 1/59 · manufacturer 0/58 · parts_cost 0/54 · priority 0/58 · reported_date 0/57 · site_code 0/54 · site_name 0/54 · technician_id 0/55 · technician_name 0/55 · total_cost 7/60 · warranty 2/56 · work_order_number 0/55
+Noise: 3 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0003 warranty: predicted 8 fixed, measured 20 fixed / 0 broken, gain +20.0 → accepted
+  E-0004 priority: predicted 11 fixed, measured 22 fixed / 0 broken, gain +22.0 → accepted
+  E-0005 asset_tag: predicted 17 fixed, measured 20 fixed / 0 broken, gain +20.0 → accepted
+  E-0006 total_cost: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -38.0 cells over 5 experiments; 5 of 5 proposals passed the gate.
+Bundle: 69 card lines · 0 tools · 24 memory entries · 6337 characters
+Knowledge base: 16 items (0 proven, 3 transferred and unverified here)
+Coaching from the senior after round 3: Before proposing no edit, list every stable error on the board and give each one a cause in your diagnosis. E-0006 covered 5 of 7 and missed one that fit its own pattern. · If a search tool returns fewer hits than it reports in total, your reopen test has not run: write "untested" and get the full count by another route before closing. · Keep predicting over held-back cells that share the cause; in E-0005 this brought your prediction from about half of the measured fixes to 85% (17 against 20).
+Budget: $4.68 of $10.00 spent

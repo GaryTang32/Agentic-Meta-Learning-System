@@ -9,5 +9,4 @@ graph.lbug*
 graph.meta.json
 
 # Runs still in progress: their records are committed when they finish.
-/runs/T-114*
 /runs/T-115*

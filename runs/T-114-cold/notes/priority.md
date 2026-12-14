@@ -1,0 +1,2 @@
+- E-0003 (round 2, accepted): The priority code follows the printed Priority word, or the response window, on the live order. K-0004 missed this because the old card forbade using them. If 8 hours is wrong on unseen cases, check the 8-hour tally across all 8 visible cases (c0045, c0046, c0058 are untallied).
+- E-0005 (round 3, no_change): The 8h→P2 row holds for 4 of 6 visible live cases. Revisit the 4h→P1 row if a third 4-hour case appears. total_cost labels that omit labour on non-decimal times look like noise, because three other cases of the same format include labour.

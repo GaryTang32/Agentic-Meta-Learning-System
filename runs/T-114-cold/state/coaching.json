@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before proposing no edit, take the error count from the errors tool and write a note for every listed cell; E-0005 closed two fields after examining 8 of 19.",
+    "Call a group of labels \"suspect\" only if it is under about 15% of its comparison group and shares no feature; for groups near even, search for a splitting key first.",
+    "Hold kept rows and new rows to the same evidence bar, and when a row is uncontradicted, let the gate measure it instead of withholding it."
+  ],
+  "round": 3
+}

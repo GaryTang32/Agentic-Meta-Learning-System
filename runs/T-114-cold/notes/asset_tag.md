@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): site_name separates the padded labels from the unpadded ones for this field, and the other three candidate keys do not. After the run, check whether the one padded label at each of the two sites is explained by something visible. c0056 is a suspect label with an unrelated tag.

@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The empties came from a missing word table, not from missing information. Watch for other words, such as Low, if new empties appear. c0029 (8 hours labelled P1) is a single case: re-check it only if more cases like it show up.

@@ -1,0 +1,28 @@
+round 0: baseline train raw 49.2% · val raw 49.8% · 11 training cells flipped between identical runs · 58.1% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · All three fields come back empty on every case, and the labels are not printed in the documents. That points t
+round 1: 2 experiments · working v002 · train raw 84.2% clean 89.2% · val raw 85.1% · coverage 94.3%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +224.0 (threshold 5.5) 
+   E-0002 fix       site_code,technician_id,fault_code accepted    gain +162.2 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · The printed Priority word maps cleanly to the label once SUPERSEDED orders are excluded, so a card rule should
+   move  step 1: fix asset_tag (trainer) · asset_tag has the most stable errors (14 of 40 clean cells), and all of them are hinted label_not_in_docs. I'l
+   asked the senior C-0001 while choosing the next move (round 2): 'priority has no derivable source' · 1 round(s) · closed by the trainer's step ending · $0.05
+   asked the senior C-0002 while fixing priority (round 2): 'priority word and window mappings' · 1 round(s) · closed by the trainer's step ending · $0.32
+   suspect labels: the trainer named 1, the senior's blind check agreed on 1
+round 2: 2 experiments · working v004 · train raw 91.4% clean 97.7% · val raw 91.0% · coverage 93.8%
+   E-0003 fix       priority                           accepted    gain +48.0 (threshold 2.0)  [12 notes]
+   E-0004 fix       asset_tag                          accepted    gain +20.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority,total_cost (trainer) · These two fields hold most of the remaining stable errors (3 and 5). I'll write a note for each error cell and
+   move  step 1: stop  (trainer) · Priority and total_cost are the only fields with several stable errors, and both are CLOSED after the senior's
+   asked the senior C-0003 while fixing priority, total_cost (round 3): 'no edit for priority/total_cost?' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 5, the senior's blind check agreed on 1
+round 3: 1 experiments · working v004 · train raw 91.4% clean 97.7% · val raw 91.0% · coverage 93.8%
+   E-0005 fix       priority,total_cost                no_change    · the trainer proposed no edits [8 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The remaining errors are label-not-in-docs, one-offs, or in fields the senior has closed. Nothing the bundle c
+   asked the senior C-0004 while choosing the next move (round 4): 'total_cost short jobs' · 1 round(s) · closed by the trainer's step ending · $0.05
+round 4: 0 experiments · working v004 · train raw 91.4% clean 97.7% · val raw 91.0% · coverage 93.8%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 89.7% · empty bundle 49.4%
+spent $5.24

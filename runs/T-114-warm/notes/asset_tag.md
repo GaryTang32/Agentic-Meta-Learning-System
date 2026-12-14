@@ -1,0 +1,1 @@
+- E-0005 (round 3, accepted): site_name separates the zero-stripping convention for asset_tag: Hollins Feed Mill and Kirkstead Sawmill strip, and the other sites pad. A rule's text must not contain any label value, not even as an example. The remaining error is c0056, whose label is not in the documents. Check the Inverloch Distillery split of 1 and 1 later if it grows.

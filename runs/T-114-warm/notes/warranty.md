@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): The only_unexplained crosstab on a YES/NO field with a missing line is biased to YES, because NO labels count as direct support. Count silent cases by hand from the notes before trusting a key. Bexley is mixed on silent cases and stays unfixed. Next check whether c0001 and c0016 turned right, to confirm the memory-over-default precedence.
