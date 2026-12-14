@@ -1,0 +1,32 @@
+round 0: baseline train raw 48.4% · val raw 48.6% · 12 training cells flipped between identical runs · 60.3% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · These three fields are wrong on every clean cell, and the board marks the label as not in the documents. That 
+   asked the senior C-0001 while fixing site_code, technician_id, fault_code (round 1): 'fault_code key: class vs fault text' · 1 round(s) · closed by the trainer's step ending · $0.14
+round 1: 2 experiments · working v002 · train raw 84.3% clean 90.4% · val raw 81.1% · coverage 92.3%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +211.0 (threshold 5.7) 
+   E-0002 fix       site_code,technician_id,fault_code accepted    gain +168.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+          first try gained +167.0 but damaged parts_cost; repair: accepted after repair
+   senior: 5 knowledge operations applied, 0 rejected by code
+STOPPED: the model account has no usage left for now (You've hit your 5-hour limit · resets 9:30pm (UTC)). Nothing is lost: run the same command again to resume.
+resuming from the records (923 model calls so far; code b4f3b1a)
+round 0: baseline train raw 48.4% · val raw 48.6% · 12 training cells flipped between identical runs · 60.3% of training labels have a known path from the documents
+   move  step 0: fix priority (trainer) · Priority is empty on all 60 training cells, yet the documents print a priority word or a response-time phrase 
+   move  step 0: fix asset_tag (trainer) · Twelve of asset_tag's 16 stable errors share one mechanism: the label drops the leading zero of the 5-digit nu
+   move  step 1: fix priority (trainer) · Priority has 60 of 60 stable errors. The documents print Urgent, High or Normal, and the three cases I checked
+   asked the senior C-0002 while fixing asset_tag (round 2): 'asset_tag unexplained labels' · 1 round(s) · closed by the trainer's step ending · $0.12
+   asked the senior C-0003 while choosing the next move (round 2): 'priority underivable?' · 1 round(s) · closed by the trainer's step ending · $0.06
+   suspect labels: the trainer named 4, the senior's blind check agreed on 3
+round 2: 2 experiments · working v004 · train raw 90.0% clean 98.4% · val raw 86.1% · coverage 91.0%
+   E-0003 fix       asset_tag                          accepted    gain +8.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       priority                           accepted    gain +52.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority has the most stable errors left (7 of 60 clean cells). Last round's priority fix passed, so I'll chec
+   move  step 1: stop  (trainer) · The remaining errors are one-offs with different causes in each field, and priority is closed by code. Nothing
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 3: 1 experiments · working v004 · train raw 90.0% clean 98.4% · val raw 86.1% · coverage 91.0%
+   E-0005 fix       priority                           no_change    · code ended the step after the notes: the open notes of priority name 1 cell(s) a fix could [1 notes]
+   senior: 2 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Remaining errors are single-cell one-offs or label_not_in_docs, with no cause shared by three or more cases. A
+round 4: 0 experiments · working v004 · train raw 90.0% clean 98.4% · val raw 86.1% · coverage 91.0%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 90.9% · empty bundle 53.5%
+spent $4.61

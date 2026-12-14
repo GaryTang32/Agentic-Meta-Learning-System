@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): Priority: the hours table is fitted to 2, 4, 24 and 48 hours. 8 hours is untested, and c0046 (4 hours labelled P2) conflicts with c0018. The leading-zero convention is keyed by site, not global. Kirkstead (6 of 8) could be tested next.

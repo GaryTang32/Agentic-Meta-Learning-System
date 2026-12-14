@@ -1,0 +1,23 @@
+round 0: baseline train raw 48.3% · val raw 47.9% · 9 training cells flipped between identical runs · 60.3% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · These three fields are wrong in every clean cell and the label is not found in the documents. That suggests ea
+round 1: 2 experiments · working v002 · train raw 87.1% clean 93.7% · val raw 82.9% · coverage 92.2%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +248.5 (threshold 4.8) 
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +167.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+STOPPED: the model account has no usage left for now (You've hit your 5-hour limit · resets 9:30pm (UTC)). Nothing is lost: run the same command again to resume.
+resuming from the records (744 model calls so far; code b4f3b1a)
+round 0: baseline train raw 48.3% · val raw 47.9% · 9 training cells flipped between identical runs · 60.3% of training labels have a known path from the documents
+   move  step 0: fix priority,asset_tag (trainer) · These two fields hold nearly all the remaining stable errors (priority 19 and asset_tag 16 on the board), and 
+   move  step 1: fix asset_tag (trainer) · asset_tag has the most stable errors left (9 of 40 clean cells, all hinted label_not_in_docs). I'll look at th
+   move  step 1: fix asset_tag (trainer) · Asset_tag holds most of the remaining stable errors (9 of 40 clean cells), and its last proposal E-0004 was in
+   asked the senior C-0001 while fixing priority, asset_tag (round 2): 'asset_tag label noise vs rule' · 1 round(s) · closed by the trainer's step ending · $0.14
+   asked the senior C-0002 while fixing asset_tag (round 2): 'asset_tag: Kirkstead key at 75%, and 4 unrelated labels' · 2 round(s) · closed by the trainer's step ending · $0.33
+   asked the senior C-0003 while fixing asset_tag (round 2): 'asset_tag unrelated labels' · 1 round(s) · closed by the trainer's step ending · $0.21
+   suspect labels: the trainer named 4, the senior's blind check agreed on 4
+round 2: 1 experiments · working v004 · train raw 90.9% clean 98.6% · val raw 88.0% · coverage 91.5%
+   E-0005 fix       asset_tag                          accepted    gain +4.5 (threshold 2.0)  [1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+round 3: 0 experiments · working v004 · train raw 90.9% clean 98.6% · val raw 88.0% · coverage 91.5%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 1): shipped bundle v004 raw 91.7% · empty bundle 53.8%
+spent $4.58

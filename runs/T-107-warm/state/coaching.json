@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before opening a field, count the errors that have a printed cause. If that count is below the gate's minimum, move to another field instead of writing notes.",
+    "When residuals carry no printed cause, crosstab them against each visible key before you call them noise or write exceptions. Record the consistency you measured.",
+    "Your fix predictions run about 37 cells low on average over 4 runs. Predict from the size of the class the edit touches, not from the cases you inspected."
+  ],
+  "round": 3
+}

@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three codes are keyed on printed names or classes, with 71–100% consistency. If the gain is partial, check whether the extractor reads the memory entry and which document it takes the key from. Other code-from-key fields may follow the same pattern: asset_tag and manufacturer are worth checking in a later move.

@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): The printed zero is constant, so only the site separates the label shapes. Inverloch is the solid key. Kirkstead (75%) and Northgate (11%) get no rule. Next: check whether c0065, c0079 and c0082 share a site, and whether any document holds a second tag. Check also how the remaining four-digit labels at other sites relate to the printed tag.
