@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-40279
+Reported on: 17 May 2026
+Asset: AT-05065  Tannhauser Pumps TP 55
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 48 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 19 May 2026
+Requested by: Ingrid Solberg

@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-40680
+Reported on: 8 June 2026
+Asset: AT-05275  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 24 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 14 June 2026
+Requested by: Dmitri Volkov

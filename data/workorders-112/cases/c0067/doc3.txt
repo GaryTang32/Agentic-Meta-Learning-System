@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41148
+Raised: 11.07.2026
+Asset: AT-00559  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 24 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 17.07.2026
+Warranty: No
+Requested by: Dmitri Volkov

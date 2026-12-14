@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41655
+Date raised: 03/24/2026
+Asset: AT-03270  Tannhauser Pumps TP 55
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 24 hours
+Assigned to: Bram Vandersteen (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 03/28/2026
+Requested by: Helena Duarte

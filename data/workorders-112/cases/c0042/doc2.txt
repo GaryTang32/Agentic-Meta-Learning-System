@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-40721
+Reported on: 03/18/2026
+Asset: AT-02600  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 8 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 03/23/2026
+Requested by: Marcus Oyelaran

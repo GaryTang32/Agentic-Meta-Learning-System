@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41623
+Site: Lowther Glassworks
+Technician: Elsie Thornbury
+Work completed on: 05/30/2026
+Time on site: 2:00
+Rate: 68.50 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Parts total: 176.40
+Total charge: 313.40
+Remarks: Part on order, a second visit is needed to fit it.

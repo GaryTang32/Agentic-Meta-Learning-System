@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40136
+Reported on: 18.04.2026
+Asset: AT-01053  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 0.75 h
+Planned completion: 21.04.2026
+Requested by: Lucia Ferrante

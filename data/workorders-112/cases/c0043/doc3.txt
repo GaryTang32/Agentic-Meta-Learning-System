@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-40740
+Reported on: 02/27/2026
+Asset: AT-08333  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 03/04/2026
+Warranty: No
+Requested by: Priya Raman

@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41486
+Date raised: 08.07.2026
+Asset: AT-04442  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 6.5 h
+Planned completion: 12.07.2026
+Warranty: No
+Requested by: Aoife Brennan

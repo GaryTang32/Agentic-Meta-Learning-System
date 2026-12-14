@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40784
+Reported on: 07/19/2026
+Asset: AT-03453  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 07/23/2026
+Requested by: Lucia Ferrante

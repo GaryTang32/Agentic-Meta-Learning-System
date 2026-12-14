@@ -1,0 +1,2 @@
+- E-0002 (round 1, accepted): All three code fields are name-to-code lookups. Check after the run whether keys with fewer than two agreeing cases left empties, and whether the minority labels (such as c0027) stay wrong. Treat those as suspect labels.
+- E-0004 (round 2, no_change): code ended the step after the notes: the open notes of fault_code, priority, asset_tag name 1 cell(s) a fix could turn right (11 open note(s) in all), and a fix needs 2

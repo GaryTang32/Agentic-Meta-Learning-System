@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40977
+Raised: 06/06/2026
+Asset: AT-00195  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Bram Vandersteen (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 06/15/2026
+Requested by: Lucia Ferrante

@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+Work request
+Reference: WO-41871
+Reported on: 03/16/2026
+Asset: AT-03428  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 6.5 h
+Planned completion: 03/22/2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

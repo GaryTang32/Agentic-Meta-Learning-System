@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40604
+Date raised: 21.08.2026
+Asset: AT-06004  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Normal
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 22.08.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

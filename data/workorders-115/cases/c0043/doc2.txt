@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-40731
+Reported on: 19 July 2026
+Asset: AT-00584  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 4 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 6.5 h
+Planned completion: 25 July 2026
+Warranty: No
+Requested by: Kenji Morita

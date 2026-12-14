@@ -1,0 +1,31 @@
+{
+  "asset_tag": {
+    "cells": [
+      "c0065"
+    ],
+    "experiment": "E-0004",
+    "round": 2
+  },
+  "fault_code": {
+    "cells": [
+      "c0027",
+      "c0041",
+      "c0049",
+      "c0057",
+      "c0062"
+    ],
+    "experiment": "E-0004",
+    "round": 2
+  },
+  "priority": {
+    "cells": [
+      "c0004",
+      "c0012",
+      "c0019",
+      "c0071",
+      "c0092"
+    ],
+    "experiment": "E-0004",
+    "round": 2
+  }
+}

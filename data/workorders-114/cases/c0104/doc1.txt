@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41772
+Site: Marlow Creek Dairy
+Technician: Tariq Haddad
+Work completed on: 4 March 2026
+Time on site: 6.5 h
+Rate: 96.50 per hour
+Downtime: 7 h
+Parts used:
+  2 x Bearing 6205-2RS at 14.80
+Parts total: 29.60
+Remarks: Unit returned to service, nothing outstanding.

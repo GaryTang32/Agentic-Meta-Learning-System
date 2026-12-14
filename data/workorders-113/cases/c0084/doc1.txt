@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41429
+Site: Dunmore Paper Mill
+Technician: Tariq Haddad
+Work completed on: 7 June 2026
+Time on site: 6 h 30 min
+Rate: 110.00 per hour
+Downtime: 3 h
+Parts used: none
+Total charge: 715.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

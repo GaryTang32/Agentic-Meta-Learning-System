@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41199
+Raised: 13 February 2026
+Asset: AT-00426  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 22 February 2026
+Requested by: Helena Duarte

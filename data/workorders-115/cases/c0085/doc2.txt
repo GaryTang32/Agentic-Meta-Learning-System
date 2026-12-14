@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41445
+Site: Birchfield Foundry
+Technician: Callum Reyes
+Work completed on: 25 April 2026
+Time on site: 1 h 15 min
+Rate: 62.00 per hour
+Downtime: 3 h
+Parts used: none
+Remarks: Monitor for a week and inspect again.

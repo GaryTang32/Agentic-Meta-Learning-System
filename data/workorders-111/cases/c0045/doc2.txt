@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40770
+Site: Lowther Glassworks
+Technician: Joanna Meszaros
+Work completed on: 03.07.2026
+Time on site: 1:00
+Rate: 74.00 per hour
+Downtime: 7 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  2 x Fuse set 32A at 9.75
+Total charge: 131.40
+Follow-up required: [ ]
+Remarks: Work carried out as described.

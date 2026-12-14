@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40803
+Date raised: 3 August 2026
+Asset: AT-02274  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Normal
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 4 August 2026
+Warranty: No
+Requested by: Aoife Brennan

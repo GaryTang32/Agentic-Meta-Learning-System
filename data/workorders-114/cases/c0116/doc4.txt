@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41973
+Reported on: 07/11/2026
+Asset: AT-05142  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 07/14/2026
+Requested by: Kenji Morita

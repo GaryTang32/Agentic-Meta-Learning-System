@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40495
+Site: Kirkstead Sawmill
+Technician: Bram Vandersteen
+Work completed on: 02/09/2026
+Time on site: 1:30
+Rate: 85.00 per hour
+Downtime: 90 min
+Parts used: see the parts list
+Parts total: 88.00
+Total charge: 215.50
+Follow-up required: [ ]
+Remarks: Work carried out as described.

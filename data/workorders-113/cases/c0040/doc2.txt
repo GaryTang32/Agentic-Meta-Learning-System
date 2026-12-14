@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-40684
+Reported on: 16 February 2026
+Asset: AT-09211  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 72 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 22 February 2026
+Requested by: Tomasz Wieczorek

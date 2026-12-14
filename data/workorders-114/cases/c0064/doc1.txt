@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+Work request
+Reference: WO-41089
+Reported on: 1 May 2026
+Asset: AT-04355  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 24 hours
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 5 h
+Planned completion: 7 May 2026
+Warranty: No
+Requested by: Samuel Achterberg

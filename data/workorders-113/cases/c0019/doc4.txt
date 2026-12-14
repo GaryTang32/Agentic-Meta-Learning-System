@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-40332
+Reported on: 22 April 2026
+Asset: AT-08788  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: High
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 28 April 2026
+Warranty: No
+Requested by: Marcus Oyelaran

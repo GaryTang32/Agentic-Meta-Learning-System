@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-40055
+Reported on: 22 May 2026
+Asset: AT-03284  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 24 hours
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 25 May 2026
+Requested by: Priya Raman

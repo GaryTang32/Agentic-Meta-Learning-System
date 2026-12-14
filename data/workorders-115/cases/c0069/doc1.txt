@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41175
+Raised: 7 August 2026
+Asset: AT-00417  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: High
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 11 August 2026
+Warranty: No
+Requested by: Priya Raman

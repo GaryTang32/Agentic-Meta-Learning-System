@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40272
+Raised: 28 March 2026
+Asset: AT-00716  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 48 hours
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 28 March 2026
+Warranty: No
+Requested by: Lucia Ferrante

@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-40070
+Reported on: 06/03/2026
+Asset: AT-05846  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: High
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 06/08/2026
+Warranty: No
+Requested by: Kenji Morita

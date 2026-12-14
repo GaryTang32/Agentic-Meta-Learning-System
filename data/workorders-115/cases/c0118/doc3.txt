@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-42006
+Site: Corran Bay Terminal
+Technician: Tariq Haddad
+Work completed on: 08/06/2026
+Time on site: 5 h
+Rate: 85.00 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Remarks: Tested under load, all in order.

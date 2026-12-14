@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-42042
+Date raised: 14 March 2026
+Asset: AT-09631  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Urgent
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 17 March 2026
+Warranty: Yes
+Requested by: Samuel Achterberg

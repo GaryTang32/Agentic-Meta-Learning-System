@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41994
+Site: Corran Bay Terminal
+Technician: Felix Aubert
+Work completed on: 18.06.2026
+Time on site: 2:00
+Rate: 85.00 per hour
+Downtime: 120 min
+Parts used: see the parts list
+Parts total: 206.00
+Remarks: Temporary repair only, a return visit is needed.

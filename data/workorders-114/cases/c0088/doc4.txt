@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41496
+Site: Aldgate Bottling Plant
+Technician: Tariq Haddad
+Work completed on: 24 May 2026
+Time on site: 3.5 h
+Rate: 96.50 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Parts total: 329.80
+Total charge: 667.55
+Remarks: Part on order, a second visit is needed to fit it.

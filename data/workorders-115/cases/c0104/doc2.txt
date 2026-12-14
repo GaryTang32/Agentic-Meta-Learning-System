@@ -1,0 +1,9 @@
+From: helena@fenwick.example
+To: maintenance desk
+Subject: WO-41772
+
+The fault on AT-00227 was reported on 27 March 2026.
+The job took 6 hours and was finished on 5 April 2026.
+
+Regards,
+Helena Duarte

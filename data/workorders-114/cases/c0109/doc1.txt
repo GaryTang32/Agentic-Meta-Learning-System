@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41862
+Site: Garrow Hill Quarry
+Technician: Bram Vandersteen
+Work completed on: 01.05.2026
+Time on site: 3:30
+Rate: 85.00 per hour
+Downtime: 0.5 h
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+Total charge: 321.10
+Remarks: No further action required.

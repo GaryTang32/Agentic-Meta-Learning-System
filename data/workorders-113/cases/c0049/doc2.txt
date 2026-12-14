@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40835
+Raised: 16.07.2026
+Asset: AT-07688  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 18.07.2026
+Warranty: No
+Requested by: Lucia Ferrante

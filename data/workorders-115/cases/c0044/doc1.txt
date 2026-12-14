@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40755
+Date raised: 06/28/2026
+Asset: AT-07988  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 07/03/2026
+Warranty: No
+Requested by: Aoife Brennan

@@ -1,0 +1,15 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40026
+Reported on: 13 February 2026
+Asset: AT-09700  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 1.5 h
+Planned completion: 18 February 2026
+Warranty: Yes
+Requested by: Helena Duarte

@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-40138
+Reported on: 12 June 2026
+Asset: AT-08453  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Urgent
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 15 June 2026
+Warranty: No
+Requested by: Priya Raman

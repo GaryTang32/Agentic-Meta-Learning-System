@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-42049
+Date raised: 08/21/2026
+Asset: AT-00186  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 08/28/2026
+Requested by: Lucia Ferrante

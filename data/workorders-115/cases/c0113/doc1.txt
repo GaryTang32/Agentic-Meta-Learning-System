@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41927
+Site: Marlow Creek Dairy
+Technician: Maeve Lindqvist
+Work completed on: 28 June 2026
+Time on site: 1:00
+Rate: 68.50 per hour
+Downtime: 180 min
+Parts used:
+  1 x Coupling insert 95A at 28.30
+Parts total: 28.30
+Total charge: 96.80
+Follow-up required: [x]
+Remarks: Work carried out as described.

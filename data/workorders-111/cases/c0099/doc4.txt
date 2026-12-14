@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41686
+Site: Corran Bay Terminal
+Technician: Nadia Okafor
+Work completed on: 18.08.2026
+Time on site: 4 h 00 min
+Rate: 110.00 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Parts total: 352.00
+Total charge: 792.00
+Remarks: Part on order, a second visit is needed to fit it.

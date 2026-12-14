@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+Work request
+Reference: WO-41400
+Reported on: 05/31/2026
+Asset: AT-08699  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 24 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 06/06/2026
+Requested by: Priya Raman

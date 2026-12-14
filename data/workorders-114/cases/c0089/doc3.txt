@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41517
+Site: Hollins Feed Mill
+Technician: Rhys Calloway
+Work completed on: 03/15/2026
+Time on site: 1:30
+Rate: 85.00 per hour
+Downtime: 2 h
+Parts used: see the parts list
+Parts total: 529.80
+Total charge: 657.30
+Remarks: Tested under load, all in order.

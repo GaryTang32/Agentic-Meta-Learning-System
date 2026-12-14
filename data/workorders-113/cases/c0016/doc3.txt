@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40272
+Raised: 28 March 2026
+Asset: AT-00716  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 4 hours
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 30 March 2026
+Warranty: No
+Requested by: Lucia Ferrante

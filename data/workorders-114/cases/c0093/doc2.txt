@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41584
+Site: Inverloch Distillery
+Technician: Felix Aubert
+Work completed on: 07/21/2026
+Time on site: 3:00
+Rate: 85.00 per hour
+Downtime: 45 min
+Parts used: see the parts list
+Parts total: 189.00
+Total charge: 444.00
+Remarks: Fault cleared and the job is closed.

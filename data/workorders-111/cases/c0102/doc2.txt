@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41742
+Date raised: 01.08.2026
+Asset: AT-06606  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 72 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 08.08.2026
+Warranty: No
+Requested by: Dmitri Volkov

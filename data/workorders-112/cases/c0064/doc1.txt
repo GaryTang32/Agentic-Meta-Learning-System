@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41095
+Raised: 3 April 2026
+Asset: AT-09201  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 24 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 4 April 2026
+Requested by: Samuel Achterberg

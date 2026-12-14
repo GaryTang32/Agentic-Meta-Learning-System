@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41722
+Date raised: 03/22/2026
+Asset: AT-02297  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 4 hours
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 03/24/2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

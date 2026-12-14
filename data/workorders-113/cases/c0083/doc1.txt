@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41413
+Site: Aldgate Bottling Plant
+Technician: Felix Aubert
+Work completed on: 14.05.2026
+Time on site: 3 h 00 min
+Rate: 110.00 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Total charge: 568.00
+Follow-up required: [x]
+Remarks: Work carried out as described.

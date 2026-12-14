@@ -1,0 +1,15 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41805
+Reported on: 23 June 2026
+Asset: AT-09089  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 2 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 30 June 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41639
+Site: Lowther Glassworks
+Technician: Joanna Meszaros
+Work completed on: 08.03.2026
+Time on site: 4:00
+Rate: 74.00 per hour
+Downtime: 2.5 h
+Parts used: none
+Remarks: Unit returned to service, nothing outstanding.

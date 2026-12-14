@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40534
+Date raised: 16.02.2026
+Asset: AT-04570  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 24 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 21.02.2026
+Warranty: No
+Requested by: Dmitri Volkov

@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40382
+Raised: 07/03/2026
+Asset: AT-03373  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 24 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 07/04/2026
+Warranty: Yes
+Requested by: Samuel Achterberg

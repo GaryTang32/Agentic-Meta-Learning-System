@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40616
+Raised: 16.08.2026
+Asset: AT-01126  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 21.08.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

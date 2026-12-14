@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40170
+Site: Lowther Glassworks
+Technician: Goran Petrovic
+Work completed on: 8 May 2026
+Time on site: 8 h
+Rate: 62.00 per hour
+Downtime: 180 min
+Parts used:
+  1 x Bearing 6205-2RS at 14.80
+  4 x Fuse set 32A at 9.75
+Total charge: 549.80
+Remarks: Unit returned to service, nothing outstanding.

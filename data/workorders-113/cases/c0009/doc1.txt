@@ -1,0 +1,15 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40158
+Raised: 04.07.2026
+Asset: AT-06363  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 8 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 12.07.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

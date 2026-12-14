@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41723
+Site: Hollins Feed Mill
+Technician: Oksana Bilyk
+Work completed on: 21.03.2026
+Time on site: 1 h
+Rate: 85.00 per hour
+Downtime: 240 min
+Parts used:
+  4 x Hydraulic hose 2m at 62.50
+  2 x Solenoid valve at 119.00
+  1 x V-belt SPB 2000 at 23.60
+Remarks: Fault cleared and the job is closed.

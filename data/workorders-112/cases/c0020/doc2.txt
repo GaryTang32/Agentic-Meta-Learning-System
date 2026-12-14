@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40349
+Site: Aldgate Bottling Plant
+Technician: Tariq Haddad
+Work completed on: 01.05.2026
+Time on site: 0:45
+Rate: 68.50 per hour
+Downtime: 1.5 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  4 x Fuse set 32A at 9.75
+  4 x Bearing 6205-2RS at 14.80
+Follow-up required: [ ]
+Remarks: Work carried out as described.

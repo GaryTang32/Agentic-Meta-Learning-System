@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40612
+Date raised: 23.05.2026
+Asset: AT-03469  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 6.5 h
+Planned completion: 25.05.2026
+Requested by: Lucia Ferrante

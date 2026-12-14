@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40374
+Date raised: 3 June 2026
+Asset: AT-08870  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 10 June 2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

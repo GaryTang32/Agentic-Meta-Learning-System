@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41888
+Site: Corran Bay Terminal
+Technician: Felix Aubert
+Work completed on: 4 May 2026
+Time on site: 6 h 30 min
+Rate: 110.00 per hour
+Downtime: 420 min
+Parts used: see the parts list
+Parts total: 94.40
+Follow-up required: [x]
+Remarks: Work carried out as described.

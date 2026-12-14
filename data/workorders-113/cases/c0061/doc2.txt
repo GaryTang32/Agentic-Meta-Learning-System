@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41037
+Site: Dunmore Paper Mill
+Technician: Elsie Thornbury
+Work completed on: 4 March 2026
+Time on site: 1.5 h
+Rate: 62.00 per hour
+Downtime: 1 h
+Parts used:
+  1 x Solenoid valve at 119.00
+Parts total: 119.00
+Total charge: 212.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

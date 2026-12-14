@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41553
+Raised: 3 May 2026
+Asset: AT-08291  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 6 May 2026
+Warranty: No
+Requested by: Lucia Ferrante

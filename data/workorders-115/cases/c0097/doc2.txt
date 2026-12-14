@@ -1,0 +1,9 @@
+From: samuel@lowther.example
+To: maintenance desk
+Subject: WO-41655
+
+The fault on AT-07327 was reported on 04/25/2026.
+The job took 0.5 hours and was finished on 05/04/2026.
+
+Regards,
+Samuel Achterberg

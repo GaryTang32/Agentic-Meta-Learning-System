@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41972
+Date raised: 31.07.2026
+Asset: AT-03785  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 1.5 h
+Planned completion: 03.08.2026
+Requested by: Marcus Oyelaran

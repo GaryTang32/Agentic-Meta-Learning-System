@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40340
+Date raised: 21 August 2026
+Asset: AT-05159  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Bram Vandersteen (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 22 August 2026
+Warranty: Yes
+Requested by: Kenji Morita

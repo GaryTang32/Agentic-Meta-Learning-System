@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41505
+Date raised: 04/11/2026
+Asset: AT-08761  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 24 hours
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 04/20/2026
+Requested by: Marcus Oyelaran

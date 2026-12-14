@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41277
+Site: Marlow Creek Dairy
+Technician: Yusuf Demir
+Work completed on: 1 April 2026
+Time on site: 6:30
+Rate: 68.50 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Remarks: Unit returned to service, nothing outstanding.

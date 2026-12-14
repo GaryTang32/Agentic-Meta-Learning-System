@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-41912
+Reported on: 28.06.2026
+Asset: AT-01741  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 30.06.2026
+Warranty: Yes
+Requested by: Helena Duarte

@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41225
+Date raised: 08/17/2026
+Asset: AT-08121  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 1.25 h
+Planned completion: 08/17/2026
+Requested by: Marcus Oyelaran

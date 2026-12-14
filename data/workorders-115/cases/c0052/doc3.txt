@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40887
+Date raised: 07/07/2026
+Asset: AT-03980  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 07/15/2026
+Requested by: Lucia Ferrante

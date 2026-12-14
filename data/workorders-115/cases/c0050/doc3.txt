@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40858
+Site: Birchfield Foundry
+Technician: Felix Aubert
+Work completed on: 25 March 2026
+Time on site: 0.5 h
+Rate: 85.00 per hour
+Downtime: 4 h
+Parts used: see the parts list
+Parts total: 64.85
+Total charge: 107.35
+Follow-up required: [ ]
+Remarks: Work carried out as described.

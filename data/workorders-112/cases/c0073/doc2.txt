@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-41245
+Reported on: 06/17/2026
+Asset: AT-02092  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 06/21/2026
+Warranty: No
+Requested by: Helena Duarte

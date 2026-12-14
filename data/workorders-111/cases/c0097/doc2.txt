@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-41649
+Reported on: 20.05.2026
+Asset: AT-03866  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 8 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 25.05.2026
+Requested by: Kenji Morita

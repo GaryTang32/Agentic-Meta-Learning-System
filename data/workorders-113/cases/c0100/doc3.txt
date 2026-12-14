@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41706
+Date raised: 16 February 2026
+Asset: AT-06424  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Urgent
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 6.5 h
+Planned completion: 23 February 2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

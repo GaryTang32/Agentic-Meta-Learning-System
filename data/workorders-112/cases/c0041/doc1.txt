@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-40706
+Reported on: 07/29/2026
+Asset: AT-00349  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 2 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 08/04/2026
+Requested by: Aoife Brennan

@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40206
+Date raised: 26 March 2026
+Asset: AT-04483  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 24 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 4 April 2026
+Warranty: No
+Requested by: Samuel Achterberg

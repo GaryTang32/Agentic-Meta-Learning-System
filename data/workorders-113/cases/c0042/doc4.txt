@@ -1,0 +1,15 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40718
+Date raised: 25 April 2026
+Asset: AT-07848  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 28 April 2026
+Warranty: Yes
+Requested by: Aoife Brennan

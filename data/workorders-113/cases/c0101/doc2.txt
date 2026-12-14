@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41724
+Raised: 20 April 2026
+Asset: AT-09657  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 24 April 2026
+Warranty: Yes
+Requested by: Lucia Ferrante

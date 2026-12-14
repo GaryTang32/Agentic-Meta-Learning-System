@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40417
+Raised: 12 June 2026
+Asset: AT-05368  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Normal
+Assigned to: Bram Vandersteen (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 13 June 2026
+Requested by: Aoife Brennan

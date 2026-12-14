@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41480
+Site: Inverloch Distillery
+Technician: Yusuf Demir
+Work completed on: 19 July 2026
+Time on site: 8 h
+Rate: 85.00 per hour
+Downtime: 60 min
+Parts used:
+  2 x Solenoid valve at 119.00
+  4 x Grease cartridge EP2 at 6.40
+  1 x Fuse set 32A at 9.75
+Remarks: Recommend replacing the coupling at the next shutdown.

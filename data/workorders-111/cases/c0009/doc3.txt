@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40160
+Site: Corran Bay Terminal
+Technician: Oksana Bilyk
+Work completed on: 02.06.2026
+Time on site: 0.75 h
+Rate: 85.00 per hour
+Downtime: 2 h
+Parts used: see the parts list
+Parts total: 226.80
+Remarks: No further action required.

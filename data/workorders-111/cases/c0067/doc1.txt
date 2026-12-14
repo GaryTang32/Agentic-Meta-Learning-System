@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41141
+Site: Corran Bay Terminal
+Technician: Felix Aubert
+Work completed on: 13.04.2026
+Time on site: 0:30
+Rate: 74.00 per hour
+Downtime: 0.75 h
+Parts used:
+  4 x V-belt SPB 2000 at 23.60
+Parts total: 94.40
+Remarks: Monitor for a week and inspect again.

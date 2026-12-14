@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41655
+Site: Lowther Glassworks
+Technician: Tariq Haddad
+Work completed on: 04/30/2026
+Time on site: 0.5 h
+Rate: 85.00 per hour
+Downtime: 4 h
+Parts used:
+  1 x Proximity sensor M18 at 41.25
+Parts total: 41.25
+Follow-up required: [x]
+Remarks: Work carried out as described.

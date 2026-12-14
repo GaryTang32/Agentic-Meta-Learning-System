@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41941
+Date raised: 07/20/2026
+Asset: AT-01004  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Normal
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 07/22/2026
+Warranty: No
+Requested by: Priya Raman

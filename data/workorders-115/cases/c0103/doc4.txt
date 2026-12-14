@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41756
+Date raised: 14 June 2026
+Asset: AT-02199  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 14 June 2026
+Warranty: No
+Requested by: Helena Duarte

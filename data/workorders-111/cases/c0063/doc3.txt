@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41080
+Raised: 2 August 2026
+Asset: AT-08794  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 2 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 11 August 2026
+Warranty: Yes
+Requested by: Ingrid Solberg

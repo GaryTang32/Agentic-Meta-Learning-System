@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40791
+Date raised: 05.04.2026
+Asset: AT-04383  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 2 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 11.04.2026
+Warranty: Yes
+Requested by: Kenji Morita

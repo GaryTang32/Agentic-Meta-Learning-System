@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41162
+Date raised: 17.03.2026
+Asset: AT-04822  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 2 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 20.03.2026
+Warranty: No
+Requested by: Samuel Achterberg

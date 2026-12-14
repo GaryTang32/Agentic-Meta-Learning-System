@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-40891
+Reported on: 04/29/2026
+Asset: AT-04287  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: High
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 05/01/2026
+Requested by: Helena Duarte

@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40280
+Date raised: 02/09/2026
+Asset: AT-06035  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 4 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 02/12/2026
+Warranty: Yes
+Requested by: Kenji Morita

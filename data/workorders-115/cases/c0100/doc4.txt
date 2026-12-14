@@ -1,0 +1,15 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41706
+Date raised: 6 August 2026
+Asset: AT-09145  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Normal
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 14 August 2026
+Warranty: Yes
+Requested by: Ingrid Solberg

@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41588
+Raised: 14 March 2026
+Asset: AT-08102  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 8 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 19 March 2026
+Requested by: Helena Duarte

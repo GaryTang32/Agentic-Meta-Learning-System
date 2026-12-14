@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40961
+Raised: 13 May 2026
+Asset: AT-01646  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Urgent
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 19 May 2026
+Warranty: No
+Requested by: Kenji Morita

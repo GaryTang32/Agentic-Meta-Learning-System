@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41076
+Site: Fenwick Cold Store
+Technician: Bram Vandersteen
+Work completed on: 25 April 2026
+Time on site: 3:30
+Rate: 85.00 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Parts total: 62.50
+Total charge: 360.00
+Remarks: Tested under load, all in order.

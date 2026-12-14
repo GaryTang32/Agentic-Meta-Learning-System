@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41143
+Date raised: 16 June 2026
+Asset: AT-08788  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Normal
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 24 June 2026
+Requested by: Aoife Brennan

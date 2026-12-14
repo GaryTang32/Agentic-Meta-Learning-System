@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41297
+Date raised: 05/02/2026
+Asset: AT-06372  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 8 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 3.5 h
+Planned completion: 05/05/2026
+Warranty: Yes
+Requested by: Ingrid Solberg

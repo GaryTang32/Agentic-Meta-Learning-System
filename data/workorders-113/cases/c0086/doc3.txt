@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41462
+Raised: 06.08.2026
+Asset: AT-05795  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Normal
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 12.08.2026
+Requested by: Lucia Ferrante

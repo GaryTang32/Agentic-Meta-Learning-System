@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-40548
+Reported on: 8 April 2026
+Asset: AT-07018  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 48 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 9 April 2026
+Warranty: No
+Requested by: Dmitri Volkov

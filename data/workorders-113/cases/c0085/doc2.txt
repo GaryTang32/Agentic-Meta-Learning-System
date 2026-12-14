@@ -1,0 +1,15 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41451
+Site: Northgate Press Shop
+Technician: Maeve Lindqvist
+Work completed on: 25 July 2026
+Time on site: 1:00
+Rate: 68.50 per hour
+Downtime: 0.75 h
+Parts used:
+  1 x Fuse set 32A at 9.75
+  1 x Seal kit SK-12 at 37.90
+  1 x V-belt SPB 2000 at 23.60
+Parts total: 71.25
+Follow-up required: [ ]
+Remarks: Work carried out as described.

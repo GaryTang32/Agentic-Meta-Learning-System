@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41097
+Site: Eskdale Pumping Station
+Technician: Nadia Okafor
+Work completed on: 13 June 2026
+Time on site: 8 h 00 min
+Rate: 110.00 per hour
+Downtime: 1.5 h
+Parts used:
+  1 x Contactor 24V 40A at 88.00
+Parts total: 88.00
+Total charge: 968.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

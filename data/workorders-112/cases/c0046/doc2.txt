@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40791
+Site: Lowther Glassworks
+Technician: Goran Petrovic
+Work completed on: 11.04.2026
+Time on site: 3 h 00 min
+Rate: 110.00 per hour
+Downtime: 0.5 h
+Parts used:
+  1 x Solenoid valve at 119.00
+Parts total: 119.00
+Remarks: Monitor for a week and inspect again.

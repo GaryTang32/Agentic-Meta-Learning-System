@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40529
+Date raised: 4 July 2026
+Asset: AT-01317  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 0.75 h
+Planned completion: 11 July 2026
+Requested by: Lucia Ferrante

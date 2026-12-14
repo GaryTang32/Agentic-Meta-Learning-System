@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41888
+Date raised: 26 March 2026
+Asset: AT-03456  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 72 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 5 h
+Planned completion: 28 March 2026
+Warranty: No
+Requested by: Kenji Morita

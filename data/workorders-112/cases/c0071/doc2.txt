@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41213
+Date raised: 02/15/2026
+Asset: AT-05119  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 02/16/2026
+Requested by: Tomasz Wieczorek

@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-41974
+Reported on: 24 July 2026
+Asset: AT-04136  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: High
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 24 July 2026
+Requested by: Marcus Oyelaran

@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41571
+Raised: 04/23/2026
+Asset: AT-01097  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 4 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 04/23/2026
+Warranty: No
+Requested by: Helena Duarte

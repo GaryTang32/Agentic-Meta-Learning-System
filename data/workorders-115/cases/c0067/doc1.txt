@@ -1,0 +1,9 @@
+From: lucia@corran.example
+To: maintenance desk
+Subject: WO-41145
+
+The fault on AT-08878 was reported on 03/11/2026.
+We were told to expect about 2 hours of work.
+
+Regards,
+Lucia Ferrante

@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40479
+Date raised: 13 May 2026
+Asset: AT-09453  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 13 May 2026
+Requested by: Ingrid Solberg

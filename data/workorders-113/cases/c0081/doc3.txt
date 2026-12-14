@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-41380
+Reported on: 05.06.2026
+Asset: AT-07162  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 10.06.2026
+Requested by: Aoife Brennan

@@ -1,0 +1,15 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40664
+Raised: 24.07.2026
+Asset: AT-02532  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 48 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 25.07.2026
+Warranty: No
+Requested by: Marcus Oyelaran

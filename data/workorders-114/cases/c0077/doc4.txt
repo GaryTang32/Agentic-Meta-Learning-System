@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41312
+Site: Kirkstead Sawmill
+Technician: Goran Petrovic
+Work completed on: 05/23/2026
+Time on site: 0.5 h
+Rate: 96.50 per hour
+Downtime: 180 min
+Parts used: see the parts list
+Parts total: 250.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

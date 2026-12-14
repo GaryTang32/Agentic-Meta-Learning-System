@@ -1,0 +1,15 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41377
+Site: Lowther Glassworks
+Technician: Nadia Okafor
+Work completed on: 05.04.2026
+Time on site: 1 h 30 min
+Rate: 110.00 per hour
+Downtime: 5 h
+Parts used:
+  2 x Grease cartridge EP2 at 6.40
+  1 x Contactor 24V 40A at 88.00
+  1 x Solenoid valve at 119.00
+Parts total: 219.80
+Total charge: 384.80
+Remarks: Unit returned to service, nothing outstanding.

@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-40446
+Reported on: 06/21/2026
+Asset: AT-03172  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 4 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 06/25/2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41888
+Site: Lowther Glassworks
+Technician: Felix Aubert
+Work completed on: 11.06.2026
+Time on site: 0:45
+Rate: 74.00 per hour
+Downtime: 7 h
+Parts used: see the parts list
+Follow-up required: [x]
+Remarks: Work carried out as described.

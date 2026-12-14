@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40493
+Date raised: 28.07.2026
+Asset: AT-00330  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 28.07.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

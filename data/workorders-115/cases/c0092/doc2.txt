@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41567
+Site: Fenwick Cold Store
+Technician: Callum Reyes
+Work completed on: 9 May 2026
+Time on site: 2 h 00 min
+Rate: 62.00 per hour
+Downtime: 3 h
+Parts used:
+  1 x Contactor 24V 40A at 88.00
+Total charge: 212.00
+Remarks: Fault cleared and the job is closed.

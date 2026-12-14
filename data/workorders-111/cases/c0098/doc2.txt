@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41673
+Site: Hollins Feed Mill
+Technician: Yusuf Demir
+Work completed on: 25.05.2026
+Time on site: 3 h
+Rate: 85.00 per hour
+Downtime: 60 min
+Parts used: see the parts list
+Total charge: 752.00
+Remarks: Tested under load, all in order.

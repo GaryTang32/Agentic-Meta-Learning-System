@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40382
+Site: Dunmore Paper Mill
+Technician: Oksana Bilyk
+Work completed on: 07/04/2026
+Time on site: 3 h
+Rate: 85.00 per hour
+Downtime: 120 min
+Parts used:
+  2 x Proximity sensor M18 at 41.25
+Total charge: 337.50
+Remarks: Unit returned to service, nothing outstanding.

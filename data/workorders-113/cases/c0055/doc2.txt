@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40943
+Date raised: 14 June 2026
+Asset: AT-09485  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 8 hours
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 1.5 h
+Planned completion: 18 June 2026
+Warranty: No
+Requested by: Aoife Brennan

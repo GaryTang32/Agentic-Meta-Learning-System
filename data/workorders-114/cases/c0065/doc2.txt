@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41112
+Site: Birchfield Foundry
+Technician: Goran Petrovic
+Work completed on: 21 May 2026
+Time on site: 4 h
+Rate: 96.50 per hour
+Downtime: 7 h
+Parts used: see the parts list
+Parts total: 228.70
+Total charge: 614.70
+Remarks: Monitor for a week and inspect again.

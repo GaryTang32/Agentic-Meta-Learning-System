@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41870
+Date raised: 25.07.2026
+Asset: AT-02156  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 3.5 h
+Planned completion: 01.08.2026
+Warranty: No
+Requested by: Aoife Brennan

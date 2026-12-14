@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41670
+Site: Inverloch Distillery
+Technician: Maeve Lindqvist
+Work completed on: 04/21/2026
+Time on site: 1:15
+Rate: 68.50 per hour
+Downtime: 90 min
+Parts used:
+  1 x Fuse set 32A at 9.75
+Total charge: 95.38
+Remarks: Tested under load, all in order.

@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41623
+Date raised: 05/27/2026
+Asset: AT-03782  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 05/30/2026
+Requested by: Aoife Brennan

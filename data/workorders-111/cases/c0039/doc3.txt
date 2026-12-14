@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40667
+Date raised: 20.04.2026
+Asset: AT-02622  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 23.04.2026
+Warranty: No
+Requested by: Helena Duarte

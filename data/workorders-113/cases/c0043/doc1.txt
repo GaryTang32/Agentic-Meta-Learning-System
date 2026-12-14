@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40736
+Raised: 6 March 2026
+Asset: AT-07817  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Normal
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 11 March 2026
+Requested by: Marcus Oyelaran

@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41588
+Reported on: 04/02/2026
+Asset: AT-09162  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Normal
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 04/05/2026
+Warranty: No
+Requested by: Helena Duarte

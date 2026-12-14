@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41073
+Site: Marlow Creek Dairy
+Technician: Tariq Haddad
+Work completed on: 1 July 2026
+Time on site: 2 h
+Rate: 85.00 per hour
+Downtime: 150 min
+Parts used: see the parts list
+Parts total: 88.00
+Remarks: Fault cleared and the job is closed.

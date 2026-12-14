@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-40223
+Reported on: 1 April 2026
+Asset: AT-06320  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 4 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 2 April 2026
+Requested by: Helena Duarte

@@ -1,0 +1,15 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41517
+Date raised: 13 August 2026
+Asset: AT-00211  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 22 August 2026
+Warranty: Yes
+Requested by: Dmitri Volkov

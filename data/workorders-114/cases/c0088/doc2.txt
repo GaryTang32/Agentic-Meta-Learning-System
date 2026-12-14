@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41496
+Raised: 18 May 2026
+Asset: AT-01634  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 48 hours
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 24 May 2026
+Requested by: Samuel Achterberg

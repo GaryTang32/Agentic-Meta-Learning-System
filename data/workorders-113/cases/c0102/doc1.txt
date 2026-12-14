@@ -1,0 +1,15 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41734
+Site: Lowther Glassworks
+Technician: Goran Petrovic
+Work completed on: 3 May 2026
+Time on site: 1.25 h
+Rate: 62.00 per hour
+Downtime: 60 min
+Parts used:
+  2 x Grease cartridge EP2 at 6.40
+  4 x Seal kit SK-12 at 37.90
+  1 x Contactor 24V 40A at 88.00
+Parts total: 252.40
+Total charge: 329.90
+Remarks: Unit returned to service, nothing outstanding.

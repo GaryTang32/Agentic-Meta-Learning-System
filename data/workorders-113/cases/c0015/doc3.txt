@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40258
+Date raised: 28 March 2026
+Asset: AT-02296  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 2 hours
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 3 April 2026
+Warranty: No
+Requested by: Aoife Brennan

@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40481
+Date raised: 01.04.2026
+Asset: AT-03817  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Urgent
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 3.5 h
+Planned completion: 06.04.2026
+Requested by: Ingrid Solberg

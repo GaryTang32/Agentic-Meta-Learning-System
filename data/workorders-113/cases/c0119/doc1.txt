@@ -1,0 +1,9 @@
+From: kenji@dunmore.example
+To: maintenance desk
+Subject: WO-42023
+
+The fault on AT-01188 was reported on 7 July 2026.
+We were told to expect about 3 hours of work.
+
+Regards,
+Kenji Morita

@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-42031
+Reported on: 06/18/2026
+Asset: AT-02595  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 72 hours
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 06/26/2026
+Requested by: Ingrid Solberg

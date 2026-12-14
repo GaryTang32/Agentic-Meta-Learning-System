@@ -1,0 +1,15 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41468
+Date raised: 10.07.2026
+Asset: AT-07981  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 18.07.2026
+Warranty: No
+Requested by: Kenji Morita

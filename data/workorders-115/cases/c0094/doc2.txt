@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41602
+Date raised: 08/14/2026
+Asset: AT-07587  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Normal
+Assigned to: Bram Vandersteen (Trident Plant Services)
+Estimated labour: 5 h
+Planned completion: 08/18/2026
+Warranty: Yes
+Requested by: Priya Raman

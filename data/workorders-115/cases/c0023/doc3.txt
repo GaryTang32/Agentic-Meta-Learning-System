@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40392
+Date raised: 03/05/2026
+Asset: AT-03879  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 24 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 03/05/2026
+Requested by: Lucia Ferrante

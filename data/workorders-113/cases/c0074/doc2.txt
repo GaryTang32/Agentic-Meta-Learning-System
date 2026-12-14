@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-41264
+Reported on: 26.06.2026
+Asset: AT-00863  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 6.5 h
+Planned completion: 30.06.2026
+Warranty: Yes
+Requested by: Samuel Achterberg

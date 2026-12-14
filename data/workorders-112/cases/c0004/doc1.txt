@@ -1,0 +1,10 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40072
+Site: Birchfield Foundry
+Technician: Callum Reyes
+Work completed on: 01.03.2026
+Time on site: 1:15
+Rate: 68.50 per hour
+Downtime: 2.5 h
+Parts used: see the parts list
+Remarks: Recommend replacing the coupling at the next shutdown.

@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41037
+Date raised: 3 March 2026
+Asset: AT-06684  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Urgent
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 1.5 h
+Planned completion: 11 March 2026
+Requested by: Samuel Achterberg

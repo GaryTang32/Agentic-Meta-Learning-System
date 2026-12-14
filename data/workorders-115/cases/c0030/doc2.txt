@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40516
+Date raised: 27 May 2026
+Asset: AT-06864  Bexley Controls BX-12
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Urgent
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 31 May 2026
+Requested by: Lucia Ferrante

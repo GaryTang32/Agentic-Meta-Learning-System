@@ -1,0 +1,14 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-41701
+Reported on: 05/28/2026
+Asset: AT-01622  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 72 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 5 h
+Planned completion: 05/28/2026
+Warranty: No
+Requested by: Dmitri Volkov

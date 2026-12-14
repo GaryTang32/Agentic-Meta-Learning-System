@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41888
+Date raised: 02.05.2026
+Asset: AT-04190  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 2 hours
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 08.05.2026
+Warranty: Yes
+Requested by: Priya Raman

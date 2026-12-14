@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41446
+Raised: 12 March 2026
+Asset: AT-05717  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 2 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 3.5 h
+Planned completion: 14 March 2026
+Requested by: Lucia Ferrante

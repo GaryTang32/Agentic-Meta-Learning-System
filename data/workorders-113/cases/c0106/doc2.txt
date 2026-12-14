@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41805
+Site: Dunmore Paper Mill
+Technician: Yusuf Demir
+Work completed on: 11 March 2026
+Time on site: 2:30
+Rate: 68.50 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Parts total: 115.60
+Total charge: 286.85
+Follow-up required: [ ]
+Remarks: Work carried out as described.

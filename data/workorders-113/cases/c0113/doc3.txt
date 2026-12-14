@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41923
+Raised: 6 June 2026
+Asset: AT-01506  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 15 June 2026
+Warranty: Yes
+Requested by: Priya Raman

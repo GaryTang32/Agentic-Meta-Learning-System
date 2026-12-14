@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41706
+Date raised: 6 August 2026
+Asset: AT-09145  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: High
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 11 August 2026
+Warranty: Yes
+Requested by: Ingrid Solberg

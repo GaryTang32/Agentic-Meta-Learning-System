@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41927
+Raised: 28 June 2026
+Asset: AT-09163  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Normal
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 6 July 2026
+Requested by: Kenji Morita

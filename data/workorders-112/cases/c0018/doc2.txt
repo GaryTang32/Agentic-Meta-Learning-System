@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40313
+Site: Corran Bay Terminal
+Technician: Maeve Lindqvist
+Work completed on: 7 February 2026
+Time on site: 1 h
+Rate: 85.00 per hour
+Downtime: 300 min
+Parts used: see the parts list
+Parts total: 84.80
+Remarks: Unit returned to service, nothing outstanding.

@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-42006
+Raised: 08/06/2026
+Asset: AT-06690  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 08/12/2026
+Warranty: No
+Requested by: Aoife Brennan

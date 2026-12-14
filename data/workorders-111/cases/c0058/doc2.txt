@@ -1,0 +1,9 @@
+From: dmitri@fenwick.example
+To: maintenance desk
+Subject: WO-40994
+
+The fault on AT-06597 was reported on 07/17/2026.
+We were told to expect about 4 hours of work.
+
+Regards,
+Dmitri Volkov

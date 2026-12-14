@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41429
+Date raised: 4 June 2026
+Asset: AT-09252  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 6 June 2026
+Warranty: No
+Requested by: Samuel Achterberg

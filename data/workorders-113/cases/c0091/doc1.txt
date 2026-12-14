@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41555
+Site: Dunmore Paper Mill
+Technician: Maeve Lindqvist
+Work completed on: 14 July 2026
+Time on site: 2:00
+Rate: 68.50 per hour
+Downtime: 1.5 h
+Parts used: none
+Total charge: 137.00
+Remarks: Recommend replacing the coupling at the next shutdown.

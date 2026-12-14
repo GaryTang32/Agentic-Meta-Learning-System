@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40874
+Site: Garrow Hill Quarry
+Technician: Rhys Calloway
+Work completed on: 17.03.2026
+Time on site: 1:15
+Rate: 85.00 per hour
+Downtime: 2.5 h
+Parts used:
+  2 x Contactor 24V 40A at 88.00
+Parts total: 176.00
+Total charge: 282.25
+Follow-up required: [x]
+Remarks: Work carried out as described.

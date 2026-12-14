@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40699
+Date raised: 24.04.2026
+Asset: AT-02356  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Urgent
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 28.04.2026
+Requested by: Lucia Ferrante

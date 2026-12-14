@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41859
+Date raised: 22.03.2026
+Asset: AT-05838  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 2 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 25.03.2026
+Warranty: No
+Requested by: Marcus Oyelaran

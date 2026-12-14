@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41993
+Site: Juniper Lane Bakery
+Technician: Yusuf Demir
+Work completed on: 2 August 2026
+Time on site: 1:15
+Rate: 68.50 per hour
+Downtime: 1.5 h
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+Remarks: Fault cleared and the job is closed.

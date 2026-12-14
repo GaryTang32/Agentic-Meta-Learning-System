@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-40719
+Reported on: 4 June 2026
+Asset: AT-01629  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 72 hours
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 11 June 2026
+Warranty: No
+Requested by: Marcus Oyelaran

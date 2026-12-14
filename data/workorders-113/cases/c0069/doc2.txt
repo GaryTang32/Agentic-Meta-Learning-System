@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41180
+Site: Dunmore Paper Mill
+Technician: Callum Reyes
+Work completed on: 25 May 2026
+Time on site: 3 h
+Rate: 62.00 per hour
+Downtime: 7 h
+Parts used:
+  4 x Coupling insert 95A at 28.30
+Parts total: 113.20
+Total charge: 299.20
+Remarks: Fault cleared and the job is closed.

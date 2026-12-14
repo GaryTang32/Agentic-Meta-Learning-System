@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-41649
+Reported on: 20.05.2026
+Asset: AT-03866  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 4 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 25.05.2026
+Requested by: Kenji Morita

@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-42023
+Date raised: 7 July 2026
+Asset: AT-01188  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 48 hours
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 13 July 2026
+Warranty: No
+Requested by: Kenji Morita

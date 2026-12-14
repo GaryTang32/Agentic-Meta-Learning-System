@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41496
+Date raised: 29.04.2026
+Asset: AT-06440  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 72 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 04.05.2026
+Requested by: Tomasz Wieczorek

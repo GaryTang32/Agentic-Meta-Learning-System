@@ -1,0 +1,15 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40229
+Raised: 23.05.2026
+Asset: AT-00237  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 28.05.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

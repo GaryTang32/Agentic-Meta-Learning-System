@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41735
+Site: Corran Bay Terminal
+Technician: Bram Vandersteen
+Work completed on: 04/24/2026
+Time on site: 2 h 00 min
+Rate: 62.00 per hour
+Downtime: 2.5 h
+Parts used: see the parts list
+Remarks: No further action required.

@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41363
+Raised: 25 March 2026
+Asset: AT-07335  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 8 hours
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 2 April 2026
+Requested by: Ingrid Solberg

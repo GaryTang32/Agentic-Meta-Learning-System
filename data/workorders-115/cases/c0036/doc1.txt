@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40619
+Date raised: 21 June 2026
+Asset: AT-00491  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 29 June 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

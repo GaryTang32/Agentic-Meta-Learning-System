@@ -1,0 +1,10 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41756
+Site: Birchfield Foundry
+Technician: Maeve Lindqvist
+Work completed on: 15 June 2026
+Time on site: 0:30
+Rate: 68.50 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Remarks: Monitor for a week and inspect again.

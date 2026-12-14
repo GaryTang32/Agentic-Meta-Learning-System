@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41904
+Date raised: 27.02.2026
+Asset: AT-05154  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 04.03.2026
+Requested by: Lucia Ferrante

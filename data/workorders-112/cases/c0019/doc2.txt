@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40329
+Date raised: 04/05/2026
+Asset: AT-04471  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Urgent
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 04/11/2026
+Warranty: No
+Requested by: Tomasz Wieczorek

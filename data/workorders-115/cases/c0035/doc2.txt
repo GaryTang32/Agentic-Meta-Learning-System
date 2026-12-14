@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40602
+Date raised: 06/10/2026
+Asset: AT-07615  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 06/18/2026
+Warranty: No
+Requested by: Aoife Brennan

@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40258
+Site: Fenwick Cold Store
+Technician: Goran Petrovic
+Work completed on: 04/23/2026
+Time on site: 1.25 h
+Rate: 85.00 per hour
+Downtime: 3 h
+Parts used:
+  1 x Grease cartridge EP2 at 6.40
+Parts total: 6.40
+Remarks: No further action required.

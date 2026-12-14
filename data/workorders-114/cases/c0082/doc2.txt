@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-41395
+Reported on: 25.03.2026
+Asset: AT-02958  Calder & Rowe CR 310
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 30.03.2026
+Warranty: No
+Requested by: Helena Duarte

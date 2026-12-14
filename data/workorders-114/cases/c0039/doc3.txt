@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40664
+Raised: 24.07.2026
+Asset: AT-02532  Tannhauser Pumps TP 55
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 8 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 25.07.2026
+Warranty: No
+Requested by: Marcus Oyelaran

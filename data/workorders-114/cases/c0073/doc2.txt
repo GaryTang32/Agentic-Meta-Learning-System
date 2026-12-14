@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41250
+Site: Garrow Hill Quarry
+Technician: Felix Aubert
+Work completed on: 03.03.2026
+Time on site: 5:00
+Rate: 85.00 per hour
+Downtime: 5 h
+Parts used: see the parts list
+Parts total: 152.85
+Remarks: Tested under load, all in order.

@@ -1,0 +1,9 @@
+From: helena@garrow.example
+To: maintenance desk
+Subject: WO-40077
+
+The fault on AT-02562 was reported on 18.02.2026.
+We were told to expect about 2 hours of work.
+
+Regards,
+Helena Duarte

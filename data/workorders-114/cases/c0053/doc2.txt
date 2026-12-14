@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40903
+Date raised: 17 June 2026
+Asset: AT-02565  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Bram Vandersteen (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 20 June 2026
+Warranty: Yes
+Requested by: Samuel Achterberg

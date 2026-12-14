@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40818
+Date raised: 02/25/2026
+Asset: AT-04118  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 24 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 2.5 h
+Planned completion: 03/03/2026
+Requested by: Kenji Morita

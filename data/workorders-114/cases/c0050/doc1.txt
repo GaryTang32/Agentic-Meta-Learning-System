@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40856
+Reported on: 23.02.2026
+Asset: AT-01047  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 26.02.2026
+Warranty: No
+Requested by: Ingrid Solberg

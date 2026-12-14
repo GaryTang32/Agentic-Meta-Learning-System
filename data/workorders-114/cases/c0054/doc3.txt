@@ -1,0 +1,15 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40920
+Date raised: 06/23/2026
+Asset: AT-03365  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 06/25/2026
+Warranty: No
+Requested by: Aoife Brennan

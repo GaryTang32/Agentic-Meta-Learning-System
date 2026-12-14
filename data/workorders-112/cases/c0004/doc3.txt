@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40072
+Date raised: 28.02.2026
+Asset: AT-02352  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 24 hours
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 1.25 h
+Planned completion: 08.03.2026
+Requested by: Priya Raman

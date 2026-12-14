@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40734
+Date raised: 08.08.2026
+Asset: AT-09735  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 24 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 1.5 h
+Planned completion: 11.08.2026
+Requested by: Aoife Brennan

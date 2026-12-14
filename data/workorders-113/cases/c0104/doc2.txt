@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41777
+Site: Juniper Lane Bakery
+Technician: Yusuf Demir
+Work completed on: 5 May 2026
+Time on site: 3:30
+Rate: 68.50 per hour
+Downtime: 0.5 h
+Parts used:
+  4 x Solenoid valve at 119.00
+Parts total: 476.00
+Follow-up required: [x]
+Remarks: Work carried out as described.

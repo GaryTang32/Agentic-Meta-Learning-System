@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41379
+Site: Birchfield Foundry
+Technician: Elsie Thornbury
+Work completed on: 24 March 2026
+Time on site: 1:15
+Rate: 68.50 per hour
+Downtime: 2 h
+Parts used:
+  2 x Solenoid valve at 119.00
+  1 x Coupling insert 95A at 28.30
+Total charge: 351.93
+Remarks: Monitor for a week and inspect again.

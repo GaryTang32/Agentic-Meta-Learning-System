@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41326
+Raised: 27 June 2026
+Asset: AT-06687  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 30 June 2026
+Requested by: Priya Raman

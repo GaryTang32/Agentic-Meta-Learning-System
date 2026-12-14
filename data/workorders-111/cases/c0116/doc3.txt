@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41980
+Date raised: 01.05.2026
+Asset: AT-04868  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 48 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 03.05.2026
+Warranty: Yes
+Requested by: Ingrid Solberg

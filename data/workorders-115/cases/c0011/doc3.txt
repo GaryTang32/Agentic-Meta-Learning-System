@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40187
+Date raised: 05/26/2026
+Asset: AT-03668  Tannhauser Pumps TP 55
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 05/28/2026
+Requested by: Tomasz Wieczorek

@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40935
+Date raised: 11.08.2026
+Asset: AT-08112  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 4 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 15.08.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

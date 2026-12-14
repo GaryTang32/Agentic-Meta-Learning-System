@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41190
+Raised: 08/18/2026
+Asset: AT-02985  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 8 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 1.25 h
+Planned completion: 08/27/2026
+Requested by: Lucia Ferrante

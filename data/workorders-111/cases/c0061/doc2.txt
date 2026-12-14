@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-41043
+Reported on: 15 April 2026
+Asset: AT-05852  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 17 April 2026
+Warranty: Yes
+Requested by: Priya Raman

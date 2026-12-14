@@ -1,0 +1,13 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41125
+Date raised: 9 April 2026
+Asset: AT-09400  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 24 hours
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 11 April 2026
+Requested by: Kenji Morita

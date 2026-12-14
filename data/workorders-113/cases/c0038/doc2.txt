@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40649
+Raised: 4 February 2026
+Asset: AT-04603  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 48 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 6 February 2026
+Warranty: No
+Requested by: Ingrid Solberg

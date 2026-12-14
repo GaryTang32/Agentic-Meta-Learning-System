@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41955
+Site: Marlow Creek Dairy
+Technician: Nadia Okafor
+Work completed on: 2 June 2026
+Time on site: 1 h 30 min
+Rate: 110.00 per hour
+Downtime: 150 min
+Parts used:
+  4 x Fuse set 32A at 9.75
+  1 x Solenoid valve at 119.00
+Remarks: Monitor for a week and inspect again.

@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41855
+Site: Lowther Glassworks
+Technician: Goran Petrovic
+Work completed on: 23 May 2026
+Time on site: 3.5 h
+Rate: 62.00 per hour
+Downtime: 150 min
+Parts used:
+  4 x Proximity sensor M18 at 41.25
+  1 x Grease cartridge EP2 at 6.40
+Remarks: Temporary repair only, a return visit is needed.

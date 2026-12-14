@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41501
+Site: Corran Bay Terminal
+Technician: Callum Reyes
+Work completed on: 11 March 2026
+Time on site: 6:30
+Rate: 68.50 per hour
+Downtime: 240 min
+Parts used: see the parts list
+Parts total: 250.00
+Total charge: 695.25
+Remarks: Tested under load, all in order.

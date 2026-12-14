@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41207
+Raised: 07/16/2026
+Asset: AT-05518  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 07/22/2026
+Requested by: Lucia Ferrante

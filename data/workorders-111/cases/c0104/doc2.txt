@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41777
+Site: Lowther Glassworks
+Technician: Oksana Bilyk
+Work completed on: 31.07.2026
+Time on site: 2.5 h
+Rate: 85.00 per hour
+Downtime: 0.75 h
+Parts used:
+  4 x Grease cartridge EP2 at 6.40
+  4 x Seal kit SK-12 at 37.90
+  1 x Fuse set 32A at 9.75
+Parts total: 186.95
+Remarks: Part on order, a second visit is needed to fit it.

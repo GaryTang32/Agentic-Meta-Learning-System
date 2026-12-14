@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41688
+Date raised: 7 May 2026
+Asset: AT-03763  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 8 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 11 May 2026
+Requested by: Ingrid Solberg

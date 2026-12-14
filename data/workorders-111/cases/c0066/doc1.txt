@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41131
+Date raised: 04.08.2026
+Asset: AT-06717  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 09.08.2026
+Warranty: No
+Requested by: Ingrid Solberg

@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41938
+Date raised: 30.06.2026
+Asset: AT-05703  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Normal
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 06.07.2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

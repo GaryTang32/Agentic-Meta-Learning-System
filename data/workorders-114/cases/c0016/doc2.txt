@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40276
+Reported on: 05.02.2026
+Asset: AT-09250  Hartwell Dynamics HD 40
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 2 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 11.02.2026
+Requested by: Samuel Achterberg

@@ -1,0 +1,13 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40534
+Raised: 15.02.2026
+Asset: AT-00127  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: High
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 19.02.2026
+Requested by: Helena Duarte

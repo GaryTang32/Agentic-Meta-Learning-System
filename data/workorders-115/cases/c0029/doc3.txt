@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40502
+Raised: 02/08/2026
+Asset: AT-09196  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 3.5 h
+Planned completion: 02/12/2026
+Warranty: No
+Requested by: Aoife Brennan

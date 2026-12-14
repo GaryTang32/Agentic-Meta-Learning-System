@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40156
+Date raised: 02/28/2026
+Asset: AT-06968  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: High
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 03/07/2026
+Requested by: Kenji Morita

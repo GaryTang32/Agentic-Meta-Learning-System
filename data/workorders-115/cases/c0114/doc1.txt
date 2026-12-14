@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41941
+Site: Lowther Glassworks
+Technician: Felix Aubert
+Work completed on: 07/24/2026
+Time on site: 1 h
+Rate: 85.00 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Follow-up required: [ ]
+Remarks: Work carried out as described.

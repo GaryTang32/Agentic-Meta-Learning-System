@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40055
+Reported on: 22 May 2026
+Asset: AT-03284  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 4 h
+Planned completion: 30 May 2026
+Requested by: Priya Raman

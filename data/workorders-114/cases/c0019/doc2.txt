@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+Work request
+Reference: WO-40331
+Reported on: 05/05/2026
+Asset: AT-07581  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 05/12/2026
+Requested by: Marcus Oyelaran

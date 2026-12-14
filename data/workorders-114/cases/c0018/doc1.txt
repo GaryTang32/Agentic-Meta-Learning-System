@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40314
+Date raised: 04.03.2026
+Asset: AT-00731  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 09.03.2026
+Warranty: No
+Requested by: Kenji Morita

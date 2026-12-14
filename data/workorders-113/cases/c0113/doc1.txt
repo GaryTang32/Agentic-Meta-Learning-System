@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41923
+Site: Lowther Glassworks
+Technician: Tariq Haddad
+Work completed on: 11 June 2026
+Time on site: 2 h 00 min
+Rate: 110.00 per hour
+Downtime: 420 min
+Parts used: see the parts list
+Parts total: 12.80
+Remarks: Tested under load, all in order.

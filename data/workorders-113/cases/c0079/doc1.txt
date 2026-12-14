@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41345
+Raised: 28 April 2026
+Asset: AT-00914  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 4 May 2026
+Requested by: Samuel Achterberg

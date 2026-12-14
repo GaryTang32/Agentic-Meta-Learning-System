@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41519
+Date raised: 10 March 2026
+Asset: AT-00921  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 19 March 2026
+Requested by: Ingrid Solberg

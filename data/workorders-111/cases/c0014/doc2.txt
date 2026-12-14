@@ -1,0 +1,14 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40242
+Raised: 26 March 2026
+Asset: AT-07138  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 3 April 2026
+Requested by: Tomasz Wieczorek

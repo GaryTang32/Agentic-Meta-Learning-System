@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41128
+Date raised: 27.02.2026
+Asset: AT-07420  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 02.03.2026
+Warranty: No
+Requested by: Helena Duarte

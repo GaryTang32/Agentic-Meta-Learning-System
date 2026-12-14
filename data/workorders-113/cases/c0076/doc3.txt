@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41293
+Site: Lowther Glassworks
+Technician: Joanna Meszaros
+Work completed on: 3 April 2026
+Time on site: 2:00
+Rate: 68.50 per hour
+Downtime: 180 min
+Parts used:
+  2 x Hydraulic hose 2m at 62.50
+Parts total: 125.00
+Total charge: 262.00
+Follow-up required: [ ]
+Remarks: Work carried out as described.

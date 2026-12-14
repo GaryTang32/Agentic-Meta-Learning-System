@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41602
+Site: Lowther Glassworks
+Technician: Bram Vandersteen
+Work completed on: 08/20/2026
+Time on site: 5 h 00 min
+Rate: 62.00 per hour
+Downtime: 2.5 h
+Parts used: see the parts list
+Total charge: 423.20
+Follow-up required: [x]
+Remarks: Work carried out as described.

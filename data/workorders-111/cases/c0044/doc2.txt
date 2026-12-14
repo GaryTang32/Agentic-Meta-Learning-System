@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40752
+Date raised: 16.03.2026
+Asset: AT-09796  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: Urgent
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 16.03.2026
+Requested by: Ingrid Solberg

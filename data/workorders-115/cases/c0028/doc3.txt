@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40480
+Raised: 15 April 2026
+Asset: AT-08185  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 48 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 0.5 h
+Planned completion: 15 April 2026
+Requested by: Priya Raman

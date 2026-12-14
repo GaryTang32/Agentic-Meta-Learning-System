@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before starting a fix step, count the open noted cells a single fix could turn right. If fewer than 2, switch to the field with the most unaddressed stable errors instead of revisiting fields you just fixed (E-0004 was spent this way).",
+    "When a shape crosstab looks mixed, re-read it as \"does this key value ever show the other convention\". A convention can span several shapes.",
+    "Keep sizing predictions by every case that meets the rule's condition. That cut your miss from 63 cells to 7."
+  ],
+  "round": 2
+}

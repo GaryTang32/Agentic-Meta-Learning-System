@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+Work request
+Reference: WO-41567
+Reported on: 4 May 2026
+Asset: AT-07635  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 72 hours
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 12 May 2026
+Warranty: No
+Requested by: Ingrid Solberg

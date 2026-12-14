@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40975
+Raised: 17 March 2026
+Asset: AT-08707  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Urgent
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 19 March 2026
+Requested by: Lucia Ferrante

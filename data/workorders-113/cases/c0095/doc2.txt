@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41617
+Site: Aldgate Bottling Plant
+Technician: Maeve Lindqvist
+Work completed on: 20.07.2026
+Time on site: 2:00
+Rate: 68.50 per hour
+Downtime: 5 h
+Parts used: see the parts list
+Remarks: Part on order, a second visit is needed to fit it.

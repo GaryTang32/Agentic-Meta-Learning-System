@@ -1,0 +1,9 @@
+From: marcus@garrow.example
+To: maintenance desk
+Subject: WO-41862
+
+The fault on AT-02144 was reported on 26.04.2026.
+The job took 8 hours and was finished on 03.05.2026.
+
+Regards,
+Marcus Oyelaran

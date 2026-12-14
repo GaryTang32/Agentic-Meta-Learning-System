@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41584
+Site: Lowther Glassworks
+Technician: Oksana Bilyk
+Work completed on: 16.02.2026
+Time on site: 0.75 h
+Rate: 85.00 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Parts total: 56.60
+Follow-up required: [x]
+Remarks: Work carried out as described.

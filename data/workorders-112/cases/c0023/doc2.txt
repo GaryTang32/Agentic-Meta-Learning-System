@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-40395
+Reported on: 4 April 2026
+Asset: AT-06771  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 48 hours
+Assigned to: Tariq Haddad (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 5 April 2026
+Requested by: Lucia Ferrante

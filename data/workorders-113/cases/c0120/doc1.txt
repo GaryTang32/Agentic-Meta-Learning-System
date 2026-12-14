@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-42042
+Site: Juniper Lane Bakery
+Technician: Felix Aubert
+Work completed on: 17 March 2026
+Time on site: 3 h 00 min
+Rate: 110.00 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Parts total: 471.00
+Remarks: Fault cleared and the job is closed.

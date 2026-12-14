@@ -1,0 +1,9 @@
+From: lucia@eskdale.example
+To: maintenance desk
+Subject: WO-40136
+
+The fault on AT-01053 was reported on 18.04.2026.
+The job took 0.75 hours and was finished on 21.04.2026.
+
+Regards,
+Lucia Ferrante

@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41819
+Site: Corran Bay Terminal
+Technician: Oksana Bilyk
+Work completed on: 8 March 2026
+Time on site: 2 h
+Rate: 85.00 per hour
+Downtime: 60 min
+Parts used: see the parts list
+Parts total: 214.10
+Total charge: 384.10
+Follow-up required: [ ]
+Remarks: Work carried out as described.

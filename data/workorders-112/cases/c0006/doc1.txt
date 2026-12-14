@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40108
+Raised: 4 March 2026
+Asset: AT-02367  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 48 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 12 March 2026
+Requested by: Lucia Ferrante

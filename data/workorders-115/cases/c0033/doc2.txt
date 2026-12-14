@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40568
+Site: Aldgate Bottling Plant
+Technician: Joanna Meszaros
+Work completed on: 30 June 2026
+Time on site: 1:30
+Rate: 68.50 per hour
+Downtime: 45 min
+Parts used:
+  1 x Grease cartridge EP2 at 6.40
+Total charge: 109.15
+Remarks: Tested under load, all in order.

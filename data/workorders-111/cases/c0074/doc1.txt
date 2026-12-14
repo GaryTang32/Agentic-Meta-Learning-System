@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41265
+Site: Eskdale Pumping Station
+Technician: Yusuf Demir
+Work completed on: 14 May 2026
+Time on site: 5 h
+Rate: 85.00 per hour
+Downtime: 2 h
+Parts used:
+  1 x Hydraulic hose 2m at 62.50
+Total charge: 487.50
+Remarks: Temporary repair only, a return visit is needed.

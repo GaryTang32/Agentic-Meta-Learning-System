@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40481
+Raised: 13 July 2026
+Asset: AT-02589  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 21 July 2026
+Warranty: No
+Requested by: Samuel Achterberg

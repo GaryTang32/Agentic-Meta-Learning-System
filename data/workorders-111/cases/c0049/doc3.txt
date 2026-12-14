@@ -1,0 +1,14 @@
+Fenwick Cold Store
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40836
+Raised: 05/20/2026
+Asset: AT-08298  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 2 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 05/23/2026
+Warranty: No
+Requested by: Kenji Morita

@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-42006
+Date raised: 24.05.2026
+Asset: AT-04105  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 01.06.2026
+Warranty: Yes
+Requested by: Priya Raman

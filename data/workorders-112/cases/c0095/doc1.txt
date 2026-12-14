@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41623
+Date raised: 05/08/2026
+Asset: AT-08523  Calder & Rowe CR 310
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 2.5 h
+Planned completion: 05/15/2026
+Warranty: Yes
+Requested by: Aoife Brennan

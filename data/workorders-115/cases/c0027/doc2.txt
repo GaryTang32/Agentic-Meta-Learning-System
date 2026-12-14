@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40461
+Date raised: 6 February 2026
+Asset: AT-01154  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Normal
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 12 February 2026
+Requested by: Dmitri Volkov

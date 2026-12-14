@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40034
+Date raised: 07/07/2026
+Asset: AT-01945  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 07/09/2026
+Requested by: Marcus Oyelaran

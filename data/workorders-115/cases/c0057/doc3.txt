@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40973
+Reported on: 30 May 2026
+Asset: AT-01024  Tannhauser Pumps TP 55
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 48 hours
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 4 June 2026
+Requested by: Marcus Oyelaran

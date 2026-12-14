@@ -1,0 +1,13 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40699
+Date raised: 14 February 2026
+Asset: AT-03700  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Response required within 8 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 6.5 h
+Planned completion: 23 February 2026
+Requested by: Aoife Brennan

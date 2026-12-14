@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41157
+Date raised: 02/03/2026
+Asset: AT-05566  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 2 hours
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 02/09/2026
+Requested by: Marcus Oyelaran

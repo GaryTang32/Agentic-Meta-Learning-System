@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40069
+Date raised: 04.08.2026
+Asset: AT-09120  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 12.08.2026
+Requested by: Samuel Achterberg

@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40818
+Date raised: 02/07/2026
+Asset: AT-05368  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 72 hours
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 0.75 h
+Planned completion: 02/12/2026
+Warranty: No
+Requested by: Tomasz Wieczorek

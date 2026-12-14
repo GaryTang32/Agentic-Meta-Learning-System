@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+Work request
+Reference: WO-40603
+Reported on: 04/26/2026
+Asset: AT-01740  Vossloh-Kern VK-220
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 8 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 8 h
+Planned completion: 05/05/2026
+Warranty: No
+Requested by: Lucia Ferrante

@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41211
+Date raised: 05/14/2026
+Asset: AT-09097  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 05/19/2026
+Warranty: No
+Requested by: Aoife Brennan

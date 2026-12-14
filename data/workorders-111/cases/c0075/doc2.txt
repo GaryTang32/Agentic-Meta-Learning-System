@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41283
+Site: Corran Bay Terminal
+Technician: Goran Petrovic
+Work completed on: 28.06.2026
+Time on site: 2.5 h
+Rate: 85.00 per hour
+Downtime: 0.75 h
+Parts used: see the parts list
+Parts total: 51.00
+Follow-up required: [x]
+Remarks: Work carried out as described.

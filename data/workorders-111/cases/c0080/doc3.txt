@@ -1,0 +1,9 @@
+From: helena@juniper.example
+To: maintenance desk
+Subject: WO-41364
+
+The fault on AT-00172 was reported on 26.03.2026.
+We were told to expect about 1.5 hours of work.
+
+Regards,
+Helena Duarte

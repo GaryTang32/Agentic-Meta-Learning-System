@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-40429
+Site: Garrow Hill Quarry
+Technician: Goran Petrovic
+Work completed on: 05/07/2026
+Time on site: 1 h 15 min
+Rate: 110.00 per hour
+Downtime: 420 min
+Parts used: see the parts list
+Parts total: 165.00
+Remarks: Monitor for a week and inspect again.

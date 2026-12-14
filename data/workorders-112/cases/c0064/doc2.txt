@@ -1,0 +1,9 @@
+From: samuel@inverloch.example
+To: maintenance desk
+Subject: WO-41095
+
+The fault on AT-09201 was reported on 3 April 2026.
+The job took 1 hours and was finished on 4 April 2026.
+
+Regards,
+Samuel Achterberg

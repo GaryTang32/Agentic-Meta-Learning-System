@@ -1,0 +1,13 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41246
+Site: Marlow Creek Dairy
+Technician: Felix Aubert
+Work completed on: 29 March 2026
+Time on site: 3.5 h
+Rate: 85.00 per hour
+Downtime: 45 min
+Parts used:
+  2 x Bearing 6205-2RS at 14.80
+  2 x Coupling insert 95A at 28.30
+Parts total: 86.20
+Remarks: Monitor for a week and inspect again.

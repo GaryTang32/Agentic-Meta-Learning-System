@@ -1,0 +1,15 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40534
+Date raised: 16.02.2026
+Asset: AT-04570  Tannhauser Pumps TP 55
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 21.02.2026
+Warranty: No
+Requested by: Dmitri Volkov

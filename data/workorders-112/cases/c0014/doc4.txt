@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40245
+Date raised: 13.07.2026
+Asset: AT-03966  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 8 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 20.07.2026
+Warranty: No
+Requested by: Aoife Brennan

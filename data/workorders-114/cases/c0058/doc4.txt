@@ -1,0 +1,9 @@
+From: samuel@marlow.example
+To: maintenance desk
+Subject: WO-40993
+
+The fault on AT-05254 was reported on 3 April 2026.
+We were told to expect about 6 hours of work.
+
+Regards,
+Samuel Achterberg

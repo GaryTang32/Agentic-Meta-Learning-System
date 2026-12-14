@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40140
+Date raised: 21 March 2026
+Asset: AT-06555  Bexley Controls BX-12
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 27 March 2026
+Requested by: Samuel Achterberg

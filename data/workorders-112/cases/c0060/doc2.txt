@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-41023
+Reported on: 7 July 2026
+Asset: AT-01158  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 9 July 2026
+Requested by: Lucia Ferrante

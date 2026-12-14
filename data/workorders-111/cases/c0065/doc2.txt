@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-41108
+Reported on: 20.06.2026
+Asset: AT-05874  Orsini Motori OM-90
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 24 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 20.06.2026
+Warranty: Yes
+Requested by: Helena Duarte

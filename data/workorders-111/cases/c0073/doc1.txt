@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41247
+Raised: 30.06.2026
+Asset: AT-08873  Bexley Controls BX-12
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 48 hours
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 08.07.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

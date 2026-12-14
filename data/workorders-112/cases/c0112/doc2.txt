@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41912
+Site: Birchfield Foundry
+Technician: Maeve Lindqvist
+Work completed on: 08.05.2026
+Time on site: 1.5 h
+Rate: 85.00 per hour
+Downtime: 7 h
+Parts used:
+  2 x Solenoid valve at 119.00
+  1 x Hydraulic hose 2m at 62.50
+Remarks: Part on order, a second visit is needed to fit it.

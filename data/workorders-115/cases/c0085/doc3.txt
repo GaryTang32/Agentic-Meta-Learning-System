@@ -1,0 +1,15 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41445
+Date raised: 20 April 2026
+Asset: AT-07215  Orsini Motori OM-90
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 24 April 2026
+Warranty: Yes
+Requested by: Samuel Achterberg

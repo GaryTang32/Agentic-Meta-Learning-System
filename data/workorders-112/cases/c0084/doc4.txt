@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41434
+Site: Corran Bay Terminal
+Technician: Tariq Haddad
+Work completed on: 8 June 2026
+Time on site: 2:30
+Rate: 68.50 per hour
+Downtime: 180 min
+Parts used: see the parts list
+Parts total: 61.50
+Total charge: 232.75
+Follow-up required: [x]
+Remarks: Work carried out as described.

@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41736
+Site: Garrow Hill Quarry
+Technician: Maeve Lindqvist
+Work completed on: 10.05.2026
+Time on site: 0 h 30 min
+Rate: 110.00 per hour
+Downtime: 0.75 h
+Parts used:
+  1 x Bearing 6205-2RS at 14.80
+Parts total: 14.80
+Total charge: 69.80
+Remarks: Recommend replacing the coupling at the next shutdown.

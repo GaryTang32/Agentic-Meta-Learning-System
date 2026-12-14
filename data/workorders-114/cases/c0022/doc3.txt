@@ -1,0 +1,15 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40374
+Date raised: 3 June 2026
+Asset: AT-08870  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 8 June 2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

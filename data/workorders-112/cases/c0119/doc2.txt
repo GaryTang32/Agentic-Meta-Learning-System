@@ -1,0 +1,14 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-42031
+Reported on: 10 August 2026
+Asset: AT-04070  Vossloh-Kern VK-220
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Urgent
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 18 August 2026
+Warranty: No
+Requested by: Lucia Ferrante

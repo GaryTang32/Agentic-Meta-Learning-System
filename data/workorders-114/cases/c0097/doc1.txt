@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41655
+Site: Hollins Feed Mill
+Technician: Bram Vandersteen
+Work completed on: 03/27/2026
+Time on site: 5:00
+Rate: 85.00 per hour
+Downtime: 2 h
+Parts used: see the parts list
+Parts total: 332.40
+Follow-up required: [ ]
+Remarks: Work carried out as described.

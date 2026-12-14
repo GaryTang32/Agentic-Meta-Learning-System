@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41839
+Site: Juniper Lane Bakery
+Technician: Nadia Okafor
+Work completed on: 03.08.2026
+Time on site: 1 h 15 min
+Rate: 110.00 per hour
+Downtime: 3 h
+Parts used: see the parts list
+Total charge: 165.80
+Remarks: Tested under load, all in order.

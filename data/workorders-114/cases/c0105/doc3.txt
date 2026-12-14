@@ -1,0 +1,10 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41785
+Site: Hollins Feed Mill
+Technician: Tariq Haddad
+Work completed on: 07/27/2026
+Time on site: 6.5 h
+Rate: 96.50 per hour
+Downtime: 0.5 h
+Parts used: see the parts list
+Remarks: Unit returned to service, nothing outstanding.

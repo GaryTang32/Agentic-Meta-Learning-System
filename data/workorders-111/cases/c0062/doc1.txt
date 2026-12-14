@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41057
+Site: Marlow Creek Dairy
+Technician: Goran Petrovic
+Work completed on: 11 August 2026
+Time on site: 1.25 h
+Rate: 85.00 per hour
+Downtime: 30 min
+Parts used:
+  2 x Contactor 24V 40A at 88.00
+Remarks: Tested under load, all in order.

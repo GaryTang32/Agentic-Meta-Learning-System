@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41300
+Raised: 10 July 2026
+Asset: AT-00029  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Response required within 24 hours
+Assigned to: Rhys Calloway (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 14 July 2026
+Warranty: No
+Requested by: Helena Duarte

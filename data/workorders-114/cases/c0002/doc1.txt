@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-40037
+Reported on: 16.03.2026
+Asset: AT-01215  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: High
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 1.25 h
+Planned completion: 25.03.2026
+Requested by: Ingrid Solberg

@@ -1,0 +1,13 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41129
+Date raised: 6 March 2026
+Asset: AT-01567  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 72 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 11 March 2026
+Requested by: Aoife Brennan

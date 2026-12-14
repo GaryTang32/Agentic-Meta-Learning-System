@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-42024
+Raised: 18.02.2026
+Asset: AT-08711  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: Urgent
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 5 h
+Planned completion: 25.02.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

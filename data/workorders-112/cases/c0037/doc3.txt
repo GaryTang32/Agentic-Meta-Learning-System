@@ -1,0 +1,15 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40638
+Raised: 07.04.2026
+Asset: AT-06269  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 8 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 11.04.2026
+Warranty: No
+Requested by: Lucia Ferrante

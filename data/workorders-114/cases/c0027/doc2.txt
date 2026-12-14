@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40461
+Date raised: 08/11/2026
+Asset: AT-05490  Calder & Rowe CR 310
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Priority: High
+Assigned to: Bram Vandersteen (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 08/20/2026
+Requested by: Dmitri Volkov

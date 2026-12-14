@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41972
+Site: Birchfield Foundry
+Technician: Maeve Lindqvist
+Work completed on: 03.08.2026
+Time on site: 1.5 h
+Rate: 85.00 per hour
+Downtime: 7 h
+Parts used:
+  4 x Hydraulic hose 2m at 62.50
+  2 x Fuse set 32A at 9.75
+Parts total: 269.50
+Remarks: Unit returned to service, nothing outstanding.

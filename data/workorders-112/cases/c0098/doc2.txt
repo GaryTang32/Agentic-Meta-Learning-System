@@ -1,0 +1,9 @@
+From: tomasz@hollins.example
+To: maintenance desk
+Subject: WO-41672
+
+The fault on AT-09244 was reported on 18 April 2026.
+The job took 2 hours and was finished on 22 April 2026.
+
+Regards,
+Tomasz Wieczorek

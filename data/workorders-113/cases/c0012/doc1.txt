@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-40206
+Reported on: 18.04.2026
+Asset: AT-09390  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Priority: Normal
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 19.04.2026
+Requested by: Helena Duarte

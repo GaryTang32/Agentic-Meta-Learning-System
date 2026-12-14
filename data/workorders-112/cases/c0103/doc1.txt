@@ -1,0 +1,13 @@
+Northgate Press Shop
+------------------------------------------------------------
+Work request
+Reference: WO-41755
+Reported on: 06/16/2026
+Asset: AT-06246  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 72 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 06/16/2026
+Requested by: Lucia Ferrante

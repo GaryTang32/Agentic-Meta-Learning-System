@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41670
+Reported on: 04/16/2026
+Asset: AT-01258  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Normal
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 04/21/2026
+Warranty: No
+Requested by: Priya Raman

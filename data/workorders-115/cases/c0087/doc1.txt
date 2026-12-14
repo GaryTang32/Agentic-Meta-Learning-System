@@ -1,0 +1,14 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-41484
+Reported on: 2 May 2026
+Asset: AT-04422  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 4 May 2026
+Warranty: Yes
+Requested by: Priya Raman

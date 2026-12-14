@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41350
+Raised: 08/01/2026
+Asset: AT-04781  Hartwell Dynamics HD 40
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Priority: Urgent
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 08/09/2026
+Requested by: Lucia Ferrante

@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40771
+Raised: 21.08.2026
+Asset: AT-09616  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 8 hours
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 26.08.2026
+Requested by: Ingrid Solberg

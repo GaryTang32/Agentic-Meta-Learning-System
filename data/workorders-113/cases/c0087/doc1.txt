@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41488
+Raised: 19 May 2026
+Asset: AT-06585  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: Normal
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 0.5 h
+Planned completion: 25 May 2026
+Requested by: Lucia Ferrante

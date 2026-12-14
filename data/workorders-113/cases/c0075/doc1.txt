@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41277
+Raised: 27 March 2026
+Asset: AT-01041  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 24 hours
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 6.5 h
+Planned completion: 2 April 2026
+Warranty: No
+Requested by: Lucia Ferrante

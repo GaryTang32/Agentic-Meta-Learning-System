@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40392
+Date raised: 14 August 2026
+Asset: AT-03626  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 2 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 14 August 2026
+Warranty: No
+Requested by: Ingrid Solberg

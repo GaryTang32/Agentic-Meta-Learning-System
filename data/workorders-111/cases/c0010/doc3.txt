@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40171
+Date raised: 18.06.2026
+Asset: AT-06324  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 72 hours
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 1.5 h
+Planned completion: 20.06.2026
+Warranty: Yes
+Requested by: Lucia Ferrante

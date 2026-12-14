@@ -1,0 +1,14 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40739
+Raised: 14.03.2026
+Asset: AT-09609  Bexley Controls BX-12
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Response required within 8 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 23.03.2026
+Warranty: No
+Requested by: Aoife Brennan

@@ -1,0 +1,12 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41742
+Site: Juniper Lane Bakery
+Technician: Nadia Okafor
+Work completed on: 04.08.2026
+Time on site: 1 h 00 min
+Rate: 110.00 per hour
+Downtime: 3 h
+Parts used:
+  1 x V-belt SPB 2000 at 23.60
+Total charge: 133.60
+Remarks: Tested under load, all in order.

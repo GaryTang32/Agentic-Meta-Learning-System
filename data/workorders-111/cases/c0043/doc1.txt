@@ -1,0 +1,12 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40734
+Site: Dunmore Paper Mill
+Technician: Oksana Bilyk
+Work completed on: 13.08.2026
+Time on site: 1.5 h
+Rate: 85.00 per hour
+Downtime: 240 min
+Parts used:
+  1 x Grease cartridge EP2 at 6.40
+Total charge: 133.90
+Remarks: Monitor for a week and inspect again.

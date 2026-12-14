@@ -1,0 +1,15 @@
+Fenwick Cold Store
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40903
+Date raised: 17 June 2026
+Asset: AT-02565  Sumida Pneumatics SP-7
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 2 hours
+Assigned to: Bram Vandersteen (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 23 June 2026
+Warranty: Yes
+Requested by: Samuel Achterberg

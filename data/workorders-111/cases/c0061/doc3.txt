@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41043
+Site: Marlow Creek Dairy
+Technician: Nadia Okafor
+Work completed on: 17 April 2026
+Time on site: 3 h 30 min
+Rate: 110.00 per hour
+Downtime: 60 min
+Parts used: see the parts list
+Follow-up required: [ ]
+Remarks: Work carried out as described.

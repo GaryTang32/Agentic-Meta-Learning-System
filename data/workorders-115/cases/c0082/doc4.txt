@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41397
+Raised: 07/20/2026
+Asset: AT-01951  Calder & Rowe CR 310
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Priority: Normal
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 07/20/2026
+Warranty: Yes
+Requested by: Aoife Brennan

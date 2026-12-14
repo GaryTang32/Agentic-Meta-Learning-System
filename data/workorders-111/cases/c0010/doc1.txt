@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-40171
+Site: Corran Bay Terminal
+Technician: Yusuf Demir
+Work completed on: 20.06.2026
+Time on site: 1.5 h
+Rate: 85.00 per hour
+Downtime: 1.5 h
+Parts used: see the parts list
+Parts total: 72.25
+Remarks: No further action required.

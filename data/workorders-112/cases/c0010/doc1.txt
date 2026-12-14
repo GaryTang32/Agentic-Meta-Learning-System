@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+Work request
+Reference: WO-40172
+Reported on: 14.04.2026
+Asset: AT-00635  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 24 hours
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 1 h
+Planned completion: 16.04.2026
+Warranty: No
+Requested by: Samuel Achterberg

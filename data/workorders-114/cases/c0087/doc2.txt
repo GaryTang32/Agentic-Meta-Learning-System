@@ -1,0 +1,13 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+Work request
+Reference: WO-41486
+Reported on: 02/25/2026
+Asset: AT-01192  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 48 hours
+Assigned to: Bram Vandersteen (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 02/26/2026
+Requested by: Samuel Achterberg

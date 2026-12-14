@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41090
+Site: Juniper Lane Bakery
+Technician: Oksana Bilyk
+Work completed on: 06/17/2026
+Time on site: 5 h 00 min
+Rate: 62.00 per hour
+Downtime: 120 min
+Parts used: none
+Remarks: Tested under load, all in order.

@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41820
+Date raised: 23.02.2026
+Asset: AT-00414  Tannhauser Pumps TP 55
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Normal
+Assigned to: Yusuf Demir (Corbel Engineering Ltd)
+Estimated labour: 3 h
+Planned completion: 26.02.2026
+Requested by: Tomasz Wieczorek

@@ -1,0 +1,13 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+Work request
+Reference: WO-41955
+Reported on: 1 June 2026
+Asset: AT-03507  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 24 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 1.5 h
+Planned completion: 8 June 2026
+Requested by: Priya Raman

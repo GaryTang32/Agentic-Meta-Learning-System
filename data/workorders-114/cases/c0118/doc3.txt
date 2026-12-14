@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-42010
+Date raised: 13.07.2026
+Asset: AT-07864  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 20.07.2026
+Warranty: No
+Requested by: Helena Duarte

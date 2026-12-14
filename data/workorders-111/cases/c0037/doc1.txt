@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-40634
+Raised: 16.08.2026
+Asset: AT-08811  Hartwell Dynamics HD 40
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 24 hours
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 22.08.2026
+Warranty: No
+Requested by: Tomasz Wieczorek

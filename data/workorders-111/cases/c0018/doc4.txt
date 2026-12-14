@@ -1,0 +1,15 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-40306
+Reported on: 30.07.2026
+Asset: AT-01330  Sumida Pneumatics SP-7
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 2 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 1 h
+Planned completion: 04.08.2026
+Warranty: Yes
+Requested by: Helena Duarte

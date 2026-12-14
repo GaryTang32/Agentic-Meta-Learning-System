@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41496
+Site: Juniper Lane Bakery
+Technician: Maeve Lindqvist
+Work completed on: 26 April 2026
+Time on site: 0:45
+Rate: 68.50 per hour
+Downtime: 7 h
+Parts used:
+  2 x Contactor 24V 40A at 88.00
+Parts total: 176.00
+Remarks: Fault cleared and the job is closed.

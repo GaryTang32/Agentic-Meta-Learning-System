@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-41434
+Reported on: 30 March 2026
+Asset: AT-05142  Sumida Pneumatics SP-7
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 4 hours
+Assigned to: Felix Aubert (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 4 April 2026
+Requested by: Tomasz Wieczorek

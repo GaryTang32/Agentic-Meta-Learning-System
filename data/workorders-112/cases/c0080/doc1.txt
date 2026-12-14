@@ -1,0 +1,14 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41366
+Site: Hollins Feed Mill
+Technician: Rhys Calloway
+Work completed on: 1 June 2026
+Time on site: 3:30
+Rate: 68.50 per hour
+Downtime: 2.5 h
+Parts used:
+  4 x Grease cartridge EP2 at 6.40
+  1 x Bearing 6205-2RS at 14.80
+Parts total: 40.40
+Total charge: 280.15
+Remarks: Monitor for a week and inspect again.

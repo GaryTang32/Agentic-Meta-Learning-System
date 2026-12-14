@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41379
+Date raised: 24 March 2026
+Asset: AT-04567  Calder & Rowe CR 310
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Response required within 4 hours
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 28 March 2026
+Warranty: No
+Requested by: Tomasz Wieczorek

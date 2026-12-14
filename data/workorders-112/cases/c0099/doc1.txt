@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41688
+Site: Hollins Feed Mill
+Technician: Maeve Lindqvist
+Work completed on: 24 April 2026
+Time on site: 2.5 h
+Rate: 85.00 per hour
+Downtime: 7 h
+Parts used: none
+Total charge: 212.50
+Remarks: Monitor for a week and inspect again.

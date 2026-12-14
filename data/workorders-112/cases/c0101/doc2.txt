@@ -1,0 +1,14 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41724
+Site: Corran Bay Terminal
+Technician: Maeve Lindqvist
+Work completed on: 22 February 2026
+Time on site: 0.75 h
+Rate: 85.00 per hour
+Downtime: 300 min
+Parts used:
+  4 x Proximity sensor M18 at 41.25
+  1 x Fuse set 32A at 9.75
+  2 x Coupling insert 95A at 28.30
+Follow-up required: [ ]
+Remarks: Work carried out as described.

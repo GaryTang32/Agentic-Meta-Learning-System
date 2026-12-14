@@ -1,0 +1,14 @@
+Birchfield Foundry
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41445
+Date raised: 20 April 2026
+Asset: AT-07215  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Pressure loss at the manifold
+Priority: High
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 28 April 2026
+Warranty: Yes
+Requested by: Samuel Achterberg

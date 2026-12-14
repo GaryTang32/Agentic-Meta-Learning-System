@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40566
+Date raised: 11.03.2026
+Asset: AT-04792  Orsini Motori OM-90
+Fault class: Hydraulic
+Fault reported: Hose burst on the main ram
+Response required within 72 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 4 h
+Planned completion: 19.03.2026
+Requested by: Ingrid Solberg

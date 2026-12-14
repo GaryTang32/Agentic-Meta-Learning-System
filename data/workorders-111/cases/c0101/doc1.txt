@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-41723
+Reported on: 21.03.2026
+Asset: AT-01587  Orsini Motori OM-90
+Fault class: Controls
+Fault reported: PLC input card fault
+Priority: Normal
+Assigned to: Oksana Bilyk (Corbel Engineering Ltd)
+Estimated labour: 1 h
+Planned completion: 21.03.2026
+Requested by: Samuel Achterberg

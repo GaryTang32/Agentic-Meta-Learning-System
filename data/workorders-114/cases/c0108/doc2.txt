@@ -1,0 +1,14 @@
+Marlow Creek Dairy
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41845
+Raised: 14 June 2026
+Asset: AT-03604  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: High
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 20 June 2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

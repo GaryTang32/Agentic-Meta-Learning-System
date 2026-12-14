@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41879
+Raised: 18.07.2026
+Asset: AT-00244  Tannhauser Pumps TP 55
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: High
+Assigned to: Oksana Bilyk (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 24.07.2026
+Requested by: Aoife Brennan

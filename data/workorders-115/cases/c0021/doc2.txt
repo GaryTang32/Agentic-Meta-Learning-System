@@ -1,0 +1,14 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40360
+Date raised: 05/09/2026
+Asset: AT-02148  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Grease line blocked
+Priority: High
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 05/15/2026
+Warranty: No
+Requested by: Samuel Achterberg

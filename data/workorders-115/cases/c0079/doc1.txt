@@ -1,0 +1,11 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41350
+Site: Juniper Lane Bakery
+Technician: Maeve Lindqvist
+Work completed on: 08/01/2026
+Time on site: 0:45
+Rate: 68.50 per hour
+Downtime: 180 min
+Parts used: see the parts list
+Total charge: 441.27
+Remarks: Unit returned to service, nothing outstanding.

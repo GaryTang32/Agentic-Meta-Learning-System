@@ -1,0 +1,12 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41941
+Site: Aldgate Bottling Plant
+Technician: Yusuf Demir
+Work completed on: 14.02.2026
+Time on site: 2:00
+Rate: 68.50 per hour
+Downtime: 2 h
+Parts used: see the parts list
+Parts total: 52.85
+Total charge: 189.85
+Remarks: Fault cleared and the job is closed.

@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41380
+Site: Hollins Feed Mill
+Technician: Yusuf Demir
+Work completed on: 10.06.2026
+Time on site: 1:30
+Rate: 68.50 per hour
+Downtime: 2 h
+Parts used: see the parts list
+Total charge: 147.05
+Remarks: Part on order, a second visit is needed to fit it.

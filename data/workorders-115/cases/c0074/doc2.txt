@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+Reference: WO-41260
+Reported on: 04/20/2026
+Asset: AT-00202  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 24 hours
+Assigned to: Bram Vandersteen (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 04/26/2026
+Requested by: Dmitri Volkov

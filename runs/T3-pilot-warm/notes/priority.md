@@ -1,0 +1,2 @@
+- E-0003 (round 2, accepted): asset_tag zero-stripping follows the site: Kirkstead and Inverloch strip, four sites pad, and Birchfield and Fenwick are mixed and get no rule. Priority Normal gives P3 leaves c0004 and c0012 wrong, and I record both as suspect. Next: the c0019, c0071 and c0092 conflicts, and the AT-229 labels.
+- E-0004 (round 2, no_change): code ended the step after the notes: the open notes of fault_code, priority, asset_tag name 1 cell(s) a fix could turn right (11 open note(s) in all), and a fix needs 2

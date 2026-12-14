@@ -1,0 +1,15 @@
+Garrow Hill Quarry
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40077
+Raised: 18.02.2026
+Asset: AT-02562  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: Urgent
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 2 h
+Planned completion: 25.02.2026
+Warranty: No
+Requested by: Helena Duarte

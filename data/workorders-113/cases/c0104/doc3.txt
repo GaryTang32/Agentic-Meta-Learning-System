@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41777
+Date raised: 4 May 2026
+Asset: AT-03840  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 2 hours
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 4 h
+Planned completion: 5 May 2026
+Requested by: Kenji Morita

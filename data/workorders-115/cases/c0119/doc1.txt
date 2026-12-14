@@ -1,0 +1,14 @@
+Inverloch Distillery
+------------------------------------------------------------
+Work request
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Reference: WO-42031
+Reported on: 06/18/2026
+Asset: AT-02595  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 8 hours
+Assigned to: Joanna Meszaros (Corbel Engineering Ltd)
+Estimated labour: 6 h
+Planned completion: 06/24/2026
+Requested by: Ingrid Solberg

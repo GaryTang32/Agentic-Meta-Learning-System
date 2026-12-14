@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41977
+Site: Marlow Creek Dairy
+Technician: Callum Reyes
+Work completed on: 15 June 2026
+Time on site: 6 h 30 min
+Rate: 62.00 per hour
+Downtime: 300 min
+Parts used:
+  1 x Contactor 24V 40A at 88.00
+  4 x Hydraulic hose 2m at 62.50
+Parts total: 338.00
+Remarks: Tested under load, all in order.

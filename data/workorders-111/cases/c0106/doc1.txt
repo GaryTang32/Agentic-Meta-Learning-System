@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41805
+Site: Marlow Creek Dairy
+Technician: Joanna Meszaros
+Work completed on: 27 June 2026
+Time on site: 5:00
+Rate: 74.00 per hour
+Downtime: 150 min
+Parts used: see the parts list
+Remarks: Unit returned to service, nothing outstanding.

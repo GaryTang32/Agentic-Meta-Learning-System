@@ -1,0 +1,14 @@
+Kirkstead Sawmill
+------------------------------------------------------------
+Work request
+Reference: WO-40952
+Reported on: 02/28/2026
+Asset: AT-04471  Hartwell Dynamics HD 40
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Urgent
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 03/01/2026
+Warranty: Yes
+Requested by: Tomasz Wieczorek

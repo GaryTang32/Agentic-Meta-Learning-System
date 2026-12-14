@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41517
+Date raised: 03/15/2026
+Asset: AT-09494  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: High
+Assigned to: Rhys Calloway (Trident Plant Services)
+Estimated labour: 3 h
+Planned completion: 03/22/2026
+Requested by: Ingrid Solberg

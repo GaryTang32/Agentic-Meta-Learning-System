@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-40791
+Date raised: 05.04.2026
+Asset: AT-04383  Vossloh-Kern VK-220
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Response required within 8 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 3 h
+Planned completion: 14.04.2026
+Warranty: Yes
+Requested by: Kenji Morita

@@ -1,0 +1,10 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41989
+Site: Lowther Glassworks
+Technician: Callum Reyes
+Work completed on: 03/23/2026
+Time on site: 1 h 15 min
+Rate: 62.00 per hour
+Downtime: 1 h
+Parts used: see the parts list
+Remarks: Fault cleared and the job is closed.

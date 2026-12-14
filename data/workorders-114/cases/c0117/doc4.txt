@@ -1,0 +1,14 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41994
+Date raised: 15.06.2026
+Asset: AT-06549  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Response required within 8 hours
+Assigned to: Felix Aubert (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 24.06.2026
+Warranty: No
+Requested by: Marcus Oyelaran

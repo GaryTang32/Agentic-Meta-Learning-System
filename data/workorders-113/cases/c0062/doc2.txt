@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41059
+Raised: 17.04.2026
+Asset: AT-09328  Sumida Pneumatics SP-7
+Fault class: Electrical
+Fault reported: Control cabinet breaker failed
+Priority: Urgent
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 6 h
+Planned completion: 24.04.2026
+Requested by: Tomasz Wieczorek

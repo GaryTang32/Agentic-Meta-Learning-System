@@ -1,0 +1,13 @@
+Hollins Feed Mill
+------------------------------------------------------------
+Work request
+Reference: WO-40514
+Reported on: 27.06.2026
+Asset: AT-07050  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 4 hours
+Assigned to: Joanna Meszaros (Trident Plant Services)
+Estimated labour: 6 h
+Planned completion: 27.06.2026
+Requested by: Ingrid Solberg

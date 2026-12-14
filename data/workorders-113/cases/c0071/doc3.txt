@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41211
+Site: Birchfield Foundry
+Technician: Yusuf Demir
+Work completed on: 05/18/2026
+Time on site: 0:30
+Rate: 68.50 per hour
+Downtime: 30 min
+Parts used: see the parts list
+Follow-up required: [ ]
+Remarks: Work carried out as described.

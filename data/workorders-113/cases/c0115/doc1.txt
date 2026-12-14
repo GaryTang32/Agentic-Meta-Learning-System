@@ -1,0 +1,13 @@
+Corbel Engineering Ltd - SERVICE REPORT
+Job reference: WO-41955
+Site: Northgate Press Shop
+Technician: Elsie Thornbury
+Work completed on: 29 March 2026
+Time on site: 5 h
+Rate: 62.00 per hour
+Downtime: 3 h
+Parts used:
+  1 x Seal kit SK-12 at 37.90
+  4 x Contactor 24V 40A at 88.00
+  2 x Grease cartridge EP2 at 6.40
+Remarks: Monitor for a week and inspect again.

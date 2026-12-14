@@ -1,0 +1,13 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41431
+Date raised: 16.08.2026
+Asset: AT-08829  Hartwell Dynamics HD 40
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 48 hours
+Assigned to: Nadia Okafor (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 16.08.2026
+Requested by: Lucia Ferrante

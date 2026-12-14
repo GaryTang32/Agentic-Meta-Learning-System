@@ -1,0 +1,14 @@
+Juniper Lane Bakery
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41993
+Date raised: 2 August 2026
+Asset: AT-08343  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Yusuf Demir (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 8 August 2026
+Warranty: Yes
+Requested by: Marcus Oyelaran

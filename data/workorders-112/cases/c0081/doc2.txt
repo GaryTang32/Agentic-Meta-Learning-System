@@ -1,0 +1,11 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41386
+Site: Inverloch Distillery
+Technician: Goran Petrovic
+Work completed on: 9 June 2026
+Time on site: 3 h 30 min
+Rate: 110.00 per hour
+Downtime: 420 min
+Parts used: see the parts list
+Total charge: 765.30
+Remarks: No further action required.

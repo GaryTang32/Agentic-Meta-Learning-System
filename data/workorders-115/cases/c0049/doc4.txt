@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40837
+Date raised: 04/30/2026
+Asset: AT-04938  Tannhauser Pumps TP 55
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 24 hours
+Assigned to: Maeve Lindqvist (Corbel Engineering Ltd)
+Estimated labour: 6.5 h
+Planned completion: 05/04/2026
+Requested by: Marcus Oyelaran

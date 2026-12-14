@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41555
+Date raised: 11 July 2026
+Asset: AT-08264  Orsini Motori OM-90
+Fault class: Pneumatic
+Fault reported: Air leak at the actuator
+Response required within 72 hours
+Assigned to: Maeve Lindqvist (Trident Plant Services)
+Estimated labour: 2 h
+Planned completion: 17 July 2026
+Warranty: Yes
+Requested by: Dmitri Volkov

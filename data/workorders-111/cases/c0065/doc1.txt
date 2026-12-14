@@ -1,0 +1,11 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-41108
+Site: Hollins Feed Mill
+Technician: Joanna Meszaros
+Work completed on: 20.06.2026
+Time on site: 0:30
+Rate: 74.00 per hour
+Downtime: 150 min
+Parts used: see the parts list
+Parts total: 88.90
+Remarks: Part on order, a second visit is needed to fit it.

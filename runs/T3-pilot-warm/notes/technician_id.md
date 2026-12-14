@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three code fields are name-to-code lookups. Check after the run whether keys with fewer than two agreeing cases left empties, and whether the minority labels (such as c0027) stay wrong. Treat those as suspect labels.

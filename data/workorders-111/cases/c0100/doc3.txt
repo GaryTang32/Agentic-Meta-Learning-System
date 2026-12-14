@@ -1,0 +1,15 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Job no.: WO-41702
+Date raised: 18.04.2026
+Asset: AT-08724  Bexley Controls BX-12
+Fault class: Mechanical
+Fault reported: Gearbox bearing noisy and hot
+Priority: High
+Assigned to: Maeve Lindqvist (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 25.04.2026
+Warranty: Yes
+Requested by: Priya Raman

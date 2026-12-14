@@ -1,0 +1,13 @@
+Aldgate Bottling Plant
+------------------------------------------------------------
+Work request
+Reference: WO-41686
+Reported on: 6 July 2026
+Asset: AT-06659  Hartwell Dynamics HD 40
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Priority: Normal
+Assigned to: Tariq Haddad (Ashgrove Maintenance)
+Estimated labour: 2 h
+Planned completion: 9 July 2026
+Requested by: Dmitri Volkov

@@ -1,0 +1,13 @@
+Inverloch Distillery
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41386
+Raised: 7 June 2026
+Asset: AT-03460  Vossloh-Kern VK-220
+Fault class: Mechanical
+Fault reported: Conveyor belt running off track
+Response required within 24 hours
+Assigned to: Goran Petrovic (Ashgrove Maintenance)
+Estimated labour: 3.5 h
+Planned completion: 9 June 2026
+Requested by: Kenji Morita

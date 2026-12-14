@@ -1,0 +1,13 @@
+Corran Bay Terminal
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-41283
+Date raised: 23.06.2026
+Asset: AT-05129  Sumida Pneumatics SP-7
+Fault class: Lubrication
+Fault reported: Oil level low, seal weeping
+Response required within 48 hours
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 2.5 h
+Planned completion: 26.06.2026
+Requested by: Kenji Morita

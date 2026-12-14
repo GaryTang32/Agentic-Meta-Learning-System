@@ -1,0 +1,13 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+Order no.: WO-41599
+Raised: 9 February 2026
+Asset: AT-01110  Vossloh-Kern VK-220
+Fault class: Pneumatic
+Fault reported: Compressor not building pressure
+Priority: Normal
+Assigned to: Elsie Thornbury (Corbel Engineering Ltd)
+Estimated labour: 3.5 h
+Planned completion: 14 February 2026
+Requested by: Marcus Oyelaran

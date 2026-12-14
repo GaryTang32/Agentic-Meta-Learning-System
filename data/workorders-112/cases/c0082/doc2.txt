@@ -1,0 +1,14 @@
+Ashgrove Maintenance - SERVICE REPORT
+Job reference: WO-41402
+Site: Corran Bay Terminal
+Technician: Goran Petrovic
+Work completed on: 28 April 2026
+Time on site: 2 h 00 min
+Rate: 110.00 per hour
+Downtime: 30 min
+Parts used:
+  2 x Fuse set 32A at 9.75
+  2 x Seal kit SK-12 at 37.90
+Total charge: 315.30
+Follow-up required: [x]
+Remarks: Work carried out as described.

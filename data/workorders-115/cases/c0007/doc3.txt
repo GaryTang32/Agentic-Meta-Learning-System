@@ -1,0 +1,15 @@
+Corran Bay Terminal
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-40123
+Raised: 04/07/2026
+Asset: AT-08172  Calder & Rowe CR 310
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 48 hours
+Assigned to: Callum Reyes (Trident Plant Services)
+Estimated labour: 8 h
+Planned completion: 04/15/2026
+Warranty: No
+Requested by: Marcus Oyelaran

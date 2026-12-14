@@ -1,0 +1,14 @@
+Dunmore Paper Mill
+------------------------------------------------------------
+JOB CARD
+Job no.: WO-40923
+Date raised: 10 April 2026
+Asset: AT-07641  Bexley Controls BX-12
+Fault class: Controls
+Fault reported: PLC input card fault
+Response required within 72 hours
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 8 h
+Planned completion: 10 April 2026
+Warranty: No
+Requested by: Marcus Oyelaran

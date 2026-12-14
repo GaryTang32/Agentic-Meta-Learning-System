@@ -1,0 +1,9 @@
+From: marcus@lowther.example
+To: maintenance desk
+Subject: WO-40428
+
+The fault on AT-00731 was reported on 20 May 2026.
+We were told to expect about 8 hours of work.
+
+Regards,
+Marcus Oyelaran

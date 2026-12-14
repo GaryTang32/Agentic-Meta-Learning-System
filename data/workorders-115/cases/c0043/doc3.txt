@@ -1,0 +1,13 @@
+Trident Plant Services - SERVICE REPORT
+Job reference: WO-40731
+Site: Aldgate Bottling Plant
+Technician: Oksana Bilyk
+Work completed on: 19 July 2026
+Time on site: 6 h 30 min
+Rate: 62.00 per hour
+Downtime: 420 min
+Parts used:
+  2 x Contactor 24V 40A at 88.00
+  2 x Grease cartridge EP2 at 6.40
+Parts total: 188.80
+Remarks: No further action required.

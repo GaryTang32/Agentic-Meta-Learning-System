@@ -1,0 +1,13 @@
+Eskdale Pumping Station
+------------------------------------------------------------
+Work request
+Reference: WO-41225
+Reported on: 15.05.2026
+Asset: AT-02808  Sumida Pneumatics SP-7
+Fault class: Controls
+Fault reported: Sensor signal intermittent
+Response required within 4 hours
+Assigned to: Callum Reyes (Corbel Engineering Ltd)
+Estimated labour: 3.5 h
+Planned completion: 16.05.2026
+Requested by: Kenji Morita

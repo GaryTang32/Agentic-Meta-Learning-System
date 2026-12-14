@@ -1,0 +1,20 @@
+round 0: baseline train raw 50.0% · val raw 48.0% · 15 training cells flipped between identical runs · 59.4% of training labels have a known path from the documents
+   move  step 1: fix fault_code,technician_id,site_code (trainer) · All three have near-total stable errors with labels not found in the documents. That looks like a code that ma
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 88.8% clean 95.2% · val raw 86.5% · coverage 92.5%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +252.0 (threshold 6.5) 
+          first try gained +216.5 but damaged total_cost; repair: accepted after repair
+   E-0002 fix       fault_code,technician_id,site_code accepted    gain +163.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag,priority (trainer) · asset_tag has a consistent leading-zero pattern that a post tool can handle. priority comes back empty where t
+   move  step 1: fix fault_code,priority,asset_tag (trainer) · These three fields hold nearly all remaining stable errors, and the recent accepted proposals (E-0002, E-0003)
+   asked the senior C-0001 while fixing asset_tag, priority (round 2): 'priority Normal mapping, two noise labels' · 1 round(s) · closed by the trainer's step ending · $0.31
+   suspect labels: the trainer named 8, the senior's blind check agreed on 5
+round 2: 2 experiments · working v003 · train raw 91.2% clean 98.6% · val raw 89.3% · coverage 91.7%
+   E-0003 fix       asset_tag,priority                 accepted    gain +27.0 (threshold 2.0)  [21 notes · 1 test run(s)]
+   E-0004 fix       fault_code,priority,asset_tag      no_change    · code ended the step after the notes: the open notes of fault_code, priority, asset_tag nam [4 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+round 3: 0 experiments · working v003 · train raw 91.2% clean 98.6% · val raw 89.3% · coverage 91.7%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 1): shipped bundle v003 raw 89.3% · empty bundle 49.5%
+spent $3.79

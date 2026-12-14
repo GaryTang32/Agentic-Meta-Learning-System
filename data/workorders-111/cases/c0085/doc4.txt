@@ -1,0 +1,15 @@
+Lowther Glassworks
+------------------------------------------------------------
+MAINTENANCE WORK ORDER
+*** SUPERSEDED *** replaced by a revised order, do not action ***
+Order no.: WO-41454
+Raised: 16.07.2026
+Asset: AT-06784  Orsini Motori OM-90
+Fault class: Electrical
+Fault reported: Drive motor tripped on overload
+Priority: Normal
+Assigned to: Goran Petrovic (Corbel Engineering Ltd)
+Estimated labour: 2.5 h
+Planned completion: 20.07.2026
+Warranty: No
+Requested by: Dmitri Volkov
