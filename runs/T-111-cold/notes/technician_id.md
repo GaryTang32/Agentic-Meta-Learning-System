@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three codes are lookups from a visible key, so mapping beats prose. fault_class is the weakest key (Lubrication 57%, Mechanical 71%). If fault_code stays low, check whether the fault text or the equipment adds information. Check the remaining minority labels once the mapping is measured.

@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before you choose a field, open its error list and read every hinted case. Hint counts alone led E-0009 to a field with 0 fixable cells.",
+    "State the field's error count from its error list, not from memory, before you forecast a gain.",
+    "When budget is nearly spent, stop unless a field has at least 2 errors whose document text supports the label."
+  ],
+  "round": 5
+}

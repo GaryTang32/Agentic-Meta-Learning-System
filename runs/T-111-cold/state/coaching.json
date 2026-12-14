@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "At step 0, list every field's reachable-cell count from its open notes. If none reaches 2, choose stop immediately instead of spending a step to find out.",
+    "Before choosing a target, open the knowledge base items whose applies_when matches your situation, especially the ones listed as never opened.",
+    "If a coaching line from the last round conflicts with the move you are about to make, quote it and say in one line why you are overriding it."
+  ],
+  "round": 5
+}

@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 5 · working bundle v006 · shipped bundle v006
+
+Accuracy by sealed bundle (training clean / validation raw): v000 50% / 51% → v002 90% / 85% → v004 93% / 88% → v006 96% / 90% → v006 96% / 90% → v006 96% / 90%
+Stable errors per field now (of clean training cells): asset_tag 0/56 · completed_date 8/58 · downtime_minutes 0/56 · fault_class 0/58 · fault_code 13/60 · follow_up 3/57 · labour_hours 1/55 · manufacturer 0/58 · parts_cost 0/52 · priority 0/57 · reported_date 0/55 · site_code 1/54 · site_name 0/56 · technician_id 0/55 · technician_name 0/58 · total_cost 1/50 · warranty 10/60 · work_order_number 0/56
+Noise: 1 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0006 fault_code,priority,warranty: predicted 3 fixed, measured 5 fixed / 2 broken, gain +5.0 → accepted
+  E-0007 fault_code,completed_date: predicted 4 fixed, measured 3 fixed / 0 broken, gain +3.5 → rejected (no gain on cases the trainer was not shown (+0.0 over 4 error cells))
+  E-0008 fault_code: no_change (the trainer proposed no edits)
+  E-0009 warranty: no_change (code ended the step after the notes: the open notes of warranty name 0 cell(s) a fix could turn right (6 open note(s) in)
+Your prediction record: predicted minus measured fixes averages -22.7 cells over 7 experiments; 6 of 7 proposals passed the gate.
+Bundle: 71 card lines · 0 tools · 25 memory entries · 6986 characters
+Knowledge base: 21 items (0 proven, 6 transferred and unverified here)
+Coaching from the senior after round 5: Before you choose a field, open its error list and read every hinted case. Hint counts alone led E-0009 to a field with 0 fixable cells. · State the field's error count from its error list, not from memory, before you forecast a gain. · When budget is nearly spent, stop unless a field has at least 2 errors whose document text supports the label.
+Budget: $9.72 of $10.00 spent

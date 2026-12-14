@@ -1,0 +1,2 @@
+- E-0005 (round 3, accepted): The shape crosstab found the site key that full-table crosstabs missed. Check the stripped labels at Eskdale and Hollins for another key. The Lubrication to fault_code mapping is blocked at 4 of 7 agreement. The fault_code residuals are a label ceiling.
+- E-0006 (round 3, accepted): changed while repairing fault_code, priority, warranty

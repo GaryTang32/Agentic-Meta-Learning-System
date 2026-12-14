@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The asset_tag zero-stripping is keyed on the site, not on the manufacturer or technician. The Lubrication to F-47 memory value was refused by the lint (4 of 7 agree), so those 4 empty fault_code cells stay open. They need a second key. c0082 and c0083 (Mechanical, no Priority line, F-16) are a recorded cause with the fix deferred.

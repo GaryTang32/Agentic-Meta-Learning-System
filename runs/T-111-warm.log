@@ -1,0 +1,44 @@
+round 0: baseline train raw 49.4% · val raw 51.2% · 14 training cells flipped between identical runs · 58.8% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · These three fields are wrong in every clean cell (37/37, 40/40, 39/39) and the labels are not in the documents
+round 1: 2 experiments · working v002 · train raw 85.0% clean 89.8% · val raw 84.9% · coverage 94.3%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +226.5 (threshold 6.0) 
+          first try gained +213.0 but damaged manufacturer; repair: accepted after repair
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +154.5 (threshold 2.0)  [36 notes · 1 test run(s)]
+          first try gained +155.0 but damaged total_cost; repair: accepted after repair
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty,follow_up (trainer) · Both fields have the most stable errors that come from the documents themselves (reading hints: 8 and 10). The
+   move  step 1: fix warranty,follow_up (trainer) · These two have the most errors that come from misreading the documents (8 and 6 "reading" hints), and a card r
+   asked the senior C-0001 while fixing warranty, follow_up (round 2): 'follow_up labels left alone' · 1 round(s) · closed by the trainer's step ending · $0.18
+   suspect labels: the trainer named 4, the senior's blind check agreed on 2
+round 2: 2 experiments · working v004 · train raw 88.3% clean 93.5% · val raw 87.6% · coverage 93.7%
+   E-0003 fix       warranty,follow_up                 accepted    gain +10.5 (threshold 4.0)  [24 notes · 1 test run(s)]
+          first try gained +13.2 but damaged parts_cost; repair: accepted after repair
+   E-0004 fix       warranty,follow_up                 accepted    gain +23.5 (threshold 2.8)  [2 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag,fault_code (trainer) · These two fields have the most stable errors left (16 and 11 cells), and both are flagged label_not_in_docs. B
+   move  step 1: fix fault_code,priority,warranty (trainer) · fault_code (11), priority (5) and warranty (6) hold the most remaining stable errors, and the hints show label
+   asked the senior C-0002 while fixing asset_tag, fault_code (round 3): 'fault_code minority labels' · 1 round(s) · closed by the trainer's step ending · $0.16
+   asked the senior C-0003 while fixing fault_code, priority, warranty (round 3): 'warranty: Eskdale memory vs labels' · 1 round(s) · closed by the trainer's step ending · $0.14
+   suspect labels: the trainer named 8, the senior's blind check agreed on 3
+round 3: 2 experiments · working v006 · train raw 90.2% clean 96.3% · val raw 89.8% · coverage 93.2%
+   E-0005 fix       asset_tag,fault_code               accepted    gain +18.0 (threshold 2.0)  [23 notes · 1 test run(s)]
+   E-0006 fix       fault_code,priority,warranty       accepted    gain +5.0 (threshold 2.0)  [10 notes · 1 test run(s)]
+          first try gained +5.2 but damaged asset_tag; repair: accepted after repair
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix fault_code,completed_date (trainer) · These two fields have the most stable errors left (fault_code 11, completed_date 6), and most of them are hint
+   move  step 1: fix fault_code (trainer) · fault_code has the most stable errors (11 of 40 clean cells, all hinted label_not_in_docs). I'll run the subgr
+   asked the senior C-0004 while fixing fault_code, completed_date (round 4): 'completed_date unexplained labels' · 2 round(s) · closed by the trainer's step ending · $0.32
+   asked the senior C-0005 while fixing fault_code (round 4): 'fault_code: no edit vs retry Lubrication' · 1 round(s) · closed by the trainer's step ending · $0.35
+   suspect labels: the trainer named 8, the senior's blind check agreed on 6
+round 4: 2 experiments · working v006 · train raw 90.2% clean 96.3% · val raw 89.8% · coverage 93.2%
+   E-0007 fix       fault_code,completed_date          rejected    gain +3.5 (threshold 2.0) · no gain on cases the trainer was not shown (+0.0 over 4 error cells) [6 notes · 1 test run(s)]
+   E-0008 fix       fault_code                         no_change    · the trainer proposed no edits
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty (trainer) · Warranty has 6 stable errors, the most of any field that is still open (fault_code is closed). Three of them a
+   move  step 1: stop  (trainer) · The remaining errors are mostly labels that do not appear in the documents. fault_code and warranty are closed
+   suspect labels: the trainer named 4, the senior's blind check agreed on 0
+round 5: 1 experiments · working v006 · train raw 90.2% clean 96.3% · val raw 89.8% · coverage 93.2%
+   E-0009 fix       warranty                           no_change    · code ended the step after the notes: the open notes of warranty name 0 cell(s) a fix could
+   senior: 2 knowledge operations applied, 0 rejected by code
+locked test (use 1): shipped bundle v006 raw 90.0% · empty bundle 50.5%
+spent $9.94
