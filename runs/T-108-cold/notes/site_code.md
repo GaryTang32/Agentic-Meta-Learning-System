@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): Crosstab on site_name gave 80–100% consistency for the sites with n≥5. The minority labels look like noise and get no rule. After this step, check whether Fenwick Cold Store (60%) stays wrong. Memory only takes effect through the card's not-found line.

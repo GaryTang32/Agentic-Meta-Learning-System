@@ -1,0 +1,5 @@
+{
+  "consult": "C-0002",
+  "round": 2,
+  "state": "Topic: workorders: asset_tag zero-stripping and priority unmapped cues.\nSkill map:\n- Sample sizing (how many cases a verdict of noise needs): 1/5. Called values unmappable from 2–3 cells.\n- Checking versions and cue conflicts: 3/5. Did the c0048 and c0063 check correctly when asked.\n- Reconciling claims with the gate's results: 2/5. Said \"all 60 unexplained\" right after E-0003 fixed 33 cells.\n- Running the requested tables: 1/5. Did not run the 2×2 or the 19-case table across three asks, blocked by the scope of each sitting.\n- Rival explanations: 3/5.\nMisconceptions: a few contradicting cells mean the value is noise; a crosstab against keys stands in for a check against the value itself.\nCovered: version check on c0048 and c0063; the 8 h split in single-version cases (c0049 P1, c0063 P2).\nOpen:\n- the asset_tag 2×2;\n- tallies for High, 8 h, 48 h and Urgent;\n- the Normal cases c0064 and c0113;\n- c0037, treated as a one-off.\nNext time: ask for the tallies first, sized to what the trainer's step can see."
+}

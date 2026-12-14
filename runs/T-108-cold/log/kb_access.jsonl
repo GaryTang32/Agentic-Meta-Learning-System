@@ -1,0 +1,2 @@
+{"action": "hitlist", "context": "fix-r2-site_code", "ids": ["K-0002", "K-0005", "K-0001", "K-0004", "K-0003"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported site code", "role": "trainer", "ts": "2026-12-14T01:31:28Z"}
+{"action": "hitlist", "context": "fix-r2-priority+asset_tag", "ids": ["K-0003", "K-0004", "K-0001", "K-0005", "K-0007"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported priority asset tag", "role": "trainer", "ts": "2026-12-14T01:35:37Z"}

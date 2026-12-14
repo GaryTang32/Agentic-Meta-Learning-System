@@ -1,0 +1,3 @@
+- E-0002 (round 1, accepted): The word cases and the hours cases are different sets of cases, and the Priority line is printed in 16 of 40 cases. Check next whether High and the 8h and 48h bands have stable labels, and whether c0021 (Urgent, P2) is a wrong label.
+- E-0004 (round 2, accepted): All 10 asset_tag errors sit on two sites. Check next whether the 8 held-back errors do too. The priority bands for Urgent, Normal and 8h remain contradictory. c0048's label P1 equals the superseded order's word, which is worth a look if more such cases appear.
+- E-0005 (round 3, no_change): code ended the step after the notes: the open notes of priority name 0 cell(s) a fix could turn right (8 open note(s) in all), and a fix needs 2

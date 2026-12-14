@@ -1,0 +1,28 @@
+round 0: baseline train raw 48.9% · val raw 49.3% · 13 training cells flipped between identical runs · 63.4% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · These three fields are wrong on every clean cell, and the board says the labels are not in the documents. That
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 84.7% clean 90.9% · val raw 84.9% · coverage 92.7%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +220.0 (threshold 4.7) 
+   E-0002 fix       site_code,technician_id,fault_code accepted    gain +162.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · priority has 40 of 40 clean cells wrong, and every hint says the label is not in the documents. That is the la
+   move  step 1: fix asset_tag,priority (trainer) · Both fields carry the most stable errors (11 and 19) with every hint 'label_not_in_docs', so I'll crosstab eac
+   asked the senior C-0001 while fixing priority (round 2): 'priority: window and word mapping vs noisy labels' · 1 round(s) · closed by the trainer's step ending · $0.16
+   asked the senior C-0002 while fixing asset_tag, priority (round 2): 'asset_tag zero stripping' · 3 round(s) · closed by the senior · $0.34
+   suspect labels: the trainer named 4, the senior's blind check agreed on 2
+round 2: 2 experiments · working v004 · train raw 90.7% clean 98.0% · val raw 90.0% · coverage 92.5%
+   E-0003 fix       priority                           accepted    gain +33.0 (threshold 2.0)  [12 notes]
+   E-0004 fix       asset_tag,priority                 accepted    gain +34.0 (threshold 2.0)  [23 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority holds 8 of the roughly 20 remaining stable errors, so it is the one field where a pooled cause could 
+   move  step 1: stop  (trainer) · The remaining errors are small and scattered: one or two cells per field (fault_code, reported_date, labour_ho
+   asked the senior C-0003 while fixing priority (round 3): 'priority residual errors: noise or rule?' · 1 round(s) · closed by the trainer's step ending · $0.41
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 3: 1 experiments · working v004 · train raw 90.7% clean 98.0% · val raw 90.0% · coverage 92.5%
+   E-0005 fix       priority                           no_change    · the trainer proposed no edits [1 notes]
+   senior: 2 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The residual errors are one-offs or labels that the documents do not support. reported_date has two cases wher
+round 4: 0 experiments · working v004 · train raw 90.7% clean 98.0% · val raw 90.0% · coverage 92.5%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 90.1% · empty bundle 49.9%
+spent $5.18

@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The site key separates asset_tag shape well even though the overall labels look like noise. Priority cue majorities are 60 to 75%, so some residual noise remains. Next, check the 8h and Normal minorities with more cases. Lint refuses any rule text that carries a training value, even as an example.

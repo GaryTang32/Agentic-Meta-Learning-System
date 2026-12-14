@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): All 10 asset_tag errors sit on two sites. Check next whether the 8 held-back errors do too. The priority bands for Urgent, Normal and 8h remain contradictory. c0048's label P1 equals the superseded order's word, which is worth a look if more such cases appear.

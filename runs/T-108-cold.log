@@ -1,0 +1,25 @@
+round 0: baseline train raw 49.1% · val raw 49.5% · 21 training cells flipped between identical runs · 63.4% of training labels have a known path from the documents
+   move  step 1: fix fault_code,priority,technician_id (trainer) · These three fields score 0% on every clean cell, and the board marks every error as "label_not_in_docs". That 
+   asked the senior C-0001 while fixing fault_code, priority, technician_id (round 1): 'priority hours rule vs conflicting labels' · 1 round(s) · closed by the trainer's step ending · $0.36
+   suspect labels: the trainer named 3, the senior's blind check agreed on 1
+round 1: 2 experiments · working v002 · train raw 83.2% clean 89.2% · val raw 84.2% · coverage 92.7%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +215.5 (threshold 8.8) 
+   E-0002 fix       fault_code,priority,technician_id  accepted    gain +149.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix site_code (trainer) · 35 of 35 clean site_code cells are stable errors and every one is an empty output. The labels are mostly mappe
+   move  step 1: fix priority,asset_tag (trainer) · These two fields hold nearly all the remaining stable errors (16 and 11 on about 40 clean cells each). Every e
+   asked the senior C-0002 while fixing priority, asset_tag (round 2): 'priority suspect labels, asset_tag key' · 1 round(s) · closed by the trainer's step ending · $0.14
+   suspect labels: the trainer named 7, the senior's blind check agreed on 6
+round 2: 2 experiments · working v004 · train raw 90.7% clean 97.8% · val raw 90.2% · coverage 92.6%
+   E-0003 fix       site_code                          accepted    gain +53.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       priority,asset_tag                 accepted    gain +27.0 (threshold 2.0)  [23 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority has 8 stable errors, far more than any other field (the rest have 2 or fewer). One rewrite of its car
+   suspect labels: the trainer named 1, the senior's blind check agreed on 1
+round 3: 1 experiments · working v004 · train raw 90.7% clean 97.8% · val raw 90.2% · coverage 92.6%
+   E-0005 fix       priority                           no_change    · code ended the step after the notes: the open notes of priority name 0 cell(s) a fix could [1 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+round 4: 0 experiments · working v004 · train raw 90.7% clean 97.8% · val raw 90.2% · coverage 92.6%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 1): shipped bundle v004 raw 89.8% · empty bundle 50.1%
+spent $4.46

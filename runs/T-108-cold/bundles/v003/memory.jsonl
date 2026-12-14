@@ -1,0 +1,21 @@
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "fault code follows the fault class", "value": "F-49", "when": "always"}
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "fault code follows the fault class", "value": "F-72", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "fault code follows the fault class", "value": "F-25", "when": "always"}
+{"field": "fault_code", "key": "Mechanical", "key_field": "fault_class", "note": "fault code follows the fault class", "value": "F-61", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "fault code follows the fault class", "value": "F-53", "when": "always"}
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "fault code follows the fault class", "value": "F-15", "when": "always"}
+{"field": "technician_id", "key": "Tariq Haddad", "key_field": "technician_name", "note": "technician id follows the technician name", "value": "T-684", "when": "always"}
+{"field": "technician_id", "key": "Nadia Okafor", "key_field": "technician_name", "note": "technician id follows the technician name", "value": "T-552", "when": "always"}
+{"field": "technician_id", "key": "Maeve Lindqvist", "key_field": "technician_name", "note": "technician id follows the technician name", "value": "T-217", "when": "always"}
+{"field": "technician_id", "key": "Yusuf Demir", "key_field": "technician_name", "note": "technician id follows the technician name", "value": "T-227", "when": "always"}
+{"field": "technician_id", "key": "Goran Petrovic", "key_field": "technician_name", "note": "technician id follows the technician name", "value": "T-292", "when": "always"}
+{"field": "technician_id", "key": "Felix Aubert", "key_field": "technician_name", "note": "technician id follows the technician name", "value": "T-852", "when": "always"}
+{"field": "technician_id", "key": "Callum Reyes", "key_field": "technician_name", "note": "technician id follows the technician name", "value": "T-855", "when": "always"}
+{"field": "technician_id", "key": "Rhys Calloway", "key_field": "technician_name", "note": "technician id follows the technician name", "value": "T-182", "when": "always"}
+{"field": "site_code", "key": "Garrow Hill Quarry", "key_field": "site_name", "note": "site code recoded from the printed site name", "value": "S-5269", "when": "always"}
+{"field": "site_code", "key": "Northgate Press Shop", "key_field": "site_name", "note": "site code recoded from the printed site name", "value": "S-5680", "when": "always"}
+{"field": "site_code", "key": "Birchfield Foundry", "key_field": "site_name", "note": "site code recoded from the printed site name", "value": "S-5769", "when": "always"}
+{"field": "site_code", "key": "Marlow Creek Dairy", "key_field": "site_name", "note": "site code recoded from the printed site name", "value": "S-1716", "when": "always"}
+{"field": "site_code", "key": "Hollins Feed Mill", "key_field": "site_name", "note": "site code recoded from the printed site name", "value": "S-2348", "when": "always"}
+{"field": "site_code", "key": "Juniper Lane Bakery", "key_field": "site_name", "note": "site code recoded from the printed site name", "value": "S-8100", "when": "always"}
+{"field": "site_code", "key": "Fenwick Cold Store", "key_field": "site_name", "note": "site code recoded from the printed site name", "value": "S-6957", "when": "always"}

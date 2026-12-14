@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three fields are code lookups from always-printed keys; check next round whether low-consistency keys (Electrical, Fenwick Cold Store) hurt, and whether other unprinted fields share this pattern.

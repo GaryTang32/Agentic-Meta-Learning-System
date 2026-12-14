@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): The word cases and the hours cases are different sets of cases, and the Priority line is printed in 16 of 40 cases. Check next whether High and the 8h and 48h bands have stable labels, and whether c0021 (Urgent, P2) is a wrong label.

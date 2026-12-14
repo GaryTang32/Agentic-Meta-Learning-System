@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before picking a target field, count its errors with a reading, wrong_candidate or empty_output hint. If the count is zero and a KB item calls the field's cues inconsistent, pick another field.",
+    "Open every KB item about your target field with kb_open before you choose the move, not after. In E-0005 you opened none, and K-0004 already predicted the outcome.",
+    "Every proposal states a predicted-fixed number of the inspected errors plus the same share of held-back errors, even when you expect a small fix."
+  ],
+  "round": 3
+}
