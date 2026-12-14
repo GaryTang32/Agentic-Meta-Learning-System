@@ -1,0 +1,25 @@
+round 0: baseline train raw 49.5% · val raw 48.6% · 3 training cells flipped between identical runs · 53.7% of training labels have a known path from the documents
+   move  step 1: fix fault_code,technician_id,site_code (trainer) · All three fail on every clean cell (40/40, 40/40 and 37/37) with the label not found in the documents. That su
+round 1: 2 experiments · working v002 · train raw 89.2% clean 97.0% · val raw 87.9% · coverage 93.2%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +259.0 (threshold 3.7) 
+   E-0002 fix       fault_code,technician_id,site_code accepted    gain +166.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+          first try gained +164.2 but damaged total_cost; repair: accepted after repair
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority has the most stable errors left (9 of 40 clean cells), mostly labels not found in the documents. I'll
+   move  step 1: fix reported_date (trainer) · reported_date has the most stable errors left (5 on 40 clean cells) and no proposal yet; I will crosstab candi
+   asked the senior C-0001 while fixing reported_date (round 2): 'reported_date label = completed date' · 1 round(s) · closed by the trainer's step ending · $0.20
+   suspect labels: the trainer named 6, the senior's blind check agreed on 5
+round 2: 2 experiments · working v003 · train raw 89.4% clean 96.7% · val raw 90.3% · coverage 93.5%
+   E-0003 fix       priority                           accepted    gain +12.5 (threshold 2.0)  [9 notes · 1 test run(s)]
+   E-0004 fix       reported_date                      no_change    · code ended the step after the notes: the open notes of reported_date name 0 cell(s) a fix  [5 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix total_cost (code, overruling the trainer: asset_tag has fewer than 3 stable errors) · 11 of 12 asset_tag errors share one pattern: the label drops the leading zeros the documents print. Next I loo
+   asked the senior C-0002 while choosing the next move (round 3): 'stop vs total_cost' · 1 round(s) · closed by the trainer's step ending · $0.06
+   suspect labels: the trainer named 5, the senior's blind check agreed on 2
+round 3: 1 experiments · working v003 · train raw 89.4% clean 96.7% · val raw 90.3% · coverage 93.5%
+   E-0005 fix       total_cost                         no_change    · code ended the step after the notes: the open notes of total_cost name 1 cell(s) a fix cou [6 notes]
+   senior: 2 knowledge operations applied, 0 rejected by code
+round 4: 0 experiments · working v003 · train raw 89.4% clean 96.7% · val raw 90.3% · coverage 93.5%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 1): shipped bundle v003 raw 88.4% · empty bundle 51.4%
+spent $4.01

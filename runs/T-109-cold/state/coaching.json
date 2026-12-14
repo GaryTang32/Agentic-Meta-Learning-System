@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before choosing a field, count its stable errors per named cause; open a step only if one cause covers at least 2 fixable cells, otherwise log them as noise and move on.",
+    "Before writing notes on a field, open every knowledge base item whose \"applies when\" names that field or situation; last round none of six were opened and one predicted the outcome.",
+    "Make your move's stated reason refer to the field you target and to its stable error count, not to raw or validation error tallies; code overrules a mismatch."
+  ],
+  "round": 3
+}

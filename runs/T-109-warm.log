@@ -1,0 +1,29 @@
+round 0: baseline train raw 49.5% · val raw 48.4% · 8 training cells flipped between identical runs · 53.7% of training labels have a known path from the documents
+   move  step 1: fix fault_code,technician_id,site_code (trainer) · All three are wrong in every clean cell (40/40, 40/40, 37/37) and the hints say the label is not in the docume
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 87.7% clean 93.5% · val raw 86.0% · coverage 94.3%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +246.5 (threshold 3.6) 
+   E-0002 fix       fault_code,technician_id,site_code accepted    gain +165.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty (trainer) · Warranty has the most stable errors (19 of 40 clean cells). Eight of them are empty outputs, so the card and f
+   move  step 1: fix warranty,follow_up (trainer) · Both are categorical fields that still have stable errors from reading the documents (warranty has 5 "reading"
+   asked the senior C-0001 while fixing warranty (round 2): 'warranty labels with no warranty line' · 1 round(s) · closed by the trainer's step ending · $0.12
+   asked the senior C-0002 while fixing warranty, follow_up (round 2): 'warranty silent cases: leave alone?' · 1 round(s) · closed by the trainer's step ending · $0.26
+   suspect labels: the trainer named 6, the senior's blind check agreed on 4
+round 2: 2 experiments · working v003 · train raw 89.6% clean 96.1% · val raw 87.8% · coverage 94.0%
+   E-0003 fix       warranty                           accepted    gain +20.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       warranty,follow_up                 no_change    · the trainer proposed no edits [9 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority has the most stable errors left (9 of 40 clean cells, 15 of 60 overall). Nine of them are `label_not_
+   move  step 1: fix reported_date (trainer) · reported_date has the most open stable errors (5 of 40 clean cells, hints split between wrong_candidate and la
+   asked the senior C-0003 while fixing reported_date (round 3): 'reported_date labels equal completion date' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 6, the senior's blind check agreed on 6
+round 3: 2 experiments · working v004 · train raw 90.9% clean 97.5% · val raw 89.4% · coverage 93.9%
+   E-0005 fix       priority                           accepted    gain +13.5 (threshold 2.0)  [9 notes · 1 test run(s)]
+   E-0006 fix       reported_date                      no_change    · code ended the step after the notes: the open notes of reported_date name 0 cell(s) a fix  [5 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Remaining errors are closed fields or one-offs, with labels not derivable from the documents; further edits ca
+round 4: 0 experiments · working v004 · train raw 90.9% clean 97.5% · val raw 89.4% · coverage 93.9%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 90.7% · empty bundle 51.1%
+spent $4.66

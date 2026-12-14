@@ -1,0 +1,2 @@
+- E-0002 (round 1, accepted): changed while repairing fault_code, technician_id, site_code
+- E-0005 (round 3, no_change): code ended the step after the notes: the open notes of total_cost name 1 cell(s) a fix could turn right (6 open note(s) in all), and a fix needs 2

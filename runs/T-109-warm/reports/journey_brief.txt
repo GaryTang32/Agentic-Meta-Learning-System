@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 4 · working bundle v004 · shipped bundle v004
+
+Accuracy by sealed bundle (training clean / validation raw): v000 50% / 48% → v002 93% / 86% → v003 96% / 88% → v004 98% / 89% → v004 98% / 89%
+Stable errors per field now (of clean training cells): asset_tag 0/45 · completed_date 0/57 · downtime_minutes 0/55 · fault_class 1/57 · fault_code 0/55 · follow_up 2/55 · labour_hours 1/57 · manufacturer 0/55 · parts_cost 0/57 · priority 0/59 · reported_date 6/60 · site_code 0/54 · site_name 0/56 · technician_id 0/56 · technician_name 0/56 · total_cost 2/54 · warranty 11/60 · work_order_number 0/58
+Noise: 4 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0003 warranty: predicted 7 fixed, measured 20 fixed / 1 broken, gain +20.0 → accepted
+  E-0004 warranty,follow_up: no_change (the trainer proposed no edits)
+  E-0005 priority: predicted 11 fixed, measured 13 fixed / 1 broken, gain +13.5 → accepted
+  E-0006 reported_date: no_change (code ended the step after the notes: the open notes of reported_date name 0 cell(s) a fix could turn right (5 open note()
+Your prediction record: predicted minus measured fixes averages -44.0 cells over 4 experiments; 4 of 4 proposals passed the gate.
+Bundle: 67 card lines · 0 tools · 26 memory entries · 6413 characters
+Knowledge base: 16 items (0 proven, 7 transferred and unverified here)
+Coaching from the senior after round 3: When a case you set aside as a one-off label (e.g. a superseded document) also shows as an error in another field, test whether one document-selection cause explains both before calling it noise. · When a run shows a knowledge-base item is wrong, say which line is wrong in your note and ask for it to be revised. Do not just cite the item as "used". · Set prediction_fixed to the size of the class your rule touches, as you did in E-0005: your only close prediction came from counting the class, not the examples.
+Budget: $4.44 of $10.00 spent

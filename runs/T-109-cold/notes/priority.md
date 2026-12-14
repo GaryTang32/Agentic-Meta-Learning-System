@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): Priority is explained by printed response hours when there is no Priority line. K-0003 was wrong on that point, so check what a field's default rule overlooks before calling labels unexplained. The band edges at 8 and above 24 hours rest on few values, so check the next run for cases of 12 or 48 hours. c0026 is still an unexplained one-off.

@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): Mappings from printed keys are the fix for never-printed code fields. Lubrication to fault_code (79%) and Marlow Creek Dairy to site_code (60%) are the weak keys: check them after the run. A later move could take other code-like fields (asset_tag, manufacturer and similar) together.

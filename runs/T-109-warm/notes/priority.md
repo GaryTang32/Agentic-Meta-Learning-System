@@ -1,0 +1,1 @@
+- E-0005 (round 3, accepted): The no-priority-line cells follow a printed response window. K-0014's claim that no label is supported by the documents is false here. c0026 is a single odd label and is left alone. I may be underpredicting again, so check the held-back cells next time.

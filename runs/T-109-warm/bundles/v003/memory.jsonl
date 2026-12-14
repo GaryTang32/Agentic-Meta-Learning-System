@@ -1,0 +1,26 @@
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "Use the fault class of the active, non-superseded document.", "value": "F-65", "when": "always"}
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "Use the fault class of the active, non-superseded document.", "value": "F-92", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "Use the fault class of the active, non-superseded document.", "value": "F-29", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "Use the fault class of the active, non-superseded document.", "value": "F-49", "when": "always"}
+{"field": "fault_code", "key": "Mechanical", "key_field": "fault_class", "note": "Use the fault class of the active, non-superseded document.", "value": "F-43", "when": "always"}
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "Use the fault class of the active, non-superseded document.", "value": "F-64", "when": "always"}
+{"field": "technician_id", "key": "Yusuf Demir", "key_field": "technician_name", "note": "", "value": "T-238", "when": "always"}
+{"field": "technician_id", "key": "Elsie Thornbury", "key_field": "technician_name", "note": "", "value": "T-516", "when": "always"}
+{"field": "technician_id", "key": "Callum Reyes", "key_field": "technician_name", "note": "", "value": "T-577", "when": "always"}
+{"field": "technician_id", "key": "Oksana Bilyk", "key_field": "technician_name", "note": "", "value": "T-512", "when": "always"}
+{"field": "technician_id", "key": "Bram Vandersteen", "key_field": "technician_name", "note": "", "value": "T-580", "when": "always"}
+{"field": "technician_id", "key": "Maeve Lindqvist", "key_field": "technician_name", "note": "", "value": "T-438", "when": "always"}
+{"field": "technician_id", "key": "Joanna Meszaros", "key_field": "technician_name", "note": "", "value": "T-895", "when": "always"}
+{"field": "technician_id", "key": "Nadia Okafor", "key_field": "technician_name", "note": "", "value": "T-565", "when": "always"}
+{"field": "site_code", "key": "Kirkstead Sawmill", "key_field": "site_name", "note": "", "value": "S-7256", "when": "always"}
+{"field": "site_code", "key": "Juniper Lane Bakery", "key_field": "site_name", "note": "", "value": "S-5298", "when": "always"}
+{"field": "site_code", "key": "Garrow Hill Quarry", "key_field": "site_name", "note": "", "value": "S-5575", "when": "always"}
+{"field": "site_code", "key": "Northgate Press Shop", "key_field": "site_name", "note": "", "value": "S-8794", "when": "always"}
+{"field": "site_code", "key": "Eskdale Pumping Station", "key_field": "site_name", "note": "", "value": "S-3667", "when": "always"}
+{"field": "site_code", "key": "Marlow Creek Dairy", "key_field": "site_name", "note": "", "value": "S-6721", "when": "always"}
+{"field": "site_code", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "", "value": "S-6850", "when": "always"}
+{"field": "site_code", "key": "Fenwick Cold Store", "key_field": "site_name", "note": "", "value": "S-1046", "when": "always"}
+{"field": "warranty", "key": "Mechanical", "key_field": "fault_class", "note": "Use only when no Warranty line is printed.", "value": "YES", "when": "if_silent"}
+{"field": "warranty", "key": "Lubrication", "key_field": "fault_class", "note": "Use only when no Warranty line is printed.", "value": "YES", "when": "if_silent"}
+{"field": "warranty", "key": "Controls", "key_field": "fault_class", "note": "Use only when no Warranty line is printed.", "value": "YES", "when": "if_silent"}
+{"field": "warranty", "key": "Electrical", "key_field": "fault_class", "note": "Use only when no Warranty line is printed.", "value": "YES", "when": "if_silent"}

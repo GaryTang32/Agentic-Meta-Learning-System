@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "When a case you set aside as a one-off label (e.g. a superseded document) also shows as an error in another field, test whether one document-selection cause explains both before calling it noise.",
+    "When a run shows a knowledge-base item is wrong, say which line is wrong in your note and ask for it to be revised. Do not just cite the item as \"used\".",
+    "Set prediction_fixed to the size of the class your rule touches, as you did in E-0005: your only close prediction came from counting the class, not the examples."
+  ],
+  "round": 3
+}

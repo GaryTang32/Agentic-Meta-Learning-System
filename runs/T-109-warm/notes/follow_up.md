@@ -1,0 +1,1 @@
+- E-0004 (round 2, no_change): Warranty's silent cases are about 80% YES by fault class, and the 4 NO exceptions have no visible key (fault class, manufacturer and technician all tested). follow_up errors are single-case causes with contradictory labels. Both fields are closed unless a new key type appears. priority and reported_date are the better places to spend effort.
