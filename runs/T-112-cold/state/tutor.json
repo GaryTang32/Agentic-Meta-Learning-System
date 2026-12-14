@@ -1,0 +1,5 @@
+{
+  "consult": "C-0001",
+  "round": 2,
+  "state": "Topic: workorders: deciding when a field has hit its ceiling.\nSkill map:\n- judging a fix against the current baseline: 3/5. Corrected \"breaks as many as it fixes\" once it was asked.\n- reading label conventions (label_profile, crosstab): 3/5\n- searching for a separating feature: 2/5. Compared only 2 cases against 2; did not test the site_code overlap.\n- reading a gain against noise (8 flipping cells): 1/5. Did not answer Q1 of round 2.\n- calibrating predictions: 2/5. Earlier predictions were 2–3× too low.\nMisconceptions seen: treated low key consistency as a cost rather than as a cap on the gain.\nCovered: Inverloch mapping logic; ceiling for asset_tag zero-stripping.\nOpen: whether the asset_tag and site_code overlap (6 of 10) points to a shared source; priority, with 31 errors, is untouched."
+}

@@ -1,0 +1,21 @@
+round 0: baseline train raw 50.4% · val raw 49.2% · 11 training cells flipped between identical runs · 60.7% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · These three fields are wrong in almost every cell (about 37–40 of 40), and the board marks every one as label_
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 89.3% clean 96.3% · val raw 89.1% · coverage 92.6%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +263.5 (threshold 4.7) 
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +153.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag (trainer) · Eight of the 13 asset_tag errors differ only in leading zeros: the extractor writes AT-09027 where the label i
+   move  step 1: fix site_code,asset_tag (trainer) · These two fields hold nearly all the remaining stable errors: site_code has 10 and asset_tag has 3, and every 
+   asked the senior C-0001 while fixing asset_tag (round 2): 'asset_tag labels not in documents' · 1 round(s) · closed by the trainer's step ending · $0.11
+   asked the senior C-0002 while fixing site_code, asset_tag (round 2): 'Inverloch mixed codes left alone' · 1 round(s) · closed by the trainer's step ending · $0.30
+   suspect labels: the trainer named 8, the senior's blind check agreed on 3
+round 2: 2 experiments · working v003 · train raw 90.7% clean 98.4% · val raw 91.0% · coverage 92.1%
+   E-0003 fix       asset_tag                          accepted    gain +14.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       site_code,asset_tag                no_change    · the trainer proposed no edits [10 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The only sizeable error left is site_code, with 10 stable errors, all hinted label_not_in_docs. The senior alr
+round 3: 0 experiments · working v003 · train raw 90.7% clean 98.4% · val raw 91.0% · coverage 92.1%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v003 raw 89.6% · empty bundle 49.6%
+spent $4.01

@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): The three code fields are all empty-answer and label_not_in_docs errors, and each is fixed by a mapping from a visible key. Check afterwards which keys were skipped for having fewer than 2 agreeing cases, and whether the Mechanical class is mixed (F-11 vs F-38). Do not fit c0033.

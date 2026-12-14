@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): Priority is derived from the response window when no Priority: line is printed. 4 h is mixed (P1 ×2, P2, P3), so expect those cells to stay partly wrong. Next, check which cases are still empty and whether their documents carry no window at all.

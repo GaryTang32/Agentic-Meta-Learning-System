@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Predict fixes by counting every labelled cell under the fix's condition that the current output gets wrong on any run, not only the stable error list; last round that count was exact and the stable count was a third low.",
+    "When a step ends with no edits, write the cells it leaves, their current output (empty or wrong), and which code gate blocked them, then open a consultation on that gate instead of closing silently.",
+    "Open the knowledge-base items whose applies_when matches before diagnosing; seven items, including the one on prediction counts, have still never been opened."
+  ],
+  "round": 2
+}

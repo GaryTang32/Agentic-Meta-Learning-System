@@ -1,0 +1,2 @@
+- E-0003 (round 2, accepted): The leading-zero strip is keyed on site, and the other sites stay padded. The remaining errors (c0001, c0003, c0031) look like label noise and are not derivable. Next run, check whether the extractor applies the memory rule at both sites.
+- E-0004 (round 2, no_change): The memory bar needs a majority well above 56%. A key with 5 of 9 agreeing cannot be fixed with memory, and a card rule for it would be the same answer in another form. If the lint bar is lowered later, retry the Inverloch value S-7815. asset_tag has only suspect labels left.

@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 3 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v000 51% / 50% → v002 93% / 87% → v003 96% / 89% → v003 96% / 89%
+Stable errors per field now (of clean training cells): asset_tag 18/60 · completed_date 0/58 · downtime_minutes 0/56 · fault_class 1/57 · fault_code 0/52 · follow_up 0/51 · labour_hours 0/54 · manufacturer 0/58 · parts_cost 1/55 · priority 0/54 · reported_date 0/58 · site_code 13/60 · site_name 0/59 · technician_id 0/54 · technician_name 0/58 · total_cost 0/53 · warranty 0/47 · work_order_number 0/57
+Noise: 7 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0001 work_order_number,site_name,site_code,as: predicted 150 fixed, measured 290 fixed / 0 broken, gain +294.5 → accepted
+  E-0002 site_code,technician_id: predicted 30 fixed, measured 101 fixed / 0 broken, gain +101.0 → accepted
+  E-0003 priority: predicted 18 fixed, measured 25 fixed / 2 broken, gain +25.0 → accepted
+  E-0004 asset_tag,site_code: lint_failed (memory site_name=Inverloch Distillery|site_code: only 5 of 9 training cases with this key agree)
+Your prediction record: predicted minus measured fixes averages -72.7 cells over 3 experiments; 3 of 3 proposals passed the gate.
+Bundle: 60 card lines · 0 tools · 14 memory entries · 6153 characters
+Knowledge base: 7 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 2: Before submitting, reread your last note on the same target: if it already says the key is mixed or a ceiling, do not propose an edit for it, but pick another field. · Every reply must name exactly one move in the required format; step 0 this round was lost because no move was named. · Remaining errors in two fields are now mostly label ceilings; spend the next experiment on a field whose errors are reading or format errors, and predict fixes from its full error count.
+Budget: $3.79 of $10.00 spent

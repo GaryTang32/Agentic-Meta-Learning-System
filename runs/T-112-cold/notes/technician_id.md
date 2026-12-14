@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): Both fields are name-to-code lookups and depend wholly on learn_mapping. Check after the run which names had only one case and stayed empty. Other code fields (asset_tag, fault_code) may follow the same pattern with manufacturer or fault_class keys, so a later move can take them together.
