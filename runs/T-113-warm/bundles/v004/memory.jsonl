@@ -1,0 +1,23 @@
+{"field": "site_code", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "", "value": "S-6268", "when": "always"}
+{"field": "site_code", "key": "Lowther Glassworks", "key_field": "site_name", "note": "", "value": "S-8502", "when": "always"}
+{"field": "site_code", "key": "Dunmore Paper Mill", "key_field": "site_name", "note": "", "value": "S-2236", "when": "always"}
+{"field": "site_code", "key": "Northgate Press Shop", "key_field": "site_name", "note": "", "value": "S-6354", "when": "always"}
+{"field": "site_code", "key": "Juniper Lane Bakery", "key_field": "site_name", "note": "", "value": "S-4380", "when": "always"}
+{"field": "site_code", "key": "Birchfield Foundry", "key_field": "site_name", "note": "", "value": "S-5842", "when": "always"}
+{"field": "site_code", "key": "Hollins Feed Mill", "key_field": "site_name", "note": "", "value": "S-5095", "when": "always"}
+{"field": "site_code", "key": "Marlow Creek Dairy", "key_field": "site_name", "note": "", "value": "S-9722", "when": "always"}
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "", "value": "F-48", "when": "always"}
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "", "value": "F-30", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "", "value": "F-77", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "", "value": "F-64", "when": "always"}
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "", "value": "F-43", "when": "always"}
+{"field": "fault_code", "key": "Mechanical", "key_field": "fault_class", "note": "", "value": "F-80", "when": "always"}
+{"field": "technician_id", "key": "Goran Petrovic", "key_field": "technician_name", "note": "", "value": "T-630", "when": "always"}
+{"field": "technician_id", "key": "Joanna Meszaros", "key_field": "technician_name", "note": "", "value": "T-966", "when": "always"}
+{"field": "technician_id", "key": "Tariq Haddad", "key_field": "technician_name", "note": "", "value": "T-332", "when": "always"}
+{"field": "technician_id", "key": "Callum Reyes", "key_field": "technician_name", "note": "", "value": "T-485", "when": "always"}
+{"field": "technician_id", "key": "Maeve Lindqvist", "key_field": "technician_name", "note": "", "value": "T-715", "when": "always"}
+{"field": "technician_id", "key": "Felix Aubert", "key_field": "technician_name", "note": "", "value": "T-121", "when": "always"}
+{"field": "technician_id", "key": "Yusuf Demir", "key_field": "technician_name", "note": "", "value": "T-193", "when": "always"}
+{"field": "technician_id", "key": "Elsie Thornbury", "key_field": "technician_name", "note": "", "value": "T-763", "when": "always"}
+{"field": "asset_tag", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "Keyed on a site whose labels are 85% stripped.", "rule": "Copy the tag after the Asset: label, but remove the zeros that follow 'AT-' so the number has no leading zero, keeping the hyphen.", "value": "", "when": "always"}

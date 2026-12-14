@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The only_unexplained crosstab on a YES/NO field is skewed, because NO labels count as direct support. Count no-line cases from the notes or documents directly. Next, check whether the no-line YES cases (c0004 and the Hartwell Dynamics ones) share a printed marker, and look at the remaining non-empty warranty errors after this run.

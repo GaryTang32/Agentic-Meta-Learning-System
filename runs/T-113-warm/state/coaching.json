@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before declaring a field unfixable, open at least one note for every error-hint type it has, empty_output first; two notes on the hardest cases do not show that nothing can be fixed.",
+    "When every note you have opened says \"no fix\", state whether the unopened errors share that cause; if you have not looked, say so and look before stopping.",
+    "Count a rule's reach over the whole split when predicting; your estimates still run low, though by less each round."
+  ],
+  "round": 3
+}

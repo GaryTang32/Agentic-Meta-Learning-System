@@ -1,0 +1,30 @@
+round 0: baseline train raw 49.0% · val raw 51.0% · 14 training cells flipped between identical runs · 65.5% of training labels have a known path from the documents
+resuming from the records (247 model calls so far; code 10e7e2f)
+round 0: baseline train raw 49.0% · val raw 51.0% · 14 training cells flipped between identical runs · 65.5% of training labels have a known path from the documents
+   move  step 0: bootstrap  (trainer) · The bundle has 0 cards and most fields fail (site_code, fault_code, priority and technician_id at 100%, dates 
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · These three fields fail on essentially every clean cell, and every error is `label_not_in_docs`. That points t
+round 1: 2 experiments · working v002 · train raw 89.3% clean 94.4% · val raw 88.7% · coverage 93.6%
+   E-0002 bootstrap work_order_number,site_name,site_c accepted    gain +260.5 (threshold 5.7) 
+   E-0003 fix       site_code,technician_id,fault_code accepted    gain +168.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority,asset_tag (trainer) · These two have the most stable errors (priority 12, asset_tag 9). Every one is a `label_not_in_docs` error, so
+   move  step 1: fix priority,asset_tag (trainer) · Both fields have stable errors that are mostly label_not_in_docs (4 and 3 cells). They were fixed before by ke
+   asked the senior C-0001 while fixing priority, asset_tag (round 2): 'asset_tag zero-stripped labels: noise or keyed?' · 1 round(s) · closed by the trainer's step ending · $0.30
+   asked the senior C-0002 while fixing priority, asset_tag (round 2): 'asset_tag leave alone' · 1 round(s) · closed by the trainer's step ending · $0.13
+   suspect labels: the trainer named 2, the senior's blind check agreed on 2
+round 2: 2 experiments · working v004 · train raw 91.6% clean 98.0% · val raw 91.4% · coverage 93.0%
+   E-0004 fix       priority,asset_tag                 accepted    gain +21.0 (threshold 2.4)  [21 notes · 1 test run(s)]
+   E-0005 fix       priority,asset_tag                 accepted    gain +4.5 (threshold 2.2)  [4 notes · 1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix total_cost (trainer) · total_cost has the most stable errors left (5 on the board, hints label_not_in_docs, reading, wrong_candidate)
+   move  step 1: stop  (trainer) · Training is at 98% with at most one stable error in each open field. The only field with several errors, `tota
+   asked the senior C-0003 while fixing total_cost (round 3): 'total_cost labels equal parts only' · 1 round(s) · closed by the trainer's step ending · $0.35
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 3: 1 experiments · working v004 · train raw 91.6% clean 98.0% · val raw 91.4% · coverage 93.0%
+   E-0006 fix       total_cost                         no_change    · the trainer proposed no edits [5 notes]
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The remaining errors are single-case one-offs (labour_hours c0015, follow_up c0008, warranty), and total_cost 
+round 4: 0 experiments · working v004 · train raw 91.6% clean 98.0% · val raw 91.4% · coverage 93.0%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 90.6% · empty bundle 49.1%
+spent $5.56

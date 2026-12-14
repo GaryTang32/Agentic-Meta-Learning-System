@@ -1,0 +1,2 @@
+- E-0003 (round 1, accepted): changed while repairing site_code, fault_code, technician_id
+- E-0005 (round 2, accepted): The asset_tag stripping follows the site, not a general rule, and the sample suggests the 7 noted cases may not all be Aldgate. After the run, check which sites the noted cases belong to. total_cost has no cause with 3 or more cases, so leave it. Size predictions from the count of every matching case.

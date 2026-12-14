@@ -1,0 +1,1 @@
+- E-0003 (round 1, accepted): All three codes are lookups from a printed key and the extractor answers empty without memory. Check after the run which keys were skipped for having fewer than two agreeing cases. Other code fields that depend on a printed name may follow the same pattern, so a later move could take them together.

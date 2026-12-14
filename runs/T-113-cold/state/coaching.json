@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before stopping or proposing no edit, pull the full errors list and assign every case to a named pattern with its count; a \"single case\" claim must survive a search of that list for the same values.",
+    "If your doubt line names a count you have not run, run it before choosing the move; never let a decision rest on the doubt you wrote down.",
+    "Treat repeated errors from identical inputs (same numbers, same arithmetic) as one data point, and look for a differing case before building a tool on it."
+  ],
+  "round": 3
+}

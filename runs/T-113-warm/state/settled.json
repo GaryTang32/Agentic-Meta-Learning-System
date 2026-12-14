@@ -1,0 +1,16 @@
+{
+  "follow_up": {
+    "cells": [
+      "c0008"
+    ],
+    "experiment": "E-0006",
+    "round": 3
+  },
+  "labour_hours": {
+    "cells": [
+      "c0015"
+    ],
+    "experiment": "E-0006",
+    "round": 3
+  }
+}

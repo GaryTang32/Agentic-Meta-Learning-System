@@ -1,0 +1,1 @@
+- E-0006 (round 3, no_change): total_cost is at its floor for now: the 4 parts-only labels have no cue, and c0070 and c0012 are single cases. If a later move wants to reopen it, run the exact base-rate count first, then ask whether parts_cost's quantity handling (c0070) belongs to the parts_cost card. Rounding and quantity may pool with other fields.
