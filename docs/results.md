@@ -1,6 +1,6 @@
 # Results of the proof of concept
 
-Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer (Haiku in two runs), Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, in 15.6 what the earlier runs show about writing a fix for a pattern, and in 15.7 a run with that step on. Section 16 is a pre-registered test on a fresh problem: ten more runs, with the criteria written before them. Section 17 is an audit of all of it: what each claim rests on, what the records say about the gate and the evidence bar, and what weakens the evidence. The design is in [design.md](design.md); the concept is in the [README](../README.md).
+Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer (Haiku in two runs), Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, in 15.6 what the earlier runs show about writing a fix for a pattern, and in 15.7 a run with that step on. Section 16 is a pre-registered test on a fresh problem: ten more runs, with the criteria written before them. Section 17 is an audit of all of it: what each claim rests on, what the records say about the gate and the evidence bar, and what weakens the evidence. The design is in [design.md](design.md); the concept is in the [overview](overview.md).
 
 ## In short
 
@@ -390,7 +390,7 @@ python scripts/audit_evidence.py --verify
 python scripts/readme_charts.py
 ```
 
-The tests run in about three minutes on the simulator and make no model calls. Everything else above reads stored records and makes no model calls either: the playbook reads the journey graph, the first script applies a fix written for a whole pattern to the stored answers of the noisy runs (section 15.6), the second recomputes the audit of section 17 and runs the sixteen checks on every run, and the third redraws every graph in the README. To make a new run:
+The tests run in about three minutes on the simulator and make no model calls. Everything else above reads stored records and makes no model calls either: the playbook reads the journey graph, the first script applies a fix written for a whole pattern to the stored answers of the noisy runs (section 15.6), the second recomputes the audit of section 17 and runs the sixteen checks on every run, and the third redraws every graph in the documents. To make a new run:
 
 ```bash
 amls init --problem data/claims --workspace runs/my-run --backend claude-cli --flow full --budget 6

@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint · Agentic Meta-Learning System</title>
+<meta name="description" content="The first plan, kept as it was written">
+<style>
+:root{--bg:#ffffff;--surface:#f6f8fa;--ink:#1b1f24;--ink-2:#59636e;--line:#d8dee4;--accent:#0b62d6;--accent-soft:#e7f0fd;--code:#f3f4f6;--top:56px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1317;--surface:#161b22;--ink:#e6edf3;--ink-2:#9aa5b1;--line:#2b323b;--accent:#6aa9ff;--accent-soft:#16263d;--code:#1b222b}}
+:root[data-theme="dark"]{--bg:#0f1317;--surface:#161b22;--ink:#e6edf3;--ink-2:#9aa5b1;--line:#2b323b;--accent:#6aa9ff;--accent-soft:#16263d;--code:#1b222b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:10;height:var(--top);display:flex;align-items:center;gap:20px;padding:0 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-weight:650;color:var(--ink);white-space:nowrap}
+.pages{display:flex;gap:4px;flex:1;overflow-x:auto}
+.pages a{padding:6px 10px;border-radius:6px;color:var(--ink-2);white-space:nowrap;font-size:15px}
+.pages a:hover{background:var(--surface);text-decoration:none}
+.pages a.on{color:var(--ink);background:var(--surface);font-weight:600}
+.top .right{display:flex;gap:8px;align-items:center}
+.top .right a,.top button{font:inherit;font-size:14px;color:var(--ink-2);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.top .right a:hover,.top button:hover{color:var(--ink);text-decoration:none;background:var(--surface)}
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1320px;margin:0 auto}
+.side{position:sticky;top:var(--top);align-self:start;height:calc(100vh - var(--top));overflow-y:auto;padding:22px 12px 40px 20px;border-right:1px solid var(--line);font-size:14px}
+.side summary{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600;margin-bottom:8px;cursor:pointer;list-style:none}
+.side summary::-webkit-details-marker{display:none}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li a{display:block;padding:4px 10px;border-left:2px solid transparent;color:var(--ink-2);line-height:1.35}
+.toc li a:hover{color:var(--ink);text-decoration:none}
+.toc ul ul{display:none;margin:2px 0 6px}
+.toc ul ul a{padding-left:24px;font-size:13px}
+.toc li.open>ul{display:block}
+.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.doc{min-width:0;padding:34px 40px 90px;max-width:980px}
+.doc h1{font-size:2.05rem;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--ink-2);margin:0 0 26px;font-size:1.05rem}
+.doc h2{font-size:1.5rem;line-height:1.25;margin:2.6em 0 .6em;padding-top:1.1em;border-top:1px solid var(--line)}
+.doc h3{font-size:1.16rem;margin:2em 0 .5em}
+.doc h4{font-size:1rem;margin:1.6em 0 .4em}
+.doc h2,.doc h3,.doc h4{scroll-margin-top:calc(var(--top) + 14px);position:relative}
+.anchor{margin-left:.4em;color:var(--ink-2);opacity:0;font-weight:400}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor,.anchor:focus{opacity:1}
+.doc p{margin:.8em 0}
+.doc ul,.doc ol{padding-left:1.4em;margin:.7em 0}
+.doc li{margin:.3em 0}
+.doc blockquote{margin:1.1em 0;padding:.5em 1.1em;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+.doc blockquote p{margin:.4em 0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+code{font:0.86em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;background:var(--code);padding:.12em .36em;border-radius:5px;overflow-wrap:break-word}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:1.1em 0}
+pre code{background:none;padding:0;font-size:13px;overflow-wrap:normal}
+.table-wrap{overflow-x:auto;margin:1.1em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+table.wide{min-width:1080px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--surface);font-weight:600;white-space:nowrap}
+tbody tr+tr td,thead+tbody tr:first-child td{border-top:1px solid var(--line)}
+td code{font-size:.84em}
+.fig{margin:1.3em 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow-x:auto;text-align:center}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig pre.mermaid{border:0;background:none;text-align:left;color:#1b1f24}
+.foot{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-2);font-size:13px}
+@media (max-width: 900px){
+ .shell{display:block}
+ .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}
+ .side summary{margin:0}
+ .side details[open] summary{margin-bottom:8px}
+ .doc{padding:22px 16px 70px}
+ .doc h1{font-size:1.7rem}
+ .top{gap:10px;padding:0 12px}
+ .brand{display:none}
+ .fig.diagram svg{min-width:min(var(--w,0px),720px)}
+}
+@media print{.top,.side{display:none}.shell{display:block}.doc{max-width:none;padding:0}.fig,.table-wrap,pre{break-inside:avoid}}
+</style>
+<noscript><style>.toc ul ul{display:block}</style></noscript>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html">Agentic Meta-Learning System</a>
+<nav class="pages" aria-label="Pages"><a href="index.html">Overview</a><a href="design.html">Design</a><a href="results.html">Results</a><a href="blueprint.html" class="on">Blueprint</a></nav>
+<div class="right"><button id="theme" type="button" aria-label="Switch between light and dark">Theme</button><a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System">GitHub</a></div>
+</header>
+<div class="shell">
+<aside class="side"><details open><summary>On this page</summary><nav class="toc" aria-label="On this page"><ul><li><a href="#summary">Summary</a></li><li><a href="#objective-and-scope">Objective and scope</a></li><li><a href="#background-the-first-attempt">Background: the first attempt</a></li><li><a href="#constraints-and-principles">Constraints and principles</a><ul><li><a href="#scientific-mindset-in-practice">Scientific mindset in practice</a></li></ul></li><li><a href="#roles-and-architecture">Roles and architecture</a></li><li><a href="#starter-kit">Starter kit</a></li><li><a href="#round-0-baseline-and-label-audit">Round 0: baseline and label audit</a><ul><li><a href="#baseline-measurements">Baseline measurements</a></li><li><a href="#label-audit">Label audit</a></li><li><a href="#learning-from-unclean-labels">Learning from unclean labels</a></li><li><a href="#settled-in-the-audit-round">Settled in the audit round</a></li></ul></li><li><a href="#the-learning-round">The learning round</a></li><li><a href="#sop-template">SOP template</a></li><li><a href="#learning-structure-not-only-content">Learning structure, not only content</a></li><li><a href="#knowledge-model-and-storage">Knowledge model and storage</a><ul><li><a href="#every-lesson-carries-its-own-test">Every lesson carries its own test</a></li><li><a href="#layout">Layout</a></li><li><a href="#transfer">Transfer</a></li></ul></li><li><a href="#knowledge-base-views-graph-semantic-quantitative">Knowledge base views: graph, semantic, quantitative</a><ul><li><a href="#how-the-views-work-together-in-one-trainer-step">How the views work together in one trainer step</a></li><li><a href="#how-the-knowledge-base-evolves-itself">How the knowledge base evolves itself</a></li></ul></li><li><a href="#senior-agent-escalation-and-the-operator-queue">Senior agent, escalation and the operator queue</a></li><li><a href="#writing-for-the-tier-3-extractor">Writing for the tier-3 extractor</a></li><li><a href="#journey-brief-real-time-input-to-the-trainer">Journey brief: real-time input to the trainer</a></li><li><a href="#comparing-results-across-iterations">Comparing results across iterations</a></li><li><a href="#lifecycle-and-health-measures">Lifecycle and health measures</a></li><li><a href="#risks-and-guards">Risks and guards</a></li><li><a href="#decisions-and-what-is-still-needed">Decisions and what is still needed</a><ul><li><a href="#decided-by-you">Decided by you</a></li><li><a href="#agreed-in-discussion">Agreed in discussion</a></li><li><a href="#confirmed-in-the-audit-round">Confirmed in the audit round</a></li><li><a href="#still-needed">Still needed</a></li></ul></li><li><a href="#build-order-and-next-steps">Build order and next steps</a></li><li><a href="#sources">Sources</a></li></ul></nav></details></aside>
+<main class="doc">
+<h1>Meta-learning trainer for document extraction: plan, discussion record and key notes</h1>
+<p class="lead">The first plan, kept as it was written</p>
+<p>Nov 30, 2026 · @Gary Tang</p>
+<h2 id="summary">Summary<a class="anchor" href="#summary" aria-label="Link to this section">#</a></h2>
+<p>The plan is a trainer that learns to produce an extraction bundle from labelled cases alone, and keeps improving it as data and fields change. It is at design stage: nothing in this document has been built or measured yet.</p>
+<ul>
+<li><strong>What it does.</strong> A tier-2 trainer studies documents, labels and extractor errors, then writes rules, tools and memory for a cheap tier-3 extractor. A top-tier senior agent mentors it.</li>
+<li><strong>What judges it.</strong> Measured extraction runs, scored by code and compared against a noise floor. No agent's opinion counts as a result.</li>
+<li><strong>What makes it meta-learning.</strong> A playbook of which fixes work in which situations, so known problems get solved without help and new fields learn faster. It also learns how the work should be divided, from measured interference between outputs.</li>
+<li><strong>Where it starts.</strong> Round 0, a measurement pass that includes a label audit, because the labels are a final snapshot and are not clean.</li>
+<li><strong>What is still needed.</strong> Four inputs, listed under Decisions. Every design choice was settled in an audit round on 29 November.</li>
+</ul>
+<h2 id="objective-and-scope">Objective and scope<a class="anchor" href="#objective-and-scope" aria-label="Link to this section">#</a></h2>
+<p>The objective is a meta-learning loop that builds and evolves its own knowledge base, using graph information, semantic analysis and quantitative analysis.</p>
+<ul>
+<li><strong>Start from zero task knowledge.</strong> The trainer is given a method for learning, not knowledge of the extraction task. One prompt starts the run.</li>
+<li><strong>Keep evolving.</strong> It improves generic rules, edge-case rules and memorised facts as new data and new fields arrive.</li>
+<li><strong>Be general within a limit.</strong> The same core should work on any problem that supplies enough training and validation data with both inputs and labels. No claim is made beyond that.</li>
+<li><strong>Be operable.</strong> Non-specialists should be able to run it and read why it did what it did, over roughly four years.</li>
+</ul>
+<p>The first problem is 400 cases with over 1,600 raw documents (PDF, PNG, Excel and others) and 16 fields per case, which is 6,400 labelled cells.</p>
+<p>&quot;0 to 1&quot; here means zero knowledge of the task, not zero method. &quot;Universal&quot; is a claim to test by running the unchanged core on a second problem.</p>
+<h2 id="background-the-first-attempt">Background: the first attempt<a class="anchor" href="#background-the-first-attempt" aria-label="Link to this section">#</a></h2>
+<p>The first design could not improve: each fix flipped about as many cells to wrong as to right, for example 5 gained and 6 lost. It had two loops. An outer loop read the extraction loop's results, transcripts and raw documents, kept a memory, and proposed fixes.</p>
+<p>The cause has not been measured. Six explanations were put forward, in the order they should be checked.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hypothesis</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>No noise floor: cells flip between identical runs</td>
+<td>Run the same bundle twice and count the flips</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Fixes do not reach the extractor</td>
+<td>For each past fix, did its target cells flip, and does the transcript show the rule being used?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>One prompt covers 16 fields, so any edit disturbs all of them</td>
+<td>Are the broken cells in the same field as the fix?</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The remaining errors cannot be fixed by a bundle (labels or scoring)</td>
+<td>Search the documents for each label value; classify 50 wrong cells by hand</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fixes were written from single cases</td>
+<td>Count the supporting cases behind each past fix</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Net-zero fixes were kept, so the bundle bloated</td>
+<td>Compare bundle size per iteration with the noise floor</td>
+</tr>
+</tbody>
+</table></div>
+<p>The working view is that the first loop proposed changes but had no selection stronger than noise. It also ran an improvement method on a bundle whose task had never been worked out from the data.</p>
+<h2 id="constraints-and-principles">Constraints and principles<a class="anchor" href="#constraints-and-principles" aria-label="Link to this section">#</a></h2>
+<p>Seven principles bound the design. Six came from you. &quot;Measured results only&quot; was proposed in discussion to keep the code-versus-agent line safe.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only the extractor extracts</td>
+<td>The trainer produces the bundle and never performs or assists an extraction. Every reported score comes from an extraction-loop run.</td>
+</tr>
+<tr>
+<td>Three model tiers</td>
+<td>Senior: top-tier model. Trainer: tier-2 model. Extractor: cheap tier-3 model. The runtime is AWS Bedrock.</td>
+</tr>
+<tr>
+<td>Code for checks, agents for judgement</td>
+<td>Checking and deterministic work is code: scoring, splits, the gate, counting, logging. Diagnosis, writing, merging and review are agents.</td>
+</tr>
+<tr>
+<td>Scientific mindset for all three roles</td>
+<td>Evidence, prediction, control, rival explanations, update.</td>
+</tr>
+<tr>
+<td>Measured results only</td>
+<td>An agent's statement about a result never counts as the result. Only a measured run does.</td>
+</tr>
+<tr>
+<td>Memorisation is allowed</td>
+<td>Facts that cannot be generalised are stored as keyed memory, as long as validation accuracy holds.</td>
+</tr>
+<tr>
+<td>The method is given</td>
+<td>The learning method is supplied up front. What the trainer learns is stored persistently and written so that it can transfer.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="scientific-mindset-in-practice">Scientific mindset in practice<a class="anchor" href="#scientific-mindset-in-practice" aria-label="Link to this section">#</a></h3>
+<p>Telling a model to think critically changes little, so each habit is turned into something the role's output must show.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Habit</th>
+<th>Senior</th>
+<th>Trainer</th>
+<th>Extractor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence</td>
+<td>Checks claims against the log, not the trainer's summary</td>
+<td>Each diagnosis cites the case and transcript; each rule cites its supporting cases</td>
+<td>Each value comes with its source: document, page and text snippet</td>
+</tr>
+<tr>
+<td>Prediction</td>
+<td>Asks what would prove the idea wrong</td>
+<td>Writes the expected flips before the run</td>
+<td>Not asked of it</td>
+</tr>
+<tr>
+<td>Rival explanations</td>
+<td>Offers a cause the trainer missed</td>
+<td>Names one other cause and why it was rejected</td>
+<td>Where two candidates exist, lists both and applies the precedence rule</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>Its advice is logged and tested like any hypothesis</td>
+<td>Retires rules that fail</td>
+<td>Returns &quot;not found&quot; instead of guessing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Critical thinking is the hardest part, because models tend to agree with the framing they are given and a plausible diagnosis is cheap to write. The design therefore builds criticism into the structure:</p>
+<ul>
+<li><strong>Runs do the criticising.</strong> The trainer predicts before each run and the result scores the prediction.</li>
+<li><strong>Blind second opinion.</strong> On escalations the senior forms its own diagnosis from the evidence before reading the trainer's.</li>
+<li><strong>Criticism must name a case.</strong> &quot;May be too broad&quot; is not accepted; &quot;gives the wrong answer on case 212&quot; is.</li>
+<li><strong>Planted errors.</strong> Occasionally a rule known to be wrong is given to the trainer or senior. The share they catch measures critical thinking directly.</li>
+<li><strong>Failure is an accepted result.</strong> &quot;I don't know&quot; and &quot;this did not work&quot; are recorded without penalty.</li>
+<li><strong>Templates, not exhortation.</strong> Trainer and senior fill a form: claim, evidence, prediction, what would disprove it, alternative, result. Code checks only that the form is complete and the references exist.</li>
+<li><strong>Bounded review.</strong> Each review has a fixed number of questions and ends in a decision.</li>
+</ul>
+<h2 id="roles-and-architecture">Roles and architecture<a class="anchor" href="#roles-and-architecture" aria-label="Link to this section">#</a></h2>
+<p>Five parties share the work: three agents on three model tiers, a code skeleton that none of them can edit, and an operator who approves method changes and releases.</p>
+<p>[embedded content: architecture · 7 parts, one loop]</p>
+<p>The loop runs from the trainer to the bundle, the extractor, the code skeleton and back. The senior advises the trainer and the operator approves method changes; neither touches a score.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Model</th>
+<th>Does</th>
+<th>Does not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extractor</td>
+<td>Tier 3</td>
+<td>Runs the sealed bundle on a case and returns values with their sources</td>
+<td>Learn, or see labels</td>
+</tr>
+<tr>
+<td>Trainer</td>
+<td>Tier 2</td>
+<td>Diagnoses errors, writes bundle items and heuristics, asks for experiments</td>
+<td>Decide what counts as success, or see validation contents</td>
+</tr>
+<tr>
+<td>Senior</td>
+<td>Top tier</td>
+<td>Reviews plans, gives a blind second opinion, mentors, proposes new approaches, checks generalisations</td>
+<td>Write the bundle, or act as the guardrail</td>
+</tr>
+<tr>
+<td>Code skeleton</td>
+<td>None</td>
+<td>Scores, splits, gates, counts, logs, lints the bundle, builds the journey brief</td>
+<td>Judge the quality of reasoning</td>
+</tr>
+<tr>
+<td>Human</td>
+<td>None</td>
+<td>The operator or owner: approves method changes and releases. No domain expert is available</td>
+<td>Judge labels or business meaning</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="starter-kit">Starter kit<a class="anchor" href="#starter-kit" aria-label="Link to this section">#</a></h2>
+<p>The trainer starts with eight primitive tools and seven short base skills, and no knowledge of the task. This is the one part a person writes and reviews by hand, because everything learned later is built on it.</p>
+<p><strong>Primitive tools</strong></p>
+<ul>
+<li>Read training cases (inputs and labels).</li>
+<li>Run the extractor with a bundle and get outputs and transcripts.</li>
+<li>Score outputs and compare two runs.</li>
+<li>Search inside documents.</li>
+<li>Write bundle items to a staging area.</li>
+<li>Run Python in a sandbox. With this one the trainer can build any further tool it needs.</li>
+<li>Read and write the experiment log and the playbook.</li>
+<li>Ask the senior.</li>
+</ul>
+<p><strong>Base skills, each about a page</strong></p>
+<ol>
+<li>Scientific method. Shared word for word by the senior and the trainer, with a reduced version for the extractor.</li>
+<li>Look at the data.</li>
+<li>Trace each label back to where it appears in the input.</li>
+<li>Measure a baseline.</li>
+<li>Diagnose errors from the extractor's transcripts.</li>
+<li>Propose one fix and test it.</li>
+<li>Record what happened, and ask when stuck.</li>
+</ol>
+<p><strong>Day one</strong></p>
+<ol>
+<li>Read 10 to 20 cases with their labels and write a first description of each field.</li>
+<li>Trace where the labels come from.</li>
+<li>Build the simplest bundle, holding only those field descriptions, and run the tier-3 extractor on the training set.</li>
+<li>Run Round 0.</li>
+<li>Start on the largest error cluster.</li>
+</ol>
+<p>At any moment, what to do is the biggest measured gap. How to do it is answered in this order: the playbook, then a base skill, then the senior.</p>
+<h2 id="round-0-baseline-and-label-audit">Round 0: baseline and label audit<a class="anchor" href="#round-0-baseline-and-label-audit" aria-label="Link to this section">#</a></h2>
+<p>Round 0 runs before any learning and answers two questions: how noisy is the measurement, and how far can each label be trusted. The baseline costs about three passes over the training set; the audit is extra.</p>
+<h3 id="baseline-measurements">Baseline measurements<a class="anchor" href="#baseline-measurements" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><strong>Noise floor.</strong> Run the same bundle twice and count the cells that flip. The gate accepts no gain smaller than this.</li>
+<li><strong>Model gap.</strong> Run the same bundle once with a stronger model as the extractor. The difference is what no rule can fix on the cheap model.</li>
+<li><strong>Student profile.</strong> Probe the tier-3 extractor: how many rules it can hold before accuracy drops, whether it calls tools reliably, how it reads scans, long documents and Excel sheets, and how stable it is.</li>
+<li><strong>Error hints.</strong> Compare label, output and document text by string matching. The result is a first guess at the error type; the trainer assigns the final type.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pattern found by string matching</th>
+<th>Likely error type</th>
+<th>Likely fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output equals label after normalising</td>
+<td>Scoring or format</td>
+<td>Normaliser or scoring rule</td>
+</tr>
+<tr>
+<td>Label and output both appear in the documents</td>
+<td>Wrong candidate chosen</td>
+<td>Rule or memory entry</td>
+</tr>
+<tr>
+<td>Label appears in the documents, output does not</td>
+<td>Reading error</td>
+<td>Tool</td>
+</tr>
+<tr>
+<td>Output is empty</td>
+<td>Value not located</td>
+<td>Tool or rule</td>
+</tr>
+<tr>
+<td>Label appears nowhere in the documents</td>
+<td>See the label audit</td>
+<td>See the label audit</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="label-audit">Label audit<a class="anchor" href="#label-audit" aria-label="Link to this section">#</a></h3>
+<p>The labels are a final snapshot and are not clean, so each label is treated as evidence with a support class, not as truth. The audit assigns every cell a class.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Meaning</th>
+<th>How it is found</th>
+<th>How it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct</td>
+<td>The value appears in the documents after normalising</td>
+<td>Code: string search</td>
+<td>Learned from first, at full weight</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>The value follows a fixed format built from document text</td>
+<td>Code profiles label formats per field; the trainer confirms</td>
+<td>Becomes a normaliser or validator tool</td>
+</tr>
+<tr>
+<td>Mapped</td>
+<td>The value is an internal code for something in the documents</td>
+<td>The trainer proposes the mapping; code measures how consistently one document value leads to one code</td>
+<td>A lookup tool from a business code table if one exists; otherwise learned memory keyed on the document value</td>
+</tr>
+<tr>
+<td>Derived</td>
+<td>The value is computed or inferred: a sum, a date plus terms, the latest revision</td>
+<td>The trainer proposes the derivation; code tests it across cases</td>
+<td>A derivation rule or tool</td>
+</tr>
+<tr>
+<td>Unsupported</td>
+<td>Nothing in the documents leads to the value</td>
+<td>What remains after the classes above</td>
+<td>Excluded from rule-writing; sets the ceiling</td>
+</tr>
+<tr>
+<td>Conflicting</td>
+<td>The documents clearly say something else, or similar cases disagree</td>
+<td>Trainer and senior</td>
+<td>Marked; never fitted</td>
+</tr>
+<tr>
+<td>Unknown</td>
+<td>Not yet explained</td>
+<td>Default</td>
+<td>Revisited each round</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="learning-from-unclean-labels">Learning from unclean labels<a class="anchor" href="#learning-from-unclean-labels" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Explain fields, not cells.</strong> The trainer proposes one explanation per field, such as &quot;this is the supplier code, mapped from the letterhead name&quot;. Code measures how many cells it accounts for.</li>
+<li><strong>Cleanest first.</strong> Rules are induced from direct and pattern cells, then mapped, then derived.</li>
+<li><strong>Exceptions are suspects.</strong> When a rule explains 46 of 50 cases, the other 4 are marked conflicting. They get no exception rule unless a visible key explains them.</li>
+<li><strong>Two scores.</strong> The raw score uses every label as given. The clean score leaves out unsupported and conflicting cells. Per change, the clean score for the field decides. At each sealed bundle the raw score is the headline and must not fall.</li>
+<li><strong>The ceiling is known.</strong> The unsupported share caps the raw score. If 8% of cells are unsupported, raw accuracy levels off near 92%.</li>
+<li><strong>Likely label errors are marked, not reviewed.</strong> No domain reviewer is available. A cell where the extractor gives the same answer in every repeat, the document supports it, and the label disagrees is marked conflicting and never fitted.</li>
+<li><strong>Labels are never edited.</strong> The original stays. Status is added beside it with a version number.</li>
+<li><strong>The trainer cannot grade its own exam.</strong> Marking a label unsupported raises the clean score. Code applies the deterministic status changes and the senior gives a blind check on the rest. Coverage is reported beside the clean score.</li>
+<li><strong>Validation is audited by code only.</strong> Code applies the support check and the learned mappings to validation labels. No agent sees them.</li>
+<li><strong>Check the &quot;final snapshot&quot; directly.</strong> Where a case has several document versions, test whether labels match the latest one. If they do, that is a learnable precedence rule.</li>
+</ul>
+<p>Cell status and the dead list are one ledger. &quot;Dead&quot; means a cell whose status is unsupported, conflicting, or beyond the extractor model.</p>
+<h3 id="settled-in-the-audit-round">Settled in the audit round<a class="anchor" href="#settled-in-the-audit-round" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>The target is the label, learned as the majority convention.</strong> No one who knows the business is available, and there is no labeller or date information. A convention that is wrong but applied consistently will be learned faithfully. This is an accepted limit.</li>
+<li><strong>Support has four levels:</strong> verified by code, proposed by the trainer and reproduced by code across cases, judged by an LLM only, and unexplained so far. The clean score uses the first two. &quot;Unsupported&quot; is never final.</li>
+<li><strong>Evidence bar.</strong> A rule or memory entry needs a support path, at least 3 consistent cases, and a pass on cases it was not derived from.</li>
+<li><strong>Defaults are tested hypotheses.</strong> &quot;When the documents are silent, the label is usually Y&quot; is kept if it holds at a measured rate on cases it was not derived from.</li>
+<li><strong>Every output says how it was obtained:</strong> found, derived, mapped or default. Scores are broken down the same way.</li>
+<li><strong>Mixed conventions are found from the labels themselves.</strong> If one rule explains most cases and a different rule explains a consistent minority, a visible key that separates them makes a conditional rule. Without one, the majority is learned and the minority is marked conflicting.</li>
+<li><strong>Nonsense-label test.</strong> On a separate copy of about 40 training cases, code swaps a small known share of labels for wrong values and hides the source document in a few others. The system passes if it flags most planted cells and writes nothing to fit them. It runs in Round 0 and every few rounds.</li>
+<li><strong>No reference tables exist.</strong> Mappings are learned from consistent pairs in the data, and an unseen value returns &quot;unknown code&quot;.</li>
+<li><strong>Splits and keys.</strong> 240 training, 80 validation and 80 locked test cases, split by case and frozen. Memory keys are discovered here from attributes that recur and predict labels, and the operator approves the list.</li>
+</ul>
+<h2 id="the-learning-round">The learning round<a class="anchor" href="#the-learning-round" aria-label="Link to this section">#</a></h2>
+<p>Each round turns stable errors into tested fixes, one cluster at a time, and seals a new bundle only for fields that measurably improve. It keeps the shape you proposed (propose per case, merge per field, validate with repeats, keep a ledger, mark the unsolvable) with the changes agreed in discussion.</p>
+<ol>
+<li><strong>Run and separate.</strong> Run the extractor on the training set, then re-run the error cases. Cells wrong both times are stable errors; cells that change are noise and get no fix.</li>
+<li><strong>One note per error cell.</strong> The trainer records the cause, the evidence and a suggested fix. Nothing is installed yet. Similar cases are diagnosed together in small batches.</li>
+<li><strong>Which errors.</strong> All errors in rounds one and two, to map the landscape. After that, only new errors and those whose last fix failed.</li>
+<li><strong>Dream phase, per field.</strong> The trainer groups the notes by cause with support counts, resolves contradictions, chooses the form for each group, and rewrites that field's output card as a whole procedure.</li>
+<li><strong>Evidence bar.</strong> A group becomes a rule or memory entry only with a support path, at least 3 consistent cases, and a pass on cases it was not derived from.</li>
+<li><strong>Replay.</strong> Old bundle against new, with equal repeats, on the affected cases. All 16 fields are checked on those cases, and again on a random sample of unaffected cases.</li>
+<li><strong>Seal and validate.</strong> Full validation with three repeats, only at a sealed bundle. Validation is frozen; between seals code may run read-only subsets and return counts only.</li>
+<li><strong>Gate.</strong> Per change, clean accuracy for the field decides. At each sealed bundle, raw accuracy and coverage must not fall. The shipped bundle changes only when a challenger beats it.</li>
+<li><strong>Re-run training and sort.</strong> Each cell is now fixed, still wrong (the fix did not work) or newly broken (a fix did damage).</li>
+<li><strong>Record.</strong> The experiment log, the counts, the heuristic in specific and general form, and a short reflection.</li>
+</ol>
+<p>Three guards keep the dream phase from drifting. It produces itemised edits, each linked to the notes behind it, never a free rewrite. Each card has a length budget from the student profile. A shorter card with the same score replaces a longer one.</p>
+<p>A fix that validation cannot see, because no validation case matches, is tested on a held-out half of its training cluster and marked &quot;training-verified&quot;. &quot;Best&quot; means the sealed bundle with the highest raw validation accuracy, with ties going to the simpler procedure. Every few rounds each step is tested by removal.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fix type</th>
+<th>Used when</th>
+<th>Stored as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generic rule</td>
+<td>A cause shared across a cluster</td>
+<td>A line in that field's output card, under a length budget from the student profile</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>Reading, parsing, format, arithmetic or lookup problems</td>
+<td>Python with tests</td>
+</tr>
+<tr>
+<td>Memory entry</td>
+<td>A business fact tied to one visible key, such as a supplier</td>
+<td>Keyed lookup, loaded only on a match</td>
+</tr>
+<tr>
+<td>Cell status</td>
+<td>No path from the documents to the label, or beyond the model</td>
+<td>The status ledger, with evidence</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three notes from the discussion:</p>
+<ul>
+<li><strong>Scale.</strong> Your example of about 3 errors per case is 1,200 errors over 6,400 cells, which means starting near 81% accuracy.</li>
+<li><strong>Rule count.</strong> Generic rules should flatten in number over rounds. Memory may keep growing, but with the number of distinct suppliers or products, not with the number of cases.</li>
+<li><strong>A memory entry needs a visible key.</strong> &quot;For supplier X, payment terms are 30 days&quot; is usable. &quot;For case 137, the total is 5,000&quot; can never fire again and leaks an answer.</li>
+</ul>
+<h2 id="sop-template">SOP template<a class="anchor" href="#sop-template" aria-label="Link to this section">#</a></h2>
+<p>The procedure has two levels and is written for any problem that turns an input into a set of outputs. For extraction, the outputs are the 16 fields of one form, filled in a single pass.</p>
+<p><strong>Task SOP, one per problem</strong></p>
+<ol>
+<li><strong>Goal:</strong> what one unit of work is.</li>
+<li><strong>Inputs:</strong> what arrives, and which tool opens each kind.</li>
+<li><strong>Order of work:</strong> the plan, meaning how many passes, which output cards load in each, and in what order. The default is one pass.</li>
+<li><strong>Shared rules:</strong> the few rules that apply to every output.</li>
+<li><strong>Output contract:</strong> the format, how each value was obtained (found, derived, mapped, default), and &quot;not found&quot;.</li>
+<li><strong>Final check:</strong> the validator to call and when to retry.</li>
+</ol>
+<p><strong>Output card, one per output</strong> (a field, a class or a decision)</p>
+<ol>
+<li><strong>Definition:</strong> what the output means, with one example and one near-miss.</li>
+<li><strong>Where to look:</strong> sources in priority order.</li>
+<li><strong>How to get it:</strong> numbered steps, naming the tool for each.</li>
+<li><strong>How to choose:</strong> rules for picking among candidates.</li>
+<li><strong>Known cases:</strong> when to call the memory lookup, and on which key.</li>
+<li><strong>When nothing is found:</strong> a tested default with its condition, or &quot;not found&quot;.</li>
+<li><strong>Format and check:</strong> the normaliser, the validator and the allowed values.</li>
+<li><strong>Limits:</strong> patterns known to be unsolved, so the extractor does not guess.</li>
+</ol>
+<ul>
+<li><strong>One call, sixteen cards.</strong> The extractor fills the whole form in one pass by default, with no field groups. The length budget therefore applies to the whole procedure. Each card keeps a short core in the prompt, and long tails such as known cases sit behind the memory lookup tool.</li>
+<li><strong>Edits can cross fields.</strong> Because all cards load together, a change to one card can disturb another field. That is why every replay checks all 16 fields. If the interference table shows edits to one field often breaking others, a structure review tests another plan.</li>
+<li><strong>Traceable lines.</strong> Every line in a card has an identifier that links it to the notes and experiments behind it. The identifiers stay in the store and are not shown to the extractor.</li>
+</ul>
+<h2 id="learning-structure-not-only-content">Learning structure, not only content<a class="anchor" href="#learning-structure-not-only-content" aria-label="Link to this section">#</a></h2>
+<p>The system also learns how the work should be divided, and it is meant to reach ideas such as grouping related fields by itself. Grouping is the extraction form of a general rule: separate parts that disturb each other, and handle together parts that share a cause. An idea like that appears when a measured symptom, a general move and permission to try it meet.</p>
+<p><strong>Symptoms, measured by code for any problem with several outputs</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interference table</td>
+<td>For each change aimed at one output, how many cells of every other output flipped beyond noise</td>
+</tr>
+<tr>
+<td>Co-error table</td>
+<td>Which outputs are wrong together in the same case</td>
+</tr>
+<tr>
+<td>Shared-source table</td>
+<td>Which outputs draw on the same inputs or tools</td>
+</tr>
+<tr>
+<td>Not-followed share</td>
+<td>Errors where the instruction existed and was ignored</td>
+</tr>
+<tr>
+<td>Plateau</td>
+<td>Content fixes stop being accepted while stable errors remain</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Structural moves, seeded in the playbook as unproven</strong></p>
+<ul>
+<li>Split the work into passes.</li>
+<li>Group outputs that share a source.</li>
+<li>Order prerequisites first.</li>
+<li>Separate finding from deciding.</li>
+<li>Add a checking pass.</li>
+<li>Route input types differently.</li>
+<li>Move a step into a tool.</li>
+</ul>
+<p><strong>The plan.</strong> The task SOP carries a plan: how many passes, which output cards load in each, and in what order. The default is one pass with all 16 fields. The trainer may propose another plan as an experiment, and only the extraction loop runs it.</p>
+<p><strong>Assumption register.</strong> Every fixed design choice is listed as tested or untested: one call, all outputs at once, this order, one model tier.</p>
+<p><strong>Structure review.</strong> The senior asks these questions with the tables in front of it:</p>
+<ol>
+<li>Where did a fix for one output change another, and what do those pairs have in common?</li>
+<li>Which outputs fail together, and do they share a source or a step?</li>
+<li>Are the remaining errors missing knowledge, or the extractor not following what it has?</li>
+<li>Which choice about how the work is divided have we never tested?</li>
+<li>If you could change how the work is divided, not what the instructions say, what would you change and which number would move?</li>
+<li>What is the smallest experiment that would show it?</li>
+</ol>
+<p><strong>How it runs</strong></p>
+<ol>
+<li>Each round, code rebuilds the tables from the experiment log.</li>
+<li>Code triggers a structure review when interference stays above noise for two rounds, when a field plateaus, or every few rounds regardless.</li>
+<li>The senior proposes one to three structural hypotheses, each with a predicted number.</li>
+<li>The trainer builds the alternative plan. Code runs old plan against new on training, then full validation at a sealed bundle, because a structural change touches every case.</li>
+<li>The gate includes cost. More passes mean more calls per case, so the added cost must stay within a limit the operator sets.</li>
+<li>The result is stored as a general heuristic, such as &quot;when interference is high between outputs that share no source, isolate them in separate passes&quot;.</li>
+</ol>
+<p>Step 6 is the meta-learning: the idea is found once from a symptom, and on the next problem it is already in the playbook.</p>
+<p><strong>Limits.</strong> The catalogue of moves bounds most of what will be found; the open fifth question allows something new, at a low expected hit rate. Structural experiments are the most expensive kind, so they are rare and triggered by evidence.</p>
+<h2 id="knowledge-model-and-storage">Knowledge model and storage<a class="anchor" href="#knowledge-model-and-storage" aria-label="Link to this section">#</a></h2>
+<p>Everything the system learns lives in four records, kept as plain versioned files, with the experiment log as the source of truth.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Holds</th>
+<th>Written by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bundle</td>
+<td>Rules, tools and memory for the extractor, in your existing interchange schema</td>
+<td>Trainer, through the gate</td>
+</tr>
+<tr>
+<td>Experiment log</td>
+<td>Every attempt: scenario, change, prediction, measured result, verdict</td>
+<td>Code, append-only</td>
+</tr>
+<tr>
+<td>Playbook</td>
+<td>Heuristics: in this scenario, do this</td>
+<td>Trainer writes the text; code updates the counts</td>
+</tr>
+<tr>
+<td>Cell status ledger</td>
+<td>Each label's support level and the dead cells</td>
+<td>Code for deterministic changes; the senior's blind check for the rest</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="every-lesson-carries-its-own-test">Every lesson carries its own test<a class="anchor" href="#every-lesson-carries-its-own-test" aria-label="Link to this section">#</a></h3>
+<p>Whatever the type, each item has the same envelope:</p>
+<ul>
+<li><strong>Statement:</strong> the content, in plain language or code.</li>
+<li><strong>When it applies:</strong> one line an agent reads to decide whether to open it.</li>
+<li><strong>Evidence:</strong> links to the experiments, with tried and worked counts.</li>
+<li><strong>Tests:</strong> the cases that prove it, re-runnable at any time.</li>
+<li><strong>Verified on:</strong> which extractor model and which problem.</li>
+<li><strong>Status and version:</strong> seed, candidate, proven or retired.</li>
+</ul>
+<p>Each lesson is written at two levels. The specific version is the bundle item for this problem. The general version is the heuristic with the problem's own words removed. The senior reviews the general version for over-reach, and a code check confirms it holds no field or supplier names.</p>
+<h3 id="layout">Layout<a class="anchor" href="#layout" aria-label="Link to this section">#</a></h3>
+<pre><code>learner/
+  core/              given method: base skills, primitive tools
+  playbook/          heuristics scoped &quot;universal&quot; or &quot;domain&quot;
+  problems/quotes/
+    adapter/         loader, scoring config, splits
+    bundle/          what the extractor loads
+    student/         profile of the extractor model
+    state/           mastery map, cell status ledger, baseline
+    log/             experiments, append-only
+</code></pre>
+<ul>
+<li><strong>Format.</strong> Markdown with a short header for knowledge, Python with tests for tools, one line per experiment in the log.</li>
+<li><strong>Loading.</strong> An agent has no memory between sessions. Each session loads the core plus an index of one-line descriptions, and opens items on demand.</li>
+<li><strong>History.</strong> Nothing is deleted. Retired items stay, marked retired, so a failed idea is not re-learned.</li>
+<li><strong>Releases.</strong> Each bundle the extractor uses is a sealed, numbered snapshot.</li>
+</ul>
+<h3 id="transfer">Transfer<a class="anchor" href="#transfer" aria-label="Link to this section">#</a></h3>
+<p>Transferred knowledge arrives as a hypothesis and must be re-earned. Its status resets to &quot;unverified here&quot;, it is tried first, and its counts are kept per context.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Knowledge</th>
+<th>New field</th>
+<th>New dataset</th>
+<th>New problem type</th>
+<th>New extractor model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory entries</td>
+<td>Sometimes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Field rules</td>
+<td>Partly</td>
+<td>Partly</td>
+<td>No</td>
+<td>Re-test</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Partly</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Student profile</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No, re-measure</td>
+</tr>
+<tr>
+<td>Playbook heuristics</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Universal ones</td>
+<td>Mostly</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the extractor model is replaced, code re-runs every item's tests on the new model and demotes what fails. The knowledge is kept and re-verified, which is far cheaper than re-learning.</p>
+<h2 id="knowledge-base-views-graph-semantic-quantitative">Knowledge base views: graph, semantic, quantitative<a class="anchor" href="#knowledge-base-views-graph-semantic-quantitative" aria-label="Link to this section">#</a></h2>
+<p>There is one store and three views of it. Each view is an index that code rebuilds from the files and the log, so a view can never disagree with the record.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>View</th>
+<th>Holds</th>
+<th>Questions it answers</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quantitative</td>
+<td>Tables: each cell's result across bundle versions, counts per rule and heuristic, accuracy per field, the interference, co-error and shared-source tables, noise floor, cost</td>
+<td>Did this change help beyond noise? Which field is weakest? Is the trainer improving?</td>
+<td>The only judge. It feeds the gate.</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>Links between cases, cells, documents, fields, keys such as supplier or product, rules, tools, memory, heuristics, experiments and bundle versions</td>
+<td>Why does this rule exist? What depends on this tool? Which rules rest on labels now marked unsupported? What broke when this changed?</td>
+<td>Provenance and impact</td>
+</tr>
+<tr>
+<td>Semantic</td>
+<td>A meaning-based index of diagnoses, rule statements and heuristic scenarios</td>
+<td>Have I seen a problem like this? Are these two rules duplicates? Do these diagnoses share a cause? Do these rules contradict?</td>
+<td>Retrieval and grouping. It proposes; the trainer decides.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Link types in the graph view:</strong> supports (case to rule), tested by (rule to cases), applies to (rule to field or key), depends on (rule to tool), produced in (item to experiment to bundle version), supersedes, contradicts, broke (change to cell), explains (label explanation to cells).</p>
+<h3 id="how-the-views-work-together-in-one-trainer-step">How the views work together in one trainer step<a class="anchor" href="#how-the-views-work-together-in-one-trainer-step" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Quantitative picks the target: the largest stable error cluster in the weakest field.</li>
+<li>Semantic retrieves similar past diagnoses and the heuristics that were used on them.</li>
+<li>Graph shows what a candidate fix would touch: dependent items and cases at risk.</li>
+<li>The experiment runs, and its result updates all three views.</li>
+</ol>
+<h3 id="how-the-knowledge-base-evolves-itself">How the knowledge base evolves itself<a class="anchor" href="#how-the-knowledge-base-evolves-itself" aria-label="Link to this section">#</a></h3>
+<p>Changes are itemised operations only: add, revise, merge, retire, link. Each is logged. A maintenance pass runs between rounds:</p>
+<ul>
+<li><strong>Semantic</strong> finds near-duplicates and possible contradictions. The trainer merges or resolves them, and a merge must pass its tests before it replaces the originals.</li>
+<li><strong>Graph</strong> finds orphans: rules whose supporting cells changed status, or items that depend on a retired tool.</li>
+<li><strong>Quantitative</strong> finds stale items: not used for several rounds, or with a falling success rate.</li>
+</ul>
+<p>The graph view also connects the label audit to the rules. When a label's status changes, code finds every rule whose evidence included that cell and re-runs its tests.</p>
+<p><strong>Build note.</strong> Start with one small embedded database holding the tables, a link table and an embedding index. Move to managed graph or vector services only when a measured need appears. Similarity and graph structure help the agents think; they never decide whether a change is accepted.</p>
+<h2 id="senior-agent-escalation-and-the-operator-queue">Senior agent, escalation and the operator queue<a class="anchor" href="#senior-agent-escalation-and-the-operator-queue" aria-label="Link to this section">#</a></h2>
+<p>The senior is a mentor, reviewer and lead on the top-tier model. It is not the guardrail; the guardrails are code.</p>
+<p><strong>What the senior does</strong></p>
+<ul>
+<li><strong>Plan review,</strong> adapted from the grill-me skill. Before an experiment it questions the plan: the cause, the evidence, which correct cases could break, how it will be tested.</li>
+<li><strong>Mastery map,</strong> adapted from Jane Street's Socratic tutor skill. One row per field, with levels earned by measured results on two separate checks, re-tested without warning and demoted on failure.</li>
+<li><strong>Blind second opinion</strong> on escalations.</li>
+<li><strong>New approaches</strong> when the trainer's methods run out, including a new trainer tool or skill.</li>
+<li><strong>Review</strong> of generalised heuristics and of proposed label-status changes.</li>
+</ul>
+<p>Both source skills were written for a human on the other side, who brings knowledge. A trainer agent brings only a model's guesses, so every answer it gives the senior must point to a case, a log entry or a run.</p>
+<p><strong>Charter</strong> (fixed, given in the starter kit, not self-edited)</p>
+<ul>
+<li><strong>Duties:</strong> protect the method; unblock with the smallest next experiment, not the solution; develop the trainer; set the order of work, easiest fields first.</li>
+<li><strong>Philosophy:</strong> evidence over opinion, including its own; numbers before narratives; the smallest test that could prove us wrong; the data is the domain expert.</li>
+<li><strong>Seniority in method, not domain.</strong> Neither agent knows the business. Anything the senior says about it is labelled a hypothesis and comes with a test.</li>
+</ul>
+<p><strong>Its own records</strong></p>
+<ul>
+<li><strong>Consultation log:</strong> each question, the advice, the senior's own prediction and the measured outcome. This is the senior's track record.</li>
+<li><strong>Trainer profile:</strong> counts of recurring weaknesses, questions by topic, and which coaching worked.</li>
+<li><strong>A reflection each round.</strong></li>
+</ul>
+<p>Code assembles these into a brief at each consult. The blind second opinion is formed before the senior sees the profile.</p>
+<p><strong>Repeated questions</strong></p>
+<ol>
+<li><strong>First time:</strong> direction plus a worked example.</li>
+<li><strong>Second time:</strong> no new answer. The stored lesson was evidently not usable, so the senior asks what blocked the trainer and repairs the lesson.</li>
+<li><strong>Third time:</strong> change the form. The advice becomes a checklist or tool the trainer must run, or that class of problem is routed to the senior permanently.</li>
+</ol>
+<p><strong>Proactive duty</strong></p>
+<ul>
+<li>Each round the senior reviews the trainer's reflection and blind-audits a small sample of its diagnoses.</li>
+<li>A submission without numbers (cluster size, supporting and contradicting counts, predicted flips) is returned with the specific measurement that is missing.</li>
+<li>Repeated gaps become coaching notes in the trainer's brief, and their effect is measured in the trainer's prediction hit rate.</li>
+<li>If the senior's own advice succeeds rarely, its role narrows to process review.</li>
+</ul>
+<p><strong>Structure review.</strong> When code triggers it, the senior reads the interference, co-error and shared-source tables and proposes one to three structural hypotheses, each with a predicted number. The questions are under Learning structure.</p>
+<p><strong>The ladder</strong></p>
+<ol>
+<li><strong>Playbook.</strong> The trainer reads the playbook and picks the heuristics that fit. It reports which ones it drew on, so the counts stay meaningful. It is free to combine or invent.</li>
+<li><strong>Senior.</strong> The trainer can call the senior whenever it wants. As a backstop, code escalates after a set number of failed attempts on the same cluster. The senior's first question is always what the playbook says and what has been tried.</li>
+<li><strong>Senior's answer becomes a heuristic.</strong> If the approach passes the gate it is recorded as a candidate, so the trainer handles that scenario alone next time.</li>
+<li><strong>Status ledger.</strong> A business-meaning question is logged as unknown and the majority convention is followed. Otherwise the cells are marked in the status ledger with evidence.</li>
+</ol>
+<p><strong>The playbook</strong></p>
+<ul>
+<li>A heuristic states a scenario in the trainer's own words with a few tags, an action, its evidence counts, a scope (universal, domain or this problem) and a status.</li>
+<li>It becomes &quot;proven&quot; only after working on several separate clusters in at least two fields.</li>
+<li>Failures are recorded too, so a failed approach is not repeated.</li>
+<li>Scenarios stay coarse, because few trials per heuristic are available.</li>
+</ul>
+<p><strong>Self-evolution</strong></p>
+<p>The trainer may propose new trainer tools, skills and instructions for future use. Proposals go to staging and need repeated evidence in the log. The operator approves changes to the method itself. The trainer cannot edit the scorer, the splits, the gate, the log or the senior's instructions.</p>
+<p><strong>The operator queue</strong> holds method changes awaiting approval and bundle releases. No domain expert is available, so business-meaning questions are logged as unknown.</p>
+<h2 id="writing-for-the-tier-3-extractor">Writing for the tier-3 extractor<a class="anchor" href="#writing-for-the-tier-3-extractor" aria-label="Link to this section">#</a></h2>
+<p>The trainer does not imagine how the cheap model thinks; it observes and tests it. The tier-3 run is the only judge of whether a bundle item works.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind of work</th>
+<th>Form in the bundle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deterministic: parsing, dates, currency, arithmetic, lookups</td>
+<td>A tool. The extractor only has to call it.</td>
+</tr>
+<tr>
+<td>Multi-step reasoning</td>
+<td>A numbered procedure: steps, not principles</td>
+</tr>
+<tr>
+<td>Judgement that remains</td>
+<td>Worked examples from training cases: snippet, reasoning, answer</td>
+</tr>
+<tr>
+<td>Output format</td>
+<td>A validator tool that returns a specific error so the extractor can retry</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Profile first.</strong> The student profile from Round 0 sets the length budget for the whole procedure and shows what the extractor reads badly.</li>
+<li><strong>Let the extractor choose the form.</strong> For one fix the trainer writes two or three versions, such as a prose rule, a checklist and an example. The own-case test keeps the one the extractor follows best, and the playbook records which forms work.</li>
+<li><strong>Separate &quot;not followed&quot; from &quot;followed but wrong&quot;.</strong> If a rule was ignored, change its form; do not add another rule. If it was followed and gave the wrong answer, the rule is wrong.</li>
+<li><strong>Read-back as a hint.</strong> Asking the extractor to restate a rule can reveal a misunderstanding. It is a hint only; the test run is the evidence.</li>
+<li><strong>When it still cannot.</strong> A tool that does the step in code, or the status ledger with the reason &quot;beyond this model&quot;. Version one keeps the extractor on tier 3; the model-gap measure shows what a stronger step would buy.</li>
+</ul>
+<h2 id="journey-brief-real-time-input-to-the-trainer">Journey brief: real-time input to the trainer<a class="anchor" href="#journey-brief-real-time-input-to-the-trainer" aria-label="Link to this section">#</a></h2>
+<p>The journey lives in the store, and code rebuilds a one-page view of it for the trainer at every step. Each result reaches the trainer at its next step, and a restart loses nothing.</p>
+<p>The trainer works in small steps, one cluster or one experiment at a time. Around each step code builds the brief, hands it over with the evidence for the task, runs the requested experiment, writes the result to the log and rebuilds the brief.</p>
+<p>Field names below are placeholders.</p>
+<pre><code>JOURNEY BRIEF · round 4 · phase: practitioner
+
+FACTS (from the log)
+  Mastery    quote_date L4 up · total_amount L3 flat · payment_terms L1 down
+  Now        cluster C-17 (payment_terms, 23 cases), attempt 2 of 3
+  Last 3     E-051 predicted +6, got +1
+             E-050 predicted +4, got +5
+             E-049 failed on its own cases
+  Knowledge  41 rules · 7 tools · 112 memory · 18 heuristics (2 new, 1 retired)
+  Open       1 senior answer waiting · 9 status changes to review
+  Budget     38% of the round left
+
+MY NOTES (written by the trainer)
+  C-17: precedence rule did not hold for scanned PDFs. Suspect a
+  reading error; check the tool output next.
+</code></pre>
+<ul>
+<li><strong>Facts are pushed, detail is pulled.</strong> The brief carries counts and identifiers. For detail the trainer uses tools to query the log, the playbook and the three knowledge base views.</li>
+<li><strong>The trainer keeps a journal.</strong> It writes notes to itself at the end of each step and a short reflection at the end of each round. The senior reads the reflection.</li>
+<li><strong>The facts half cannot be edited by the trainer.</strong> Counts come from the log, so its account cannot drift from what happened.</li>
+<li><strong>One brief, three readers.</strong> The trainer at each step, the senior when consulted, and the operators as their progress page.</li>
+</ul>
+<h2 id="comparing-results-across-iterations">Comparing results across iterations<a class="anchor" href="#comparing-results-across-iterations" aria-label="Link to this section">#</a></h2>
+<p>Results are compared between sealed bundles, not between trainer sessions, so it does not matter how often the senior was consulted. The senior is never in the extraction loop; its influence reaches the score only through what ends up in a bundle.</p>
+<ul>
+<li><strong>An iteration is a sealed bundle version.</strong> Senior consultations and own-case tests happen between seals. Iteration scores are taken only at seals.</li>
+<li><strong>One thing changes at a time.</strong> A comparison is valid when everything except the bundle is identical: the cases, the scoring function version, the label-status version, the extractor model and its settings, and the number of repeats.</li>
+<li><strong>Compare cell by cell.</strong> On the same cases, each cell is fixed, broken or unchanged between two bundles. The net is read against the noise floor, per field.</li>
+<li><strong>Two reference points.</strong> Each bundle is compared with the previous one and with the Round 0 baseline.</li>
+<li><strong>Keep every raw output.</strong> When the scoring function or the label status changes, code re-scores all past runs from the stored outputs. No re-run is needed and the history stays on one scale.</li>
+<li><strong>Name the label version.</strong> The clean score's cell set changes as the audit improves, so every comparison states which label-status version it used.</li>
+<li><strong>A new extractor model is a new baseline.</strong> Stored outputs cannot be reused; the bundle is re-run and the comparison restarts from there.</li>
+<li><strong>Record where each change came from.</strong> The log marks each accepted change as playbook, trainer's own idea, or senior advice. That gives a success rate per source and shows senior involvement falling over time.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Versioned item</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bundle</td>
+<td>It is the thing being compared</td>
+</tr>
+<tr>
+<td>Scoring function</td>
+<td>A scoring fix would otherwise look like a learning gain</td>
+</tr>
+<tr>
+<td>Label status</td>
+<td>The clean score depends on it</td>
+</tr>
+<tr>
+<td>Case splits</td>
+<td>Moving a case between splits invalidates history</td>
+</tr>
+<tr>
+<td>Extractor model and settings</td>
+<td>A model change shifts every score</td>
+</tr>
+<tr>
+<td>Raw outputs per run</td>
+<td>They make re-scoring possible</td>
+</tr>
+</tbody>
+</table></div>
+<p>Because validation is used as the gate every round, it slowly becomes training data. A locked test split with a use counter checks for that: if the test score falls below validation by more than the noise floor, a second validation set is added from new data, and the first stays unchanged for history.</p>
+<h2 id="lifecycle-and-health-measures">Lifecycle and health measures<a class="anchor" href="#lifecycle-and-health-measures" aria-label="Link to this section">#</a></h2>
+<p>The trainer is expected to move through three phases, and the log shows which one it is in.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What the trainer does</th>
+<th>What the log shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apprentice</td>
+<td>Asks the senior often; writes first field descriptions and a first procedure</td>
+<td>Senior calls are high; most fixes come from senior advice</td>
+</tr>
+<tr>
+<td>Practitioner</td>
+<td>Fixes from extraction errors, improves its own tools, asks when tools or methods run out</td>
+<td>Senior calls fall; the playbook grows</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Solves known problems from the playbook; asks only about new ones</td>
+<td>Most clusters are solved without the senior; predictions mostly come true</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Signs it is learning</strong></p>
+<ul>
+<li>Errors fall each round, and the number of generic rules flattens.</li>
+<li>The share of clusters escalated to the senior falls.</li>
+<li>Attempts needed per fixed cluster fall.</li>
+<li>The trainer's prediction hit rate rises.</li>
+<li>Held-out fields, started with only the general heuristics, learn faster than the first fields did.</li>
+</ul>
+<p><strong>Signs something is wrong</strong></p>
+<ul>
+<li>The rule count keeps growing while accuracy stalls.</li>
+<li>The same scenario is escalated twice.</li>
+<li>The log holds no failed experiments.</li>
+<li>The unsupported share grows round after round.</li>
+<li>The test score sits below validation by more than the noise floor.</li>
+</ul>
+<p>Three guards apply along the way. The senior must not hand over finished solutions, or the trainer never learns. A playbook fix skips the senior but never the test. Early senior advice is itself a guess, and is logged and tested like any hypothesis.</p>
+<h2 id="risks-and-guards">Risks and guards<a class="anchor" href="#risks-and-guards" aria-label="Link to this section">#</a></h2>
+<p>The largest risk is building upward on an unmeasured base, and Round 0 exists to remove it. The others each have a guard.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Guard</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The base is unmeasured: noise, fixes that never land, unfixable errors</td>
+<td>Round 0 before any learning</td>
+<td>Code</td>
+</tr>
+<tr>
+<td>Labels are not clean</td>
+<td>Label audit with support levels, raw and clean scores with coverage, a nonsense-label test, labels never edited</td>
+<td>Code, agents</td>
+</tr>
+<tr>
+<td>The trainer games the clean score by marking labels unsupported</td>
+<td>Raw accuracy as the headline, coverage that must not fall, a blind check by the senior</td>
+<td>Code, senior</td>
+</tr>
+<tr>
+<td>A strong trainer writes for a weak extractor</td>
+<td>Student profile, own-case test on tier 3, tools over prose</td>
+<td>Code, trainer</td>
+</tr>
+<tr>
+<td>The senior is treated as an authority</td>
+<td>Its advice is logged and tested; its track record is kept</td>
+<td>Code</td>
+</tr>
+<tr>
+<td>The trainer does not notice it is stuck</td>
+<td>It may ask at any time; code escalates after repeated failures</td>
+<td>Code</td>
+</tr>
+<tr>
+<td>Rules pile up</td>
+<td>Notes first and a dream phase after, a length budget, memory kept separate</td>
+<td>Trainer, code</td>
+</tr>
+<tr>
+<td>Memory entries that validation never touches</td>
+<td>Count how often each entry is used and correct; mark the rest unverified</td>
+<td>Code</td>
+</tr>
+<tr>
+<td>New suppliers or products</td>
+<td>Hold out some keys; report seen-key and unseen-key accuracy separately</td>
+<td>Code</td>
+</tr>
+<tr>
+<td>Validation wears out</td>
+<td>Locked test split with a use counter</td>
+<td>Code</td>
+</tr>
+<tr>
+<td>False lessons in the playbook</td>
+<td>Proven only after several clusters in two fields; failures recorded; demotion</td>
+<td>Code, senior</td>
+</tr>
+<tr>
+<td>The trainer weakens its own method</td>
+<td>Staging, repeated evidence, operator approval; the code skeleton is not editable</td>
+<td>Human, code</td>
+</tr>
+<tr>
+<td>&quot;Trainer never extracts&quot; is vague</td>
+<td>Bundle check: no case identifiers, memory keys only from approved document-visible types, scores only from extraction runs</td>
+<td>Code</td>
+</tr>
+<tr>
+<td>Cost per round</td>
+<td>Cache parsing; re-run only cases whose loaded items changed; diagnose a sample per cluster; adaptive repeats</td>
+<td>Code</td>
+</tr>
+<tr>
+<td>Too complex for operators</td>
+<td>Each component must earn its place in a with-and-without test; operators have three actions: start, approve the queue, release</td>
+<td>Code, human</td>
+</tr>
+<tr>
+<td>The universal claim is unproven</td>
+<td>Hold out 4 of the 16 fields; later run the unchanged core on a second dataset</td>
+<td>Code</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="decisions-and-what-is-still-needed">Decisions and what is still needed<a class="anchor" href="#decisions-and-what-is-still-needed" aria-label="Link to this section">#</a></h2>
+<p>Every design choice was settled in an audit round on 29 November. Four inputs are still needed before building.</p>
+<h3 id="decided-by-you">Decided by you<a class="anchor" href="#decided-by-you" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Two loops. Only the extraction loop extracts; the trainer produces the bundle.</li>
+<li>Three model tiers: senior on the top tier, trainer on tier 2, extractor on tier 3.</li>
+<li>Checking and deterministic components are code; judgement stays with agents.</li>
+<li>The learner is limited to problems with sufficient training and validation data, with inputs and labels.</li>
+<li>Memorisation is acceptable while validation accuracy holds.</li>
+<li>The learning method is given up front.</li>
+<li>Senior, trainer and extractor all follow a scientific mindset with critical thinking.</li>
+<li>The trainer can consult a senior agent built on the Jane Street tutor skill and the grill-me skill.</li>
+<li>The trainer keeps past experiments as heuristics and asks the senior when its methods are exhausted.</li>
+<li>The learning round: per-case analysis, per-field merging, validation with repeats (three at sealed bundles), a ledger, and marking unsolvable cells dead.</li>
+<li>A scoring function exists from the start.</li>
+<li>The objective: a self-evolving knowledge base with graph, semantic and quantitative analysis.</li>
+</ul>
+<h3 id="agreed-in-discussion">Agreed in discussion<a class="anchor" href="#agreed-in-discussion" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The senior is a mentor and reviewer; guardrails are code.</li>
+<li>The trainer may ask the senior at any time, and code adds a backstop after repeated failures.</li>
+<li>Per-case notes are raw material; rules are formed only in the dream phase.</li>
+<li>Changes to the trainer's own method are staged and approved.</li>
+</ul>
+<h3 id="confirmed-in-the-audit-round">Confirmed in the audit round<a class="anchor" href="#confirmed-in-the-audit-round" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Labels.</strong> The target is the label as the majority convention; four support levels; the evidence bar; tested defaults; the nonsense-label test. Details are under Round 0.</li>
+<li><strong>No domain expert, labeller data or reference tables.</strong> The operator approves method changes and releases.</li>
+<li><strong>Scores.</strong> Clean accuracy per field decides each change. Raw accuracy is the headline at sealed bundles, and coverage must not fall.</li>
+<li><strong>Testing.</strong> Targeted replay per change, full validation with three repeats at sealed bundles, frozen validation, &quot;training-verified&quot; status. Two repeats per change, with two more near the threshold.</li>
+<li><strong>Learning round.</strong> One note per error cell, a dream phase per field, itemised edits, and the definition of best.</li>
+<li><strong>Procedure.</strong> The generic two-level template, filled in a single call with no field groups.</li>
+<li><strong>Senior.</strong> A fixed charter, its own records, the repeated-question response and a proactive duty.</li>
+<li><strong>Safety.</strong> The shipped bundle changes only when beaten. The playbook is advisory until a with-and-without test proves it.</li>
+<li><strong>Data and build.</strong> Splits of 240, 80 and 80; memory keys discovered in Round 0; extractor on tier 3 in version one; a plain Python skeleton with files and one embedded database; a fresh context per trainer step; a seeded playbook. Generated tools run in a sandbox with no network, and document text is treated as data.</li>
+<li><strong>Cost.</strong> Round 0 plus three rounds funded first; a cap on senior calls; clusters ranked by expected gain per cost; a field stopped after two rounds with no accepted change; no accuracy target until Round 0 shows the ceiling.</li>
+<li><strong>Earlier proposals, now confirmed:</strong> Round 0 and the student profile, keyed memory, the lesson envelope, the three knowledge base views, the journey brief, and the comparison rules.</li>
+</ul>
+<p><strong>Added on 30 November.</strong> The system also learns structure. Code measures interference between outputs, the playbook is seeded with general structural moves, and the bundle carries a plan the trainer may change by experiment. The single pass with all 16 fields is the starting plan and is listed in the assumption register as untested.</p>
+<h3 id="still-needed">Still needed<a class="anchor" href="#still-needed" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>[ ] Your existing bundle schema, to map the procedure template and memory onto it.</li>
+<li>[ ] The per-run results from the first attempt, if they exist.</li>
+<li>[ ] Whether newly labelled cases will keep arriving after launch.</li>
+<li>[ ] The Bedrock model for each tier.</li>
+</ul>
+<h2 id="build-order-and-next-steps">Build order and next steps<a class="anchor" href="#build-order-and-next-steps" aria-label="Link to this section">#</a></h2>
+<p>Build the measurement first and prove the smallest learning loop on one field before adding the senior, the playbook or the knowledge base views.</p>
+<ol>
+<li><strong>Measurement.</strong> Confirm the scoring function, store raw outputs for every run, and measure the noise floor and model gap.</li>
+<li><strong>Label audit.</strong> Classify every training cell, compute the ceiling, and run the nonsense-label test.</li>
+<li><strong>One field, end to end.</strong> Starter kit, diagnose, cluster, fix, own-case test, per-field gate. The goal is one gain that clearly beats the noise floor.</li>
+<li><strong>All fields.</strong> One output card per field, keyed memory, the cell status ledger.</li>
+<li><strong>Senior and playbook.</strong> The ladder, heuristics with counts, the mastery map, the structure review.</li>
+<li><strong>Journey brief</strong> and the operator's progress page.</li>
+<li><strong>Knowledge base views.</strong> Quantitative first, then graph, then semantic.</li>
+<li><strong>Meta-learning test.</strong> Learn on 12 fields and check whether the 4 held-out fields learn faster. Later, run the unchanged core on a second dataset.</li>
+</ol>
+<p>Each component added after step 3 must earn its place in a with-and-without test.</p>
+<p><strong>Immediate next step:</strong> the per-run results from the first attempt, if they still exist. They are enough to measure the noise floor and the error mix, and to show which of the six hypotheses in Background holds.</p>
+<h2 id="sources">Sources<a class="anchor" href="#sources" aria-label="Link to this section">#</a></h2>
+<p>These works were drawn on during the discussion. Three pages were opened directly (marked); the rest were read as search excerpts, so check the paper before relying on a detail. None reports results on multi-document extraction with 16 fields.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th>What this plan takes from it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.25158">Trace2Skill</a></td>
+<td>Analyse many runs together, then consolidate; avoid one narrow entry per lesson</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2510.04618v3">Agentic Context Engineering (ACE)</a></td>
+<td>An itemised playbook with helped and harmed counts; no whole-context rewrites</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.28052">Meta-Harness</a> (opened)</td>
+<td>An outer loop over harness code whose proposer reads full history from files</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2507.19457v2">GEPA</a> and <a href="https://arxiv.org/html/2605.19633">optimize_anything</a></td>
+<td>A pool of candidates instead of one lineage; a baseline to beat</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2605.10500">SkillEvolver</a></td>
+<td>One meta-skill that writes and refines skills; a fresh-session auditor</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.02766">EvoSkill</a></td>
+<td>Skills built from failure analysis and kept only if held-out validation improves</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/pdf/2610.11781">Skill-V</a></td>
+<td>Re-verifying stored skills, not only adding new ones</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2304.09433">Evaporate</a></td>
+<td>Putting extraction work into synthesised functions</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2408.08435">Automated Design of Agentic Systems</a></td>
+<td>A meta agent that builds new agents from an archive of earlier ones</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/mle-bench">MLE-bench</a></td>
+<td>Evidence that general learners work across many problems, and that they still fail on a share of them</td>
+</tr>
+<tr>
+<td><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html">Bedrock AgentCore optimization</a> (opened)</td>
+<td>Versioned configuration bundles and A/B tests on your runtime; it rewrites prompts and tool descriptions only</td>
+</tr>
+<tr>
+<td><a href="https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md">Jane Street socratic-tutor skill</a> (opened)</td>
+<td>Mastery levels, earned promotion, spaced review, final assessment</td>
+</tr>
+<tr>
+<td>The grill-me skill by Matt Pocock</td>
+<td>A bounded interview that stress-tests a plan before work starts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also reviewed and judged less close to this design: <a href="https://github.com/microsoft/agent-lightning">Agent Lightning</a>, <a href="https://arxiv.org/abs/2507.03616v2">EvoAgentX</a> and <a href="https://github.com/codelion/openevolve">OpenEvolve</a>.</p>
+
+<p class="foot">Built from <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/blueprint.md"><code>docs/blueprint.md</code></a> by <code>scripts/build_docs.py</code>. To change this page, edit the Markdown and build again.</p>
+</main>
+</div>
+<script>
+(function(){
+ var root=document.documentElement;
+ try{var t=localStorage.getItem('amls-theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+ var btn=document.getElementById('theme');
+ if(btn)btn.addEventListener('click',function(){
+  var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+  var next=dark?'light':'dark';root.setAttribute('data-theme',next);
+  try{localStorage.setItem('amls-theme',next);}catch(e){}
+ });
+ var det=document.querySelector('.side details');
+ if(det&&matchMedia('(max-width: 900px)').matches)det.removeAttribute('open');
+ var links={};
+ document.querySelectorAll('.toc a').forEach(function(a){links[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+ var heads=[].slice.call(document.querySelectorAll('.doc h2[id],.doc h3[id]')).filter(function(h){return links[h.id];});
+ var cur=null;
+ function mark(){
+  var y=window.scrollY+90,best=heads[0];
+  for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)best=heads[i];else break;}
+  if(!best||best===cur)return;cur=best;
+  document.querySelectorAll('.toc a.on').forEach(function(a){a.classList.remove('on');});
+  document.querySelectorAll('.toc li.open').forEach(function(l){l.classList.remove('open');});
+  var a=links[best.id];a.classList.add('on');
+  var li=a.parentElement;li.classList.add('open');
+  var up=li.parentElement.closest('li');if(up)up.classList.add('open');
+  var side=document.querySelector('.side');
+  if(side&&side.scrollHeight>side.clientHeight){var r=a.getBoundingClientRect(),s=side.getBoundingClientRect();if(r.top<s.top+40||r.bottom>s.bottom-40)side.scrollTop+=r.top-s.top-s.height/3;}
+ }
+ var tick=false;
+ window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;mark();});}},{passive:true});
+ mark();
+})();
+</script>
+
+</body>
+</html>

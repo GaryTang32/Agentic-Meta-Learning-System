@@ -1,6 +1,6 @@
 # System design: the proof of concept
 
-This document describes what was built in the `amls` package, how its parts connect and talk to each other, and where each hard rule is enforced. The concept and the plan are in the [README](../README.md), which also has a shorter tour of the code in its section 11 and one real error followed end to end in its section 5. The measured results are in [results.md](results.md).
+This document describes what was built in the `amls` package, how its parts connect and talk to each other, and where each hard rule is enforced. The concept and the plan are in the [overview](overview.md), which also has a shorter tour of the code in its section 11 and one real error followed end to end in its section 5. The measured results are in [results.md](results.md).
 
 ## 1. Scope
 
@@ -139,7 +139,7 @@ sequenceDiagram
     L->>L: validate evidence, run each check, write items
 ```
 
-This is a round in the fixed order of the `classic` flow, which is the skeleton every flow shares. In the `dynamic` flow two things are added. Before each step the trainer takes a planning turn and chooses its move (section 3.5). Inside any step it may load a skill, and it may ask the senior (section 3.6). The `full` flow, which is the default, adds the learning method inside each fix: notes, patterns, consolidation and code's check before the full run (sections 3.7 to 3.10). Its round is drawn in section 4 of the [README](../README.md#4-one-learning-round).
+This is a round in the fixed order of the `classic` flow, which is the skeleton every flow shares. In the `dynamic` flow two things are added. Before each step the trainer takes a planning turn and chooses its move (section 3.5). Inside any step it may load a skill, and it may ask the senior (section 3.6). The `full` flow, which is the default, adds the learning method inside each fix: notes, patterns, consolidation and code's check before the full run (sections 3.7 to 3.10). Its round is drawn in section 4 of the [overview](overview.md#4-one-learning-round).
 
 ### 3.2 The protocol is tagged text
 
@@ -910,7 +910,7 @@ flowchart LR
     REC --> E["scripts/audit_evidence.py<br/>the audit, over every run"]
     A --> V["Verdicts by the registered rules<br/>docs/results/T1/"]
     E --> F["docs/results/audit/<br/>AUDIT.md · facts.json"]
-    F --> C["scripts/readme_charts.py<br/>every graph in the README"]
+    F --> C["scripts/readme_charts.py<br/>every graph in the documents"]
 ```
 
 | Script | What it does | Calls a model |

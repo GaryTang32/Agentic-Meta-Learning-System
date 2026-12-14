@@ -1,10 +1,20 @@
 # The documents
 
+Every document here is Markdown. The four main ones are also built into HTML pages with a menu and a list of sections: open [`index.html`](index.html) in a browser. `python scripts/build_docs.py` builds the pages from the Markdown, and only the Markdown is edited.
+
+| Markdown | Page |
+| --- | --- |
+| [`overview.md`](overview.md) | `index.html` |
+| [`design.md`](design.md) | `design.html` |
+| [`results.md`](results.md) | `results.html` |
+| [`blueprint.md`](blueprint.md) | `blueprint.html` |
+
 | To find out | Read |
 | --- | --- |
-| What the idea is, how one round works, and what was shown | [`../README.md`](../README.md) |
-| One real error followed from the page to the shipped bundle | [`../README.md`, section 5](../README.md#5-one-error-from-the-page-to-the-shipped-bundle) |
-| How the code is laid out, what a run records, and which commands exist | [`../README.md`, section 11](../README.md#11-how-it-is-built) |
+| What the system is, how to set it up and how to run it | [`../README.md`](../README.md) |
+| What the idea is, how one round works, and what was shown | [`overview.md`](overview.md) |
+| One real error followed from the page to the shipped bundle | [`overview.md`, section 5](overview.md#5-one-error-from-the-page-to-the-shipped-bundle) |
+| How the code is laid out, what a run records, and which commands exist | [`overview.md`, section 11](overview.md#11-how-it-is-built) |
 | How each part works and why it is built that way, setting by setting | [`design.md`](design.md) |
 | What was measured, run by run, with what it does and does not establish | [`results.md`](results.md) |
 | The original plan, kept as it was written | [`blueprint.md`](blueprint.md) |
@@ -15,7 +25,7 @@
 | The outcome of that test, run by run | [`results/T2/analysis.md`](results/T2/analysis.md), and section 18 of [`results.md`](results.md) |
 | The third transfer test: knowledge carried within one family of problems, registered before its runs | [`prereg/T3.md`](prereg/T3.md) |
 | The outcome of that test, run by run | [`results/T3/analysis.md`](results/T3/analysis.md), [`results/T3/facts.md`](results/T3/facts.md), and section 19 of [`results.md`](results.md) |
-| How strongly each claim is supported, and what weakens the evidence | Section 17 of [`results.md`](results.md), and [`../README.md`, "How far the evidence goes"](../README.md#how-far-the-evidence-goes) |
+| How strongly each claim is supported, and what weakens the evidence | Section 17 of [`results.md`](results.md), and [`overview.md`, "How far the evidence goes"](overview.md#how-far-the-evidence-goes) |
 | The six weaknesses the audit named, the fix for each, and what the records say about it | Section 17.8 of [`results.md`](results.md) |
 | The audit's numbers, as the script wrote them | [`results/audit/AUDIT.md`](results/audit/AUDIT.md) |
 | One run in full: its report, graphs and numbers | `results/<run>/REPORT.md` |
@@ -23,7 +33,7 @@
 
 ## Where a topic is described
 
-| Topic | README | `design.md` | `results.md` |
+| Topic | `overview.md` | `design.md` | `results.md` |
 | --- | --- | --- | --- |
 | The three agents and the code skeleton | 1, 3 | 2 | |
 | One learning round | 4 | 3.1 | |
@@ -47,7 +57,7 @@
 
 ## Graphs
 
-Every graph in the README is drawn from the committed records by [`../scripts/readme_charts.py`](../scripts/readme_charts.py), and can be redrawn at any time without calling a model. The three graphs of the audit read `results/audit/facts.json`, which [`../scripts/audit_evidence.py`](../scripts/audit_evidence.py) writes from the same records.
+Every graph in the documents is drawn from the committed records by [`../scripts/readme_charts.py`](../scripts/readme_charts.py), and can be redrawn at any time without calling a model. The three graphs of the audit read `results/audit/facts.json`, which [`../scripts/audit_evidence.py`](../scripts/audit_evidence.py) writes from the same records.
 
 | File | Shows |
 | --- | --- |

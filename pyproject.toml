@@ -13,6 +13,7 @@ dependencies = ["real-ladybug>=0.15"]   # the journey graph: an embedded graph d
 report = ["matplotlib>=3.8"]
 bedrock = ["anthropic[bedrock]>=1.0"]
 dev = ["pytest>=8"]
+docs = ["markdown-it-py>=3"]        # scripts/build_docs.py: the HTML pages, MIT licence
 
 [project.scripts]
 amls = "amls.cli:main"

@@ -1,4 +1,4 @@
-"""Draw the cross-run graphs shown in the README.
+"""Draw the cross-run graphs shown in the documents.
 
 Reads the committed run summaries in docs/results/<run>/summary.json and writes PNG files to docs/img/.
 Nothing here calls a model, so the graphs can be rebuilt at any time:
