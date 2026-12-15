@@ -54,13 +54,14 @@ flowchart LR
 
 ## Status
 
-A proof of concept, measured on five synthetic problems (120 cases each, plain-text documents) over 55 runs with real models. Thirty of those runs are three tests whose pass marks were written before the runs.
+A proof of concept, measured on five synthetic problems (120 cases each, plain-text documents) over 61 runs with real models. Thirty-five of those runs are four tests whose pass marks were written before the runs.
 
 | | |
 | --- | --- |
 | **Shown** | From an empty bundle the extractor went from 39–52% to 92–96% on a locked test split on the first three problems, in one or two rounds |
 | **Shown** | With 15% of labels wrong on purpose, the shipped bundle scores 88.8% against the true values and reproduces none of the wrong labels |
 | **Not shown** | That knowledge carried from one run makes the next run learn faster. Tested three times; no gain was shown |
+| **Evidence against** | That a run keeps improving when it is given more rounds. A weaker trainer asked for ten rounds stopped by round 6 in every run, and none improved after round 3 |
 | **Not built** | Reading PDFs, scans and Excel files. The real dataset has not been used. The Bedrock backend has not been run |
 
 ## Setup
@@ -84,7 +85,7 @@ pip install -e ".[dev,report]"
 | The simulator (`--backend sim`) and the tests | Nothing else. No network, no account |
 | Real models (`--backend claude-cli`) | The `claude` command (Claude Code), installed and logged in |
 
-Check the install. The 187 tests run on the simulator and take about four minutes.
+Check the install. The 191 tests run on the simulator and take about four minutes.
 
 ```bash
 pytest -q

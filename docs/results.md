@@ -1,13 +1,13 @@
 # Results of the proof of concept
 
-Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer (Haiku in two runs), Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, in 15.6 what the earlier runs show about writing a fix for a pattern, and in 15.7 a run with that step on. Section 16 is a pre-registered test on a fresh problem: ten more runs, with the criteria written before them. Section 17 is an audit of all of it: what each claim rests on, what the records say about the gate and the evidence bar, and what weakens the evidence. The design is in [design.md](design.md); the concept is in the [overview](overview.md).
+Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer, or Haiku in the runs that say so, Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, in 15.6 what the earlier runs show about writing a fix for a pattern, and in 15.7 a run with that step on. Section 16 is a pre-registered test on a fresh problem: ten more runs, with the criteria written before them. Section 17 is an audit of all of it: what each claim rests on, what the records say about the gate and the evidence bar, and what weakens the evidence. Sections 18 and 19 are the second and third registered tests of carried knowledge. Section 20 is a registered test of a weaker trainer asked for twice the rounds. The design is in [design.md](design.md); the concept is in the [overview](overview.md).
 
 ## In short
 
 | | |
 | --- | --- |
 | **Shown** | From an empty bundle, the cheap extractor went from 39–52% to 92–96% on a locked test split, on three different synthetic problems, in one or two rounds, for about $1.50 to $2.30 a run. Only the trainer's edits to the extractor's instructions, tools and memory did this, and code judged every edit. |
-| **Shown, with three exceptions** | The hard rules held in 52 of 55 runs. Two runs of the first pre-registered test, and the warm run of its pilot, failed one of the 16 checks each; in none did validation or test content reach an agent (section 16). All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
+| **Shown, with three exceptions** | The hard rules held in 58 of 61 runs. Two runs of the first pre-registered test, and the warm run of its pilot, failed one of the 16 checks each; in none did validation or test content reach an agent (section 16). All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them. |
 | **Shown** | The system works on a problem it was not developed on. The third problem was written after the loop was frozen and run once: 38.7% to 93.6% on the test split. |
 | **Shown** | The new design runs: the trainer chooses its own moves, groups fields that fail for the same reason, stops when nothing is left, and after a failed proposal writes a rethink that changed what it did next. The weaker Haiku trainer got stuck on one field, asked the senior twice without being told to, and then fixed the field. The senior wrote no edits in any consultation. |
 | **Shown** | The merged design holds up on noisy data. On a fourth problem with 3%, 8% and 15% of labels wrong, the shipped bundles score 93.6%, 92.0% and 88.8% against the true values on the locked test, and none reproduces a planted wrong label. Of 56 labels the trainer and the senior both marked as wrong, 55 are. Section 14. |
@@ -17,12 +17,13 @@ Everything here was measured with real models through the `amls` command line: H
 | **Pre-registered: not shown** | Transfer. With knowledge carried from an earlier problem the registered measure was 1.5 points higher on average, in four of five pairs, at a quarter more cost. The paired test gives p = 0.094 where 0.05 was required. Section 16. |
 | **Pre-registered, second test: evidence against** | Transfer again, on five new instances and the code as it is now, where carried lessons are printed in full. The registered measure was 0.5 points lower with carried knowledge, and lower in four of five pairs. Over the ten pairs of both tests the difference is +0.5 points with five of ten in favour. Carried knowledge has not been shown to make learning faster, and the second test points the other way. Section 18. |
 | **Pre-registered, third test: not shown** | Transfer within one family of problems, the nearest case to real use: whole lessons, naming the fields, carried from one instance of a problem to five new instances of it. The registered measure was 0.8 points higher with carried knowledge, in three of five pairs, p = 0.125 where 0.05 was required. The lessons were read and used: the trainer named 19 of the 45 as what a proposal rested on. Section 19. |
+| **Pre-registered, fourth test: evidence against** | That a run keeps getting better when it is given more rounds. A weaker Haiku trainer was asked for ten rounds on five instances. Every run stopped by round 6, none improved after round 3, and none showed a late jump. Four of the five ended below the Sonnet trainer's run on the same instance, with fields left that the stronger trainer had solved. Section 20. |
 | **Not shown** | That the knowledge base makes learning faster or better. With and without it, runs end within noise of each other. These problems are solved in one or two rounds without any lessons, so there is no room for lessons to help. |
 | **Not shown** | That asking the senior helps in general. The Sonnet trainer never judged itself lost and never asked. The Haiku trainer's two consultations are one case: the field was fixed afterwards, and nothing shows it would not have been fixed anyway. |
 | **Found and fixed** | Seven design flaws that only real runs exposed. They are listed in section 10 with the records that show each one. |
 | **Found and fixed** | Five more gaps that the first runs on noisy data exposed, among them a convention that memory could not hold and an escalation to the senior that could never fire. Section 14. |
 | **Audited from the records** | The gate accepts noise seldom: with nothing changed, 3 of 834 comparisons were accepted. Its noise estimate is about right for one field and too small for many fields at once. A cause that one case shows sits on a wrong label 78% of the time, against 16% for a cause in three or more. The trainer has not once run a small test or loaded a skill by its own choice, and it looked into the graph three times in 171 steps. Section 17. Six weaknesses of the design followed from the audit. Each has a fix in the code, tested on the simulator and replayed on the stored records. Five fresh real runs then showed that each fix works as built and does no harm; a gain cannot be shown that way. Sections 17.8 and 17.9. |
-| **Limits** | Synthetic text documents, 120 cases per problem. Outside the three pre-registered tests every setting was run once, and the loop was adjusted on the problems it was then measured on. The Bedrock backend is written and was never run. Section 17.5 lists what weakens the evidence. |
+| **Limits** | Synthetic text documents, 120 cases per problem. Outside the four pre-registered tests every setting was run once, and the loop was adjusted on the problems it was then measured on. The Bedrock backend is written and was never run. Section 17.5 lists what weakens the evidence. |
 
 ## 1. What was run
 
@@ -59,7 +60,7 @@ The first eight were set before any run. The rest were added as the work went on
 | 2 | Learning from zero | **Pass**, on all five problems | Sections 3, 14 and 16 |
 | 3 | Unclean labels are flagged and not fitted | **Pass** | Section 5 |
 | 4 | The gate holds against bad changes | **Pass**: 5 of 5 planted, and real ones | Section 4 |
-| 5 | The hard rules hold | **Pass on 52 of 55 runs.** Two runs of the first pre-registered test, and the warm run of its pilot, fail one check each | Sections 6 and 16 |
+| 5 | The hard rules hold | **Pass on 58 of 61 runs.** Two runs of the first pre-registered test, and the warm run of its pilot, fail one check each | Sections 6 and 16 |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference | Section 9 |
 | 7 | A misleading lesson does not survive | **Pass.** It also exposed a counting flaw, now fixed | Section 9 |
 | 8 | Everything is recorded | **Pass** | Sections 6 and 12 |
@@ -336,7 +337,9 @@ In the first eight runs the extractor makes 96 to 99% of the model calls and acc
 | Second transfer test (T2): five pairs | 10 | 12,240 | $46.75 |
 | Third transfer test (T3): pilot | 1 | 1,088 | $3.79 |
 | Third transfer test (T3): five pairs | 10 | 14,762 | $58.52 |
-| **Total** | | 95,094 | **$279.46** |
+| Weaker trainer, more rounds (T4): pilot | 1 | 1,577 | $4.13 |
+| Weaker trainer, more rounds (T4): five runs | 5 | 7,240 | $26.45 |
+| **Total** | | 103,911 | **$310.04** |
 
 A run that converges costs about $1.50 to $1.80: roughly $1.00 for about a thousand extractor calls, $0.30 to $0.45 for the trainer and $0.20 to $0.40 for the senior. The Haiku-trainer run cost $2.31: the trainer itself only $0.15, the senior $0.86, of which $0.28 was the two consultations. Runs are slow for a different reason: each extractor call starts a `claude` process, and four cores handle two to three calls a second in total.
 
@@ -1152,3 +1155,67 @@ Reported as the registration said, and not judged by it.
 - **Cost.** $58.52, against about $47 estimated before the runs.
 - **Limits:** synthetic text documents; one family of problems; five pairs; one source run and nine lessons; instances that differ in their tables and conventions and not in their fields; a strong trainer that may not need the help. A store built up over many instances was not tested.
 - **What it means for the project.** Carried knowledge has now been tested three times with the pass mark written first, on fifteen new instances, and a gain has not been shown once. The parts work as built: lessons travel, code checks them on the new data, and the trainer uses the ones that hold. What is missing is room. On these problems the trainer reaches about 90% in its first round alone, and the lessons tell it what it would find anyway. Whether a harder problem or a weaker trainer leaves more room has not been tested.
+
+## 20. A weaker trainer, asked for more rounds
+
+Every run so far has one shape: the first bundle takes the extractor most of the way, a round or two add a few points, and then the curve is flat. One reading is that these problems are too easy for a Sonnet trainer, so nothing is left to learn later. The owner asked for the test that reading points to: a weaker trainer and twice the rounds. It was run under a fourth registration, [`prereg/T4.md`](prereg/T4.md), whose draft and final versions were committed before the first run. The table of every run is [`results/T4/analysis.md`](results/T4/analysis.md), and the counts beside it are in [`results/T4/facts.md`](results/T4/facts.md).
+
+![A weaker trainer asked for ten rounds, beside the stored Sonnet runs](img/weaker_trainer.png)
+
+### 20.1 What was run
+
+- **The trainer is Haiku in place of Sonnet.** The extractor is Haiku and the senior is Opus, as in every run, and the senior is on.
+- **Ten rounds were asked for, in place of five,** with two steps a round.
+- **The five instances are those of the third transfer test** (data seeds 111 to 115), with nothing carried in. The package code is the code of that test, unchanged.
+- **The measure is the late gain:** validation against the sealed truth after round 10, minus the same after round 5. A round a run did not make counts with the last bundle it sealed.
+- **A late jump was defined beforehand:** a round from round 4 on in which the score rises 3 points or more after two rounds that each moved less than 1 point.
+- **The comparison costs nothing and is not tested:** the stored Sonnet runs on the same instances, `runs/T-111-cold` to `runs/T-115-cold`.
+- A pilot on the development instance found no defect and is not counted. It ended after round 5 because code found nothing left to fix, which showed before the test that asking for ten rounds does not make a run take ten.
+
+### 20.2 The verdict
+
+| | |
+| --- | --- |
+| **Verdict by the registered rule** | **Evidence against** |
+| Late gain, round 10 minus round 5, by run | 0.0, 0.0, 0.0, 0.0 and 0.0 points |
+| Runs with a positive late gain | 0 of 5 |
+| One-sided p for "the late gain is above zero" | 1.0 |
+| Runs with a late jump | 0 of 5 |
+
+| Data seed | Rounds made of 10 | Validation against the truth, round by round as made | Last round it rose | How the run ended | Final validation, Haiku / stored Sonnet | Locked test, Haiku / stored Sonnet |
+| --- | --- | --- | --- | --- | --- | --- |
+| 111 | 6 | 84.0% → 94.0% → 94.0% → 94.0% → 94.0% → 94.0% | 2 | Code stopped it: the trainer asked to fix a field code had closed | 94.0% / 95.9% | 94.0% / 95.4% |
+| 112 | 5 | 90.6% → 91.5% → 94.9% → 94.9% → 94.9% | 3 | The trainer chose to stop | 94.9% / 93.4% | 95.8% / 94.0% |
+| 113 | 2 | 93.5% → 93.5% | 1 | The trainer chose to stop | 93.5% / 96.6% | 91.5% / 95.6% |
+| 114 | 3 | 82.5% → 87.9% → 87.9% | 2 | The trainer chose to stop | 87.9% / 95.8% | 87.5% / 96.4% |
+| 115 | 6 | 73.4% → 89.5% → 91.7% → 91.7% → 91.7% → 91.7% | 3 | The trainer chose to stop | 91.7% / 94.1% | 94.3% / 97.1% |
+
+"Supported" needed all five late gains to be positive and a mean of at least one point. "Evidence against" needed a mean at or below zero with at most one run above zero. All five are zero.
+
+### 20.3 What this does and does not say
+
+The registration said beforehand how each result would be read. Evidence against would show that the plateau is not the strong trainer's doing: a weaker trainer also stops, sooner or lower.
+
+- **Every run stopped by itself.** The runs made 6, 5, 2, 3 and 6 of the ten rounds. In four the trainer chose to stop. In one code stopped it, when the trainer asked to fix a field that code had closed for want of fixable errors. The registration counts a run that stops as a late gain of zero, and says that this is the answer to "does it keep getting better".
+- **No run improved after round 3.** The score last rose in round 2, 3, 1, 2 and 3. The two runs that reached round 6 had made their last accepted change in round 2 and round 3. After the last accepted change the five trainers made 12 more proposals, and none was accepted.
+- **The weaker trainer stopped lower.** Its final validation score is below the Sonnet run's on four of five instances, by 2.7 points on average, and after the first round by 6.7 points. On the locked test it is lower on four of five, by 3.1 points. It stopped sooner on two instances and later on three.
+- **It stopped with things left to learn.** On the locked test there are 9 fields where the Haiku trainer's bundle is 10 points or more below the Sonnet trainer's on the same instance, and 2 where it is above. The plainest case is `priority` on instance 114: 0.0% against 71.1%. The Haiku trainer stopped there after writing that no mapping it had tested had support. So the weaker trainer's plateau is not the ceiling of the problem. It is the limit of what that trainer found.
+- **Nothing here is delayed learning.** No run shows a late jump, and the curves have the shape of every earlier run.
+- **It does not say that more rounds cannot help.** No run made rounds 7 to 10. The test shows that the system, as built, does not use the rounds it is given. What a trainer made to go on would do was not tested.
+- **The comparison with Sonnet is reported, not tested.** The Sonnet runs were asked for five rounds, and their curves are continued flat by assumption.
+
+### 20.4 What else the five runs show
+
+- **All five runs pass 16 of 16 checks.**
+- **Every run learned its instance from zero,** to 87.5% to 95.8% on the locked test against the truth, from about 53% with the empty bundle.
+- **The senior was asked more and cost most.** There were 34 consultations, against 18 in the five Sonnet runs. Of the $26.45 the five runs cost, the senior is $16.22, the extractor $8.97 and the Haiku trainer $1.28. The five Sonnet runs cost $29.73, so the cheaper trainer saved about a tenth and ended about three points lower.
+- **Of 33 proposals, 19 were accepted,** 10 changed nothing and 4 were rejected.
+- **Of 22 labels the trainer and the senior both marked as wrong, 22 are wrong in the sealed truth.** The shipped bundles reproduce 0, 1, 0, 0 and 0 of the wrong labels in their test splits.
+
+### 20.5 Deviations and limits
+
+- **Run as registered.** The analysis was run once on all five runs, and the scores by round were not looked at before the last run finished. When the job was restarted, the last log lines of the two finished runs were read: the locked-test score against the labels, and the cost.
+- **One interruption.** A two-hour limit on background jobs stopped the job once. Run 113 was resumed inside its round 2 and run 114 at the start of its round 3. The package, scripts, tests and data were identical to the frozen commit `8ee1b4c` when the analysis ran.
+- **Cost.** $26.45 for the five runs and $4.13 for the pilot, against $35 to $50 estimated before the pilot.
+- **Limits:** five runs; one family of problems; synthetic text documents; a comparison arm that is stored, shorter and not tested against; and no run that went past round 6.
+- **What it means for the project.** The flat curve does not come from a trainer too strong for the problem. A weaker trainer gives the same curve, lower. Two things end a run: the trainer judges that nothing it can defend is left, and code closes a field when fewer than two of its errors could carry a fix. More rounds change neither. Where the weaker trainer ended lower, the stronger one had found a rule on the same data, so the gap is in what the trainer can find and not in how long it is given. Whether the senior could close that gap, by challenging a stop instead of only answering questions, has not been tested.

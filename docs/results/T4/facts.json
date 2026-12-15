@@ -1,0 +1,359 @@
+{
+ "runs": [
+  {
+   "workspace": "runs/T4-111-haiku",
+   "code_version": "8ee1b4c",
+   "trainer_model": "haiku",
+   "rounds_run": 6,
+   "ended": "code: the trainer asked for fix, and code stopped (warranty is closed: its open errors are diagnosed and fewer than two could carry a fix)",
+   "last_round_with_an_accepted_proposal": 2,
+   "proposals": 9,
+   "verdicts": {
+    "accepted": 3,
+    "rejected": 1,
+    "no_change": 5
+   },
+   "proposals_after_the_last_accepted": 5,
+   "moves": 12,
+   "moves_overruled_by_code": 4,
+   "stop_moves_by_the_trainer": 0,
+   "consultations": 9,
+   "resumed": 0,
+   "calls": 1793,
+   "calls_by_agent": {
+    "extractor": 1650,
+    "trainer": 94,
+    "senior": 49
+   },
+   "cost": 6.35,
+   "cost_by_agent": {
+    "extractor": 2.09,
+    "trainer": 0.33,
+    "senior": 3.93
+   },
+   "last_seal": {
+    "train_raw": 0.8731,
+    "val_raw": 0.8753,
+    "val_clean": 0.9264,
+    "coverage": 0.9383
+   },
+   "data_seed": "111",
+   "val_truth_after_round_1": 0.8395,
+   "val_truth_final": 0.9401,
+   "test_truth": 0.9401234567901234,
+   "strong_val_truth_final": 0.9586,
+   "strong_test_truth": 0.9543209876543209,
+   "strong_rounds_run": 5,
+   "strong_cost": 8.62,
+   "test_wrong_labels": 30,
+   "test_wrong_labels_reproduced": 0,
+   "suspects_marked": 15,
+   "suspects_truly_wrong": 15,
+   "test_truth_empty_bundle": 0.5277777777777778,
+   "test_fields_10_points_apart": {
+    "asset_tag": [
+     0.7,
+     0.933
+    ]
+   }
+  },
+  {
+   "workspace": "runs/T4-112-haiku",
+   "code_version": "8ee1b4c",
+   "trainer_model": "haiku",
+   "rounds_run": 5,
+   "ended": "the trainer chose to stop",
+   "last_round_with_an_accepted_proposal": 3,
+   "proposals": 8,
+   "verdicts": {
+    "accepted": 6,
+    "rejected": 1,
+    "no_change": 1
+   },
+   "proposals_after_the_last_accepted": 2,
+   "moves": 10,
+   "moves_overruled_by_code": 1,
+   "stop_moves_by_the_trainer": 1,
+   "consultations": 9,
+   "resumed": 0,
+   "calls": 1900,
+   "calls_by_agent": {
+    "extractor": 1764,
+    "trainer": 86,
+    "senior": 50
+   },
+   "cost": 8.01,
+   "cost_by_agent": {
+    "extractor": 2.45,
+    "trainer": 0.34,
+    "senior": 5.22
+   },
+   "last_seal": {
+    "train_raw": 0.9125,
+    "val_raw": 0.9049,
+    "val_clean": 0.9636,
+    "coverage": 0.9315
+   },
+   "data_seed": "112",
+   "val_truth_after_round_1": 0.9056,
+   "val_truth_final": 0.9488,
+   "test_truth": 0.9580246913580247,
+   "strong_val_truth_final": 0.934,
+   "strong_test_truth": 0.9401234567901234,
+   "strong_rounds_run": 3,
+   "strong_cost": 4.0,
+   "test_wrong_labels": 32,
+   "test_wrong_labels_reproduced": 1,
+   "suspects_marked": 4,
+   "suspects_truly_wrong": 4,
+   "test_truth_empty_bundle": 0.5290123456790123,
+   "test_fields_10_points_apart": {
+    "asset_tag": [
+     0.9,
+     0.667
+    ],
+    "priority": [
+     0.867,
+     0.733
+    ]
+   }
+  },
+  {
+   "workspace": "runs/T4-113-haiku",
+   "code_version": "8ee1b4c",
+   "trainer_model": "haiku",
+   "rounds_run": 2,
+   "ended": "the trainer chose to stop",
+   "last_round_with_an_accepted_proposal": 1,
+   "proposals": 3,
+   "verdicts": {
+    "accepted": 2,
+    "rejected": 1
+   },
+   "proposals_after_the_last_accepted": 1,
+   "moves": 6,
+   "moves_overruled_by_code": 1,
+   "stop_moves_by_the_trainer": 1,
+   "consultations": 4,
+   "resumed": 1,
+   "calls": 907,
+   "calls_by_agent": {
+    "extractor": 847,
+    "trainer": 48,
+    "senior": 12
+   },
+   "cost": 2.21,
+   "cost_by_agent": {
+    "extractor": 1.12,
+    "trainer": 0.16,
+    "senior": 0.94
+   },
+   "last_seal": {
+    "train_raw": 0.8824,
+    "val_raw": 0.8833,
+    "val_clean": 0.9425,
+    "coverage": 0.9438
+   },
+   "data_seed": "113",
+   "val_truth_after_round_1": 0.9352,
+   "val_truth_final": 0.9352,
+   "test_truth": 0.9148148148148149,
+   "strong_val_truth_final": 0.966,
+   "strong_test_truth": 0.9555555555555556,
+   "strong_rounds_run": 4,
+   "strong_cost": 5.56,
+   "test_wrong_labels": 31,
+   "test_wrong_labels_reproduced": 0,
+   "suspects_marked": 0,
+   "suspects_truly_wrong": 0,
+   "test_truth_empty_bundle": 0.5253086419753087,
+   "test_fields_10_points_apart": {
+    "asset_tag": [
+     0.6,
+     0.833
+    ],
+    "priority": [
+     0.578,
+     0.933
+    ],
+    "warranty": [
+     0.6,
+     0.733
+    ]
+   }
+  },
+  {
+   "workspace": "runs/T4-114-haiku",
+   "code_version": "8ee1b4c",
+   "trainer_model": "haiku",
+   "rounds_run": 3,
+   "ended": "the trainer chose to stop",
+   "last_round_with_an_accepted_proposal": 2,
+   "proposals": 3,
+   "verdicts": {
+    "accepted": 3
+   },
+   "proposals_after_the_last_accepted": 0,
+   "moves": 6,
+   "moves_overruled_by_code": 1,
+   "stop_moves_by_the_trainer": 2,
+   "consultations": 2,
+   "resumed": 1,
+   "calls": 986,
+   "calls_by_agent": {
+    "extractor": 930,
+    "trainer": 38,
+    "senior": 18
+   },
+   "cost": 2.72,
+   "cost_by_agent": {
+    "extractor": 1.21,
+    "trainer": 0.12,
+    "senior": 1.4
+   },
+   "last_seal": {
+    "train_raw": 0.8329,
+    "val_raw": 0.8327,
+    "val_clean": 0.862,
+    "coverage": 0.9525
+   },
+   "data_seed": "114",
+   "val_truth_after_round_1": 0.8247,
+   "val_truth_final": 0.879,
+   "test_truth": 0.8746913580246913,
+   "strong_val_truth_final": 0.958,
+   "strong_test_truth": 0.9635802469135802,
+   "strong_rounds_run": 4,
+   "strong_cost": 5.24,
+   "test_wrong_labels": 36,
+   "test_wrong_labels_reproduced": 0,
+   "suspects_marked": 0,
+   "suspects_truly_wrong": 0,
+   "test_truth_empty_bundle": 0.5290123456790123,
+   "test_fields_10_points_apart": {
+    "asset_tag": [
+     0.7,
+     0.867
+    ],
+    "follow_up": [
+     0.744,
+     0.967
+    ],
+    "priority": [
+     0.0,
+     0.711
+    ],
+    "warranty": [
+     0.567,
+     0.9
+    ]
+   }
+  },
+  {
+   "workspace": "runs/T4-115-haiku",
+   "code_version": "8ee1b4c",
+   "trainer_model": "haiku",
+   "rounds_run": 6,
+   "ended": "the trainer chose to stop",
+   "last_round_with_an_accepted_proposal": 3,
+   "proposals": 10,
+   "verdicts": {
+    "accepted": 5,
+    "no_change": 4,
+    "rejected": 1
+   },
+   "proposals_after_the_last_accepted": 4,
+   "moves": 12,
+   "moves_overruled_by_code": 1,
+   "stop_moves_by_the_trainer": 1,
+   "consultations": 10,
+   "resumed": 0,
+   "calls": 1654,
+   "calls_by_agent": {
+    "extractor": 1500,
+    "trainer": 98,
+    "senior": 56
+   },
+   "cost": 7.16,
+   "cost_by_agent": {
+    "extractor": 2.1,
+    "trainer": 0.33,
+    "senior": 4.73
+   },
+   "last_seal": {
+    "train_raw": 0.9102,
+    "val_raw": 0.8586,
+    "val_clean": 0.9443,
+    "coverage": 0.9321
+   },
+   "data_seed": "115",
+   "val_truth_after_round_1": 0.734,
+   "val_truth_final": 0.9173,
+   "test_truth": 0.9432098765432099,
+   "strong_val_truth_final": 0.9407,
+   "strong_test_truth": 0.9709876543209877,
+   "strong_rounds_run": 5,
+   "strong_cost": 6.31,
+   "test_wrong_labels": 31,
+   "test_wrong_labels_reproduced": 0,
+   "suspects_marked": 3,
+   "suspects_truly_wrong": 3,
+   "test_truth_empty_bundle": 0.5277777777777778,
+   "test_fields_10_points_apart": {
+    "warranty": [
+     0.711,
+     0.867
+    ]
+   }
+  }
+ ],
+ "totals": {
+  "runs": 5,
+  "cost": 26.45,
+  "strong_cost": 29.73,
+  "calls": 7240,
+  "cost_by_agent": {
+   "extractor": 8.97,
+   "trainer": 1.28,
+   "senior": 16.22
+  },
+  "calls_by_agent": {
+   "extractor": 6691,
+   "trainer": 364,
+   "senior": 185
+  },
+  "proposals": 33,
+  "verdicts": {
+   "accepted": 19,
+   "rejected": 4,
+   "no_change": 10
+  },
+  "proposals_after_the_last_accepted": 12,
+  "consultations": 34,
+  "moves": 46,
+  "moves_overruled_by_code": 8,
+  "runs_that_ended_before_round_6": 3,
+  "runs_whose_last_accepted_proposal_was_by_round_5": 5,
+  "most_rounds_run": 6,
+  "weak_below_strong_at_the_last_round": 4,
+  "weak_below_strong_on_the_test": 4,
+  "mean_val_truth_final": 0.9241,
+  "mean_strong_val_truth_final": 0.9515,
+  "mean_test_truth": 0.9262,
+  "mean_strong_test_truth": 0.9569,
+  "suspects_marked": 22,
+  "suspects_truly_wrong": 22,
+  "test_wrong_labels_reproduced": [
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "runs_resumed": 2,
+  "fields_10_points_apart": {
+   "haiku_lower": 9,
+   "haiku_higher": 2
+  }
+ }
+}

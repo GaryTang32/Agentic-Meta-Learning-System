@@ -755,6 +755,57 @@ def transfer_tests(plt):
     return True
 
 
+def weaker_trainer(plt):
+    """T4: a Haiku trainer asked for ten rounds, beside the stored Sonnet run on the same instance. One panel an
+    instance. A solid line covers the rounds the run made; after its last round the score is carried flat, as the
+    registration counts it, and drawn dotted. Read from docs/results/T4/analysis.json."""
+    src = RES / "T4" / "analysis.json"
+    if not src.exists():
+        return False
+    a = json.loads(src.read_text())
+    runs = a["runs"]
+    fig, axes = plt.subplots(1, len(runs), figsize=(12.4, 3.9), sharey=True)
+    lo = min(min(r[k]["val_truth_by_round"]) for r in runs for k in ("weak", "strong")) * 100
+    for i, (ax, r) in enumerate(zip(axes, runs)):
+        ends = []
+        for key, name, col in (("strong", "Sonnet", GREY), ("weak", "Haiku", C["blue"])):
+            ys = [v * 100 for v in r[key]["val_truth_by_round"]]
+            n = min(r[key]["rounds_run"], len(ys))
+            xs = list(range(1, len(ys) + 1))
+            ax.plot(xs[n - 1:], ys[n - 1:], color=col, linewidth=1.6, linestyle=(0, (1, 2)), zorder=3)
+            ax.plot(xs[:n], ys[:n], color=col, linewidth=2, marker="o", markersize=4.5, markeredgecolor=SURFACE,
+                    markeredgewidth=0.8, zorder=4)
+            ends.append((ys[-1], name, col))
+        ends.sort()
+        if ends[1][0] - ends[0][0] < 3.4:                         # keep the two end labels apart
+            mid = (ends[0][0] + ends[1][0]) / 2
+            ends = [(mid - 1.7, *ends[0][1:], ends[0][0]), (mid + 1.7, *ends[1][1:], ends[1][0])]
+        else:
+            ends = [(e[0], e[1], e[2], e[0]) for e in ends]
+        for at, name, col, value in ends:
+            ax.text(10.3, at, f"{name}\n{value:.1f}%", fontsize=7.8, color=INK, va="center", ha="left", linespacing=1.05)
+        ax.axvline(5.5, color=INK2, linewidth=0.8, linestyle=(0, (4, 3)), zorder=2)
+        ax.set_xlim(0.5, 13.4)
+        ax.set_xticks([1, 3, 5, 7, 10])
+        ax.set_ylim(lo - 2, 100)
+        ax.grid(axis="x", visible=False)
+        ax.set_xlabel("Round", fontsize=8.5)
+        ax.set_title(f"Instance {r['data_seed']}\nHaiku made {r['weak']['rounds_run']} of 10 rounds", fontsize=9)
+        if i == 0:
+            ax.text(5.65, lo - 1.4, "late gain is counted\nfrom here", fontsize=7.5, color=INK2, va="bottom", ha="left")
+    axes[0].set_ylabel("Validation against the truth, %", fontsize=8.5)
+    g = a["late_gain"]
+    fig.suptitle(f"A weaker trainer asked for ten rounds: no run improved after round 5 "
+                 f"(late gain {g['positive']} of {g['runs']} positive, mean {g['mean_late_gain'] * 100:+.1f} points)",
+                 fontsize=11.5, fontweight="bold", x=0.01, ha="left")
+    fig.text(0.01, 0.005, "Solid: rounds the run made. Dotted: the last sealed bundle, carried flat after the run stopped. "
+             "Sonnet runs are the stored T3 runs, which were asked for 5 rounds.", fontsize=8, color=INK2, ha="left")
+    fig.tight_layout(rect=(0, 0.04, 1, 0.93))
+    fig.savefig(OUT / "weaker_trainer.png", bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
 def _facts() -> dict | None:
     """The audit's numbers, written by scripts/audit_evidence.py from the records."""
     src = RES / "audit" / "facts.json"
@@ -950,7 +1001,7 @@ def main() -> None:
     cost(rows, plt)
     audit(rows, plt)
     repair(plt)
-    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise, anatomy, codebase, transfer, transfer_tests,
+    made = 4 + sum(bool(f(plt)) for f in (noise_passes, asking, journey, generalise, anatomy, codebase, transfer, transfer_tests, weaker_trainer,
                                               gate_audit, evidence_bar, own_accord, fixes_replayed))
     print(f"wrote {made} graphs for {len(rows)} runs to {OUT.relative_to(ROOT)}")
 
