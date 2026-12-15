@@ -1,0 +1,5 @@
+{
+  "consult": "C-0001",
+  "round": 1,
+  "state": "Topic: warranty silent cases, none or default (workorders).\nSkill map:\n- separating \"underivable\" from \"a key defaults it\": 2/5\n- choosing and checking keys (approved, printed, reliable): 2/5\n- sample size and one-off judgement: 3/5 (raised the doubt itself)\n- relating new cases to rules already planned: 1/5\n- precedence of printed line over default: 3/5\nMisconceptions: judges each new batch of sitting cells alone, without checking it against a key pattern already found. It nearly marked three Tannhauser cases as underivable. It also reached for a finer key (asset model) on 5 cases when the coarser key already covered them.\nCovered: maker crosstab, which refuted my bar for a default across all makers. The two-maker mapping is planned but not yet run. c0044 is a suspect label.\nNext: check the experiment's result, then test spaced recall of \"check new cases against an existing pattern\"."
+}

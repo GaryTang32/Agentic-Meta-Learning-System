@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 6 · working bundle v005 · shipped bundle v005
+
+Accuracy by sealed bundle (training clean / validation raw): v002 76% / 69% → v003 93% / 84% → v005 96% / 86% → v005 96% / 86% → v005 96% / 86% → v005 96% / 86%
+Stable errors per field now (of clean training cells): asset_tag 0/50 · completed_date 1/53 · downtime_minutes 0/57 · fault_class 0/58 · fault_code 0/53 · follow_up 2/55 · labour_hours 2/57 · manufacturer 0/58 · parts_cost 0/57 · priority 8/60 · reported_date 1/57 · site_code 0/58 · site_name 0/59 · technician_id 0/59 · technician_name 0/57 · total_cost 6/60 · warranty 17/60 · work_order_number 0/57
+Noise: 14 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0007 total_cost: no_change (the trainer proposed no edits)
+  E-0008 priority: predicted 4 fixed, measured 4 fixed / 1 broken, gain +2.5 → rejected (target gain +2.5 cells is below the threshold 4.6 (noise ±2.3 cells))
+  E-0009 priority: no_change (the trainer proposed no edits)
+  E-0010 priority: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -42.5 cells over 6 experiments; 5 of 6 proposals passed the gate.
+Bundle: 100 card lines · 0 tools · 29 memory entries · 10567 characters
+Knowledge base: 16 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 5: Never submit a step with an empty diagnosis and no prediction. If you are parking a field, write the ceiling arithmetic (reachable cells against the gate threshold) in that same step. · Before the first proposal on a newly chosen field, open every knowledge base item whose applies-when names that field; several have never been opened. · Copy error counts from the brief's per-field table rather than restating them from memory; this round's note gave a different cell count from the brief.
+Budget: $6.91 of $10.00 spent

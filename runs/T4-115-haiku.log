@@ -1,0 +1,50 @@
+round 0: baseline train raw 49.7% · val raw 47.6% · 10 training cells flipped between identical runs · 67.1% of training labels have a known path from the documents
+   move  step 1: fix warranty (trainer) · The field has the most stable errors with a visible failure mode. The fix is the card rule for the eight print
+   asked the senior C-0001 while fixing warranty (round 1): 'warranty silent cases: none or default' · 3 round(s) · closed by the senior · $0.52
+   asked the senior C-0002 while fixing warranty (round 1): 'warranty silent cases' · 2 round(s) · closed by the trainer's step ending · $0.40
+   suspect labels: the trainer named 8, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 73.1% clean 76.0% · val raw 69.4% · coverage 95.1%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +236.0 (threshold 5.3) 
+   E-0002 fix       warranty                           accepted    gain +13.5 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix site_code,technician_id,fault_code (trainer) · One cause, a lookup from a printed name key that the documents do not state, covers all three fields. The cros
+   move  step 1: fix warranty (trainer) · The warranty errors have label support in the documents, unlike the 15 priority errors, which have none. The c
+   asked the senior C-0003 while fixing warranty (round 2): 'warranty silent cells: labels or missing rule' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 5, the senior's blind check agreed on 1
+round 2: 2 experiments · working v003 · train raw 89.0% clean 92.7% · val raw 84.0% · coverage 94.3%
+   E-0003 fix       site_code,technician_id,fault_code accepted    gain +170.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   E-0004 fix       warranty                           no_change    · code ended the step after the notes: the open notes of warranty name 0 cell(s) a fix could [5 notes]
+   senior: 2 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · The largest stable error population (15 cells), with a plausible single mechanism (empty output where P1 is la
+   move  step 1: survey  (trainer) · The asset_tag errors look like a label convention the documents do not print, and no approved key separates th
+   move  step 2: fix asset_tag (code, overruling the trainer: the reply named no move) · 
+   asked the senior C-0004 while fixing priority (round 3): '2-hour window vs P2 in clean cases' · 1 round(s) · closed by the trainer's step ending · $0.30
+   asked the senior C-0005 while choosing the next move (round 3): 'asset_tag zero padding' · 1 round(s) · closed by the trainer's step ending · $0.12
+   asked the senior C-0006 while fixing asset_tag (round 3): 'asset_tag leading zero' · 1 round(s) · closed by the trainer's step ending · $0.13
+   suspect labels: the trainer named 4, the senior's blind check agreed on 2
+round 3: 2 experiments · working v005 · train raw 91.0% clean 95.7% · val raw 85.9% · coverage 93.2%
+   E-0005 fix       priority                           accepted    gain +12.5 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0006 fix       asset_tag                          accepted    gain +8.0 (threshold 2.8)  [12 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix total_cost (trainer) · total_cost has 4 stable errors, and its hints point to a choice between candidates and a misreading, which a c
+   move  step 1: fix priority (trainer) · The two problems are the card's range phrase for response windows and the empty answers that follow from it. R
+   asked the senior C-0007 while fixing total_cost (round 4): 'total_cost truncation vs rounding' · 2 round(s) · closed by the trainer's step ending · $0.26
+   asked the senior C-0008 while fixing priority (round 4): '4-hour priority: row or suspect labels' · 1 round(s) · closed by the trainer's step ending · $0.36
+   asked the senior C-0009 while repairing proposal E-0008 (round 4): 'warranty memory entry ignored on c0009' · 1 round(s) · closed by the trainer's step ending · $0.15
+   suspect labels: the trainer named 3, the senior's blind check agreed on 0
+round 4: 2 experiments · working v005 · train raw 91.0% clean 95.7% · val raw 85.9% · coverage 93.2%
+   E-0007 fix       total_cost                         no_change    · the trainer proposed no edits [4 notes]
+   E-0008 fix       priority                           rejected    gain +2.5 (threshold 4.6) · target gain +2.5 cells is below the threshold 4.6 (noise ±2.3 cells) [5 notes · 1 test run(s)]
+          first try gained +5.5 but damaged asset_tag, warranty; repair: still rejected after repair
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority is the only field with a material number of stable errors (7 of 40 clean cells), and E-0008 failed th
+   code escalated to the senior C-0010 while fixing priority (round 5): 'escalated by code: Proposals for priority have failed 1 time' · 2 round(s) · closed by the trainer's step ending · $0.37
+round 5: 2 experiments · working v005 · train raw 91.0% clean 95.7% · val raw 85.9% · coverage 93.2%
+   E-0009 fix       priority                           no_change    · the trainer proposed no edits [4 notes]
+   E-0010 fix       priority                           no_change    · the trainer proposed no edits
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · No single field reaches the gate threshold with any reachable fix. The remaining cells are one-offs or suspect
+round 6: 0 experiments · working v005 · train raw 91.0% clean 95.7% · val raw 85.9% · coverage 93.2%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v005 raw 89.1% · empty bundle 50.2%
+spent $7.16

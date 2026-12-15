@@ -1,0 +1,2 @@
+- E-0006 (round 3, accepted): The zero drop is a site convention. Before writing a fix, check the label shape per key with crosstab (shapes="true"): here the convention holds at two sites in full and is absent elsewhere. Next, confirm the memory entries reach the extractor on c0018, and whether held-back zero-drop cells fall at these two sites. c0009 and c0109 are single-case label doubts, not a pattern. The card is unchanged; its exact-copy rule is right everywhere else.
+- E-0008 (round 4, rejected): changed while repairing priority

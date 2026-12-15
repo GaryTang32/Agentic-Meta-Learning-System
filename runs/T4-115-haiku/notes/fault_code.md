@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): Three fields share one lookup from a printed name field, and the value mappings with two or more agreeing cases are the right form. Next, check the gate on the held-back cases for Lubrication (weak at 7 of 10, left out) and for Tariq Haddad and Callum Reyes (minority cells on the other side). The superseded card in c0026 must be read as live only.
