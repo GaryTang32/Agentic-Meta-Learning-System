@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): The asset_tag convention is keyed on site, not on the documents. Check a shape crosstab by site before writing any format rule for a field with two conventions. Next: check whether the short-form labels at other sites follow any printed pattern, then check the non-target fields for moves above noise, as the senior advised.

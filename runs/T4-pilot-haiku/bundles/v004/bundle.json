@@ -1,0 +1,470 @@
+{
+  "cards": {
+    "asset_tag": {
+      "definition": "The asset tag of the equipment, as printed: letter prefix, dash, and digits.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the number on the Asset line (or the job card's Asset field) and copy its prefix and digits.\n2. If the Site (the Site line or the site header) is Kirkstead Sawmill or Inverloch Distillery, remove every leading zero from the digits and keep the prefix. Examples: AT-07492 becomes AT-7492; AT-00229 becomes AT-229. For these two sites, stop here.\n3. For every other site, copy the tag exactly as printed, including every leading zero. AT-01119 stays AT-01119. Do not shorten the number.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Asset:\" line of the work order or job card."
+    },
+    "completed_date": {
+      "definition": "The date the work was completed, always in YYYY-MM-DD form.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Convert the printed date to YYYY-MM-DD, as for reported_date.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Work completed on:\" line of the service report, or \"Planned completion\" if no completion line exists."
+    },
+    "downtime_minutes": {
+      "definition": "The downtime of the equipment, in whole minutes.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Convert hours to minutes: 2.5 h becomes 150; 45 min stays 45; 60 min stays 60.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Downtime:\" line of the service report."
+    },
+    "fault_class": {
+      "definition": "The class of the fault, one word such as Mechanical or Electrical.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the value as printed.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Fault class:\" line of the work order."
+    },
+    "fault_code": {
+      "definition": "A short code for the fault, in the form F-99. It is not printed in the documents. It follows from the printed fault class.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the \"Fault class\" value in the documents.\n2. If a stored mapping gives a code for that class, write that code.\n3. If no fault class is printed, or the class has no stored mapping, write F-15.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Fault class\" line on the job card or fault report."
+    },
+    "follow_up": {
+      "definition": "Whether a follow-up visit is needed: YES or NO.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Write YES or NO only. Never copy the remark text, and never leave it empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Follow-up required:\" line of the service report. A checked box or a stated return visit means YES."
+    },
+    "labour_hours": {
+      "definition": "The hours of labour, with two decimal places.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Convert to decimal hours and write two decimal places: 2 h 30 min becomes 2.50; 1 h becomes 1.00; 0.5 h becomes 0.50.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Time on site:\" line of the service report; the \"Estimated labour:\" line is a fallback only."
+    },
+    "manufacturer": {
+      "definition": "The manufacturer of the equipment, without the model code.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Take the words before the model code; e.g. Vossloh-Kern.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Asset:\" line, the text after the asset tag, e.g. \"Vossloh-Kern VK-220\"."
+    },
+    "parts_cost": {
+      "definition": "The total cost of parts, with two decimal places.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Write two decimal places: 94.4 becomes 94.40; 0 becomes 0.00; if there are no parts, write 0.00.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Parts total:\" line, or the total of the parts list."
+    },
+    "priority": {
+      "definition": "A priority code, P1 to P3. It is not printed as a code in the documents.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Write the code that matches the printed word; in the visible cases Normal is P3 and Urgent is P1.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Priority:\" line of the work order."
+    },
+    "reported_date": {
+      "definition": "The date the fault was reported, always in YYYY-MM-DD form.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Convert the printed date to YYYY-MM-DD. 19.02.2026 becomes 2026-02-19; 21 March 2026 becomes 2026-03-21.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Raised:\" or \"Date raised:\" line of the work order."
+    },
+    "site_code": {
+      "definition": "A short code for the site, in the form S-9999. The code is not printed in the documents. It is found from the site name.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Take the site name printed in the documents.\n2. If the memory holds a code for this site name, write that code.\n3. If no code is loaded for this name, write an empty string.\nDo not guess a code from other text.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The site name, as printed on the Site line or the header of the documents."
+    },
+    "site_name": {
+      "definition": "The name of the plant or site where the job was done.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the site name as printed, without the company that does the work.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The header line of the work order, or the \"Site:\" line of the service report."
+    },
+    "technician_id": {
+      "definition": "A short code for the technician, in the form T-999. The code is not printed in the documents. It is found from the technician's name.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Take the person's name from the Technician or Assigned to line.\n2. If the memory holds a code for this name, write that code.\n3. If no code is loaded for this name, write an empty string.\nDo not guess a code from other text.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The person's name after \"Technician:\" or \"Assigned to:\". Ignore any vendor or company name in brackets; the code follows the person, not the vendor."
+    },
+    "technician_name": {
+      "definition": "The name of the technician who did the job.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the name without the company in brackets.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Technician:\" line of the service report, or \"Assigned to:\" on the work order."
+    },
+    "total_cost": {
+      "definition": "The total charge for the job, as a money figure with two decimal places.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the figure from that line, drop any currency symbol, and keep two decimal places (215.6 becomes 215.60). Do not leave total_cost empty. If the line is missing or unclear, copy the job total printed in the report.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line starting \"Total charge:\" in the service report."
+    },
+    "warranty": {
+      "definition": "Whether the job is under warranty: YES or NO.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Write YES if the line says yes, NO if it says no. Never leave it empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Warranty:\" line of the work order or job card."
+    },
+    "work_order_number": {
+      "definition": "The job reference of the maintenance work order, the same number on every document of the case.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the reference exactly, including its prefix, e.g. WO-40580.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Order no.\", \"Job no.\", or \"Job reference\" line on any document."
+    }
+  },
+  "content_hash": "53c59110a1e9819b",
+  "fields": [
+    "work_order_number",
+    "site_name",
+    "site_code",
+    "asset_tag",
+    "manufacturer",
+    "fault_class",
+    "fault_code",
+    "priority",
+    "reported_date",
+    "completed_date",
+    "technician_name",
+    "technician_id",
+    "labour_hours",
+    "downtime_minutes",
+    "parts_cost",
+    "total_cost",
+    "warranty",
+    "follow_up"
+  ],
+  "memory": [
+    {
+      "field": "site_code",
+      "key": "Northgate Press Shop",
+      "key_field": "site_name",
+      "note": "Site codes are fixed per site name.",
+      "value": "S-6178",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Kirkstead Sawmill",
+      "key_field": "site_name",
+      "note": "Site codes are fixed per site name.",
+      "value": "S-7678",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Birchfield Foundry",
+      "key_field": "site_name",
+      "note": "Site codes are fixed per site name.",
+      "value": "S-8342",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Inverloch Distillery",
+      "key_field": "site_name",
+      "note": "Site codes are fixed per site name.",
+      "value": "S-8999",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Fenwick Cold Store",
+      "key_field": "site_name",
+      "note": "Site codes are fixed per site name.",
+      "value": "S-3785",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Marlow Creek Dairy",
+      "key_field": "site_name",
+      "note": "Site codes are fixed per site name.",
+      "value": "S-8074",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Hollins Feed Mill",
+      "key_field": "site_name",
+      "note": "Site codes are fixed per site name.",
+      "value": "S-1413",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Juniper Lane Bakery",
+      "key_field": "site_name",
+      "note": "Site codes are fixed per site name.",
+      "value": "S-2787",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Goran Petrovic",
+      "key_field": "technician_name",
+      "note": "Technician codes are fixed per person.",
+      "value": "T-913",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Yusuf Demir",
+      "key_field": "technician_name",
+      "note": "Technician codes are fixed per person.",
+      "value": "T-868",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Tariq Haddad",
+      "key_field": "technician_name",
+      "note": "Technician codes are fixed per person.",
+      "value": "T-152",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Felix Aubert",
+      "key_field": "technician_name",
+      "note": "Technician codes are fixed per person.",
+      "value": "T-760",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Elsie Thornbury",
+      "key_field": "technician_name",
+      "note": "Technician codes are fixed per person.",
+      "value": "T-169",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Rhys Calloway",
+      "key_field": "technician_name",
+      "note": "Technician codes are fixed per person.",
+      "value": "T-312",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Oksana Bilyk",
+      "key_field": "technician_name",
+      "note": "Technician codes are fixed per person.",
+      "value": "T-707",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Maeve Lindqvist",
+      "key_field": "technician_name",
+      "note": "Technician codes are fixed per person.",
+      "value": "T-282",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Pneumatic",
+      "key_field": "fault_class",
+      "note": "Each printed fault class takes the code it has in most training cases. Mechanical maps to F-15.",
+      "value": "F-68",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Mechanical",
+      "key_field": "fault_class",
+      "note": "Each printed fault class takes the code it has in most training cases. Mechanical maps to F-15.",
+      "value": "F-15",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Hydraulic",
+      "key_field": "fault_class",
+      "note": "Each printed fault class takes the code it has in most training cases. Mechanical maps to F-15.",
+      "value": "F-18",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Controls",
+      "key_field": "fault_class",
+      "note": "Each printed fault class takes the code it has in most training cases. Mechanical maps to F-15.",
+      "value": "F-56",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Lubrication",
+      "key_field": "fault_class",
+      "note": "Each printed fault class takes the code it has in most training cases. Mechanical maps to F-15.",
+      "value": "F-39",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Electrical",
+      "key_field": "fault_class",
+      "note": "Each printed fault class takes the code it has in most training cases. Mechanical maps to F-15.",
+      "value": "F-53",
+      "when": "always"
+    }
+  ],
+  "parent": "v003",
+  "problem": "workorders",
+  "provenance": {
+    "card:asset_tag:definition": "E-0001",
+    "card:asset_tag:how_to_get": "E-0003",
+    "card:asset_tag:where_to_look": "E-0001",
+    "card:completed_date:definition": "E-0001",
+    "card:completed_date:how_to_get": "E-0001",
+    "card:completed_date:where_to_look": "E-0001",
+    "card:downtime_minutes:definition": "E-0001",
+    "card:downtime_minutes:how_to_get": "E-0001",
+    "card:downtime_minutes:where_to_look": "E-0001",
+    "card:fault_class:definition": "E-0001",
+    "card:fault_class:how_to_get": "E-0001",
+    "card:fault_class:where_to_look": "E-0001",
+    "card:fault_code:definition": "E-0004",
+    "card:fault_code:how_to_get": "E-0004",
+    "card:fault_code:where_to_look": "E-0004",
+    "card:follow_up:definition": "E-0001",
+    "card:follow_up:how_to_get": "E-0001",
+    "card:follow_up:where_to_look": "E-0001",
+    "card:labour_hours:definition": "E-0001",
+    "card:labour_hours:how_to_get": "E-0001",
+    "card:labour_hours:where_to_look": "E-0001",
+    "card:manufacturer:definition": "E-0001",
+    "card:manufacturer:how_to_get": "E-0001",
+    "card:manufacturer:where_to_look": "E-0001",
+    "card:parts_cost:definition": "E-0001",
+    "card:parts_cost:how_to_get": "E-0001",
+    "card:parts_cost:where_to_look": "E-0001",
+    "card:priority:definition": "E-0001",
+    "card:priority:how_to_get": "E-0001",
+    "card:priority:where_to_look": "E-0001",
+    "card:reported_date:definition": "E-0001",
+    "card:reported_date:how_to_get": "E-0001",
+    "card:reported_date:where_to_look": "E-0001",
+    "card:site_code:definition": "E-0002",
+    "card:site_code:how_to_get": "E-0002",
+    "card:site_code:where_to_look": "E-0002",
+    "card:site_name:definition": "E-0001",
+    "card:site_name:how_to_get": "E-0001",
+    "card:site_name:where_to_look": "E-0001",
+    "card:technician_id:definition": "E-0002",
+    "card:technician_id:how_to_get": "E-0002",
+    "card:technician_id:where_to_look": "E-0002",
+    "card:technician_name:definition": "E-0001",
+    "card:technician_name:how_to_get": "E-0001",
+    "card:technician_name:where_to_look": "E-0001",
+    "card:total_cost:definition": "E-0001",
+    "card:total_cost:how_to_get": "E-0001",
+    "card:total_cost:where_to_look": "E-0001",
+    "card:warranty:definition": "E-0001",
+    "card:warranty:how_to_get": "E-0001",
+    "card:warranty:where_to_look": "E-0001",
+    "card:work_order_number:definition": "E-0001",
+    "card:work_order_number:how_to_get": "E-0001",
+    "card:work_order_number:where_to_look": "E-0001",
+    "memory:fault_class=Controls|fault_code": "E-0004",
+    "memory:fault_class=Electrical|fault_code": "E-0004",
+    "memory:fault_class=Hydraulic|fault_code": "E-0004",
+    "memory:fault_class=Lubrication|fault_code": "E-0004",
+    "memory:fault_class=Mechanical|fault_code": "E-0004",
+    "memory:fault_class=Pneumatic|fault_code": "E-0004",
+    "memory:site_name=Birchfield Foundry|site_code": "E-0002",
+    "memory:site_name=Fenwick Cold Store|site_code": "E-0002",
+    "memory:site_name=Hollins Feed Mill|site_code": "E-0002",
+    "memory:site_name=Inverloch Distillery|site_code": "E-0002",
+    "memory:site_name=Juniper Lane Bakery|site_code": "E-0002",
+    "memory:site_name=Kirkstead Sawmill|site_code": "E-0002",
+    "memory:site_name=Marlow Creek Dairy|site_code": "E-0002",
+    "memory:site_name=Northgate Press Shop|site_code": "E-0002",
+    "memory:technician_name=Elsie Thornbury|technician_id": "E-0002",
+    "memory:technician_name=Felix Aubert|technician_id": "E-0002",
+    "memory:technician_name=Goran Petrovic|technician_id": "E-0002",
+    "memory:technician_name=Maeve Lindqvist|technician_id": "E-0002",
+    "memory:technician_name=Oksana Bilyk|technician_id": "E-0002",
+    "memory:technician_name=Rhys Calloway|technician_id": "E-0002",
+    "memory:technician_name=Tariq Haddad|technician_id": "E-0002",
+    "memory:technician_name=Yusuf Demir|technician_id": "E-0002",
+    "sop:shared_rules": "E-0001"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one maintenance job on a piece of plant equipment.",
+    "shared_rules": "Output every field in the exact form its label takes. Dates are always YYYY-MM-DD, whatever form the document prints. Money and hours always have two decimal places. Asset tags are copied exactly as printed: the prefix and every digit, including leading zeros. The warranty and follow_up fields are YES or NO, never empty and never a remark. The total_cost field is never left empty: copy the figure its card names."
+  },
+  "tools": {},
+  "version": "v004"
+}

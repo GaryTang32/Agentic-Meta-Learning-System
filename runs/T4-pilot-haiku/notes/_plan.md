@@ -1,0 +1,4 @@
+(survey of round 3)
+1. priority: check whether empty-answer cases (c0007, c0009, c0020, c0025, c0027, c0040) print a priority value in their documents. Then write a card rule for the printed label, or a post tool if the value is a digit that needs normalising. Fix the digit swaps (c0004, c0012) in the same pass only if they share the cause. Kind: rule first, tool if the rule does not cover the empties.
+2. fault_code: check the printed code field in the five listed cells (c0027, c0041, c0057, c0093, c0095) against the extractor's transcript. If the extractor reads a neighbouring number, write a card rule that names the code's field label. Kind: rule. Run after priority, because a shared card could disturb it.
+3. Everything else: no edit. Ask the senior to confirm that the site, asset, warranty, and technician errors are wrong labels before they are closed.

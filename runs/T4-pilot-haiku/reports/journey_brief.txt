@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 5 · working bundle v006 · shipped bundle v006
+
+Accuracy by sealed bundle (training clean / validation raw): v000 51% / 49% → v002 87% / 79% → v004 94% / 86% → v006 98% / 89% → v006 98% / 89% → v006 98% / 89%
+Stable errors per field now (of clean training cells): asset_tag 0/57 · completed_date 1/56 · downtime_minutes 0/56 · fault_class 1/56 · fault_code 7/60 · follow_up 1/55 · labour_hours 2/58 · manufacturer 0/59 · parts_cost 0/55 · priority 0/55 · reported_date 0/54 · site_code 0/53 · site_name 0/57 · technician_id 0/57 · technician_name 0/57 · total_cost 0/55 · warranty 1/48 · work_order_number 0/58
+Noise: 8 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0004 fault_code: predicted 39 fixed, measured 41 fixed / 2 broken, gain +40.0 → accepted
+  E-0005 priority: predicted 4 fixed, measured 14 fixed / 0 broken, gain +14.5 → accepted
+  E-0006 priority: predicted 10 fixed, measured 19 fixed / 0 broken, gain +19.0 → accepted
+  E-0007 fault_code: no_change (code ended the step after the notes: the open notes of fault_code name 0 cell(s) a fix could turn right (5 open note(s) )
+Your prediction record: predicted minus measured fixes averages -32.5 cells over 6 experiments; 6 of 6 proposals passed the gate.
+Bundle: 67 card lines · 0 tools · 22 memory entries · 7562 characters
+Knowledge base: 12 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 4: Before choosing a target field, read its error-hint mix: if every stable error is label_not_in_docs and the count is at or under the noise level (8 cells), skip it and pick a field with reading or wrong_candidate hints. · Your prediction is still about a third of the measured gain: write the number from a search or crosstab over every training case carrying the cue, and state that count in the prediction. · When a mapping already explains about 80% of a field and the leftovers are minority labels with no further printed cue, log them as suspect labels and move on rather than opening a new step.
+Budget: $3.88 of $10.00 spent

@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before choosing a target field, read its error-hint mix: if every stable error is label_not_in_docs and the count is at or under the noise level (8 cells), skip it and pick a field with reading or wrong_candidate hints.",
+    "Your prediction is still about a third of the measured gain: write the number from a search or crosstab over every training case carrying the cue, and state that count in the prediction.",
+    "When a mapping already explains about 80% of a field and the leftovers are minority labels with no further printed cue, log them as suspect labels and move on rather than opening a new step."
+  ],
+  "round": 4
+}
