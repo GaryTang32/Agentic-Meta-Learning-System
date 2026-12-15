@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 6 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v002 83% / 78% → v003 93% / 88% → v003 93% / 88% → v003 93% / 88% → v003 93% / 88% → v003 93% / 88%
+Stable errors per field now (of clean training cells): asset_tag 22/60 · completed_date 8/59 · downtime_minutes 0/56 · fault_class 0/58 · fault_code 11/60 · follow_up 3/53 · labour_hours 1/55 · manufacturer 0/58 · parts_cost 0/51 · priority 0/57 · reported_date 0/56 · site_code 1/54 · site_name 0/56 · technician_id 0/55 · technician_name 0/58 · total_cost 1/51 · warranty 22/60 · work_order_number 0/56
+Noise: 4 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0006 warranty: no_change (code ended the step after the notes: the open notes of warranty name 1 cell(s) a fix could turn right (12 open note(s) i)
+  E-0007 fault_code: no_change (the trainer proposed no edits)
+  E-0008 follow_up: no_change (code ended the step after the notes: the open notes of follow_up name 1 cell(s) a fix could turn right (3 open note(s) i)
+  E-0009 completed_date: no_change (code ended the step after the notes: the open notes of completed_date name 0 cell(s) a fix could turn right (6 open note)
+Your prediction record: predicted minus measured fixes averages -43.2 cells over 4 experiments; 3 of 4 proposals passed the gate.
+Bundle: 84 card lines · 0 tools · 20 memory entries · 9661 characters
+Knowledge base: 11 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 5: Before choosing a field, count its errors with reading or wrong_candidate hints and pick the field with the most. Fields whose errors are all label_not_in_docs have produced 0 edits in five of five tries. · Every reply must name a move. A reply with no move was overruled by code in round 5, which wasted the step. · On the chosen field, write a numeric prediction and propose the cheapest edit in the same step, then let the gate decide. Do not end on an open question.
+Budget: $6.12 of $10.00 spent

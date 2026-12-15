@@ -1,0 +1,12 @@
+(survey of round 1)
+1. **Mapped codes: site_code, technician_id, fault_code.** Shared cause: the label is a fixed code for a visible name (site name, technician name, fault class), and the extractor returns blank. About 116 stable cells across the three fields. Fix: `learn_mapping` on each code with a key that is printed in the documents. Before writing it, run `crosstab` to confirm each key separates the labels and that the key is visible. Order: first.
+
+2. **Warranty and follow_up.** Warranty: 8 reading errors, all label NO and extractor YES, so the extractor is biased one way. Fix: a card rule stating the condition for NO, written for the whole pattern. Follow_up: 7 errors in the opposite direction (label YES, extractor NO). Fix: a card rule in the same way, after warranty is measured. Both fields are read in one pass, so check that each edit does not move the other. Use `split_group` only if they measurably disturb each other. Order: second, then follow_up as a separate move.
+
+3. **Identifier padding: asset_tag.** The extractor pads the number to five digits (AT-9120 read as AT-09120, AT-635 as AT-00635), but labels keep the printed digit count. Fix: a post tool that copies the digits as printed, with tests for a 3-digit, a 4-digit and a 5-digit case, and an unpadded value it must leave alone. work_order_number is a different mechanism (different numbers, not padding) and is not in this group. Order: third.
+
+4. **Derived money: total_cost, parts_cost, labour_hours, downtime_minutes.** Suspected cause: labels are sums or products (for example parts plus labour times a rate) that are not printed. This is unconfirmed. Check with `label_profile` and `doc_search` before proposing anything. If the derivation holds, use a pre tool or a numbered card procedure. If it does not, leave these fields alone and ask the senior first. Order: fourth, contingent on the check.
+
+5. **Dates: reported_date, completed_date.** Errors run from −139 to +100 days in both directions, so this is not a day/month swap. Investigate with `transcript` before proposing. Probably no bundle fix. Any decision to leave them alone as label noise goes to the senior. Order: fifth.
+
+6. **Singletons: manufacturer, priority, fault_class, technician_name, site_name, work_order_number.** Mostly one-offs under the rule. Exception: two site_name errors and one work_order_number error come from the same case …[truncated]

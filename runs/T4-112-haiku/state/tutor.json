@@ -1,0 +1,5 @@
+{
+  "consult": "C-0009",
+  "round": 5,
+  "state": "Topic: label-noise vs fixable silent fields; workorders v006.\nSkill map:\n- gate scoring of empty vs wrong: 4/5 (applied it to if_silent unprompted: blanks needed, 0 found)\n- gate arithmetic (net gain vs 3.6): 2/5 (predicted 4 fixed / 1 broken, net 3, without checking it against 3.6)\n- form of fix (mapping vs none): 3/5\n- label noise vs hidden key: 3/5 (used the flags well; still asks for confirmation instead of deciding)\n- verifying own claims: 3/5 (caught the stale clean-board count and corrected it)\n- predictions: 2/5 (predictions far off; does not yet count the cases a fix can reach)\nMisconceptions: the clean-cell board equals all errors; any 80% key is worth a mapping regardless of whether the outputs are blank.\nCovered: warranty closed (0 blank errors); priority is capped at a gain of 2.\nOpen: site_code (2 failed proposals; E-0007 broke 7). Retest gate arithmetic unprompted."
+}

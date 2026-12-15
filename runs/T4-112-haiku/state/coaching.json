@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before writing a prediction, read the edit's applied line and diff it against the current bundle. If the entry and skip counts match what is already shipped, the edit adds nothing, so predict 0 fixes from it.",
+    "Explain a gated loss only with edits that were actually sent. An explanation taken from a pre-gate test (such as a card rewrite you later withdrew) cannot account for the gated result.",
+    "When a tool reports keys \"skipped for thin evidence\", name which keys were skipped before you rely on any of them. If a needed key was skipped, send it as an explicit single entry and say so in the claim."
+  ],
+  "round": 4
+}

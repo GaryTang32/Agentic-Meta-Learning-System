@@ -1,0 +1,43 @@
+round 0: baseline train raw 50.2% · val raw 49.6% · 11 training cells flipped between identical runs · 60.7% of training labels have a known path from the documents
+   move  step 1: fix site_code,fault_code,technician_id (trainer) · Three coded identifiers are absent from the documents, and each is predicted by a visible sibling field with 8
+   asked the senior C-0001 while writing the first bundle (round 1): 'first bundle: codes not in documents, priority mapping' · 1 round(s) · closed by the trainer's step ending · $1.26
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 87.2% clean 92.9% · val raw 86.1% · coverage 93.5%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +240.5 (threshold 6.8) 
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +153.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority has the most stable errors, and the errors fall into two causes that need different fixes. Five cells
+   move  step 1: fix priority (trainer) · I'm choosing priority: 16 stable errors, all `label_not_in_docs`, with 14 of 16 being empty answers or a wrong
+   asked the senior C-0002 while fixing priority (round 2): 'Normal to P3: notes for three cases' · 1 round(s) · closed by the trainer's step ending · $0.22
+   asked the senior C-0003 while fixing priority (round 2): 'priority silent cases and response-hours pattern' · 1 round(s) · closed by the trainer's step ending · $0.16
+   suspect labels: the trainer named 3, the senior's blind check agreed on 0
+round 2: 2 experiments · working v004 · train raw 88.3% clean 94.2% · val raw 87.0% · coverage 93.4%
+   E-0003 fix       priority                           accepted    gain +11.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       priority                           accepted    gain +3.0 (threshold 2.0)  [9 notes · 1 test run(s)]
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority has the most stable errors (16 of 40 clean training cells), and all 16 are `label_not_in_docs`, so th
+   move  step 1: fix asset_tag (code, overruling the trainer: the reply named no move) · 
+   asked the senior C-0004 while fixing priority (round 3): 'priority window mapping and the 4h cases' · 2 round(s) · closed by the trainer's step ending · $0.56
+   asked the senior C-0005 while choosing the next move (round 3): 'asset_tag 4-digit labels' · 1 round(s) · closed by the trainer's step ending · $0.06
+   asked the senior C-0006 while fixing asset_tag (round 3): 'asset_tag leading zeros' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 4, the senior's blind check agreed on 3
+round 3: 2 experiments · working v006 · train raw 91.2% clean 97.6% · val raw 90.5% · coverage 93.2%
+   E-0005 fix       priority                           accepted    gain +18.0 (threshold 2.0)  [5 notes · 1 test run(s)]
+   E-0006 fix       asset_tag                          accepted    gain +14.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix site_code (trainer) · The ten errors are all labels missing from the documents, and the shape crosstab shows no convention, but `sit
+   move  step 1: fix site_code (trainer) · I am choosing a fix on site_code only, but only after the crosstabs and the senior's answer. E-0007 failed on 
+   asked the senior C-0007 while fixing site_code (round 4): 'site_code Inverloch leave-alone' · 3 round(s) · closed by the senior · $0.41
+   asked the senior C-0008 while fixing site_code (round 4): 'site_code Inverloch mapping after E-0007' · 2 round(s) · closed by the trainer's step ending · $0.58
+   suspect labels: the trainer named 6, the senior's blind check agreed on 1
+round 4: 2 experiments · working v006 · train raw 91.2% clean 97.6% · val raw 90.5% · coverage 93.2%
+   E-0007 fix       site_code                          rejected    gain -13.5 (threshold 3.6) · target gain -13.5 cells is below the threshold 3.6 (noise ±1.8 cells) [10 notes · 1 test run(s)]
+   E-0008 fix       site_code                          no_change    · the trainer proposed no edits
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: survey  (trainer) · Only priority has more than one stable error, and all four are labels the documents do not state. Fault_class 
+   move  step 1: stop  (trainer) · Priority's only candidate fallback reaches one blank cell, which cannot clear the 3.6-cell gate. Warranty's ni
+   asked the senior C-0009 while choosing the next move (round 5): 'priority silent cases' · 3 round(s) · closed by the senior · $0.23
+round 5: 0 experiments · working v006 · train raw 91.2% clean 97.6% · val raw 90.5% · coverage 93.2%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v006 raw 90.5% · empty bundle 49.4%
+spent $8.01
