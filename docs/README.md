@@ -25,6 +25,7 @@ Every document here is Markdown. The four main ones are also built into HTML pag
 | The outcome of that test, run by run | [`results/T2/analysis.md`](results/T2/analysis.md), and section 18 of [`results.md`](results.md) |
 | The third transfer test: knowledge carried within one family of problems, registered before its runs | [`prereg/T3.md`](prereg/T3.md) |
 | The outcome of that test, run by run | [`results/T3/analysis.md`](results/T3/analysis.md), [`results/T3/facts.md`](results/T3/facts.md), and section 19 of [`results.md`](results.md) |
+| A weaker trainer run for more rounds: does a run keep improving, or jump late? Registered before its runs | [`prereg/T4.md`](prereg/T4.md) |
 | How strongly each claim is supported, and what weakens the evidence | Section 17 of [`results.md`](results.md), and [`overview.md`, "How far the evidence goes"](overview.md#how-far-the-evidence-goes) |
 | The six weaknesses the audit named, the fix for each, and what the records say about it | Section 17.8 of [`results.md`](results.md) |
 | The audit's numbers, as the script wrote them | [`results/audit/AUDIT.md`](results/audit/AUDIT.md) |
