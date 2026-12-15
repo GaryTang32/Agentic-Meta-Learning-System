@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem workorders · round 3 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v000 50% / 49% → v002 82% / 78% → v003 87% / 83% → v003 87% / 83%
+Stable errors per field now (of clean training cells): asset_tag 23/60 · completed_date 0/58 · downtime_minutes 0/57 · fault_class 0/58 · fault_code 0/54 · follow_up 9/60 · labour_hours 1/58 · manufacturer 0/58 · parts_cost 0/53 · priority 60/60 · reported_date 0/57 · site_code 0/54 · site_name 0/54 · technician_id 0/55 · technician_name 0/55 · total_cost 8/60 · warranty 26/60 · work_order_number 0/55
+Noise: 5 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0001 work_order_number,site_name,site_code,as: predicted 120 fixed, measured 192 fixed / 4 broken, gain +196.0 → accepted
+  E-0002 site_code,technician_id: predicted 18 fixed, measured 109 fixed / 0 broken, gain +109.0 → accepted
+  E-0003 fault_code: predicted 48 fixed, measured 54 fixed / 2 broken, gain +54.0 → accepted
+Your prediction record: predicted minus measured fixes averages -56.3 cells over 3 experiments; 3 of 3 proposals passed the gate.
+Bundle: 108 card lines · 0 tools · 20 memory entries · 10016 characters
+Knowledge base: 5 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 2: When a mapping targets cells that are currently empty and the key is consistent, predict close to the number of clean cells it covers. Do not scale down by the raw majority share, because clean cells already exclude most minority labels. · Before giving up on a field whose labels are unexplained, crosstab it against every visible key and record the best consistency. If every key is below about 65% on a three-value field, state that and move to a field with a measured key. · Open the knowledge base items whose "applies when" matches your situation before you diagnose, and cite any that it contradicts.
+Budget: $2.49 of $10.00 spent

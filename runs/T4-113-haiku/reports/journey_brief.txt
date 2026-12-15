@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem workorders · round 2 · working bundle v002 · shipped bundle v002
+
+Accuracy by sealed bundle (training clean / validation raw): v000 49% / 51% → v002 92% / 88% → v002 92% / 88%
+Stable errors per field now (of clean training cells): asset_tag 17/60 · completed_date 1/53 · downtime_minutes 1/54 · fault_class 0/58 · fault_code 0/58 · follow_up 6/60 · labour_hours 5/60 · manufacturer 0/57 · parts_cost 0/55 · priority 11/60 · reported_date 0/58 · site_code 0/56 · site_name 0/54 · technician_id 0/54 · technician_name 0/56 · total_cost 2/52 · warranty 31/60 · work_order_number 0/60
+Noise: 6 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0001 work_order_number,site_name,site_code,as: predicted 150 fixed, measured 236 fixed / 0 broken, gain +247.5 → accepted
+  E-0002 site_code,technician_id,fault_code: predicted 30 fixed, measured 168 fixed / 0 broken, gain +168.0 → accepted
+  E-0003 asset_tag: predicted 11 fixed, measured 0 fixed / 0 broken, gain +0.5 → rejected (target gain +0.5 cells is below the threshold 2.0 (noise ±0.5 cells))
+Your prediction record: predicted minus measured fixes averages -71.0 cells over 3 experiments; 2 of 3 proposals passed the gate.
+Bundle: 73 card lines · 0 tools · 22 memory entries · 8432 characters
+Knowledge base: 6 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 1: Predict fixed cells by counting every cell that shares the mechanism you are fixing, not only the cases you noted. Your predictions were 1.6 to 5.6 times too low. · Before writing a mapping or exception, run a crosstab and check the minority values. If they are other keys' majority codes, they are label noise, so leave them. · When labels have direct support but the extractor says not_found, read one document for the exact wording before editing the card.
+Budget: $1.97 of $10.00 spent

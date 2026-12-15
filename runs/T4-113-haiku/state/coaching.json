@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Predict fixed cells by counting every cell that shares the mechanism you are fixing, not only the cases you noted. Your predictions were 1.6 to 5.6 times too low.",
+    "Before writing a mapping or exception, run a crosstab and check the minority values. If they are other keys' majority codes, they are label noise, so leave them.",
+    "When labels have direct support but the extractor says not_found, read one document for the exact wording before editing the card."
+  ],
+  "round": 1
+}

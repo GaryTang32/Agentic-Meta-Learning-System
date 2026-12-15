@@ -1,0 +1,20 @@
+round 0: baseline train raw 49.1% · val raw 51.4% · 22 training cells flipped between identical runs · 65.5% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · The three code fields are absent from the text but follow a visible name or class key with high consistency, s
+   asked the senior C-0001 while fixing site_code, technician_id, fault_code (round 1): 'site_code: labels not in documents' · 1 round(s) · closed by the trainer's step ending · $0.15
+round 1: 2 experiments · working v002 · train raw 88.2% clean 92.5% · val raw 88.3% · coverage 94.4%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +247.5 (threshold 6.9) 
+   E-0002 fix       site_code,technician_id,fault_code accepted    gain +168.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+resuming from the records (722 model calls so far; code 39d2de2)
+round 0: baseline train raw 49.1% · val raw 51.4% · 22 training cells flipped between identical runs · 65.5% of training labels have a known path from the documents
+   move  step 0: survey  (trainer) · Six fields still fail: warranty (24), asset_tag (9), priority (7), total_cost (2), follow_up (1), labour_hours
+   move  step 1: fix asset_tag (trainer) · asset_tag is the largest single stable failure (9 cells on the situation board, 17 in the field total), its ca
+   move  step 2: fix warranty (code, overruling the trainer: the reply named no move) · 
+   move  step 2: stop  (trainer) · No bundle edit can turn the remaining stable errors right without fitting labels that the documents do not sup
+   asked the senior C-0002 while fixing asset_tag (round 2): 'asset_tag leading zero at Aldgate' · 3 round(s) · closed by the senior · $0.25
+   asked the senior C-0003 while fixing asset_tag (round 2): 'asset_tag 2x2 and site-keyed rule' · 1 round(s) · closed by the trainer's step ending · $0.12
+   asked the senior C-0004 while choosing the next move (round 2): 'asset_tag zero-padding and failed E-0003' · 1 round(s) · closed by the trainer's step ending · $0.06
+round 2: 0 experiments · working v002 · train raw 88.2% clean 92.5% · val raw 88.3% · coverage 94.4%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v002 raw 86.3% · empty bundle 49.5%
+spent $2.21

@@ -1,0 +1,28 @@
+{
+  "approve_keys": [],
+  "backend": "claude-cli",
+  "budget_usd": 10.0,
+  "code_version": "8ee1b4c",
+  "concurrency": 6,
+  "effort": {},
+  "flow": "full",
+  "kb": "on",
+  "kb_carry": "auto",
+  "kb_from": null,
+  "min_gain": 2.0,
+  "models": {
+    "trainer": "haiku"
+  },
+  "noise_mult": 2.0,
+  "problem_name": "workorders",
+  "problem_root": "data/workorders-114",
+  "repair": true,
+  "repeats_train": 2,
+  "repeats_val": 3,
+  "seed": 114,
+  "senior": true,
+  "senior_turns": 4,
+  "shown_cases": 3,
+  "steps_per_round": 2,
+  "trainer_turns": 5
+}

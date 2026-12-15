@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "When a mapping targets cells that are currently empty and the key is consistent, predict close to the number of clean cells it covers. Do not scale down by the raw majority share, because clean cells already exclude most minority labels.",
+    "Before giving up on a field whose labels are unexplained, crosstab it against every visible key and record the best consistency. If every key is below about 65% on a three-value field, state that and move to a field with a measured key.",
+    "Open the knowledge base items whose \"applies when\" matches your situation before you diagnose, and cite any that it contradicts."
+  ],
+  "round": 2
+}

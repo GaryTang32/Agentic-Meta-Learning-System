@@ -1,0 +1,8 @@
+{"action": "hitlist", "context": "fix-r2-fault_code", "ids": ["K-0001", "K-0002", "K-0003", "K-0004"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported fault code", "role": "trainer", "ts": "2026-12-15T06:04:44Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0001"], "query": "", "role": "trainer", "ts": "2026-12-15T06:12:49Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0002"], "query": "", "role": "trainer", "ts": "2026-12-15T06:12:49Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0003"], "query": "", "role": "trainer", "ts": "2026-12-15T06:12:49Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0004"], "query": "", "role": "trainer", "ts": "2026-12-15T06:12:49Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0005"], "query": "", "role": "trainer", "ts": "2026-12-15T06:12:49Z"}
+{"action": "hitlist", "context": "fix-r3-priority", "ids": ["K-0003", "K-0001", "K-0002", "K-0006", "K-0004"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported priority", "role": "trainer", "ts": "2026-12-15T06:14:30Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0003"], "query": "", "role": "trainer", "ts": "2026-12-15T06:16:45Z"}

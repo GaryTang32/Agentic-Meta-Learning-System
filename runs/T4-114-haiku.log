@@ -1,0 +1,22 @@
+round 0: baseline train raw 49.2% · val raw 49.1% · 17 training cells flipped between identical runs · 58.1% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id (trainer) · Both fields are labels that are not printed in the documents but follow a visible name (site_name, technician_
+   asked the senior C-0001 while fixing site_code, technician_id (round 1): 'site_code: code fixed per site name' · 2 round(s) · closed by the trainer's step ending · $0.19
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 78.0% clean 81.8% · val raw 78.2% · coverage 95.4%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +196.0 (threshold 6.5) 
+   E-0002 fix       site_code,technician_id            accepted    gain +109.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix fault_code (trainer) · The fault_code labels are not in the documents, and fault_class is printed on every case with 78–100% consiste
+   move  step 1: stop  (trainer) · Priority's labels cannot be explained from the documents with the keys I can check. I have asked for the senio
+   asked the senior C-0002 while fixing fault_code (round 2): 'fault_code per-class counts' · 1 round(s) · closed by the trainer's step ending · $0.15
+round 2: 1 experiments · working v003 · train raw 83.3% clean 87.4% · val raw 83.3% · coverage 95.2%
+   E-0003 fix       fault_code                         accepted    gain +54.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+resuming from the records (803 model calls so far; code 39d2de2)
+round 0: baseline train raw 49.2% · val raw 49.1% · 17 training cells flipped between identical runs · 58.1% of training labels have a known path from the documents
+   move  step 0: fix priority (code, overruling the trainer: the reply named no move) · 
+   move  step 0: stop  (trainer) · Priority is 40 of 40 clean cells wrong, every visible key (fault_class, fault_code, site_code, site_name, tech
+round 3: 0 experiments · working v003 · train raw 83.3% clean 87.4% · val raw 83.3% · coverage 95.2%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v003 raw 81.6% · empty bundle 49.3%
+spent $2.72
