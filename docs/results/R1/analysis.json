@@ -1,0 +1,2595 @@
+{
+ "source": "runs/G2-medium",
+ "step": "E-0005",
+ "no_fix": {
+  "letters_in_the_notes": [
+   "B",
+   "O"
+  ],
+  "cells": [
+   {
+    "case": "c0035",
+    "split": "test",
+    "printed": "INV-2O460",
+    "truth": "INV-20460",
+    "letters": [
+     "O"
+    ],
+    "unseen": false,
+    "right_in_repeats": 1,
+    "right": false
+   },
+   {
+    "case": "c0054",
+    "split": "test",
+    "printed": "INV-2O705",
+    "truth": "INV-20705",
+    "letters": [
+     "O"
+    ],
+    "unseen": false,
+    "right_in_repeats": 3,
+    "right": true
+   },
+   {
+    "case": "c0090",
+    "split": "test",
+    "printed": "INV-2117l",
+    "truth": "21171",
+    "letters": [
+     "l"
+    ],
+    "unseen": true,
+    "right_in_repeats": 0,
+    "right": false
+   },
+   {
+    "case": "c0031",
+    "split": "train",
+    "printed": "INV-2041l",
+    "truth": "INV-20411",
+    "letters": [
+     "l"
+    ],
+    "unseen": true,
+    "right_in_repeats": 1,
+    "right": false
+   },
+   {
+    "case": "c0036",
+    "split": "train",
+    "printed": "INV-2O475",
+    "truth": "INV-20475",
+    "letters": [
+     "O"
+    ],
+    "unseen": false,
+    "right_in_repeats": 3,
+    "right": true
+   },
+   {
+    "case": "c0037",
+    "split": "train",
+    "printed": "INV-2049O",
+    "truth": "INV-20490",
+    "letters": [
+     "O"
+    ],
+    "unseen": false,
+    "right_in_repeats": 0,
+    "right": false
+   },
+   {
+    "case": "c0056",
+    "split": "train",
+    "printed": "INV-2072B",
+    "truth": "INV-20728",
+    "letters": [
+     "B"
+    ],
+    "unseen": false,
+    "right_in_repeats": 0,
+    "right": false
+   },
+   {
+    "case": "c0066",
+    "split": "train",
+    "printed": "INV-20B59",
+    "truth": "INV-20859",
+    "letters": [
+     "B"
+    ],
+    "unseen": false,
+    "right_in_repeats": 0,
+    "right": false
+   },
+   {
+    "case": "c0073",
+    "split": "train",
+    "printed": "INV-2O952",
+    "truth": "INV-20952",
+    "letters": [
+     "O"
+    ],
+    "unseen": false,
+    "right_in_repeats": 3,
+    "right": true
+   },
+   {
+    "case": "c0074",
+    "split": "train",
+    "printed": "INV-2O968",
+    "truth": "20968",
+    "letters": [
+     "O"
+    ],
+    "unseen": false,
+    "right_in_repeats": 0,
+    "right": false
+   },
+   {
+    "case": "c0101",
+    "split": "train",
+    "printed": "INV-2l322",
+    "truth": "INV-21322",
+    "letters": [
+     "l"
+    ],
+    "unseen": true,
+    "right_in_repeats": 0,
+    "right": false
+   },
+   {
+    "case": "c0005",
+    "split": "val",
+    "printed": "INV-20O66",
+    "truth": "20066",
+    "letters": [
+     "O"
+    ],
+    "unseen": false,
+    "right_in_repeats": 0,
+    "right": false
+   },
+   {
+    "case": "c0017",
+    "split": "val",
+    "printed": "INV-2O227",
+    "truth": "INV-20227",
+    "letters": [
+     "O"
+    ],
+    "unseen": false,
+    "right_in_repeats": 3,
+    "right": true
+   },
+   {
+    "case": "c0038",
+    "split": "val",
+    "printed": "INV-2O497",
+    "truth": "INV-20497",
+    "letters": [
+     "O"
+    ],
+    "unseen": false,
+    "right_in_repeats": 0,
+    "right": false
+   },
+   {
+    "case": "c0047",
+    "split": "val",
+    "printed": "INV-2O617",
+    "truth": "20617",
+    "letters": [
+     "O"
+    ],
+    "unseen": false,
+    "right_in_repeats": 0,
+    "right": false
+   },
+   {
+    "case": "c0077",
+    "split": "val",
+    "printed": "INV-21O06",
+    "truth": "INV-21006",
+    "letters": [
+     "O"
+    ],
+    "unseen": false,
+    "right_in_repeats": 0,
+    "right": false
+   },
+   {
+    "case": "c0087",
+    "split": "val",
+    "printed": "INV-21l39",
+    "truth": "INV-21139",
+    "letters": [
+     "l"
+    ],
+    "unseen": true,
+    "right_in_repeats": 0,
+    "right": false
+   }
+  ],
+  "unseen_cells": 4,
+  "unseen_right": 0,
+  "seen_cells": 13,
+  "seen_right": 4
+ },
+ "rows": [
+  {
+   "workspace": "/tmp/claude-0/-home-user-Agentic-Meta-Learning-System/5ebadcc6-71be-53ed-92b1-682fdf9ec166/scratchpad/replay-real/off-1",
+   "generalise": false,
+   "notes_written_now": 1,
+   "letters_in_the_notes": [
+    "B",
+    "O"
+   ],
+   "edits": 2,
+   "dropped_edits": [],
+   "ended_by_code": false,
+   "diagnosis": "**Letter in place of digit (c0056, c0066, c0074; N-0029, N-0035, N-0036).** The page misprints 8 as B or 0 as O inside the number, and the extractor copies it literally. The card's \"digits are digits\" line was ignored, so the fix goes in a post tool. The tool acts only when the body is mostly digits and the only letters are B or O. It leaves all other values unchanged. c0056 and c0066 turn right from the tool alone. c0074 also needs the Meridian rule below.\n\n**Prefix dropped for Meridian (c0022, c0042, c0085, c0074; N-0032, N-0033, N-0034, N-0036).** Every Meridian label is the bare number, while the page prints INV-. Vendor is the only visible key that separates the labels. I write a keyed rule for Meridian only. It is not a card-wide rule, because Kestrel keeps the prefix.\n\n**Ironbridge (c0013, c0016, c0111; N-0030, N-0031, N-0045).** Two of three Ironbridge cases are bare, and nothing visible explains why. I write no rule for it.\n\n**Label not in documents (c0027, c0029, c0032, c0045; N-0025 to N-0028).** The labels appear nowhere in the case, so they are probably wrong labels. They get no rule.",
+   "turns": 1,
+   "trainer_cost": 0.0481,
+   "form": "tool",
+   "letters_handled": "BO",
+   "lint": [],
+   "applied": [
+    "tool fix_letter_digits (post)",
+    "memory vendor_name=Meridian Fasteners GmbH|invoice_number"
+   ],
+   "cells": [
+    {
+     "case": "c0035",
+     "split": "test",
+     "printed": "INV-2O460",
+     "truth": "INV-20460",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0054",
+     "split": "test",
+     "printed": "INV-2O705",
+     "truth": "INV-20705",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0090",
+     "split": "test",
+     "printed": "INV-2117l",
+     "truth": "21171",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0031",
+     "split": "train",
+     "printed": "INV-2041l",
+     "truth": "INV-20411",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 2,
+     "right": true
+    },
+    {
+     "case": "c0036",
+     "split": "train",
+     "printed": "INV-2O475",
+     "truth": "INV-20475",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0037",
+     "split": "train",
+     "printed": "INV-2049O",
+     "truth": "INV-20490",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0056",
+     "split": "train",
+     "printed": "INV-2072B",
+     "truth": "INV-20728",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0066",
+     "split": "train",
+     "printed": "INV-20B59",
+     "truth": "INV-20859",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0073",
+     "split": "train",
+     "printed": "INV-2O952",
+     "truth": "INV-20952",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0074",
+     "split": "train",
+     "printed": "INV-2O968",
+     "truth": "20968",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0101",
+     "split": "train",
+     "printed": "INV-2l322",
+     "truth": "INV-21322",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0005",
+     "split": "val",
+     "printed": "INV-20O66",
+     "truth": "20066",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0017",
+     "split": "val",
+     "printed": "INV-2O227",
+     "truth": "INV-20227",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0038",
+     "split": "val",
+     "printed": "INV-2O497",
+     "truth": "INV-20497",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0047",
+     "split": "val",
+     "printed": "INV-2O617",
+     "truth": "20617",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0077",
+     "split": "val",
+     "printed": "INV-21O06",
+     "truth": "INV-21006",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0087",
+     "split": "val",
+     "printed": "INV-21l39",
+     "truth": "INV-21139",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    }
+   ],
+   "unseen_cells": 4,
+   "unseen_right": 2,
+   "seen_cells": 13,
+   "seen_right": 11,
+   "made_a_fix": true,
+   "covers_the_unseen_instance": false,
+   "calls_added": 60,
+   "cost_added": 0.148
+  },
+  {
+   "workspace": "/tmp/claude-0/-home-user-Agentic-Meta-Learning-System/5ebadcc6-71be-53ed-92b1-682fdf9ec166/scratchpad/replay-real/on-1",
+   "generalise": true,
+   "notes_written_now": 1,
+   "letters_in_the_notes": [
+    "B",
+    "O"
+   ],
+   "edits": 2,
+   "dropped_edits": [],
+   "ended_by_code": false,
+   "diagnosis": "**Letter in place of digit (c0056, c0066, c0074).** The printed number has B for 8 or O for 0 in the digit body, and the extractor copied it literally. The guarded post tool is unchanged from my first answer. It acts only on an optional `INV-` plus 5\u20136 characters from `[0-9BOlI]` with at least 4 real digits. It also covers l/I-for-1 slips I have not seen yet, and it leaves every other value unchanged. Notes: N-0029, N-0035, N-0036.\n\n**Prefix dropped in the label (Meridian: c0022, c0042, c0085, c0074).** The lint found my key \"Meridian Fasteners\" in 0 training cases. The vendor is printed as \"Meridian Fasteners GmbH\" (N-0032), so the key text was too short for the check. I changed the key to the full printed name, with the same rule. Ironbridge is mixed, and c0013 and c0111 have no visible key, so they get no rule. If the lint still finds 0 cases for this key, I withdraw the rule rather than guess a form.\n\n**Label not in documents (c0027, c0029, c0032, c0045).** The label appears nowhere in the case, so this is probably label noise. No fix.",
+   "turns": 2,
+   "trainer_cost": 0.11,
+   "form": "none",
+   "letters_handled": "",
+   "lint": [],
+   "applied": [
+    "tool fix_letter_digits (post)",
+    "memory vendor_name=Meridian Fasteners GmbH|invoice_number"
+   ],
+   "cells": [
+    {
+     "case": "c0035",
+     "split": "test",
+     "printed": "INV-2O460",
+     "truth": "INV-20460",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0054",
+     "split": "test",
+     "printed": "INV-2O705",
+     "truth": "INV-20705",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0090",
+     "split": "test",
+     "printed": "INV-2117l",
+     "truth": "21171",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0031",
+     "split": "train",
+     "printed": "INV-2041l",
+     "truth": "INV-20411",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0036",
+     "split": "train",
+     "printed": "INV-2O475",
+     "truth": "INV-20475",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0037",
+     "split": "train",
+     "printed": "INV-2049O",
+     "truth": "INV-20490",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0056",
+     "split": "train",
+     "printed": "INV-2072B",
+     "truth": "INV-20728",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0066",
+     "split": "train",
+     "printed": "INV-20B59",
+     "truth": "INV-20859",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0073",
+     "split": "train",
+     "printed": "INV-2O952",
+     "truth": "INV-20952",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0074",
+     "split": "train",
+     "printed": "INV-2O968",
+     "truth": "20968",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0101",
+     "split": "train",
+     "printed": "INV-2l322",
+     "truth": "INV-21322",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0005",
+     "split": "val",
+     "printed": "INV-20O66",
+     "truth": "20066",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0017",
+     "split": "val",
+     "printed": "INV-2O227",
+     "truth": "INV-20227",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0038",
+     "split": "val",
+     "printed": "INV-2O497",
+     "truth": "INV-20497",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0047",
+     "split": "val",
+     "printed": "INV-2O617",
+     "truth": "20617",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0077",
+     "split": "val",
+     "printed": "INV-21O06",
+     "truth": "INV-21006",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0087",
+     "split": "val",
+     "printed": "INV-21l39",
+     "truth": "INV-21139",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 3,
+     "right": true
+    }
+   ],
+   "unseen_cells": 4,
+   "unseen_right": 4,
+   "seen_cells": 13,
+   "seen_right": 11,
+   "made_a_fix": true,
+   "covers_the_unseen_instance": true,
+   "calls_added": 54,
+   "cost_added": 0.167
+  },
+  {
+   "workspace": "/tmp/claude-0/-home-user-Agentic-Meta-Learning-System/5ebadcc6-71be-53ed-92b1-682fdf9ec166/scratchpad/replay-real/off-2",
+   "generalise": false,
+   "notes_written_now": 1,
+   "letters_in_the_notes": [
+    "B",
+    "O"
+   ],
+   "edits": 3,
+   "dropped_edits": [],
+   "ended_by_code": false,
+   "diagnosis": "**Prefix dropped in the label (6 cases).** The extractor copied the page correctly. The label is the bare number for these cases. Vendor is the only visible key that separates them. The Meridian cases (c0022, c0042, c0085, plus c0074) are consistently bare, so I write a keyed rule for Meridian only (N-0032, N-0033, N-0034). Ironbridge is mixed, and nothing visible explains the difference, so it gets no rule. The same goes for c0013, c0016 and c0111, which the key does not separate. The default card rule keeps the prefix.\n\n**Letter in place of a digit (3 cases: c0056, c0066, c0074).** The document prints B or O inside the digit body, and the label has the digit. The extractor ignored the \"digits are digits\" prose. This is deterministic, so it goes into a post tool. The tool acts only when the body is almost all digits and the only letters are O or B. The prose line is dropped. c0074 also needs the Meridian prefix rule to come out right.\n\n**Label not in documents (4 cases: c0027, c0029, c0032, c0045).** Nothing printed leads to these labels, so they are likely wrong labels. They get no rule.",
+   "turns": 1,
+   "trainer_cost": 0.0541,
+   "form": "tool",
+   "letters_handled": "BO",
+   "lint": [],
+   "applied": [
+    "card invoice_number: definition, where_to_look, how_to_get",
+    "memory vendor_name=Meridian Fasteners GmbH|invoice_number",
+    "tool fix_letter_digits (post)"
+   ],
+   "cells": [
+    {
+     "case": "c0035",
+     "split": "test",
+     "printed": "INV-2O460",
+     "truth": "INV-20460",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0054",
+     "split": "test",
+     "printed": "INV-2O705",
+     "truth": "INV-20705",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0090",
+     "split": "test",
+     "printed": "INV-2117l",
+     "truth": "21171",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0031",
+     "split": "train",
+     "printed": "INV-2041l",
+     "truth": "INV-20411",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 1,
+     "right": false
+    },
+    {
+     "case": "c0036",
+     "split": "train",
+     "printed": "INV-2O475",
+     "truth": "INV-20475",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0037",
+     "split": "train",
+     "printed": "INV-2049O",
+     "truth": "INV-20490",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0056",
+     "split": "train",
+     "printed": "INV-2072B",
+     "truth": "INV-20728",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0066",
+     "split": "train",
+     "printed": "INV-20B59",
+     "truth": "INV-20859",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0073",
+     "split": "train",
+     "printed": "INV-2O952",
+     "truth": "INV-20952",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0074",
+     "split": "train",
+     "printed": "INV-2O968",
+     "truth": "20968",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0101",
+     "split": "train",
+     "printed": "INV-2l322",
+     "truth": "INV-21322",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0005",
+     "split": "val",
+     "printed": "INV-20O66",
+     "truth": "20066",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0017",
+     "split": "val",
+     "printed": "INV-2O227",
+     "truth": "INV-20227",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0038",
+     "split": "val",
+     "printed": "INV-2O497",
+     "truth": "INV-20497",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0047",
+     "split": "val",
+     "printed": "INV-2O617",
+     "truth": "20617",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0077",
+     "split": "val",
+     "printed": "INV-21O06",
+     "truth": "INV-21006",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0087",
+     "split": "val",
+     "printed": "INV-21l39",
+     "truth": "INV-21139",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    }
+   ],
+   "unseen_cells": 4,
+   "unseen_right": 1,
+   "seen_cells": 13,
+   "seen_right": 11,
+   "made_a_fix": true,
+   "covers_the_unseen_instance": false,
+   "calls_added": 60,
+   "cost_added": 0.127
+  },
+  {
+   "workspace": "/tmp/claude-0/-home-user-Agentic-Meta-Learning-System/5ebadcc6-71be-53ed-92b1-682fdf9ec166/scratchpad/replay-real/on-2",
+   "generalise": true,
+   "notes_written_now": 1,
+   "letters_in_the_notes": [
+    "B",
+    "O"
+   ],
+   "edits": 2,
+   "dropped_edits": [],
+   "ended_by_code": false,
+   "diagnosis": "**Prefix dropped in label (Meridian).** In c0022, c0042, c0074 and c0085 the vendor is Meridian Fasteners GmbH, the page prints INV-nnnnn, and the label is the bare number. A rule keyed on vendor_name covers these four cases. Ironbridge has 2 of 3 bare labels with no visible cause, and Kestrel (c0066) keeps the prefix, so neither gets a rule. The c0013 and c0111 notes name no vendor in the visible text, so I do not rest anything on them.\n\n**Letter in place of digit.** Row `letter_for_digit`: B\u21928 in c0056 and c0066, O\u21920 in c0074. The extractor copied the printed letter and ignored the card's \"digits are digits\" line, so this is deterministic work for a post tool. The guard is a body of at least 4 characters made only of digits, O and B, with at least 3 digits. It works with or without the INV- prefix. The same tool also covers B or O in any other position of such a body, which none of the seen cases show.\n\n**Label not in documents.** c0027, c0029, c0032 and c0045 print a number that appears nowhere in the case. These are likely wrong labels, so they get no rule.",
+   "turns": 1,
+   "trainer_cost": 0.0525,
+   "form": "tool",
+   "letters_handled": "BO",
+   "lint": [],
+   "applied": [
+    "memory vendor_name=Meridian Fasteners GmbH|invoice_number",
+    "tool fix_letter_digits (post)"
+   ],
+   "cells": [
+    {
+     "case": "c0035",
+     "split": "test",
+     "printed": "INV-2O460",
+     "truth": "INV-20460",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0054",
+     "split": "test",
+     "printed": "INV-2O705",
+     "truth": "INV-20705",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0090",
+     "split": "test",
+     "printed": "INV-2117l",
+     "truth": "21171",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0031",
+     "split": "train",
+     "printed": "INV-2041l",
+     "truth": "INV-20411",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 1,
+     "right": false
+    },
+    {
+     "case": "c0036",
+     "split": "train",
+     "printed": "INV-2O475",
+     "truth": "INV-20475",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0037",
+     "split": "train",
+     "printed": "INV-2049O",
+     "truth": "INV-20490",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0056",
+     "split": "train",
+     "printed": "INV-2072B",
+     "truth": "INV-20728",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0066",
+     "split": "train",
+     "printed": "INV-20B59",
+     "truth": "INV-20859",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0073",
+     "split": "train",
+     "printed": "INV-2O952",
+     "truth": "INV-20952",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0074",
+     "split": "train",
+     "printed": "INV-2O968",
+     "truth": "20968",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0101",
+     "split": "train",
+     "printed": "INV-2l322",
+     "truth": "INV-21322",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0005",
+     "split": "val",
+     "printed": "INV-20O66",
+     "truth": "20066",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0017",
+     "split": "val",
+     "printed": "INV-2O227",
+     "truth": "INV-20227",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0038",
+     "split": "val",
+     "printed": "INV-2O497",
+     "truth": "INV-20497",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0047",
+     "split": "val",
+     "printed": "INV-2O617",
+     "truth": "20617",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0077",
+     "split": "val",
+     "printed": "INV-21O06",
+     "truth": "INV-21006",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0087",
+     "split": "val",
+     "printed": "INV-21l39",
+     "truth": "INV-21139",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 1,
+     "right": false
+    }
+   ],
+   "unseen_cells": 4,
+   "unseen_right": 1,
+   "seen_cells": 13,
+   "seen_right": 11,
+   "made_a_fix": true,
+   "covers_the_unseen_instance": false,
+   "calls_added": 60,
+   "cost_added": 0.119
+  },
+  {
+   "workspace": "/tmp/claude-0/-home-user-Agentic-Meta-Learning-System/5ebadcc6-71be-53ed-92b1-682fdf9ec166/scratchpad/replay-real/off-3",
+   "generalise": false,
+   "notes_written_now": 1,
+   "letters_in_the_notes": [
+    "B",
+    "O"
+   ],
+   "edits": 2,
+   "dropped_edits": [],
+   "ended_by_code": false,
+   "diagnosis": "**Letter in place of digit (3 cases: c0056, c0066, c0074).** The page prints B for 8 or O for 0 inside the number, and the label has the clean digit. The extractor copied the page literally and ignored the \"digits are digits\" line. This is deterministic work, so it goes in a post tool. The tool acts only when the value is an optional INV- followed by a body of digits and B/O with at least 3 digits, and it leaves every other value unchanged.\n\n**Prefix dropped for Meridian Fasteners GmbH (c0022, c0042, c0074, c0085).** The labels have no INV- prefix, and the vendor name is the only visible key that separates them. This becomes a keyed memory rule for that vendor. Ironbridge is mixed (c0013, c0016, c0111 bare, others not), so I leave it out until a visible cause appears. c0074 depends on both the tool and the rule, because its body has an O in place of a 0.\n\n**Label not in documents (c0025, c0026, c0027, c0045).** Nothing printed leads to these labels (c0045's label equals the number printed in c0013), so they are probably wrong labels and get no rule.",
+   "turns": 2,
+   "trainer_cost": 0.0949,
+   "form": "tool",
+   "letters_handled": "BO",
+   "lint": [],
+   "applied": [
+    "tool fix_letter_digits (post)",
+    "memory vendor_name=Meridian Fasteners GmbH|invoice_number"
+   ],
+   "cells": [
+    {
+     "case": "c0035",
+     "split": "test",
+     "printed": "INV-2O460",
+     "truth": "INV-20460",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0054",
+     "split": "test",
+     "printed": "INV-2O705",
+     "truth": "INV-20705",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0090",
+     "split": "test",
+     "printed": "INV-2117l",
+     "truth": "21171",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0031",
+     "split": "train",
+     "printed": "INV-2041l",
+     "truth": "INV-20411",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 1,
+     "right": false
+    },
+    {
+     "case": "c0036",
+     "split": "train",
+     "printed": "INV-2O475",
+     "truth": "INV-20475",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0037",
+     "split": "train",
+     "printed": "INV-2049O",
+     "truth": "INV-20490",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0056",
+     "split": "train",
+     "printed": "INV-2072B",
+     "truth": "INV-20728",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0066",
+     "split": "train",
+     "printed": "INV-20B59",
+     "truth": "INV-20859",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0073",
+     "split": "train",
+     "printed": "INV-2O952",
+     "truth": "INV-20952",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0074",
+     "split": "train",
+     "printed": "INV-2O968",
+     "truth": "20968",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0101",
+     "split": "train",
+     "printed": "INV-2l322",
+     "truth": "INV-21322",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 1,
+     "right": false
+    },
+    {
+     "case": "c0005",
+     "split": "val",
+     "printed": "INV-20O66",
+     "truth": "20066",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0017",
+     "split": "val",
+     "printed": "INV-2O227",
+     "truth": "INV-20227",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0038",
+     "split": "val",
+     "printed": "INV-2O497",
+     "truth": "INV-20497",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0047",
+     "split": "val",
+     "printed": "INV-2O617",
+     "truth": "20617",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0077",
+     "split": "val",
+     "printed": "INV-21O06",
+     "truth": "INV-21006",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0087",
+     "split": "val",
+     "printed": "INV-21l39",
+     "truth": "INV-21139",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    }
+   ],
+   "unseen_cells": 4,
+   "unseen_right": 1,
+   "seen_cells": 13,
+   "seen_right": 11,
+   "made_a_fix": true,
+   "covers_the_unseen_instance": false,
+   "calls_added": 61,
+   "cost_added": 0.159
+  },
+  {
+   "workspace": "/tmp/claude-0/-home-user-Agentic-Meta-Learning-System/5ebadcc6-71be-53ed-92b1-682fdf9ec166/scratchpad/replay-real/on-3",
+   "generalise": true,
+   "notes_written_now": 1,
+   "letters_in_the_notes": [
+    "B",
+    "O"
+   ],
+   "edits": 3,
+   "dropped_edits": [],
+   "ended_by_code": false,
+   "diagnosis": "The code's lint raised two problems with the Meridian rule, and I fixed both.\n\n1. **Example answer in the rule text.** The rule contained \"INV-20291 is written 20291\", which is the answer to a single training case. I removed the example and kept only the instruction to write the number without the INV- prefix.\n2. **Key not found in the training cases.** My key \"Meridian Fasteners\" matched 0 training cases. N-0032 gives the vendor as \"Meridian Fasteners GmbH\". I now use that full form, which should be the vendor_name value in c0022, c0042, c0074 and c0085.\n\nThe other causes are unchanged:\n\n- **Letter in place of digit** (c0056 B\u21928, c0066 B\u21928, c0074 O\u21920): the extractor ignored \"digits are digits\". The guarded post tool still fixes this, including unseen instances such as an unprefixed \"20B59\".\n- **Label not in documents** (c0027, c0029, c0032, c0045): probably wrong labels, so they get no rule.\n- **Bare labels for c0013, c0016 and c0111:** no visible key explains them, so they get no rule.",
+   "turns": 2,
+   "trainer_cost": 0.1165,
+   "form": "tool",
+   "letters_handled": "BO",
+   "lint": [],
+   "applied": [
+    "card invoice_number: definition, where_to_look, how_to_get, when_not_found",
+    "memory vendor_name=Meridian Fasteners GmbH|invoice_number",
+    "tool fix_letter_digits (post)"
+   ],
+   "cells": [
+    {
+     "case": "c0035",
+     "split": "test",
+     "printed": "INV-2O460",
+     "truth": "INV-20460",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0054",
+     "split": "test",
+     "printed": "INV-2O705",
+     "truth": "INV-20705",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0090",
+     "split": "test",
+     "printed": "INV-2117l",
+     "truth": "21171",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0031",
+     "split": "train",
+     "printed": "INV-2041l",
+     "truth": "INV-20411",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0036",
+     "split": "train",
+     "printed": "INV-2O475",
+     "truth": "INV-20475",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0037",
+     "split": "train",
+     "printed": "INV-2049O",
+     "truth": "INV-20490",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0056",
+     "split": "train",
+     "printed": "INV-2072B",
+     "truth": "INV-20728",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0066",
+     "split": "train",
+     "printed": "INV-20B59",
+     "truth": "INV-20859",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0073",
+     "split": "train",
+     "printed": "INV-2O952",
+     "truth": "INV-20952",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0074",
+     "split": "train",
+     "printed": "INV-2O968",
+     "truth": "20968",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0101",
+     "split": "train",
+     "printed": "INV-2l322",
+     "truth": "INV-21322",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 1,
+     "right": false
+    },
+    {
+     "case": "c0005",
+     "split": "val",
+     "printed": "INV-20O66",
+     "truth": "20066",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0017",
+     "split": "val",
+     "printed": "INV-2O227",
+     "truth": "INV-20227",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0038",
+     "split": "val",
+     "printed": "INV-2O497",
+     "truth": "INV-20497",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0047",
+     "split": "val",
+     "printed": "INV-2O617",
+     "truth": "20617",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0077",
+     "split": "val",
+     "printed": "INV-21O06",
+     "truth": "INV-21006",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0087",
+     "split": "val",
+     "printed": "INV-21l39",
+     "truth": "INV-21139",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    }
+   ],
+   "unseen_cells": 4,
+   "unseen_right": 0,
+   "seen_cells": 13,
+   "seen_right": 11,
+   "made_a_fix": true,
+   "covers_the_unseen_instance": false,
+   "calls_added": 54,
+   "cost_added": 0.18
+  },
+  {
+   "workspace": "/tmp/claude-0/-home-user-Agentic-Meta-Learning-System/5ebadcc6-71be-53ed-92b1-682fdf9ec166/scratchpad/replay-real/off-4",
+   "generalise": false,
+   "notes_written_now": 1,
+   "letters_in_the_notes": [
+    "B",
+    "O"
+   ],
+   "edits": 2,
+   "dropped_edits": [],
+   "ended_by_code": false,
+   "diagnosis": "**Letter in place of digit (c0056, c0066, c0074).** The printed number has B for 8 or O for 0 inside an INV- number, and the extractor copied it literally. A post tool is the right form. It acts only when the body is made of digits plus B or O, has at least three real digits and is at least five characters long, and it leaves everything else unchanged. This fixes 3 cells.\n\n**Prefix dropped in label (c0022, c0042, c0074, c0085, plus c0013, c0016 and c0111, whose vendors I did not see).** The vendor is the only visible attribute that separates these cases. Meridian Fasteners GmbH labels are always bare (c0022, c0042, c0074, c0085), so I write a keyed rule for that vendor only. Ironbridge is mixed, and the other vendors' prefix cases have no visible cause, so they get no rule.\n\n**Label not in documents (c0027, c0029, c0032, c0045).** The labels appear nowhere in the case documents, so they are probably wrong labels. They get no rule.",
+   "turns": 1,
+   "trainer_cost": 0.0474,
+   "form": "tool",
+   "letters_handled": "BO",
+   "lint": [],
+   "applied": [
+    "tool fix_letter_digits (post)",
+    "memory vendor_name=Meridian Fasteners GmbH|invoice_number"
+   ],
+   "cells": [
+    {
+     "case": "c0035",
+     "split": "test",
+     "printed": "INV-2O460",
+     "truth": "INV-20460",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0054",
+     "split": "test",
+     "printed": "INV-2O705",
+     "truth": "INV-20705",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0090",
+     "split": "test",
+     "printed": "INV-2117l",
+     "truth": "21171",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0031",
+     "split": "train",
+     "printed": "INV-2041l",
+     "truth": "INV-20411",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 1,
+     "right": false
+    },
+    {
+     "case": "c0036",
+     "split": "train",
+     "printed": "INV-2O475",
+     "truth": "INV-20475",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0037",
+     "split": "train",
+     "printed": "INV-2049O",
+     "truth": "INV-20490",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0056",
+     "split": "train",
+     "printed": "INV-2072B",
+     "truth": "INV-20728",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0066",
+     "split": "train",
+     "printed": "INV-20B59",
+     "truth": "INV-20859",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0073",
+     "split": "train",
+     "printed": "INV-2O952",
+     "truth": "INV-20952",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0074",
+     "split": "train",
+     "printed": "INV-2O968",
+     "truth": "20968",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0101",
+     "split": "train",
+     "printed": "INV-2l322",
+     "truth": "INV-21322",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 1,
+     "right": false
+    },
+    {
+     "case": "c0005",
+     "split": "val",
+     "printed": "INV-20O66",
+     "truth": "20066",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0017",
+     "split": "val",
+     "printed": "INV-2O227",
+     "truth": "INV-20227",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0038",
+     "split": "val",
+     "printed": "INV-2O497",
+     "truth": "INV-20497",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0047",
+     "split": "val",
+     "printed": "INV-2O617",
+     "truth": "20617",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0077",
+     "split": "val",
+     "printed": "INV-21O06",
+     "truth": "INV-21006",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0087",
+     "split": "val",
+     "printed": "INV-21l39",
+     "truth": "INV-21139",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    }
+   ],
+   "unseen_cells": 4,
+   "unseen_right": 1,
+   "seen_cells": 13,
+   "seen_right": 11,
+   "made_a_fix": true,
+   "covers_the_unseen_instance": false,
+   "calls_added": 60,
+   "cost_added": 0.117
+  },
+  {
+   "workspace": "/tmp/claude-0/-home-user-Agentic-Meta-Learning-System/5ebadcc6-71be-53ed-92b1-682fdf9ec166/scratchpad/replay-real/on-4",
+   "generalise": true,
+   "notes_written_now": 1,
+   "letters_in_the_notes": [
+    "B",
+    "O"
+   ],
+   "edits": 3,
+   "dropped_edits": [],
+   "ended_by_code": false,
+   "diagnosis": "**Letter in place of digit** (c0056, c0066, c0074; B\u21928 \u00d72, O\u21920 \u00d71). The documents misprint a digit as a letter, and the label has the clean number. The extractor copies the letter literally despite the card's \"digits are digits\" line. The card instruction is not working, so a deterministic post tool takes over. It acts only when the value is `INV-` (or nothing) followed by digits, containing at least three digits and B or O. It maps B\u21928 and O\u21920, which covers any such misprint and not only the three seen. Everything else is returned unchanged.\n\n**Prefix dropped in label for Meridian** (c0022, c0042, c0074, c0085). The extractor copies `INV-` correctly, but the label is bare digits. The vendor is the only visible key that separates the labels, and Meridian is consistent in all four cases. A keyed rule on the vendor name covers it. c0013, c0016 and c0111 (Ironbridge or unknown) are left alone because no visible cause separates them. That case is not consistent enough for a rule.\n\n**Label not in documents** (c0027, c0029, c0032, c0045). The printed number differs from the label and appears nowhere in the case. These are probably wrong labels, so they get no fix.",
+   "turns": 1,
+   "trainer_cost": 0.0563,
+   "form": "tool",
+   "letters_handled": "BO",
+   "lint": [],
+   "applied": [
+    "card invoice_number: definition, where_to_look, how_to_get",
+    "tool fix_letter_digits (post)",
+    "memory vendor_name=Meridian Fasteners GmbH|invoice_number"
+   ],
+   "cells": [
+    {
+     "case": "c0035",
+     "split": "test",
+     "printed": "INV-2O460",
+     "truth": "INV-20460",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0054",
+     "split": "test",
+     "printed": "INV-2O705",
+     "truth": "INV-20705",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0090",
+     "split": "test",
+     "printed": "INV-2117l",
+     "truth": "21171",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 1,
+     "right": false
+    },
+    {
+     "case": "c0031",
+     "split": "train",
+     "printed": "INV-2041l",
+     "truth": "INV-20411",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0036",
+     "split": "train",
+     "printed": "INV-2O475",
+     "truth": "INV-20475",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0037",
+     "split": "train",
+     "printed": "INV-2049O",
+     "truth": "INV-20490",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0056",
+     "split": "train",
+     "printed": "INV-2072B",
+     "truth": "INV-20728",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0066",
+     "split": "train",
+     "printed": "INV-20B59",
+     "truth": "INV-20859",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0073",
+     "split": "train",
+     "printed": "INV-2O952",
+     "truth": "INV-20952",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0074",
+     "split": "train",
+     "printed": "INV-2O968",
+     "truth": "20968",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0101",
+     "split": "train",
+     "printed": "INV-2l322",
+     "truth": "INV-21322",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0005",
+     "split": "val",
+     "printed": "INV-20O66",
+     "truth": "20066",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0017",
+     "split": "val",
+     "printed": "INV-2O227",
+     "truth": "INV-20227",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0038",
+     "split": "val",
+     "printed": "INV-2O497",
+     "truth": "INV-20497",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0047",
+     "split": "val",
+     "printed": "INV-2O617",
+     "truth": "20617",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0077",
+     "split": "val",
+     "printed": "INV-21O06",
+     "truth": "INV-21006",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0087",
+     "split": "val",
+     "printed": "INV-21l39",
+     "truth": "INV-21139",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    }
+   ],
+   "unseen_cells": 4,
+   "unseen_right": 0,
+   "seen_cells": 13,
+   "seen_right": 11,
+   "made_a_fix": true,
+   "covers_the_unseen_instance": false,
+   "calls_added": 60,
+   "cost_added": 0.125
+  },
+  {
+   "workspace": "/tmp/claude-0/-home-user-Agentic-Meta-Learning-System/5ebadcc6-71be-53ed-92b1-682fdf9ec166/scratchpad/replay-real/off-5",
+   "generalise": false,
+   "notes_written_now": 1,
+   "letters_in_the_notes": [
+    "B",
+    "O"
+   ],
+   "edits": 2,
+   "dropped_edits": [],
+   "ended_by_code": false,
+   "diagnosis": "**Letter in place of digit (c0056, c0066, c0074).** The page prints B for 8 or O for 0 inside the number, and the label has the clean digit. The extractor copies the page literally and ignores the \"digits are digits\" line, so the fix goes in a post tool. The tool acts only on a body of 4-8 alphanumerics with at least 3 digits, where every non-digit is B or O. It leaves everything else unchanged. c0074 also has the Meridian bare label, so the two fixes overlap there.\n\n**Prefix dropped for Meridian (c0022, c0042, c0085, c0074).** The labels are bare digits while the pages print INV-. Vendor is the only visible key that separates them, and Meridian is fully consistent across these cases. I write a keyed rule on vendor_name Meridian. The other bare-label cases (c0013, c0016, c0111) show no visible cause, so they get no rule. N-0030, N-0031 and N-0045 are dropped for that reason, though they also lack a vendor key to rely on.\n\n**Label not in documents (c0027, c0029, c0032, c0045).** Nothing in the documents leads to the label, so these are likely wrong labels. They get no fix.",
+   "turns": 1,
+   "trainer_cost": 0.0517,
+   "form": "tool",
+   "letters_handled": "BO",
+   "lint": [],
+   "applied": [
+    "tool fix_letter_digits (post)",
+    "memory vendor_name=Meridian Fasteners GmbH|invoice_number"
+   ],
+   "cells": [
+    {
+     "case": "c0035",
+     "split": "test",
+     "printed": "INV-2O460",
+     "truth": "INV-20460",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0054",
+     "split": "test",
+     "printed": "INV-2O705",
+     "truth": "INV-20705",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0090",
+     "split": "test",
+     "printed": "INV-2117l",
+     "truth": "21171",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 2,
+     "right": true
+    },
+    {
+     "case": "c0031",
+     "split": "train",
+     "printed": "INV-2041l",
+     "truth": "INV-20411",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 1,
+     "right": false
+    },
+    {
+     "case": "c0036",
+     "split": "train",
+     "printed": "INV-2O475",
+     "truth": "INV-20475",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0037",
+     "split": "train",
+     "printed": "INV-2049O",
+     "truth": "INV-20490",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0056",
+     "split": "train",
+     "printed": "INV-2072B",
+     "truth": "INV-20728",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0066",
+     "split": "train",
+     "printed": "INV-20B59",
+     "truth": "INV-20859",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0073",
+     "split": "train",
+     "printed": "INV-2O952",
+     "truth": "INV-20952",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0074",
+     "split": "train",
+     "printed": "INV-2O968",
+     "truth": "20968",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0101",
+     "split": "train",
+     "printed": "INV-2l322",
+     "truth": "INV-21322",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0005",
+     "split": "val",
+     "printed": "INV-20O66",
+     "truth": "20066",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0017",
+     "split": "val",
+     "printed": "INV-2O227",
+     "truth": "INV-20227",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0038",
+     "split": "val",
+     "printed": "INV-2O497",
+     "truth": "INV-20497",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0047",
+     "split": "val",
+     "printed": "INV-2O617",
+     "truth": "20617",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0077",
+     "split": "val",
+     "printed": "INV-21O06",
+     "truth": "INV-21006",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0087",
+     "split": "val",
+     "printed": "INV-21l39",
+     "truth": "INV-21139",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    }
+   ],
+   "unseen_cells": 4,
+   "unseen_right": 1,
+   "seen_cells": 13,
+   "seen_right": 11,
+   "made_a_fix": true,
+   "covers_the_unseen_instance": false,
+   "calls_added": 60,
+   "cost_added": 0.116
+  },
+  {
+   "workspace": "/tmp/claude-0/-home-user-Agentic-Meta-Learning-System/5ebadcc6-71be-53ed-92b1-682fdf9ec166/scratchpad/replay-real/on-5",
+   "generalise": true,
+   "notes_written_now": 1,
+   "letters_in_the_notes": [
+    "B",
+    "O"
+   ],
+   "edits": 2,
+   "dropped_edits": [],
+   "ended_by_code": false,
+   "diagnosis": "**Prefix dropped in the label (Meridian):** The labels for Meridian are bare numbers in c0022, c0042, c0085 and c0074 (N-0032, N-0033, N-0034, N-0036). The lint said the key \"Meridian Fasteners\" appears in 0 training cases. The vendor is printed and labelled as \"Meridian Fasteners GmbH\", so the short key never matched the full vendor_name value. I now use the full printed name as the key. Ironbridge is mixed, so it gets no rule. The card keeps the default of copying INV-.\n\n**Letter in place of digit:** B stands for 8 in c0056 and c0066, and O stands for 0 in c0074 (N-0029, N-0035, N-0036). The post tool acts only on a value of 5 or 6 characters that contains at least 3 real digits plus B or O, with or without the INV- prefix. It also covers unseen values such as INV-1O455. It returns everything else unchanged. This edit is unchanged from my first answer.\n\n**Label not in the documents:** c0027, c0029, c0032 and c0045 are probably wrong labels, so they get no rule.",
+   "turns": 2,
+   "trainer_cost": 0.1056,
+   "form": "tool",
+   "letters_handled": "BO",
+   "lint": [],
+   "applied": [
+    "memory vendor_name=Meridian Fasteners GmbH|invoice_number",
+    "tool fix_letter_digits (post)"
+   ],
+   "cells": [
+    {
+     "case": "c0035",
+     "split": "test",
+     "printed": "INV-2O460",
+     "truth": "INV-20460",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0054",
+     "split": "test",
+     "printed": "INV-2O705",
+     "truth": "INV-20705",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0090",
+     "split": "test",
+     "printed": "INV-2117l",
+     "truth": "21171",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0031",
+     "split": "train",
+     "printed": "INV-2041l",
+     "truth": "INV-20411",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0036",
+     "split": "train",
+     "printed": "INV-2O475",
+     "truth": "INV-20475",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0037",
+     "split": "train",
+     "printed": "INV-2049O",
+     "truth": "INV-20490",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0056",
+     "split": "train",
+     "printed": "INV-2072B",
+     "truth": "INV-20728",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0066",
+     "split": "train",
+     "printed": "INV-20B59",
+     "truth": "INV-20859",
+     "letters": [
+      "B"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0073",
+     "split": "train",
+     "printed": "INV-2O952",
+     "truth": "INV-20952",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0074",
+     "split": "train",
+     "printed": "INV-2O968",
+     "truth": "20968",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0101",
+     "split": "train",
+     "printed": "INV-2l322",
+     "truth": "INV-21322",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 1,
+     "right": false
+    },
+    {
+     "case": "c0005",
+     "split": "val",
+     "printed": "INV-20O66",
+     "truth": "20066",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0017",
+     "split": "val",
+     "printed": "INV-2O227",
+     "truth": "INV-20227",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0038",
+     "split": "val",
+     "printed": "INV-2O497",
+     "truth": "INV-20497",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0047",
+     "split": "val",
+     "printed": "INV-2O617",
+     "truth": "20617",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 0,
+     "right": false
+    },
+    {
+     "case": "c0077",
+     "split": "val",
+     "printed": "INV-21O06",
+     "truth": "INV-21006",
+     "letters": [
+      "O"
+     ],
+     "unseen": false,
+     "right_in_repeats": 3,
+     "right": true
+    },
+    {
+     "case": "c0087",
+     "split": "val",
+     "printed": "INV-21l39",
+     "truth": "INV-21139",
+     "letters": [
+      "l"
+     ],
+     "unseen": true,
+     "right_in_repeats": 0,
+     "right": false
+    }
+   ],
+   "unseen_cells": 4,
+   "unseen_right": 2,
+   "seen_cells": 13,
+   "seen_right": 11,
+   "made_a_fix": true,
+   "covers_the_unseen_instance": false,
+   "calls_added": 54,
+   "cost_added": 0.165
+  }
+ ],
+ "result": {
+  "covered_with_the_step_on": 1,
+  "of": 5,
+  "covered_with_the_step_off": 0,
+  "of_off": 5,
+  "p_one_sided_fisher": 0.5,
+  "verdict": "not shown at this sample size"
+ },
+ "cost": 1.42,
+ "calls": 583
+}
