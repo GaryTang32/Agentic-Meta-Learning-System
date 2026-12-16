@@ -1,0 +1,99 @@
+{
+ "repeats": 8,
+ "runs": [
+  {
+   "run": "T-111-cold",
+   "bundle": "v005",
+   "repeats": 8,
+   "training_cases": 60,
+   "fields": 18,
+   "exact_match_with_labels": 0.8971,
+   "extractor_calls_added": 240,
+   "cost_added": 0.28,
+   "comparisons": 216,
+   "accepted": 0,
+   "target_reached": 0,
+   "whole_bundle_comparisons": 12,
+   "whole_bundle_accepted": 0
+  },
+  {
+   "run": "T-112-cold",
+   "bundle": "v003",
+   "repeats": 8,
+   "training_cases": 60,
+   "fields": 18,
+   "exact_match_with_labels": 0.898,
+   "extractor_calls_added": 360,
+   "cost_added": 0.42,
+   "comparisons": 216,
+   "accepted": 0,
+   "target_reached": 0,
+   "whole_bundle_comparisons": 12,
+   "whole_bundle_accepted": 0
+  },
+  {
+   "run": "T-113-cold",
+   "bundle": "v004",
+   "repeats": 8,
+   "training_cases": 60,
+   "fields": 18,
+   "exact_match_with_labels": 0.9163,
+   "extractor_calls_added": 360,
+   "cost_added": 0.45,
+   "comparisons": 216,
+   "accepted": 0,
+   "target_reached": 0,
+   "whole_bundle_comparisons": 12,
+   "whole_bundle_accepted": 0
+  },
+  {
+   "run": "T-114-cold",
+   "bundle": "v004",
+   "repeats": 8,
+   "training_cases": 60,
+   "fields": 18,
+   "exact_match_with_labels": 0.9152,
+   "extractor_calls_added": 360,
+   "cost_added": 0.43,
+   "comparisons": 216,
+   "accepted": 0,
+   "target_reached": 0,
+   "whole_bundle_comparisons": 12,
+   "whole_bundle_accepted": 0
+  },
+  {
+   "run": "T-115-cold",
+   "bundle": "v006",
+   "repeats": 8,
+   "training_cases": 60,
+   "fields": 18,
+   "exact_match_with_labels": 0.935,
+   "extractor_calls_added": 360,
+   "cost_added": 0.43,
+   "comparisons": 216,
+   "accepted": 0,
+   "target_reached": 0,
+   "whole_bundle_comparisons": 12,
+   "whole_bundle_accepted": 2
+  }
+ ],
+ "single_field": {
+  "comparisons": 1080,
+  "accepted": 0,
+  "accept_rate": 0.0,
+  "target_reached": 0,
+  "stopped_by": {},
+  "decided_on_more_repeats": 37,
+  "zero_se": 882,
+  "z_rms": 1.173,
+  "share_of_z_at_or_above_2": 0.0404
+ },
+ "whole_bundle": {
+  "comparisons": 60,
+  "accepted": 2,
+  "z_rms_by_case": 1.766
+ },
+ "accepted_rows": [],
+ "cost_added": 2.01,
+ "extractor_calls_added": 1680
+}
