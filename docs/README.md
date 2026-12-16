@@ -29,6 +29,7 @@ Every document here is Markdown. The four main ones are also built into HTML pag
 | A registered test of carried knowledge with the weaker trainer: nine lessons, and a store built up over five instances | [`prereg/T5.md`](prereg/T5.md) |
 | A registered test of the weaker trainer with and without the senior | [`prereg/T6.md`](prereg/T6.md) |
 | A registered test of a run that stopped and is made to go on | [`prereg/T7.md`](prereg/T7.md) |
+| A registered replay of one stored step, with the pattern step off and on | [`prereg/R1.md`](prereg/R1.md) |
 | A weaker trainer run for more rounds: does a run keep improving, or jump late? Registered before its runs | [`prereg/T4.md`](prereg/T4.md) |
 | How strongly each claim is supported, and what weakens the evidence | Section 17 of [`results.md`](results.md), and [`overview.md`, "How far the evidence goes"](overview.md#how-far-the-evidence-goes) |
 | The six weaknesses the audit named, the fix for each, and what the records say about it | Section 17.8 of [`results.md`](results.md) |
