@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem workorders · round 6 · working bundle v006 · shipped bundle v006
+
+Accuracy by sealed bundle (training clean / validation raw): v001 63% / 58% → v003 71% / 64% → v005 90% / 82% → v006 94% / 85% → v006 94% / 85% → v006 94% / 85%
+Stable errors per field now (of clean training cells): asset_tag 21/60 · completed_date 1/57 · downtime_minutes 0/56 · fault_class 1/56 · fault_code 7/60 · follow_up 1/55 · labour_hours 2/58 · manufacturer 0/59 · parts_cost 0/55 · priority 24/60 · reported_date 0/55 · site_code 0/53 · site_name 0/57 · technician_id 0/57 · technician_name 0/57 · total_cost 0/55 · warranty 1/48 · work_order_number 0/58
+Noise: 3 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0005 site_code,technician_id,fault_code: predicted 30 fixed, measured 163 fixed / 0 broken, gain +163.0 → accepted
+  E-0006 priority: predicted 8 fixed, measured 36 fixed / 1 broken, gain +36.0 → accepted
+  E-0007 follow_up: predicted 9 fixed, measured 34 fixed / 1 broken, gain +35.5 → accepted
+  E-0008 priority: no_change (code ended the step after the notes: the open notes of priority name 1 cell(s) a fix could turn right (14 open note(s) i)
+Your prediction record: predicted minus measured fixes averages -52.9 cells over 7 experiments; 6 of 7 proposals passed the gate.
+Bundle: 56 card lines · 7 tools · 22 memory entries · 7105 characters
+Knowledge base: 6 items (0 proven, 0 transferred and unverified here)
+Budget: $2.14 of $10.00 spent

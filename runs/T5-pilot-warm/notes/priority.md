@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): The High line is a printed value the card never mapped. The fix is one added step keyed on the printed text, not a table. Before widening it, check held-back cases for a High line together with a conflicting response-hours line. If one turns up, open it and decide the precedence from that case.

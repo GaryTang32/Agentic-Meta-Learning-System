@@ -1,0 +1,33 @@
+round 0: baseline train raw 50.3% · val raw 48.1% · 19 training cells flipped between identical runs · 59.4% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id (trainer) · The codes are absent from the documents but track their key names closely in training (`site_name` to `site_co
+   asked the senior C-0001 while fixing site_code, technician_id (round 1): 'technician single-case names and Oksana' · 1 round(s) · closed by the trainer's step ending · $0.33
+round 1: 2 experiments · working v002 · train raw 86.2% clean 90.7% · val raw 83.1% · coverage 93.7%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +275.0 (threshold 7.9) 
+   E-0002 fix       site_code,technician_id            accepted    gain +110.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: fix fault_code (trainer) · Fault_code has 27 empty-answer errors, all with one mechanism: the card leaves the field empty when the descri
+   move  step 1: fix priority (trainer) · The 8 empty priority answers are all labelled P2 and the card tells the extractor to leave them empty, so the 
+   asked the senior C-0002 while fixing fault_code (round 2): 'fault_code class mapping vs wrong labels' · 1 round(s) · closed by the trainer's step ending · $0.13
+   asked the senior C-0003 while fixing priority (round 2): 'High line with conflicting response line' · 1 round(s) · closed by the trainer's step ending · $0.11
+   suspect labels: the trainer named 6, the senior's blind check agreed on 3
+round 2: 2 experiments · working v004 · train raw 91.2% clean 96.5% · val raw 88.3% · coverage 93.2%
+   E-0003 fix       fault_code                         accepted    gain +38.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       priority                           accepted    gain +14.0 (threshold 2.0)  [12 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag (trainer) · The 10 padding errors share one mechanism: the label drops the zeros the documents print after the hyphen, and
+   move  step 1: fix asset_tag (trainer) · asset_tag has four visible stable errors. Two of them (c0034, c0079) are the same mechanism at one site, so on
+   asked the senior C-0004 while fixing asset_tag (round 3): 'asset_tag zero-drop: Inverloch with two notes' · 1 round(s) · closed by the trainer's step ending · $0.17
+   suspect labels: the trainer named 2, the senior's blind check agreed on 2
+round 3: 2 experiments · working v006 · train raw 92.8% clean 98.4% · val raw 90.4% · coverage 92.9%
+   E-0005 fix       asset_tag                          accepted    gain +11.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0006 fix       asset_tag                          accepted    gain +7.0 (threshold 2.0)  [1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix fault_code (trainer) · Fault_code holds the most stable errors (5 to 8 cells) and the only one of its kind that a field-level fix can
+   suspect labels: the trainer named 3, the senior's blind check agreed on 0
+round 4: 1 experiments · working v006 · train raw 92.8% clean 98.4% · val raw 90.4% · coverage 92.9%
+   E-0007 fix       fault_code                         no_change    · code ended the step after the notes: the open notes of fault_code name 0 cell(s) a fix cou [3 notes]
+   senior: 3 knowledge operations applied, 0 rejected by code
+round 5: 0 experiments · working v006 · train raw 92.8% clean 98.4% · val raw 90.4% · coverage 92.9%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 1): shipped bundle v006 raw 90.6% · empty bundle 50.0%
+spent $4.50

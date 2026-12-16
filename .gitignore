@@ -9,5 +9,6 @@ graph.lbug*
 graph.meta.json
 
 # Runs still in progress: their records are committed when they finish.
-/runs/T5-pilot*
-/runs/T6-pilot*
+/runs/T5-*
+/runs/T6-*
+/runs/T7-*

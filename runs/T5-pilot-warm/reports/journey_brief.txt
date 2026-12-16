@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 5 · working bundle v006 · shipped bundle v006
+
+Accuracy by sealed bundle (training clean / validation raw): v000 51% / 48% → v002 91% / 83% → v004 97% / 88% → v006 98% / 90% → v006 98% / 90% → v006 98% / 90%
+Stable errors per field now (of clean training cells): asset_tag 0/57 · completed_date 1/58 · downtime_minutes 0/56 · fault_class 1/56 · fault_code 8/60 · follow_up 1/58 · labour_hours 2/58 · manufacturer 0/59 · parts_cost 0/55 · priority 0/55 · reported_date 0/56 · site_code 0/53 · site_name 0/57 · technician_id 0/57 · technician_name 0/57 · total_cost 0/56 · warranty 1/48 · work_order_number 0/58
+Noise: 4 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0004 priority: predicted 8 fixed, measured 14 fixed / 0 broken, gain +14.0 → accepted
+  E-0005 asset_tag: predicted 8 fixed, measured 11 fixed / 0 broken, gain +11.0 → accepted
+  E-0006 asset_tag: predicted 5 fixed, measured 7 fixed / 0 broken, gain +7.0 → accepted
+  E-0007 fault_code: no_change (code ended the step after the notes: the open notes of fault_code name 0 cell(s) a fix could turn right (5 open note(s) )
+Your prediction record: predicted minus measured fixes averages -32.3 cells over 6 experiments; 6 of 6 proposals passed the gate.
+Bundle: 86 card lines · 0 tools · 24 memory entries · 9445 characters
+Knowledge base: 14 items (0 proven, 5 transferred and unverified here)
+Coaching from the senior after round 4: Before choosing a field, count the largest group of its error cells that share one printed cue and one label. If no group reaches two, skip the field: E-0007 spent a step on the field with the most errors and found none fixable. · When training clean accuracy is near its ceiling and every remaining field's errors are singletons, say so and stop proposing fixes. That is a valid result, and it beats spending steps that code will halt. · When code flags a knowledge item as contradicted, record in your experiment's kb_contradicted which statement of the item the case contradicts, rather than writing "none".
+Budget: $4.27 of $10.00 spent

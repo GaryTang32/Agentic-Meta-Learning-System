@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before choosing a field, count the largest group of its error cells that share one printed cue and one label. If no group reaches two, skip the field: E-0007 spent a step on the field with the most errors and found none fixable.",
+    "When training clean accuracy is near its ceiling and every remaining field's errors are singletons, say so and stop proposing fixes. That is a valid result, and it beats spending steps that code will halt.",
+    "When code flags a knowledge item as contradicted, record in your experiment's kb_contradicted which statement of the item the case contradicts, rather than writing \"none\"."
+  ],
+  "round": 4
+}

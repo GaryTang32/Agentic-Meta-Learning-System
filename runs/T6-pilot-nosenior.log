@@ -1,0 +1,29 @@
+round 0: baseline train raw 50.1% · val raw 48.5% · 9 training cells flipped between identical runs · 59.4% of training labels have a known path from the documents
+   move  step 1: fix reported_date,completed_date (trainer) · Both date fields fail for one reason: the label is ISO and the document shows the same day in another form. A 
+round 1: 2 experiments · working v001 · train raw 60.6% clean 62.7% · val raw 58.3% · coverage 95.7%
+   E-0001 bootstrap work_order_number,site_name,site_c rejected    gain +216.5 (threshold 4.7) · target field total_cost lost 33.0 cells (allowed 1.2, noise ±0.0)
+          first try gained +214.5 but damaged total_cost; repair: still rejected after repair
+   E-0002 fix       reported_date,completed_date       accepted    gain +111.0 (threshold 2.8)  [24 notes · 1 test run(s)]
+   move  step 0: fix labour_hours (trainer) · 32 of 33 stable errors on labour_hours are format hints, so the value is probably right but written in the wro
+   move  step 1: fix warranty (trainer) · The 8 direct-support errors are the only group a card rule can plausibly reach, and their evidence is unclear 
+round 2: 2 experiments · working v003 · train raw 67.1% clean 70.7% · val raw 64.4% · coverage 94.1%
+   E-0003 fix       labour_hours                       accepted    gain +46.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       warranty                           accepted    gain +15.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   move  step 0: fix site_code,technician_id,fault_code (trainer) · Three fields fail for one reason: each label is a fixed lookup from a key that the documents do print (`site_n
+   move  step 1: fix priority (trainer) · The priority errors are mostly a format mismatch the post tool can fix, and no other field shares this cause. 
+round 3: 2 experiments · working v005 · train raw 85.8% clean 90.1% · val raw 82.2% · coverage 93.8%
+   E-0005 fix       site_code,technician_id,fault_code accepted    gain +163.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   E-0006 fix       priority                           accepted    gain +36.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   move  step 0: fix follow_up (trainer) · The 25 stable follow_up errors come from one cause, a missing YES/NO decision, and a card plus a post tool can
+   move  step 1: stop  (trainer) · The remaining stable errors are mostly label_not_in_docs. The asset_tag labels are inconsistent with the print
+round 4: 1 experiments · working v006 · train raw 88.9% clean 94.1% · val raw 85.1% · coverage 93.3%
+   E-0007 fix       follow_up                          accepted    gain +35.5 (threshold 2.4)  [12 notes · 1 test run(s)]
+   move  step 0: fix priority (trainer) · The priority blanks are wrong by construction, and a silent-only fallback cannot lower any currently correct c
+   move  step 1: stop  (trainer) · Asset_tag's 12 stable errors are label-side: the documents print the padded tag the extractor returns, the lab
+round 5: 1 experiments · working v006 · train raw 88.9% clean 94.1% · val raw 85.1% · coverage 93.3%
+   E-0008 fix       priority                           no_change    · code ended the step after the notes: the open notes of priority name 1 cell(s) a fix could [10 notes]
+   move  step 0: stop  (trainer) · Remaining stable errors are asset_tag (12 cases where the label drops leading zeros that the documents print, 
+round 6: 0 experiments · working v006 · train raw 88.9% clean 94.1% · val raw 85.1% · coverage 93.3%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v006 raw 86.5% · empty bundle 49.7%
+spent $2.38

@@ -1,0 +1,367 @@
+{
+  "cards": {
+    "asset_tag": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "completed_date": {
+      "definition": "The date the repair work was completed.",
+      "format": "YYYY-MM-DD, for example 2026-05-09.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the line \"Work completed on:\" in the service report or completion record.\n2. Copy the date on that line. Do not use a planned completion date or the date raised.\n3. Write the date as YYYY-MM-DD, with a four-digit year and zero-padded month and day.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "downtime_minutes": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "fault_class": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "fault_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "follow_up": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "labour_hours": {
+      "definition": "Hours on site for the job, as a decimal number of hours written with exactly two decimal places (for example 5.00 or 0.50). No unit.",
+      "format": "Decimal number with exactly two decimal places, such as \"1.50\" or \"5.00\".",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the line \"Time on site\" in the service report. Ignore estimates in emails and job cards.\n  2. If the time is written as hours and minutes (\"1 h 30 min\", \"2 h 30 min\") or as h:mm, convert it to decimal hours before writing.\n  3. Write the decimal number with two places. A post tool pads a plain number to two places, but write two places yourself.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "manufacturer": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "parts_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "priority": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "reported_date": {
+      "definition": "The date the fault was raised or reported on the job.",
+      "format": "YYYY-MM-DD, for example 2026-05-06.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the line \"Date raised:\" or \"Reported on:\" in a document that is not marked SUPERSEDED.\n2. Copy the date on that line. Do not use a planned completion date or a completion date.\n3. Write the date as YYYY-MM-DD, with a four-digit year and zero-padded month and day.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "site_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "site_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "technician_id": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "technician_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "total_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "warranty": {
+      "definition": "warranty: YES if the work is under warranty or guarantee, otherwise NO. Always write YES or NO, in uppercase. Never leave it empty.",
+      "format": "YES or NO, uppercase, nothing else.",
+      "how_to_choose": "",
+      "how_to_get": "1. Search each current document for the words warranty, guarantee, under cover, covered, no charge, credit.\n2. If a current document states that this work is under warranty, guarantee or cover, write YES.\n3. If a current document states that it is not, write NO.\n4. Do not infer warranty from a response time (for example a line saying a response is required within a number of hours), from a recommendation (for example advice to replace a part later), or from a superseded document.\n5. If no current document states either, write NO.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "No current document states warranty, guarantee or cover: write NO. Never write an empty value.",
+      "where_to_look": "Current documents only: work request, job card, service report, parts list, customer email. Do not read warranty from a document marked SUPERSEDED, because that banner refers to the order, not to warranty."
+    },
+    "work_order_number": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "93c3a74fdd0d1f1b",
+  "fields": [
+    "work_order_number",
+    "site_name",
+    "site_code",
+    "asset_tag",
+    "manufacturer",
+    "fault_class",
+    "fault_code",
+    "priority",
+    "reported_date",
+    "completed_date",
+    "technician_name",
+    "technician_id",
+    "labour_hours",
+    "downtime_minutes",
+    "parts_cost",
+    "total_cost",
+    "warranty",
+    "follow_up"
+  ],
+  "memory": [],
+  "parent": "v002",
+  "problem": "workorders",
+  "provenance": {
+    "card:completed_date:definition": "E-0002",
+    "card:completed_date:format": "E-0002",
+    "card:completed_date:how_to_get": "E-0002",
+    "card:labour_hours:definition": "E-0003",
+    "card:labour_hours:format": "E-0003",
+    "card:labour_hours:how_to_get": "E-0003",
+    "card:reported_date:definition": "E-0002",
+    "card:reported_date:format": "E-0002",
+    "card:reported_date:how_to_get": "E-0002",
+    "card:warranty:definition": "E-0004",
+    "card:warranty:format": "E-0004",
+    "card:warranty:how_to_get": "E-0004",
+    "card:warranty:when_not_found": "E-0004",
+    "card:warranty:where_to_look": "E-0004",
+    "tool:date_words_to_iso_completed": "E-0002",
+    "tool:date_words_to_iso_reported": "E-0002",
+    "tool:pad_labour_hours": "E-0003",
+    "tool:warranty_silent_default": "E-0004"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one maintenance job on a piece of plant equipment.",
+    "shared_rules": ""
+  },
+  "tools": {
+    "date_words_to_iso_completed": {
+      "code": "import re\nimport datetime\n\nMONTHS = {m: i for i, m in enumerate([\"january\",\"february\",\"march\",\"april\",\"may\",\"june\",\"july\",\"august\",\"september\",\"october\",\"november\",\"december\"], start=1)}\n\ndef run(value):\n    m = re.fullmatch(r\"\\s*(\\d{1,2})\\s+([A-Za-z]+)\\s+(\\d{4})\\s*\", value)\n    if not m:\n        return value\n    month = MONTHS.get(m.group(2).lower())\n    if month is None:\n        return value\n    try:\n        d = datetime.date(int(m.group(3)), month, int(m.group(1)))\n    except ValueError:\n        return value\n    return d.isoformat()\n",
+      "field": "completed_date",
+      "kind": "post",
+      "tests": [
+        [
+          "9 May 2026",
+          "2026-05-09"
+        ],
+        [
+          "25 March 2026",
+          "2026-03-25"
+        ],
+        [
+          "8 August 2026",
+          "2026-08-08"
+        ],
+        [
+          "7 September 2026",
+          "2026-09-07"
+        ],
+        [
+          "2026-05-09",
+          "2026-05-09"
+        ],
+        [
+          "31 February 2026",
+          "31 February 2026"
+        ],
+        [
+          "Planned completion 23 April 2026",
+          "Planned completion 23 April 2026"
+        ]
+      ]
+    },
+    "date_words_to_iso_reported": {
+      "code": "import re\nimport datetime\n\nMONTHS = {m: i for i, m in enumerate([\"january\",\"february\",\"march\",\"april\",\"may\",\"june\",\"july\",\"august\",\"september\",\"october\",\"november\",\"december\"], start=1)}\n\ndef run(value):\n    m = re.fullmatch(r\"\\s*(\\d{1,2})\\s+([A-Za-z]+)\\s+(\\d{4})\\s*\", value)\n    if not m:\n        return value\n    month = MONTHS.get(m.group(2).lower())\n    if month is None:\n        return value\n    try:\n        d = datetime.date(int(m.group(3)), month, int(m.group(1)))\n    except ValueError:\n        return value\n    return d.isoformat()\n",
+      "field": "reported_date",
+      "kind": "post",
+      "tests": [
+        [
+          "6 May 2026",
+          "2026-05-06"
+        ],
+        [
+          "3 June 2026",
+          "2026-06-03"
+        ],
+        [
+          "10 August 2026",
+          "2026-08-10"
+        ],
+        [
+          "7 September 2026",
+          "2026-09-07"
+        ],
+        [
+          "2026-05-06",
+          "2026-05-06"
+        ],
+        [
+          "31 February 2026",
+          "31 February 2026"
+        ],
+        [
+          "Planned completion 6 May 2026",
+          "Planned completion 6 May 2026"
+        ]
+      ]
+    },
+    "pad_labour_hours": {
+      "code": "import re\n\ndef run(value):\n    v = value.strip()\n    if not re.fullmatch(r\"\\d+(\\.\\d{1,2})?\", v):\n        return value\n    if \".\" in v:\n        whole, frac = v.split(\".\")\n        frac = frac.ljust(2, \"0\")\n    else:\n        whole, frac = v, \"00\"\n    return whole + \".\" + frac\n",
+      "field": "labour_hours",
+      "kind": "post",
+      "tests": [
+        [
+          "5",
+          "5.00"
+        ],
+        [
+          "0.5",
+          "0.50"
+        ],
+        [
+          "6.5",
+          "6.50"
+        ],
+        [
+          "1.50",
+          "1.50"
+        ],
+        [
+          "12",
+          "12.00"
+        ],
+        [
+          "2.555",
+          "2.555"
+        ],
+        [
+          "6:30",
+          "6:30"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    "warranty_silent_default": {
+      "code": "def run(value):\n    if value is None or value.strip() == \"\":\n        return \"NO\"\n    return value\n",
+      "field": "warranty",
+      "kind": "post",
+      "tests": [
+        [
+          "",
+          "NO"
+        ],
+        [
+          "   ",
+          "NO"
+        ],
+        [
+          "YES",
+          "YES"
+        ],
+        [
+          "NO",
+          "NO"
+        ]
+      ]
+    }
+  },
+  "version": "v003"
+}

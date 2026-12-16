@@ -1,0 +1,25 @@
+{"action": "hitlist", "context": "bootstrap-r1", "ids": ["K-0002", "K-0009", "K-0001", "K-0007", "K-0004", "K-0003", "K-0006", "K-0008"], "query": "first bundle new problem label format convention mapping code default when documents silent several versions revision which candidate derived value normaliser tool", "role": "trainer", "ts": "2026-12-16T10:09:43Z"}
+{"action": "hitlist", "context": "fix-r1-site_code+technician_id", "ids": ["K-0001", "K-0009", "K-0004", "K-0007", "K-0006"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported site code technician id", "role": "trainer", "ts": "2026-12-16T10:17:23Z"}
+{"action": "hitlist", "context": "fix-r2-fault_code", "ids": ["K-0004", "K-0007", "K-0001", "K-0009", "K-0006"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported fault code", "role": "trainer", "ts": "2026-12-16T10:28:17Z"}
+{"action": "hitlist", "context": "fix-r2-priority", "ids": ["K-0004", "K-0003", "K-0007", "K-0006", "K-0011"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported priority", "role": "trainer", "ts": "2026-12-16T10:35:26Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0001"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:08Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0002"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:08Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0003"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:08Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0004"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:08Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0005"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:08Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0006"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:08Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0007"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:35Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0008"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:35Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0009"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:35Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0010"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:35Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0011"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:35Z"}
+{"action": "open", "context": "plan-r3-s0", "ids": ["K-0012"], "query": "", "role": "trainer", "ts": "2026-12-16T10:43:35Z"}
+{"action": "hitlist", "context": "fix-r3-asset_tag", "ids": ["K-0002", "K-0004", "K-0007", "K-0012", "K-0003"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported asset tag", "role": "trainer", "ts": "2026-12-16T10:44:41Z"}
+{"action": "open", "context": "plan-r3-s1", "ids": ["K-0001"], "query": "", "role": "trainer", "ts": "2026-12-16T10:49:41Z"}
+{"action": "open", "context": "plan-r3-s1", "ids": ["K-0002"], "query": "", "role": "trainer", "ts": "2026-12-16T10:49:41Z"}
+{"action": "open", "context": "plan-r3-s1", "ids": ["K-0003"], "query": "", "role": "trainer", "ts": "2026-12-16T10:49:41Z"}
+{"action": "open", "context": "plan-r3-s1", "ids": ["K-0004"], "query": "", "role": "trainer", "ts": "2026-12-16T10:49:41Z"}
+{"action": "open", "context": "plan-r3-s1", "ids": ["K-0005"], "query": "", "role": "trainer", "ts": "2026-12-16T10:49:41Z"}
+{"action": "open", "context": "plan-r3-s1", "ids": ["K-0006"], "query": "", "role": "trainer", "ts": "2026-12-16T10:49:41Z"}
+{"action": "hitlist", "context": "fix-r3-asset_tag", "ids": ["K-0002", "K-0004", "K-0007", "K-0012", "K-0003"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported asset tag", "role": "trainer", "ts": "2026-12-16T10:50:23Z"}
+{"action": "open", "context": "fix-r3-asset_tag", "ids": ["K-0002"], "query": "", "role": "trainer", "ts": "2026-12-16T10:50:38Z"}
