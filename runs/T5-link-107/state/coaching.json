@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before proposing no edit, write the number of stable errors in the errors list next to the number you diagnosed. If they differ, read the missing transcripts first: E-0005 covered 4 of 8.",
+    "If your would_disprove names a count, run that count before submitting. Do not borrow a figure you say you did not count yourself.",
+    "When one case is empty with not_found on two or more fields, check whether another case shows the same cross-field emptiness before calling it a singleton."
+  ],
+  "round": 3
+}

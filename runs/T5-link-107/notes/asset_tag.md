@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): Only site_name Inverloch Distillery predicts the four-digit labels (10 of 10). Kirkstead is 6 of 8 and the other sites are five-digit. Recount the derivable errors from `errors` before predicting. Never cite a case that the rule cannot reach. If this passes, the remaining zero-strip cases (about 7) have no visible key, so leave them.

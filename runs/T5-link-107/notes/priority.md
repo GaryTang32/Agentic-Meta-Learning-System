@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): Priority is driven by the printed word (Urgent, High, Normal) first, and by the hours line only when no word is printed. Keep the Normal-first order from the old card. Check c0020 to see what made it flip. c0046 is a lone suspect label.

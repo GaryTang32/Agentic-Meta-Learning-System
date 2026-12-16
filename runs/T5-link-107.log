@@ -1,0 +1,27 @@
+round 0: baseline train raw 48.2% · val raw 48.5% · 9 training cells flipped between identical runs · 60.3% of training labels have a known path from the documents
+   move  step 1: survey  (trainer) · More than three fields still have errors, and most of them are flagged label_not_in_docs. A survey will show w
+   move  step 2: fix site_code,fault_code,technician_id (trainer) · These three fields fail for the same reason: the code is not printed in the documents, so the extractor return
+round 1: 2 experiments · working v002 · train raw 86.7% clean 92.9% · val raw 84.1% · coverage 92.2%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +246.5 (threshold 6.1) 
+   E-0002 fix       site_code,fault_code,technician_id accepted    gain +167.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority has about 12 to 20 stable errors, mostly empty output. The work request prints "Response required wit
+   move  step 1: fix asset_tag (trainer) · asset_tag has the most stable errors left (16 of 40 clean cells, all labelled "not in docs"). The extractor co
+   asked the senior C-0001 while fixing asset_tag (round 2): 'asset_tag unexplained labels' · 2 round(s) · closed by the trainer's step ending · $0.42
+   suspect labels: the trainer named 5, the senior's blind check agreed on 3
+round 2: 2 experiments · working v004 · train raw 89.4% clean 97.0% · val raw 86.7% · coverage 91.4%
+   E-0003 fix       priority                           accepted    gain +18.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       asset_tag                          accepted    gain +8.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix completed_date,total_cost (trainer) · These two fields have the most stable errors left (4 cells each on the board), and most of those errors have a
+   move  step 1: stop  (trainer) · The remaining errors are either in closed fields or are one-off causes in `labour_hours` and `follow_up` that 
+   asked the senior C-0002 while fixing completed_date, total_cost (round 3): 'no edit for completed_date and total_cost' · 1 round(s) · closed by the trainer's step ending · $0.29
+   suspect labels: the trainer named 6, the senior's blind check agreed on 4
+round 3: 1 experiments · working v004 · train raw 89.4% clean 97.0% · val raw 86.7% · coverage 91.4%
+   E-0005 fix       completed_date,total_cost          no_change    · the trainer proposed no edits [8 notes]
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The remaining stable errors are one-offs on labour_hours and follow_up, or labels that are not in the document
+round 4: 0 experiments · working v004 · train raw 89.4% clean 97.0% · val raw 86.7% · coverage 91.4%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 90.9% · empty bundle 53.4%
+spent $5.04
