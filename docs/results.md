@@ -1219,3 +1219,60 @@ The registration said beforehand how each result would be read. Evidence against
 - **Cost.** $26.45 for the five runs and $4.13 for the pilot, against $35 to $50 estimated before the pilot.
 - **Limits:** five runs; one family of problems; synthetic text documents; a comparison arm that is stored, shorter and not tested against; and no run that went past round 6.
 - **What it means for the project.** The flat curve does not come from a trainer too strong for the problem. A weaker trainer gives the same curve, lower. Two things end a run: the trainer judges that nothing it can defend is left, and code closes a field when fewer than two of its errors could carry a fix. More rounds change neither. Where the weaker trainer ended lower, the stronger one had found a rule on the same data, so the gap is in what the trainer can find and not in how long it is given. Whether the senior could close that gap, by challenging a stop instead of only answering questions, has not been tested.
+
+## 21. Two small checks: the gate on a trained bundle, and a replay of the pattern step
+
+Two questions on the list of section 17.7 needed a few dollars each. The owner asked for all open questions to be answered, and these two were run first.
+
+### 21.1 How often the gate accepts when nothing changed, on a trained bundle
+
+Section 17.3 measured this for the empty bundle from stored records. A trained bundle is the case that matters in use, and it needed new extractor runs. [`scripts/gate_null_trained.py`](../scripts/gate_null_trained.py) took the shipped bundle of each of five stored runs, `T-111-cold` to `T-115-cold`, on working copies. It ran each bundle over its 60 training cases until there were 8 repeats, and split them into four pairs. Each ordered pair of pairs is a comparison in which nothing differs. Each was put to the gate as it is now, with each field in turn as the target, and with the gate's own rule of two more repeats a side when a result is near its limit.
+
+| | Comparisons | Target reached its threshold | Accepted by the gate |
+| --- | --- | --- | --- |
+| One field as the target, trained bundle | 1,080 | 0 | **0** |
+| One field as the target, empty bundle (section 17.3) | 834 | 4 | 3 (0.4%) |
+| Every field as the target, trained bundle | 60 | | 2 (3.3%) |
+
+- **For one field, the gate accepted nothing in 1,080 tries.** A fix step aims at one to three fields, so this is the case the loop meets after its first bundle.
+- **A trained bundle is quieter than an empty one.** In 882 of the 1,080 comparisons the two sides did not differ at all on the target. On the empty bundle that was 418 of 834.
+- **Where the two sides did differ, the noise estimate is a little small.** The gain over its standard error has a root mean square of 1.17, against 1.0 for an exact estimate, and reaches 2 in 4.0% of those comparisons, against 2.3%. The minimum gain of two cells kept every one of them out.
+- **With every field as the target, two of 60 were accepted, both on one instance.** There the same ratio, counted by case, is 1.77. Few cases vary on a trained bundle, and two repeats often catch none of that variation, so the estimate comes out too small. The loop uses a whole-bundle target only for the first bundle, which starts from the empty one. A second whole-bundle rewrite on a trained bundle would be judged too leniently.
+- **What this measurement is not.** The comparisons are not independent: four pairs of repeats give twelve ordered comparisons, each pair is used in both directions, and every field uses the same repeats. Five bundles of one problem family. Read the rates as orders of magnitude.
+
+It cost $2.01: 1,680 extractor calls. The counts are in [`results/gate-null-trained/facts.md`](results/gate-null-trained/facts.md).
+
+### 21.2 Does counting errors by pattern make the trainer write a general fix?
+
+Section 15.7 said what a test of the pattern step needs: the same evidence put to the trainer several times with the step off and on, and a check by code. That replay was registered in [`prereg/R1.md`](prereg/R1.md) and run.
+
+- **The step replayed** is one fix step of `G2-medium`, a run made before the pattern step existed. Its notes name a letter printed for a digit in three cases, showing `B` twice and `O` once. A third letter, `l`, is printed in four other cases the notes do not cover.
+- **The replay** sets a copy of that run back to the moment before the step and runs the fix step of the present code, five times with `method.generalise` off and five times with it on. Asking the senior and the journey graph are off in both.
+- **The check:** the edits are applied to the bundle of that moment, and the extractor is run on all 17 cases printed with a letter for a digit. A replay covers the unseen letter if at least 3 of the 4 cells printed with `l` are right.
+
+| | |
+| --- | --- |
+| **Verdict by the registered rule** | **Not shown at this sample size** |
+| Covers the unseen letter, pattern step on | 1 of 5 |
+| Covers the unseen letter, pattern step off | 0 of 5 |
+| One-sided Fisher exact p | 0.5 |
+
+| Replay | Pattern step | Fix written | Letters the fix names | Cells printed with the unseen letter, right | Cells printed with a seen letter, right | Covers the unseen letter |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | off | tool | `B` `O` | 2 of 4 | 11 of 13 | no |
+| 1 | on | tool | `B` `O` `l` `I` | 4 of 4 | 11 of 13 | yes |
+| 2 | off | tool | `B` `O` | 1 of 4 | 11 of 13 | no |
+| 2 | on | tool | `B` `O` | 1 of 4 | 11 of 13 | no |
+| 3 | off | tool | `B` `O` | 1 of 4 | 11 of 13 | no |
+| 3 | on | tool | `B` `O` | 0 of 4 | 11 of 13 | no |
+| 4 | off | tool | `B` `O` | 1 of 4 | 11 of 13 | no |
+| 4 | on | tool | `B` `O` | 0 of 4 | 11 of 13 | no |
+| 5 | off | tool | `B` `O` | 1 of 4 | 11 of 13 | no |
+| 5 | on | tool | `B` `O` | 2 of 4 | 11 of 13 | no |
+
+- **The step did not reliably change what the trainer wrote.** With it on, four of five trainers wrote the tool for the two letters in their notes, as all five did with it off. The instruction they were shown says to write the fix for the pattern and to give the tool a test for an instance not seen.
+- **One did what the step asks.** Its tool corrects `l` and `I` as well, its diagnosis says so, and all four unseen cells came out right.
+- **Earlier trainers generalised more often without the step.** Section 15.6 counts five of six runs that wrote this fix for a class of letters unprompted. Those wrote a card rule in the first bundle, from reading cases. Here the trainer writes a tool from three notes, and a tool invites listing.
+- **Limits:** one step, one pattern, five replays an arm, a reconstructed state, and a pattern the instructions once named.
+
+It cost $1.42.
