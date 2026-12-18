@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 3 · working bundle v002 · shipped bundle v002
+
+Accuracy by sealed bundle (training clean / validation raw): v000 50% / 48% → v002 97% / 88% → v002 97% / 88% → v002 97% / 88%
+Stable errors per field now (of clean training cells): asset_tag 0/45 · completed_date 0/57 · downtime_minutes 0/55 · fault_class 1/57 · fault_code 0/55 · follow_up 1/57 · labour_hours 1/57 · manufacturer 0/55 · parts_cost 0/57 · priority 0/54 · reported_date 6/60 · site_code 0/54 · site_name 0/56 · technician_id 0/56 · technician_name 0/56 · total_cost 2/54 · warranty 16/60 · work_order_number 0/58
+Noise: 5 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0001 work_order_number,site_name,site_code,as: predicted 150 fixed, measured 268 fixed / 4 broken, gain +271.0 → accepted
+  E-0002 fault_code,technician_id,site_code: predicted 30 fixed, measured 165 fixed / 0 broken, gain +165.0 → accepted
+  E-0003 warranty: no_change (the trainer proposed no edits)
+  E-0004 reported_date: no_change (code ended the step after the notes: the open notes of reported_date name 0 cell(s) a fix could turn right (5 open note()
+Your prediction record: predicted minus measured fixes averages -126.5 cells over 2 experiments; 2 of 2 proposals passed the gate.
+Bundle: 59 card lines · 0 tools · 22 memory entries · 5486 characters
+Knowledge base: 21 items (0 proven, 15 transferred and unverified here)
+Coaching from the senior after round 2: When you decline a fix because its net count is too small, state how many of the field's cases you counted, and list every stable error your diagnosis leaves unnamed. An uncounted remainder can reverse the net. · When a knowledge item you use points to another item ("the fix that worked is recorded elsewhere"), open that item and run its check before you conclude that nothing works. · When a field's open notes are mostly label_not_in_docs with no shared pattern, record it as underivable in one note and move to the next field rather than spending a fix step on it.
+Budget: $2.84 of $10.00 spent

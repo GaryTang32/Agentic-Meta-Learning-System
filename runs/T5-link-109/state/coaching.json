@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "When you decline a fix because its net count is too small, state how many of the field's cases you counted, and list every stable error your diagnosis leaves unnamed. An uncounted remainder can reverse the net.",
+    "When a knowledge item you use points to another item (\"the fix that worked is recorded elsewhere\"), open that item and run its check before you conclude that nothing works.",
+    "When a field's open notes are mostly label_not_in_docs with no shared pattern, record it as underivable in one note and move to the next field rather than spending a fix step on it."
+  ],
+  "round": 2
+}

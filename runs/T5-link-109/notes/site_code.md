@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): All three code fields share one mechanism: a printed key maps to a code that is never printed. A later move can check whether other fields, such as asset_tag from manufacturer, follow the same pattern. The Lubrication label exceptions (c0021, c0027) are left alone as suspect labels.

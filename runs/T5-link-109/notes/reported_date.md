@@ -1,0 +1,1 @@
+- E-0004 (round 2, no_change): code ended the step after the notes: the open notes of reported_date name 0 cell(s) a fix could turn right (5 open note(s) in all), and a fix needs 2

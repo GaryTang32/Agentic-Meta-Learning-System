@@ -1,0 +1,20 @@
+round 0: baseline train raw 49.5% · val raw 48.4% · 14 training cells flipped between identical runs · 53.7% of training labels have a known path from the documents
+   move  step 1: fix fault_code,technician_id,site_code (trainer) · All three fields have a stable error on every clean cell, and the hint for each is that the label is not in th
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 90.2% clean 97.1% · val raw 88.0% · coverage 93.8%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +271.0 (threshold 6.0) 
+   E-0002 fix       fault_code,technician_id,site_code accepted    gain +165.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty (trainer) · Warranty has the most stable errors (11 of 40 clean cells, 8 with a "reading" hint), which points to one share
+   move  step 1: fix reported_date (trainer) · reported_date has the most open stable errors on a field that isn't closed (5 on 40 clean cells; 2 are wrong_c
+   asked the senior C-0001 while fixing warranty (round 2): 'warranty default flip' · 1 round(s) · closed by the trainer's step ending · $0.11
+   suspect labels: the trainer named 7, the senior's blind check agreed on 7
+round 2: 2 experiments · working v002 · train raw 90.2% clean 97.1% · val raw 88.0% · coverage 93.8%
+   E-0003 fix       warranty                           no_change    · the trainer proposed no edits [11 notes]
+   E-0004 fix       reported_date                      no_change    · code ended the step after the notes: the open notes of reported_date name 0 cell(s) a fix  [5 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Training accuracy is 97%. warranty and reported_date are CLOSED, and I would have to ask the senior before tou
+round 3: 0 experiments · working v002 · train raw 90.2% clean 97.1% · val raw 88.0% · coverage 93.8%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v002 raw 90.2% · empty bundle 51.0%
+spent $3.07
