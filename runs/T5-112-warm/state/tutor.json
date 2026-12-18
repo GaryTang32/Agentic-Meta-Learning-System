@@ -1,0 +1,5 @@
+{
+  "consult": "C-0007",
+  "round": 3,
+  "state": "Topic: workorders field rules: lookup mappings, the warranty default, and turning a direction into a run.\nSkill map:\n- counting before judging: 3/5\n- minority cells as suspect labels: 3/5\n- what a default can break: 4/5. It argued zero break risk unprompted from label_profile.\n- consistency threshold for a mapping: 3/5. It now names K-0013's 80% bar as the wrong reason it gave for E-0004.\n- unseen-key guard: 3/5, untested.\n- turning a direction into a run: 2/5. It said the crosstabs were run but reported no result. Check E-0005 for the numbers.\nMisconceptions: it treats a mapping's consistency bar as binding even when no right cell can break. It reports \"done\" in place of results.\nCovered: site_code (Inverloch, Lowther), the warranty default.\nOpen:\n- E-0005 outcome against the prediction of 5.\n- Whether a gain of about 5 clears the gate.\n- The crosstab count mismatch (n=9, sum 8, S-5029 missing).\n- The asset_tag errors (18).\n- follow_up silent case.\n- Validation transfer."
+}

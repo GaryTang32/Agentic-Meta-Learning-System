@@ -1,0 +1,1 @@
+- E-0004 (round 2, no_change): On asset_tag and site_code the errors are label-side: a stripped-zero convention with no visible marker, and an Inverloch majority under the 80% bar. Before any rule, look for a printed marker in the held-back cases (supplier, site prefix). On warranty the silent YES cases have no printed source; leave the NO default alone.

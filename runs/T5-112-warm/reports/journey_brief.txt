@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 4 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v000 51% / 50% → v002 93% / 88% → v003 97% / 89% → v003 97% / 89% → v003 97% / 89%
+Stable errors per field now (of clean training cells): asset_tag 18/60 · completed_date 0/58 · downtime_minutes 0/56 · fault_class 1/57 · fault_code 0/52 · follow_up 1/51 · labour_hours 0/54 · manufacturer 0/58 · parts_cost 1/56 · priority 0/57 · reported_date 0/58 · site_code 13/60 · site_name 0/59 · technician_id 0/54 · technician_name 0/58 · total_cost 0/54 · warranty 0/47 · work_order_number 0/57
+Noise: 2 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0002 site_code,fault_code,technician_id: predicted 135 fixed, measured 153 fixed / 0 broken, gain +153.0 → accepted
+  E-0003 warranty: predicted 13 fixed, measured 21 fixed / 0 broken, gain +21.0 → accepted
+  E-0004 asset_tag,site_code,warranty: no_change (the trainer proposed no edits)
+  E-0005 site_code: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -53.0 cells over 3 experiments; 3 of 3 proposals passed the gate.
+Bundle: 78 card lines · 0 tools · 20 memory entries · 8729 characters
+Knowledge base: 12 items (0 proven, 2 transferred and unverified here)
+Coaching from the senior after round 3: Before closing a field as label noise, intersect its error case ids with every other open field's error ids, and crosstab any shared key against the label's shape. · When a gate or lint refuses an entry, first check whether an earlier tool output (a skip line or a refusal) already showed the same limit, and state the floor it implies instead of re-consulting. · If a knowledge item prescribes a check and you close a field without running it, name the unrun check in the claim.
+Budget: $5.18 of $10.00 spent

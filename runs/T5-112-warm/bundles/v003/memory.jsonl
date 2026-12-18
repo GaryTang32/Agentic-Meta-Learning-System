@@ -1,0 +1,20 @@
+{"field": "site_code", "key": "Hollins Feed Mill", "key_field": "site_name", "note": "Site code is the majority code for the printed site name.", "value": "S-9167", "when": "always"}
+{"field": "site_code", "key": "Garrow Hill Quarry", "key_field": "site_name", "note": "Site code is the majority code for the printed site name.", "value": "S-8109", "when": "always"}
+{"field": "site_code", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "Site code is the majority code for the printed site name.", "value": "S-5395", "when": "always"}
+{"field": "site_code", "key": "Corran Bay Terminal", "key_field": "site_name", "note": "Site code is the majority code for the printed site name.", "value": "S-6180", "when": "always"}
+{"field": "site_code", "key": "Northgate Press Shop", "key_field": "site_name", "note": "Site code is the majority code for the printed site name.", "value": "S-8260", "when": "always"}
+{"field": "site_code", "key": "Birchfield Foundry", "key_field": "site_name", "note": "Site code is the majority code for the printed site name.", "value": "S-9940", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "Fault code is the majority code for the printed fault class.", "value": "F-40", "when": "always"}
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "Fault code is the majority code for the printed fault class.", "value": "F-43", "when": "always"}
+{"field": "fault_code", "key": "Mechanical", "key_field": "fault_class", "note": "Fault code is the majority code for the printed fault class.", "value": "F-38", "when": "always"}
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "Fault code is the majority code for the printed fault class.", "value": "F-14", "when": "always"}
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "Fault code is the majority code for the printed fault class.", "value": "F-92", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "Fault code is the majority code for the printed fault class.", "value": "F-11", "when": "always"}
+{"field": "technician_id", "key": "Rhys Calloway", "key_field": "technician_name", "note": "Technician id is the majority id for the printed name.", "value": "T-559", "when": "always"}
+{"field": "technician_id", "key": "Felix Aubert", "key_field": "technician_name", "note": "Technician id is the majority id for the printed name.", "value": "T-783", "when": "always"}
+{"field": "technician_id", "key": "Tariq Haddad", "key_field": "technician_name", "note": "Technician id is the majority id for the printed name.", "value": "T-499", "when": "always"}
+{"field": "technician_id", "key": "Maeve Lindqvist", "key_field": "technician_name", "note": "Technician id is the majority id for the printed name.", "value": "T-510", "when": "always"}
+{"field": "technician_id", "key": "Callum Reyes", "key_field": "technician_name", "note": "Technician id is the majority id for the printed name.", "value": "T-137", "when": "always"}
+{"field": "technician_id", "key": "Goran Petrovic", "key_field": "technician_name", "note": "Technician id is the majority id for the printed name.", "value": "T-221", "when": "always"}
+{"field": "technician_id", "key": "Oksana Bilyk", "key_field": "technician_name", "note": "Technician id is the majority id for the printed name.", "value": "T-739", "when": "always"}
+{"field": "technician_id", "key": "Yusuf Demir", "key_field": "technician_name", "note": "Technician id is the majority id for the printed name.", "value": "T-414", "when": "always"}

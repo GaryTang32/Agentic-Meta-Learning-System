@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before closing a field as label noise, intersect its error case ids with every other open field's error ids, and crosstab any shared key against the label's shape.",
+    "When a gate or lint refuses an entry, first check whether an earlier tool output (a skip line or a refusal) already showed the same limit, and state the floor it implies instead of re-consulting.",
+    "If a knowledge item prescribes a check and you close a field without running it, name the unrun check in the claim."
+  ],
+  "round": 3
+}
