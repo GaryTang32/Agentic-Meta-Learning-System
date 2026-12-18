@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): Both blank fields are lookups from a printed key, and the labels are stable per key where there are two or more agreeing cases. Keep the card's worked examples: removing them broke a Controls case. Keep the split group so these fields cannot disturb follow_up. Check any name that appears in only one training case before writing an entry for it.

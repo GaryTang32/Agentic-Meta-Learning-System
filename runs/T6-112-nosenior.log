@@ -1,0 +1,17 @@
+round 0: baseline train raw 50.7% · val raw 49.5% · 11 training cells flipped between identical runs · 60.7% of training labels have a known path from the documents
+   move  step 1: bootstrap  (trainer) · The bundle is empty and this is the last step of the round. Every field needs a card, and E-0001 shows that a 
+round 1: 2 experiments · working v001 · train raw 74.4% clean 79.5% · val raw 72.8% · coverage 93.6%
+   E-0001 bootstrap work_order_number,site_name,site_c rejected    gain +156.0 (threshold 5.5) · target field parts_cost lost 10.5 cells (allowed 3.3, noise ±1.3)
+          first try gained +163.0 but damaged parts_cost, total_cost; repair: still rejected after repair
+   E-0002 bootstrap work_order_number,site_name,site_c accepted    gain +256.5 (threshold 4.7) 
+   move  step 0: survey  (trainer) · Five fields carry most of the remaining errors, and four of them (site_code, technician_id, fault_code, priori
+   move  step 1: fix site_code (trainer) · The site_code labels are not in the documents, and site_name, which is printed and already extracted with no e
+   move  step 2: fix technician_id,fault_code (trainer) · Both fields fail for the same reason, a blank lookup from a printed key, and both keys separate their labels i
+round 2: 2 experiments · working v003 · train raw 84.4% clean 89.9% · val raw 83.2% · coverage 93.6%
+   E-0003 fix       site_code                          accepted    gain +47.0 (threshold 2.0)  [12 notes · 1 test run(s) · 2 groups]
+   E-0004 fix       technician_id,fault_code           accepted    gain +59.0 (threshold 2.4)  [24 notes · 1 test run(s) · 3 groups]
+   move  step 0: stop  (trainer) · Neither asset_tag nor priority has a visible key or a convention that a card can express. The remaining errors
+round 3: 0 experiments · working v003 · train raw 84.4% clean 89.9% · val raw 83.2% · coverage 93.6%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v003 raw 82.6% · empty bundle 49.5%
+spent $1.85

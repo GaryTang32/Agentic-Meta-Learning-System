@@ -1,0 +1,1 @@
+{"action": "hitlist", "context": "fix-r2-technician_id+fault_code", "ids": ["K-0001"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported technician id fault code", "role": "trainer", "ts": "2026-12-18T05:02:28Z"}
