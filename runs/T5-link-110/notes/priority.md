@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): Word and hours tables are the main fix. Next, check whether c0053 and c0057 (High) broke. If they did, High is a mixed key and needs a second visible key. c0052 (Urgent labelled P3) is left as a one-off.

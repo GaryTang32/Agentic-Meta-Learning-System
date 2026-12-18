@@ -1,0 +1,28 @@
+round 0: baseline train raw 51.0% · val raw 49.4% · 8 training cells flipped between identical runs · 58.0% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · All three fail on every clean cell with the hint label_not_in_docs. That points to codes that cannot be read f
+   suspect labels: the trainer named 1, the senior's blind check agreed on 0
+round 1: 2 experiments · working v001 · train raw 72.9% clean 77.1% · val raw 69.6% · coverage 94.1%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +236.0 (threshold 4.9) 
+   E-0002 fix       site_code,technician_id,fault_code rejected    gain +160.2 (threshold 2.0) · target field total_cost lost 1.8 cells (allowed 1.3, noise ±0.5) [36 notes · 1 test run(s)]
+          first try gained +162.0 but damaged total_cost; repair: still rejected after repair
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix site_code,fault_code,technician_id (trainer) · All three fields have a 100% stable error rate and every error is flagged label_not_in_docs. That points to co
+   move  step 1: fix priority (trainer) · Priority has the largest number of stable errors (25 of 40 clean cells), all labelled not-in-docs, which sugge
+   suspect labels: the trainer named 3, the senior's blind check agreed on 1
+round 2: 2 experiments · working v003 · train raw 91.4% clean 97.9% · val raw 87.7% · coverage 92.5%
+   E-0003 fix       site_code,fault_code,technician_id accepted    gain +162.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   E-0004 fix       priority                           accepted    gain +34.0 (threshold 2.4)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag (trainer) · asset_tag holds nearly all the remaining stable errors (11 of 40 clean cells). I will first test whether a vis
+   move  step 1: fix total_cost (trainer) · total_cost has the most stable errors left (3). Its hints include one wrong_candidate and one reading error, w
+   suspect labels: the trainer named 3, the senior's blind check agreed on 2
+round 3: 2 experiments · working v004 · train raw 92.2% clean 98.6% · val raw 89.7% · coverage 92.6%
+   E-0005 fix       asset_tag                          accepted    gain +13.0 (threshold 2.0)  [11 notes · 1 test run(s)]
+   E-0006 fix       total_cost                         no_change    · code ended the step after the notes: the open notes of total_cost name 1 cell(s) a fix cou [3 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · The remaining priority errors are scattered with no shared cause, and total_cost is closed by code with at mos
+   asked the senior C-0001 while choosing the next move (round 4): 'priority residual errors' · 2 round(s) · closed by the trainer's step ending · $0.15
+round 4: 0 experiments · working v004 · train raw 92.2% clean 98.6% · val raw 89.7% · coverage 92.6%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 89.5% · empty bundle 48.6%
+spent $5.63

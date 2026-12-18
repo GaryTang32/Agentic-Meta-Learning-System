@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before choosing a field, subtract the error cells whose labels are marked unsupported or conflicting, and skip the field if fewer than 2 remain.",
+    "Keep predicting from the error cells your rule's trigger reaches, as in E-0005 (off by 3, against 24 in E-0004), and add the flaky cells on the same trigger.",
+    "When residual errors look like noise, group them by direction first; a direction shared by 3 or more cases needs a crosstab before you call them suspect labels."
+  ],
+  "round": 3
+}

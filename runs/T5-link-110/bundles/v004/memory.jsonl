@@ -1,0 +1,22 @@
+{"field": "site_code", "key": "Fenwick Cold Store", "key_field": "site_name", "note": "Copy the code for the printed site name.", "value": "S-8168", "when": "always"}
+{"field": "site_code", "key": "Inverloch Distillery", "key_field": "site_name", "note": "Copy the code for the printed site name.", "value": "S-8638", "when": "always"}
+{"field": "site_code", "key": "Juniper Lane Bakery", "key_field": "site_name", "note": "Copy the code for the printed site name.", "value": "S-2043", "when": "always"}
+{"field": "site_code", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "Copy the code for the printed site name.", "value": "S-5449", "when": "always"}
+{"field": "site_code", "key": "Eskdale Pumping Station", "key_field": "site_name", "note": "Copy the code for the printed site name.", "value": "S-7353", "when": "always"}
+{"field": "site_code", "key": "Corran Bay Terminal", "key_field": "site_name", "note": "Copy the code for the printed site name.", "value": "S-9989", "when": "always"}
+{"field": "site_code", "key": "Birchfield Foundry", "key_field": "site_name", "note": "Copy the code for the printed site name.", "value": "S-6874", "when": "always"}
+{"field": "fault_code", "key": "Lubrication", "key_field": "fault_class", "note": "Copy the code for the fault class of the active order.", "value": "F-94", "when": "always"}
+{"field": "fault_code", "key": "Hydraulic", "key_field": "fault_class", "note": "Copy the code for the fault class of the active order.", "value": "F-62", "when": "always"}
+{"field": "fault_code", "key": "Pneumatic", "key_field": "fault_class", "note": "Copy the code for the fault class of the active order.", "value": "F-82", "when": "always"}
+{"field": "fault_code", "key": "Controls", "key_field": "fault_class", "note": "Copy the code for the fault class of the active order.", "value": "F-15", "when": "always"}
+{"field": "fault_code", "key": "Electrical", "key_field": "fault_class", "note": "Copy the code for the fault class of the active order.", "value": "F-74", "when": "always"}
+{"field": "technician_id", "key": "Elsie Thornbury", "key_field": "technician_name", "note": "Copy the id for the printed technician name.", "value": "T-507", "when": "always"}
+{"field": "technician_id", "key": "Oksana Bilyk", "key_field": "technician_name", "note": "Copy the id for the printed technician name.", "value": "T-198", "when": "always"}
+{"field": "technician_id", "key": "Tariq Haddad", "key_field": "technician_name", "note": "Copy the id for the printed technician name.", "value": "T-367", "when": "always"}
+{"field": "technician_id", "key": "Yusuf Demir", "key_field": "technician_name", "note": "Copy the id for the printed technician name.", "value": "T-396", "when": "always"}
+{"field": "technician_id", "key": "Rhys Calloway", "key_field": "technician_name", "note": "Copy the id for the printed technician name.", "value": "T-122", "when": "always"}
+{"field": "technician_id", "key": "Nadia Okafor", "key_field": "technician_name", "note": "Copy the id for the printed technician name.", "value": "T-975", "when": "always"}
+{"field": "technician_id", "key": "Joanna Meszaros", "key_field": "technician_name", "note": "Copy the id for the printed technician name.", "value": "T-754", "when": "always"}
+{"field": "technician_id", "key": "Felix Aubert", "key_field": "technician_name", "note": "Copy the id for the printed technician name.", "value": "T-908", "when": "always"}
+{"field": "asset_tag", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "", "rule": "For this site, write asset_tag as AT- followed by the printed number with all leading zeros removed. Apply this to asset_tag only.", "value": "", "when": "always"}
+{"field": "asset_tag", "key": "Eskdale Pumping Station", "key_field": "site_name", "note": "", "rule": "For this site, write asset_tag as AT- followed by the printed number with all leading zeros removed. Apply this to asset_tag only.", "value": "", "when": "always"}

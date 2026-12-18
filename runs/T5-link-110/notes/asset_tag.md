@@ -1,0 +1,1 @@
+- E-0005 (round 3, accepted): Site name separates stripped from kept asset_tag labels on this instance (Aldgate and Eskdale), as K-0002 warned. The lint rejects example answers inside rule text, so write keyed rules in words only. c0031 is a one-off. Next, check that the memory rule fires on the Aldgate and Eskdale cases and that other sites keep their zeros.
