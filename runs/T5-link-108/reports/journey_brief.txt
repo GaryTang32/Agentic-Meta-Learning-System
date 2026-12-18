@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 3 · working bundle v004 · shipped bundle v004
+
+Accuracy by sealed bundle (training clean / validation raw): v000 49% / 50% → v002 91% / 85% → v004 98% / 90% → v004 98% / 90% → v004 98% / 90%
+Stable errors per field now (of clean training cells): asset_tag 0/56 · completed_date 1/53 · downtime_minutes 1/53 · fault_class 0/54 · fault_code 2/58 · follow_up 0/58 · labour_hours 2/58 · manufacturer 0/59 · parts_cost 0/55 · priority 7/60 · reported_date 2/57 · site_code 0/53 · site_name 0/54 · technician_id 0/53 · technician_name 0/56 · total_cost 2/54 · warranty 2/50 · work_order_number 0/57
+Noise: 2 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0002 site_code,technician_id,fault_code: predicted 100 fixed, measured 162 fixed / 0 broken, gain +162.0 → accepted
+  E-0003 priority: predicted 24 fixed, measured 53 fixed / 0 broken, gain +53.0 → accepted
+  E-0004 asset_tag,priority: predicted 10 fixed, measured 15 fixed / 0 broken, gain +15.0 → accepted
+  E-0005 priority: no_change (code ended the step after the notes: the open notes of priority name 0 cell(s) a fix could turn right (7 open note(s) in)
+Your prediction record: predicted minus measured fixes averages -52.2 cells over 4 experiments; 4 of 4 proposals passed the gate.
+Bundle: 69 card lines · 0 tools · 23 memory entries · 6368 characters
+Knowledge base: 19 items (0 proven, 11 transferred and unverified here)
+Coaching from the senior after round 2: Open each KB item you plan to cite with kb_open before the run. Both experiments this round cited items while kb_opened was empty. · Before closing a field's scattered residual errors as noise, run one crosstab of those exact cases against site and fault class, and record the result. · Predict breaks with the same multiplier as fixes. You predicted 6 breaks last time and measured 0, so count only cases the rule can actually change from right to wrong.
+Budget: $3.97 of $10.00 spent

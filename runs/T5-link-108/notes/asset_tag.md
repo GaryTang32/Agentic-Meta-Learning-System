@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): Asset_tag is a site-keyed convention. Rules must hold no example values or the lint refuses them. Next time check the sites of the other five stripped cases and whether a pre tool could expose a selector. Priority is closed as fix=none with senior agreement (C-0002).

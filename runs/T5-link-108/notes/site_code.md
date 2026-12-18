@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): These three fields are one pattern, a code that follows a printed key. Priority is likely the same. Check whether the mappings load, and whether technician_id needs the company as a key, since Rhys Calloway has differing labels.

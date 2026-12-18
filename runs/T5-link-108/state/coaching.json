@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Open each KB item you plan to cite with kb_open before the run. Both experiments this round cited items while kb_opened was empty.",
+    "Before closing a field's scattered residual errors as noise, run one crosstab of those exact cases against site and fault class, and record the result.",
+    "Predict breaks with the same multiplier as fixes. You predicted 6 breaks last time and measured 0, so count only cases the rule can actually change from right to wrong."
+  ],
+  "round": 2
+}
