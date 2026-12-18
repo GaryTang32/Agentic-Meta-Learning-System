@@ -1,0 +1,321 @@
+{
+  "cards": {
+    "asset_tag": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "completed_date": {
+      "definition": "The date the work was completed, as written under \"Work completed on\". Write it in ISO form, YYYY-MM-DD.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the date from that line. A post tool converts the printed form to YYYY-MM-DD; you do not need to convert it yourself.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Work completed on\" line in the service report or job card. Use that line, not \"Planned completion\"."
+    },
+    "downtime_minutes": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "fault_class": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "fault_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "follow_up": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "labour_hours": {
+      "definition": "Total labour hours spent on the job, written as decimal hours with exactly two decimal places (for example 8.00, 2.50, 0.50).",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the time actually worked. Prefer the line labelled \"Time on site\" or the equivalent. Ignore \"Estimated labour\", \"about N hours\" and other estimates.\n2. If the time is written as decimal hours (\"2.5 h\"), take that number.\n3. If it is written as hours and minutes (\"1 h 30 min\", \"8 h 00 min\"), convert to decimal: 1 h 30 min = 1.5.\n4. If it is written as a clock time (\"3:30\", \"4:00\"), convert H:MM to decimal hours: 3:30 = 3.5, 4:00 = 4.\n5. Report the number with two decimal places. The post step will pad it if you leave it as \"8\" or \"2.5\".",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "manufacturer": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "parts_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "priority": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "reported_date": {
+      "definition": "The date the fault or work request was raised, as written in the documents. Write it in ISO form, YYYY-MM-DD.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the date from that line. A post tool converts the printed form to YYYY-MM-DD; you do not need to convert it yourself.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line labelled \"Raised\", \"Date raised\", \"Reported on\" or \"Reported\" in the work request or job card. Use the raised date, not the completion or planned date."
+    },
+    "site_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "site_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "technician_id": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "technician_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "total_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "warranty": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "work_order_number": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "82fe88a2a92ea258",
+  "fields": [
+    "work_order_number",
+    "site_name",
+    "site_code",
+    "asset_tag",
+    "manufacturer",
+    "fault_class",
+    "fault_code",
+    "priority",
+    "reported_date",
+    "completed_date",
+    "technician_name",
+    "technician_id",
+    "labour_hours",
+    "downtime_minutes",
+    "parts_cost",
+    "total_cost",
+    "warranty",
+    "follow_up"
+  ],
+  "memory": [],
+  "parent": "v001",
+  "problem": "workorders",
+  "provenance": {
+    "card:completed_date:definition": "E-0005",
+    "card:completed_date:how_to_get": "E-0005",
+    "card:completed_date:where_to_look": "E-0005",
+    "card:labour_hours:definition": "E-0006",
+    "card:labour_hours:how_to_get": "E-0006",
+    "card:reported_date:definition": "E-0005",
+    "card:reported_date:how_to_get": "E-0005",
+    "card:reported_date:where_to_look": "E-0005",
+    "tool:completed_date_iso": "E-0005",
+    "tool:labour_hours_two_decimals": "E-0006",
+    "tool:reported_date_iso": "E-0005"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one maintenance job on a piece of plant equipment.",
+    "shared_rules": ""
+  },
+  "tools": {
+    "completed_date_iso": {
+      "code": "import re\n\nMONTHS = {m.lower(): i for i, m in enumerate(\n    [\"January\",\"February\",\"March\",\"April\",\"May\",\"June\",\"July\",\"August\",\n     \"September\",\"October\",\"November\",\"December\"], start=1)}\n\ndef run(value):\n    v = value.strip()\n    m = re.fullmatch(r\"(\\d{1,2})\\s+([A-Za-z]+)\\s+(\\d{4})\", v)\n    if m and m.group(2).lower() in MONTHS:\n        return \"%04d-%02d-%02d\" % (int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)))\n    m = re.fullmatch(r\"(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})\", v)\n    if m:\n        return \"%s-%02d-%02d\" % (m.group(3), int(m.group(2)), int(m.group(1)))\n    return value\n",
+      "field": "completed_date",
+      "kind": "post",
+      "tests": [
+        [
+          "3 May 2026",
+          "2026-05-03"
+        ],
+        [
+          "25 May 2026",
+          "2026-05-25"
+        ],
+        [
+          "27.08.2026",
+          "2026-08-27"
+        ],
+        [
+          "2026-05-03",
+          "2026-05-03"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    "labour_hours_two_decimals": {
+      "code": "import re\n\ndef run(value):\n    s = value.strip()\n    m = re.fullmatch(r\"(\\d+)(?:\\.(\\d))?\", s)\n    if not m:\n        return value\n    whole = m.group(1)\n    frac = m.group(2) or \"0\"\n    return f\"{whole}.{frac}0\"\n",
+      "field": "labour_hours",
+      "kind": "post",
+      "tests": [
+        [
+          "8",
+          "8.00"
+        ],
+        [
+          "2.5",
+          "2.50"
+        ],
+        [
+          "0.5",
+          "0.50"
+        ],
+        [
+          "3",
+          "3.00"
+        ],
+        [
+          "2.75",
+          "2.75"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "abc",
+          "abc"
+        ],
+        [
+          "1.50",
+          "1.50"
+        ]
+      ]
+    },
+    "reported_date_iso": {
+      "code": "import re\n\nMONTHS = {m.lower(): i for i, m in enumerate(\n    [\"January\",\"February\",\"March\",\"April\",\"May\",\"June\",\"July\",\"August\",\n     \"September\",\"October\",\"November\",\"December\"], start=1)}\n\ndef run(value):\n    v = value.strip()\n    m = re.fullmatch(r\"(\\d{1,2})\\s+([A-Za-z]+)\\s+(\\d{4})\", v)\n    if m and m.group(2).lower() in MONTHS:\n        return \"%04d-%02d-%02d\" % (int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)))\n    m = re.fullmatch(r\"(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})\", v)\n    if m:\n        return \"%s-%02d-%02d\" % (m.group(3), int(m.group(2)), int(m.group(1)))\n    return value\n",
+      "field": "reported_date",
+      "kind": "post",
+      "tests": [
+        [
+          "28 April 2026",
+          "2026-04-28"
+        ],
+        [
+          "3 March 2026",
+          "2026-03-03"
+        ],
+        [
+          "21.08.2026",
+          "2026-08-21"
+        ],
+        [
+          "2026-04-28",
+          "2026-04-28"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    }
+  },
+  "version": "v002"
+}

@@ -1,0 +1,1 @@
+- E-0012 (round 6, rejected): The zero-drop pattern is real in nine cases but not uniform: c0062 keeps its zeros in the label. Before writing any tool, cross the asset_tag form (padded or unpadded) against site_name, manufacturer and technician_name with crosstab shapes="true". If one key separates the cases, a keyed rule is the right form. Otherwise leave the nine cells alone.

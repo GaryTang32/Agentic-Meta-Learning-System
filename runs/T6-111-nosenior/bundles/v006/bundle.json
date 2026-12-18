@@ -1,0 +1,621 @@
+{
+  "cards": {
+    "asset_tag": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "completed_date": {
+      "definition": "The date the work was completed, as written under \"Work completed on\". Write it in ISO form, YYYY-MM-DD.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the date from that line. A post tool converts the printed form to YYYY-MM-DD; you do not need to convert it yourself.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Work completed on\" line in the service report or job card. Use that line, not \"Planned completion\"."
+    },
+    "downtime_minutes": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "fault_class": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "fault_code": {
+      "definition": "The fault code, written as F- followed by two digits. The documents do not print it; it is the code for the fault class.",
+      "format": "F- followed by two digits, for example F-15.",
+      "how_to_choose": "",
+      "how_to_get": "1. If a code of the form F- followed by digits is printed in the documents, copy it exactly.\n2. Otherwise read the fault class from the live work order or job card.\n3. Find that fault class in the fault_code memory entries and copy the code given there.\n4. If no fault class is printed, or no entry matches it, return empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty, when neither a printed code nor a fault class with an entry is present.",
+      "where_to_look": "The fault class on the live work order or job card. A revision marked SUPERSEDED is not a source."
+    },
+    "follow_up": {
+      "definition": "Follow-up: YES if the job leaves an action for a later visit, or a part still to be fitted. NO if the remarks say nothing is outstanding. Always answer YES or NO.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Read the Remarks line of the service report and any open items on the job card.\n2. If the remarks say a second visit is needed, or a part is on order, answer YES.\n3. If the remarks say nothing outstanding, all in order, tested, closed, or no further action, answer NO.\n4. Never copy the remark sentence. Write YES or NO only.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "labour_hours": {
+      "definition": "Total labour hours spent on the job, written as decimal hours with exactly two decimal places (for example 8.00, 2.50, 0.50).",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the time actually worked. Prefer the line labelled \"Time on site\" or the equivalent. Ignore \"Estimated labour\", \"about N hours\" and other estimates.\n2. If the time is written as decimal hours (\"2.5 h\"), take that number.\n3. If it is written as hours and minutes (\"1 h 30 min\", \"8 h 00 min\"), convert to decimal: 1 h 30 min = 1.5.\n4. If it is written as a clock time (\"3:30\", \"4:00\"), convert H:MM to decimal hours: 3:30 = 3.5, 4:00 = 4.\n5. Report the number with two decimal places. The post step will pad it if you leave it as \"8\" or \"2.5\".",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "manufacturer": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "parts_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "priority": {
+      "definition": "The priority code P1, P2 or P3. The label is always a code, never the printed word.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. If a line \"Priority: Urgent\", \"Priority: High\" or \"Priority: Normal\" is printed in a live document, write the code for that word: Urgent gives P1, High gives P2, Normal gives P3.\n2. If no priority line is printed, use the response window from the live work request or job card (\"Response required within N hours\"). Ignore any document marked SUPERSEDED. The window maps as follows: up to 4 hours gives P1, up to 24 hours gives P2, longer gives P3.\n3. Do not copy the window phrase or the word. Write the code only.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "reported_date": {
+      "definition": "The date the fault or work request was raised, as written in the documents. Write it in ISO form, YYYY-MM-DD.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "Copy the date from that line. A post tool converts the printed form to YYYY-MM-DD; you do not need to convert it yourself.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line labelled \"Raised\", \"Date raised\", \"Reported on\" or \"Reported\" in the work request or job card. Use the raised date, not the completion or planned date."
+    },
+    "site_code": {
+      "definition": "The site code, written S-followed-by-four-digits. It is usually not printed in the documents.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. If a code of the form S-nnnn is printed in the documents, copy it exactly.\n2. If not, take the site name and look for a code given for that name in the memory notes. If one is given, write it.\n3. If neither applies, leave the field empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Find the site name in the work request, job card or service report header. Check whether a code of the form S-nnnn is printed anywhere."
+    },
+    "site_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "technician_id": {
+      "definition": "The technician code, written T-followed-by-three-digits. It is usually not printed in the documents.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. If a code of the form T-nnn is printed in the documents, copy it exactly.\n2. If not, take the technician's name (without the company in brackets) and look for a code given for that name in the memory notes. If one is given, write it.\n3. If neither applies, leave the field empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "Find the technician's name in the work order \"Assigned to\" line, the service report \"Technician\" line, or the job card. Check whether a code of the form T-nnn is printed anywhere."
+    },
+    "technician_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "total_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "warranty": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "work_order_number": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "5eb9fc1448d40e54",
+  "fields": [
+    "work_order_number",
+    "site_name",
+    "site_code",
+    "asset_tag",
+    "manufacturer",
+    "fault_class",
+    "fault_code",
+    "priority",
+    "reported_date",
+    "completed_date",
+    "technician_name",
+    "technician_id",
+    "labour_hours",
+    "downtime_minutes",
+    "parts_cost",
+    "total_cost",
+    "warranty",
+    "follow_up"
+  ],
+  "memory": [
+    {
+      "field": "site_code",
+      "key": "Corran Bay Terminal",
+      "key_field": "site_name",
+      "note": "The site code is a lookup from the site name. Use the code for the visible site name.",
+      "value": "S-9943",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Eskdale Pumping Station",
+      "key_field": "site_name",
+      "note": "The site code is a lookup from the site name. Use the code for the visible site name.",
+      "value": "S-2607",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Lowther Glassworks",
+      "key_field": "site_name",
+      "note": "The site code is a lookup from the site name. Use the code for the visible site name.",
+      "value": "S-1955",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Hollins Feed Mill",
+      "key_field": "site_name",
+      "note": "The site code is a lookup from the site name. Use the code for the visible site name.",
+      "value": "S-9468",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Juniper Lane Bakery",
+      "key_field": "site_name",
+      "note": "The site code is a lookup from the site name. Use the code for the visible site name.",
+      "value": "S-3352",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Marlow Creek Dairy",
+      "key_field": "site_name",
+      "note": "The site code is a lookup from the site name. Use the code for the visible site name.",
+      "value": "S-5985",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Dunmore Paper Mill",
+      "key_field": "site_name",
+      "note": "The site code is a lookup from the site name. Use the code for the visible site name.",
+      "value": "S-1172",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Fenwick Cold Store",
+      "key_field": "site_name",
+      "note": "The site code is a lookup from the site name. Use the code for the visible site name.",
+      "value": "S-7730",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Oksana Bilyk",
+      "key_field": "technician_name",
+      "note": "The technician code is a lookup from the technician's name. Use the code for the visible name.",
+      "value": "T-777",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Yusuf Demir",
+      "key_field": "technician_name",
+      "note": "The technician code is a lookup from the technician's name. Use the code for the visible name.",
+      "value": "T-461",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Nadia Okafor",
+      "key_field": "technician_name",
+      "note": "The technician code is a lookup from the technician's name. Use the code for the visible name.",
+      "value": "T-831",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Goran Petrovic",
+      "key_field": "technician_name",
+      "note": "The technician code is a lookup from the technician's name. Use the code for the visible name.",
+      "value": "T-890",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Felix Aubert",
+      "key_field": "technician_name",
+      "note": "The technician code is a lookup from the technician's name. Use the code for the visible name.",
+      "value": "T-185",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Joanna Meszaros",
+      "key_field": "technician_name",
+      "note": "The technician code is a lookup from the technician's name. Use the code for the visible name.",
+      "value": "T-946",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Rhys Calloway",
+      "key_field": "technician_name",
+      "note": "The technician code is a lookup from the technician's name. Use the code for the visible name.",
+      "value": "T-615",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Electrical",
+      "key_field": "fault_class",
+      "note": "The code follows from the printed fault class, and the documents never print the code.",
+      "value": "F-16",
+      "when": "if_silent"
+    },
+    {
+      "field": "fault_code",
+      "key": "Mechanical",
+      "key_field": "fault_class",
+      "note": "The code follows from the printed fault class, and the documents never print the code.",
+      "value": "F-15",
+      "when": "if_silent"
+    },
+    {
+      "field": "fault_code",
+      "key": "Controls",
+      "key_field": "fault_class",
+      "note": "The code follows from the printed fault class, and the documents never print the code.",
+      "value": "F-46",
+      "when": "if_silent"
+    },
+    {
+      "field": "fault_code",
+      "key": "Hydraulic",
+      "key_field": "fault_class",
+      "note": "The code follows from the printed fault class, and the documents never print the code.",
+      "value": "F-78",
+      "when": "if_silent"
+    },
+    {
+      "field": "fault_code",
+      "key": "Pneumatic",
+      "key_field": "fault_class",
+      "note": "The code follows from the printed fault class, and the documents never print the code.",
+      "value": "F-45",
+      "when": "if_silent"
+    }
+  ],
+  "parent": "v005",
+  "problem": "workorders",
+  "provenance": {
+    "card:completed_date:definition": "E-0005",
+    "card:completed_date:how_to_get": "E-0005",
+    "card:completed_date:where_to_look": "E-0005",
+    "card:fault_code:definition": "E-0009",
+    "card:fault_code:format": "E-0009",
+    "card:fault_code:how_to_get": "E-0009",
+    "card:fault_code:when_not_found": "E-0009",
+    "card:fault_code:where_to_look": "E-0009",
+    "card:follow_up:definition": "E-0008",
+    "card:follow_up:how_to_get": "E-0008",
+    "card:labour_hours:definition": "E-0006",
+    "card:labour_hours:how_to_get": "E-0006",
+    "card:priority:definition": "E-0011",
+    "card:priority:how_to_get": "E-0011",
+    "card:reported_date:definition": "E-0005",
+    "card:reported_date:how_to_get": "E-0005",
+    "card:reported_date:where_to_look": "E-0005",
+    "card:site_code:definition": "E-0007",
+    "card:site_code:how_to_get": "E-0007",
+    "card:site_code:where_to_look": "E-0007",
+    "card:technician_id:definition": "E-0007",
+    "card:technician_id:how_to_get": "E-0007",
+    "card:technician_id:where_to_look": "E-0007",
+    "memory:fault_class=Controls|fault_code": "E-0009",
+    "memory:fault_class=Electrical|fault_code": "E-0009",
+    "memory:fault_class=Hydraulic|fault_code": "E-0009",
+    "memory:fault_class=Mechanical|fault_code": "E-0009",
+    "memory:fault_class=Pneumatic|fault_code": "E-0009",
+    "memory:site_name=Corran Bay Terminal|site_code": "E-0007",
+    "memory:site_name=Dunmore Paper Mill|site_code": "E-0007",
+    "memory:site_name=Eskdale Pumping Station|site_code": "E-0007",
+    "memory:site_name=Fenwick Cold Store|site_code": "E-0007",
+    "memory:site_name=Hollins Feed Mill|site_code": "E-0007",
+    "memory:site_name=Juniper Lane Bakery|site_code": "E-0007",
+    "memory:site_name=Lowther Glassworks|site_code": "E-0007",
+    "memory:site_name=Marlow Creek Dairy|site_code": "E-0007",
+    "memory:technician_name=Felix Aubert|technician_id": "E-0007",
+    "memory:technician_name=Goran Petrovic|technician_id": "E-0007",
+    "memory:technician_name=Joanna Meszaros|technician_id": "E-0007",
+    "memory:technician_name=Nadia Okafor|technician_id": "E-0007",
+    "memory:technician_name=Oksana Bilyk|technician_id": "E-0007",
+    "memory:technician_name=Rhys Calloway|technician_id": "E-0007",
+    "memory:technician_name=Yusuf Demir|technician_id": "E-0007",
+    "tool:completed_date_iso": "E-0005",
+    "tool:follow_up_yes_no": "E-0008",
+    "tool:labour_hours_two_decimals": "E-0006",
+    "tool:priority_code": "E-0011",
+    "tool:priority_window_note": "E-0011",
+    "tool:reported_date_iso": "E-0005"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one maintenance job on a piece of plant equipment.",
+    "shared_rules": ""
+  },
+  "tools": {
+    "completed_date_iso": {
+      "code": "import re\n\nMONTHS = {m.lower(): i for i, m in enumerate(\n    [\"January\",\"February\",\"March\",\"April\",\"May\",\"June\",\"July\",\"August\",\n     \"September\",\"October\",\"November\",\"December\"], start=1)}\n\ndef run(value):\n    v = value.strip()\n    m = re.fullmatch(r\"(\\d{1,2})\\s+([A-Za-z]+)\\s+(\\d{4})\", v)\n    if m and m.group(2).lower() in MONTHS:\n        return \"%04d-%02d-%02d\" % (int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)))\n    m = re.fullmatch(r\"(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})\", v)\n    if m:\n        return \"%s-%02d-%02d\" % (m.group(3), int(m.group(2)), int(m.group(1)))\n    return value\n",
+      "field": "completed_date",
+      "kind": "post",
+      "tests": [
+        [
+          "3 May 2026",
+          "2026-05-03"
+        ],
+        [
+          "25 May 2026",
+          "2026-05-25"
+        ],
+        [
+          "27.08.2026",
+          "2026-08-27"
+        ],
+        [
+          "2026-05-03",
+          "2026-05-03"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    "follow_up_yes_no": {
+      "code": "def run(value):\n    v = value.strip()\n    low = v.lower().rstrip(\".\")\n    if low == \"\":\n        return value\n    if \"second visit\" in low or low.startswith(\"part on order\") or \" on order\" in low:\n        return \"YES\"\n    if low in (\"none\", \"nothing outstanding\", \"no\", \"nil\"):\n        return \"NO\"\n    if \"no further action\" in low or \"all in order\" in low:\n        return \"NO\"\n    return value\n",
+      "field": "follow_up",
+      "kind": "post",
+      "tests": [
+        [
+          "Part on order, a second visit is needed to fit it.",
+          "YES"
+        ],
+        [
+          "No further action required.",
+          "NO"
+        ],
+        [
+          "Tested under load, all in order.",
+          "NO"
+        ],
+        [
+          "Nothing outstanding",
+          "NO"
+        ],
+        [
+          "None",
+          "NO"
+        ],
+        [
+          "Monitor for a week and inspect again.",
+          "Monitor for a week and inspect again."
+        ],
+        [
+          "YES",
+          "YES"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    "labour_hours_two_decimals": {
+      "code": "import re\n\ndef run(value):\n    s = value.strip()\n    m = re.fullmatch(r\"(\\d+)(?:\\.(\\d))?\", s)\n    if not m:\n        return value\n    whole = m.group(1)\n    frac = m.group(2) or \"0\"\n    return f\"{whole}.{frac}0\"\n",
+      "field": "labour_hours",
+      "kind": "post",
+      "tests": [
+        [
+          "8",
+          "8.00"
+        ],
+        [
+          "2.5",
+          "2.50"
+        ],
+        [
+          "0.5",
+          "0.50"
+        ],
+        [
+          "3",
+          "3.00"
+        ],
+        [
+          "2.75",
+          "2.75"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "abc",
+          "abc"
+        ],
+        [
+          "1.50",
+          "1.50"
+        ]
+      ]
+    },
+    "priority_code": {
+      "code": "import re\n\nWORD = {\"urgent\": \"P1\", \"high\": \"P2\", \"normal\": \"P3\"}\n\ndef hours_to_code(h):\n    if h <= 4:\n        return \"P1\"\n    if h <= 24:\n        return \"P2\"\n    return \"P3\"\n\ndef run(value):\n    v = (value or \"\").strip()\n    low = v.lower()\n    if low in WORD:\n        return WORD[low]\n    if re.fullmatch(r\"P[123]\", v):\n        return v\n    # answer copies a window phrase or is empty: caller passes the window in the value\n    m = re.search(r\"(\\d+)\\s*hours?\", low)\n    if m and (low.startswith(\"response\") or low.startswith(\"window\") or low == m.group(0) or \"hour\" in low and not low.startswith(\"pass\")):\n        return hours_to_code(int(m.group(1)))\n    return value\n",
+      "field": "priority",
+      "kind": "post",
+      "tests": [
+        [
+          "Urgent",
+          "P1"
+        ],
+        [
+          "High",
+          "P2"
+        ],
+        [
+          "Normal",
+          "P3"
+        ],
+        [
+          "P2",
+          "P2"
+        ],
+        [
+          "Response required within 24 hours",
+          "P2"
+        ],
+        [
+          "Response required within 72 hours",
+          "P3"
+        ],
+        [
+          "4 hours response",
+          "P1"
+        ],
+        [
+          "24 hours",
+          "P2"
+        ],
+        [
+          "Approved for quotation",
+          "Approved for quotation"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    "priority_window_note": {
+      "code": "import re\n\ndef run(docs):\n    for d in docs:\n        t = d.get(\"text\", \"\")\n        if \"SUPERSEDED\" in t.upper():\n            continue\n        m = re.search(r\"Response required within\\s+(\\d+)\\s*hours?\", t, re.I)\n        if m:\n            return \"Response window: %s hours\" % m.group(1)\n    return \"\"\n",
+      "field": null,
+      "kind": "pre",
+      "tests": [
+        [
+          "c0002",
+          "Response window: 24 hours"
+        ],
+        [
+          "c0018",
+          "Response window: 8 hours"
+        ]
+      ]
+    },
+    "reported_date_iso": {
+      "code": "import re\n\nMONTHS = {m.lower(): i for i, m in enumerate(\n    [\"January\",\"February\",\"March\",\"April\",\"May\",\"June\",\"July\",\"August\",\n     \"September\",\"October\",\"November\",\"December\"], start=1)}\n\ndef run(value):\n    v = value.strip()\n    m = re.fullmatch(r\"(\\d{1,2})\\s+([A-Za-z]+)\\s+(\\d{4})\", v)\n    if m and m.group(2).lower() in MONTHS:\n        return \"%04d-%02d-%02d\" % (int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)))\n    m = re.fullmatch(r\"(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})\", v)\n    if m:\n        return \"%s-%02d-%02d\" % (m.group(3), int(m.group(2)), int(m.group(1)))\n    return value\n",
+      "field": "reported_date",
+      "kind": "post",
+      "tests": [
+        [
+          "28 April 2026",
+          "2026-04-28"
+        ],
+        [
+          "3 March 2026",
+          "2026-03-03"
+        ],
+        [
+          "21.08.2026",
+          "2026-08-21"
+        ],
+        [
+          "2026-04-28",
+          "2026-04-28"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    }
+  },
+  "version": "v006"
+}

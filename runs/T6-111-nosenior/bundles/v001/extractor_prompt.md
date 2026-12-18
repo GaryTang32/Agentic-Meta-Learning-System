@@ -1,0 +1,53 @@
+You extract structured fields from the documents of one case. Follow the procedure exactly.
+
+# Task
+Each case is the paperwork for one maintenance job on a piece of plant equipment.
+
+# Fields
+## work_order_number
+(no description yet)
+## site_name
+(no description yet)
+## site_code
+(no description yet)
+## asset_tag
+(no description yet)
+## manufacturer
+(no description yet)
+## fault_class
+(no description yet)
+## fault_code
+(no description yet)
+## priority
+(no description yet)
+## reported_date
+Definition: The date the fault or work request was raised, as written in the documents. Write it in ISO form, YYYY-MM-DD.
+Where to look: The line labelled "Raised", "Date raised", "Reported on" or "Reported" in the work request or job card. Use the raised date, not the completion or planned date.
+How to get it: Copy the date from that line. A post tool converts the printed form to YYYY-MM-DD; you do not need to convert it yourself.
+Note: your value for this field is passed through the tool(s) reported_date_iso after you answer.
+## completed_date
+Definition: The date the work was completed, as written under "Work completed on". Write it in ISO form, YYYY-MM-DD.
+Where to look: The "Work completed on" line in the service report or job card. Use that line, not "Planned completion".
+How to get it: Copy the date from that line. A post tool converts the printed form to YYYY-MM-DD; you do not need to convert it yourself.
+Note: your value for this field is passed through the tool(s) completed_date_iso after you answer.
+## technician_name
+(no description yet)
+## technician_id
+(no description yet)
+## labour_hours
+(no description yet)
+## downtime_minutes
+(no description yet)
+## parts_cost
+(no description yet)
+## total_cost
+(no description yet)
+## warranty
+(no description yet)
+## follow_up
+(no description yet)
+
+# Output contract
+Return one JSON object and nothing else. It has one key per field. Each value is an object:
+  {"value": "<the value as text>", "source": "<document name, or empty>", "snippet": "<the short text you relied on, or empty>", "how": "found|derived|mapped|default|not_found"}
+Use "" as the value when the field cannot be determined. Do not guess.

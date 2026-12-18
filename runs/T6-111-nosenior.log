@@ -1,0 +1,48 @@
+round 0: baseline train raw 49.3% · val raw 50.9% · 13 training cells flipped between identical runs · 58.8% of training labels have a known path from the documents
+   move  step 1: bootstrap  (trainer) · The bundle is empty, so every field starts with no instructions. With one step left, a first card for every fi
+round 1: 2 experiments · working v000 · train raw 49.3% clean 51.2% · val raw 50.9% · coverage 96.1%
+   E-0001 bootstrap work_order_number,site_name,site_c rejected    gain +219.0 (threshold 5.8) · target field total_cost lost 2.5 cells (allowed 1.2, noise ±0.5)
+          first try gained +220.5 but damaged total_cost; repair: still rejected after repair
+   E-0002 bootstrap work_order_number,site_name,site_c rejected    gain +135.5 (threshold 5.8) · target field parts_cost lost 4.0 cells (allowed 4.0, noise ±1.6)
+          first try gained +120.0 but damaged asset_tag, total_cost; repair: still rejected after repair
+   move  step 0: bootstrap  (trainer) · The bundle is empty and the two experiments so far were rejected for breaking neighbouring fields, so the firs
+   move  step 1: fix labour_hours,reported_date,completed_date (trainer) · Labour_hours, reported_date and completed_date all fail because the extractor reformats a correct value: the l
+round 2: 2 experiments · working v000 · train raw 49.3% clean 51.2% · val raw 50.9% · coverage 96.1%
+   E-0003 bootstrap work_order_number,site_name,site_c rejected    gain +141.5 (threshold 5.8) · target field total_cost lost 35.0 cells (allowed 1.2, noise ±0.0)
+          first try gained +127.0 but damaged parts_cost, total_cost; repair: still rejected after repair
+   E-0004 fix       labour_hours,reported_date,complet rejected    gain +129.5 (threshold 4.2) · another field manufacturer lost 4.5 cells (allowed 3.8, noise ±1.5) [36 notes · 1 test run(s)]
+          first try gained +137.2 but damaged total_cost; repair: still rejected after repair
+   move  step 0: fix reported_date,completed_date (trainer) · Both fields fail because the extractor copies the printed date form (dotted day-first, slash, or spelled-out m
+   move  step 1: fix labour_hours (trainer) · Labels are always two-decimal numbers, and 24 of the 30 stable errors are trailing zeros dropped by the extrac
+round 3: 2 experiments · working v002 · train raw 63.2% clean 66.8% · val raw 65.2% · coverage 94.6%
+   E-0005 fix       reported_date,completed_date       accepted    gain +99.0 (threshold 4.0)  [24 notes · 1 test run(s)]
+   E-0006 fix       labour_hours                       accepted    gain +40.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   move  step 0: survey  (trainer) · Eight fields still carry stable errors, and most of them are tagged `label_not_in_docs`, which points to label
+   move  step 1: fix site_code,technician_id (trainer) · The survey's top candidate: both are ID lookups with about 76 empty outputs, and the labels are "mapped" value
+   move  step 2: fix warranty,follow_up (trainer) · Both fields fail on the answer form, not on hidden content: empty outputs and prose where YES/NO is labelled. 
+round 4: 2 experiments · working v004 · train raw 76.8% clean 81.4% · val raw 77.6% · coverage 94.1%
+   E-0007 fix       site_code,technician_id            accepted    gain +108.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0008 fix       warranty,follow_up                 accepted    gain +34.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+STOPPED: the model account has no usage left for now (You've hit your 5-hour limit · resets 1:30pm (UTC)). Nothing is lost: run the same command again to resume.
+resuming from the records (2393 model calls so far; code 89ff634)
+round 0: baseline train raw 49.3% · val raw 50.9% · 13 training cells flipped between identical runs · 58.8% of training labels have a known path from the documents
+   move  step 0: fix fault_code (trainer) · The mapping on fault_class is the only route that fits the evidence, and priority has no key strong enough to 
+   move  step 1: fix priority (trainer) · The priority word is printed in the documents (Urgent, High, Normal, or a response-time phrase), and the label
+   move  step 1: fix warranty (trainer) · Warranty has 19 stable errors, 8 of them empty outputs, and no card, while the same yes/no form in follow_up w
+round 5: 1 experiments · working v005 · train raw 81.2% clean 86.1% · val raw 82.2% · coverage 94.1%
+   E-0010 fix       warranty                           no_change    · code ended the step after the notes: the open notes of warranty name 0 cell(s) a fix could [7 notes]
+   move  step 0: fix priority (trainer) · Priority's 40 errors share one cause: the documents state urgency as a word (Urgent, High, Normal) and the lab
+   move  step 1: fix asset_tag (trainer) · asset_tag has 16 stable errors and no card, and the survey traced most of them to one mechanism (zero-padding)
+round 6: 2 experiments · working v006 · train raw 86.4% clean 91.8% · val raw 87.0% · coverage 93.9%
+   E-0011 fix       priority                           accepted    gain +57.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0012 fix       asset_tag                          rejected    gain +0.0 (threshold 2.0) · target gain +0.0 cells is below the threshold 2.0 (noise ±0.0 cells) [12 notes · 1 test run(s)]
+   move  step 0: fix follow_up (trainer) · Warranty is closed by code, and the brief's notes say its open errors are not fixable from the bundle; follow_
+   move  step 1: fix fault_code (trainer) · fault_code has 11 stable errors, all of them labels that the documents do not state, and its card is written b
+round 7: 2 experiments · working v006 · train raw 86.4% clean 91.8% · val raw 87.0% · coverage 93.9%
+   E-0013 fix       follow_up                          no_change    · code ended the step after the notes: the open notes of follow_up name 0 cell(s) a fix coul [1 notes]
+   E-0014 fix       fault_code                         rejected    gain +0.5 (threshold 2.0) · target gain +0.5 cells is below the threshold 2.0 (noise ±0.3 cells) [11 notes · 1 test run(s)]
+   move  step 0: stop  (trainer) · asset_tag's errors are not derivable from the documents and no visible key separates them. fault_code's only r
+round 8: 0 experiments · working v006 · train raw 86.4% clean 91.8% · val raw 87.0% · coverage 93.9%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v006 raw 87.1% · empty bundle 50.4%
+spent $4.47
