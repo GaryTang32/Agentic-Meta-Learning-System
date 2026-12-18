@@ -1,0 +1,1 @@
+- E-0010 (round 6, accepted): follow_up: the printed tick is the label source in every visible case. Check the tick before the Remarks line, and keep the tool note as the first thing the extractor sees for this field. The no-Remarks empties (c0006, c0040) are two cases with no clear signal. Revisit only if more such cases turn up.

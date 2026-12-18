@@ -1,0 +1,5 @@
+{
+  "consult": "C-0005",
+  "round": 3,
+  "state": "Topic: workorders: site_code / technician_id as name-keyed lookups\n- Mapping vs underivable: 4/5 (moved from \"none\" to \"mapping\" without a prompt)\n- Predicting from crosstab counts: 4/5 (checked all six unprompted and corrected the senior)\n- Scoring base: 3/5\n- Outliers as suspect labels: 3/5\n- Held-back generalisation and unseen keys: 2/5 (asked the right question; has not yet estimated the miss rate from n=1 sites)\n- Transfer across fields: 3/5 (S-1172 resolved: Dunmore 3/4)\nMisconceptions: none new. Earlier \"agreed\" answers are now defended with counts.\nCovered: site_code crosstab, S-1172, the gate's held-back pool.\nNot covered: transferred knowledge items.\nSenior note: my c0068 count was wrong. Recheck the crosstab before I name a miss."
+}

@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Every consultation should end in an edits block or in an explicit statement of \"no edit\" with the reason and a count of fixable cells. E-0011 ended with neither, and the step was lost.",
+    "Before choosing a field, compare its stable-error count with its unexplained-label count. If they match and no key separates the labels, pick a field whose errors are empty or wrong-candidate answers.",
+    "With under $2 of budget left, spend steps only on errors with hints other than label_not_in_docs. Every step on a label_not_in_docs pool has returned 0 so far."
+  ],
+  "round": 7
+}

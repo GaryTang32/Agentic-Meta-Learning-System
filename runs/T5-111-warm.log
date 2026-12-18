@@ -1,0 +1,70 @@
+round 0: baseline train raw 49.2% · val raw 50.8% · 15 training cells flipped between identical runs · 58.8% of training labels have a known path from the documents
+   move  step 1: survey  (trainer) · Several fields fail for different reasons, and most of the large error counts are label_not_in_docs. Before ch
+   move  step 2: stop  (trainer) · Hard to act on this round: the board shows every stable error on fields whose labels are "not in docs" (label_
+round 1: 1 experiments · working v001 · train raw 67.6% clean 70.2% · val raw 68.4% · coverage 95.9%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +199.0 (threshold 7.3) 
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: fix site_code,technician_id (trainer) · Both fields are empty on every stable error, and each has a printed key that predicts the label in 54 of 60 tr
+   move  step 1: fix asset_tag (trainer) · The crosstab and doc_search results decide whether site_code and technician_id can be keyed at all. The asset_
+   asked the senior C-0001 while fixing site_code, technician_id (round 2): 'technician_id: id not printed, name predicts it' · 3 round(s) · closed by the senior · $0.33
+   asked the senior C-0002 while fixing site_code, technician_id (round 2): 'off-majority identifier labels' · 1 round(s) · closed by the trainer's step ending · $0.31
+   asked the senior C-0003 while fixing asset_tag (round 2): 'asset_tag zero-drop and wrong-label calls' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 8, the senior's blind check agreed on 2
+round 2: 2 experiments · working v001 · train raw 67.6% clean 70.2% · val raw 68.4% · coverage 95.9%
+   E-0002 fix       site_code,technician_id            rejected    gain +2.5 (threshold 2.0) · no gain on cases the trainer was not shown (+0.0 over 35 error cells) [24 notes · 1 test run(s)]
+   E-0003 fix       asset_tag                          no_change    · the trainer proposed no edits [12 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix site_code,technician_id (trainer) · The shipped transcript cannot separate a card override from a mapping that never loaded, so I am not re-diagno
+   move  step 1: fix fault_code (trainer) · fault_code is empty on all 60 clean cells, and the crosstab shows fault_class predicts the majority code well 
+   asked the senior C-0004 while choosing the next move (round 3): 'site_code and technician_id mapping retry' · 1 round(s) · closed by the trainer's step ending · $0.06
+   asked the senior C-0005 while fixing site_code, technician_id (round 3): 'site_code mapping from site name' · 3 round(s) · closed by the senior · $0.49
+   asked the senior C-0006 while fixing fault_code (round 3): '<parameter name="topic">fault_code off-majority cases</param' · 1 round(s) · closed by the trainer's step ending · $0.12
+   suspect labels: the trainer named 4, the senior's blind check agreed on 1
+round 3: 2 experiments · working v003 · train raw 81.7% clean 84.9% · val raw 82.6% · coverage 95.4%
+   E-0004 fix       site_code,technician_id            accepted    gain +108.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0005 fix       fault_code                         accepted    gain +47.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · Priority has the largest open pool (22 stable errors, all label_not_in_docs) and fault_class is now clean, so 
+   move  step 1: fix warranty (trainer) · The largest open error set (19 of 40 clean cells), with a cause that needs one mapping to test before a card r
+   asked the senior C-0007 while fixing priority (round 4): 'priority labels not in documents' · 1 round(s) · closed by the trainer's step ending · $0.32
+   asked the senior C-0008 while choosing the next move (round 4): 'warranty: empty outputs and silent cases' · 1 round(s) · closed by the trainer's step ending · $0.06
+   asked the senior C-0009 while fixing warranty (round 4): 'silent warranty default' · 1 round(s) · closed by the trainer's step ending · $0.21
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 4: 2 experiments · working v005 · train raw 86.3% clean 91.0% · val raw 85.9% · coverage 94.2%
+   E-0006 fix       priority                           accepted    gain +27.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0007 fix       warranty                           accepted    gain +21.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+STOPPED: the model account has no usage left for now (You've hit your 5-hour limit · resets 1:30pm (UTC)). Nothing is lost: run the same command again to resume.
+resuming from the records (1594 model calls so far; code 89ff634)
+round 0: baseline train raw 49.2% · val raw 50.8% · 15 training cells flipped between identical runs · 58.8% of training labels have a known path from the documents
+   move  step 0: fix fault_code (trainer) · fault_code has 11 stable errors on 40 clean cells, all with the label absent from the documents, and E-0005 al
+   move  step 0: fix fault_code (trainer) · Fault_code has 11 stable errors, all with the code absent from the documents. Fault_class → fault_code is the 
+   move  step 1: stop  (trainer) · Last round: the fault_code and reported_date errors are almost all labels that do not appear in the documents,
+   asked the senior C-0011 while fixing fault_code (round 5): 'fault_code minority labels and Mechanical response line' · 1 round(s) · closed by the trainer's step ending · $0.22
+   suspect labels: the trainer named 4, the senior's blind check agreed on 0
+round 5: 1 experiments · working v005 · train raw 86.3% clean 91.0% · val raw 85.9% · coverage 94.2%
+   E-0008 fix       fault_code                         rejected    gain +0.0 (threshold 2.0) · target gain +0.0 cells is below the threshold 2.0 (noise ±0.0 cells) [1 test run(s)]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix reported_date (trainer) · The five empty reported_date cells share one mechanism: the "Reported on:" line gives the date in day-month-ye
+   move  step 1: fix follow_up (trainer) · Largest untried pool (9 stable errors, 7 label_not_in_docs). The senior asked for priority, warranty and statu
+   asked the senior C-0012 while fixing reported_date (round 6): 'reported_date: the three date mismatches' · 1 round(s) · closed by the trainer's step ending · $0.12
+   asked the senior C-0013 while choosing the next move (round 6): 'fault_code fix and two no-edit fields' · 1 round(s) · closed by the trainer's step ending · $0.06
+   suspect labels: the trainer named 7, the senior's blind check agreed on 6
+round 6: 2 experiments · working v007 · train raw 87.7% clean 93.2% · val raw 87.4% · coverage 93.7%
+   E-0009 fix       reported_date                      accepted    gain +8.5 (threshold 2.0)  [8 notes · 1 test run(s)]
+   E-0010 fix       follow_up                          accepted    gain +6.5 (threshold 2.4)  [9 notes · 1 test run(s)]
+   senior: 3 knowledge operations applied, 1 rejected by code
+   move  step 0: fix fault_code (code, overruling the trainer: the reply named no move) · 
+   move  step 1: fix completed_date (trainer) · completed_date has 6 stable errors and no prior proposal. I am checking its errors, label profile and history 
+   asked the senior C-0014 while choosing the next move (round 7): 'fault_code residual errors' · 2 round(s) · closed by the trainer's step ending · $0.28
+   asked the senior C-0015 while fixing completed_date (round 7): 'completed_date: six cells as label noise' · 1 round(s) · closed by the trainer's step ending · $0.25
+   suspect labels: the trainer named 6, the senior's blind check agreed on 3
+round 7: 2 experiments · working v007 · train raw 87.7% clean 93.2% · val raw 87.4% · coverage 93.7%
+   E-0011 fix       fault_code                         no_change    · the answer had no <edits> block
+   E-0012 fix       completed_date                     no_change    · code ended the step after the notes: the open notes of completed_date name 0 cell(s) a fix [6 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Only non-label errors remain on follow_up, labour_hours and total_cost. Each is one cell, the documents contra
+round 8: 0 experiments · working v007 · train raw 87.7% clean 93.2% · val raw 87.4% · coverage 93.7%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v007 raw 88.6% · empty bundle 50.3%
+spent $9.09

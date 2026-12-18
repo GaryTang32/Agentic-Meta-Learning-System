@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 8 · working bundle v007 · shipped bundle v007
+
+Accuracy by sealed bundle (training clean / validation raw): v003 85% / 83% → v005 91% / 86% → v005 91% / 86% → v007 93% / 87% → v007 93% / 87% → v007 93% / 87%
+Stable errors per field now (of clean training cells): asset_tag 22/60 · completed_date 8/58 · downtime_minutes 0/56 · fault_class 0/58 · fault_code 13/60 · follow_up 4/57 · labour_hours 1/55 · manufacturer 0/58 · parts_cost 8/56 · priority 0/56 · reported_date 0/55 · site_code 1/54 · site_name 0/56 · technician_id 0/55 · technician_name 0/58 · total_cost 10/57 · warranty 1/51 · work_order_number 0/56
+Noise: 3 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0009 reported_date: predicted 5 fixed, measured 7 fixed / 0 broken, gain +8.5 → accepted
+  E-0010 follow_up: predicted 5 fixed, measured 6 fixed / 0 broken, gain +6.5 → accepted
+  E-0011 fault_code: no_change (the answer had no <edits> block)
+  E-0012 completed_date: no_change (code ended the step after the notes: the open notes of completed_date name 0 cell(s) a fix could turn right (6 open note)
+Your prediction record: predicted minus measured fixes averages -5.0 cells over 9 experiments; 7 of 9 proposals passed the gate.
+Bundle: 105 card lines · 2 tools · 20 memory entries · 11472 characters
+Knowledge base: 20 items (0 proven, 3 transferred and unverified here)
+Coaching from the senior after round 7: Every consultation should end in an edits block or in an explicit statement of "no edit" with the reason and a count of fixable cells. E-0011 ended with neither, and the step was lost. · Before choosing a field, compare its stable-error count with its unexplained-label count. If they match and no key separates the labels, pick a field whose errors are empty or wrong-candidate answers. · With under $2 of budget left, spend steps only on errors with hints other than label_not_in_docs. Every step on a label_not_in_docs pool has returned 0 so far.
+Budget: $8.87 of $10.00 spent

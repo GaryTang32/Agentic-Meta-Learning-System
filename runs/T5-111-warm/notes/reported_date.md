@@ -1,0 +1,1 @@
+- E-0009 (round 6, accepted): reported_date: the empty cells come from a missing heading, not a wrong date. Read the heading list before adding a conversion. The three date mismatches are suspect labels; the completion-date link appears once. No pattern spans outside this field.
