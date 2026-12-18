@@ -1,0 +1,16 @@
+{"field": "site_code", "key": "Aldgate Bottling Plant", "key_field": "site_name", "note": "Used only where the documents print no site code.", "value": "S-6268", "when": "if_silent"}
+{"field": "site_code", "key": "Lowther Glassworks", "key_field": "site_name", "note": "Used only where the documents print no site code.", "value": "S-8502", "when": "if_silent"}
+{"field": "site_code", "key": "Dunmore Paper Mill", "key_field": "site_name", "note": "Used only where the documents print no site code.", "value": "S-2236", "when": "if_silent"}
+{"field": "site_code", "key": "Northgate Press Shop", "key_field": "site_name", "note": "Used only where the documents print no site code.", "value": "S-6354", "when": "if_silent"}
+{"field": "site_code", "key": "Juniper Lane Bakery", "key_field": "site_name", "note": "Used only where the documents print no site code.", "value": "S-4380", "when": "if_silent"}
+{"field": "site_code", "key": "Birchfield Foundry", "key_field": "site_name", "note": "Used only where the documents print no site code.", "value": "S-5842", "when": "if_silent"}
+{"field": "site_code", "key": "Hollins Feed Mill", "key_field": "site_name", "note": "Used only where the documents print no site code.", "value": "S-5095", "when": "if_silent"}
+{"field": "site_code", "key": "Marlow Creek Dairy", "key_field": "site_name", "note": "Used only where the documents print no site code.", "value": "S-9722", "when": "if_silent"}
+{"field": "technician_id", "key": "Goran Petrovic", "key_field": "technician_name", "note": "Used only where the documents print no technician code.", "value": "T-630", "when": "if_silent"}
+{"field": "technician_id", "key": "Joanna Meszaros", "key_field": "technician_name", "note": "Used only where the documents print no technician code.", "value": "T-966", "when": "if_silent"}
+{"field": "technician_id", "key": "Tariq Haddad", "key_field": "technician_name", "note": "Used only where the documents print no technician code.", "value": "T-332", "when": "if_silent"}
+{"field": "technician_id", "key": "Callum Reyes", "key_field": "technician_name", "note": "Used only where the documents print no technician code.", "value": "T-485", "when": "if_silent"}
+{"field": "technician_id", "key": "Maeve Lindqvist", "key_field": "technician_name", "note": "Used only where the documents print no technician code.", "value": "T-715", "when": "if_silent"}
+{"field": "technician_id", "key": "Felix Aubert", "key_field": "technician_name", "note": "Used only where the documents print no technician code.", "value": "T-121", "when": "if_silent"}
+{"field": "technician_id", "key": "Yusuf Demir", "key_field": "technician_name", "note": "Used only where the documents print no technician code.", "value": "T-193", "when": "if_silent"}
+{"field": "technician_id", "key": "Elsie Thornbury", "key_field": "technician_name", "note": "Used only where the documents print no technician code.", "value": "T-763", "when": "if_silent"}

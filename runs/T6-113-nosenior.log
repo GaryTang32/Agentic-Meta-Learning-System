@@ -1,0 +1,16 @@
+round 0: baseline train raw 49.3% · val raw 50.8% · 19 training cells flipped between identical runs · 65.5% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id (trainer) · Both fields fail because the label is not in the documents, and each is predictable from a printed name: site_
+round 1: 2 experiments · working v002 · train raw 83.4% clean 88.4% · val raw 84.3% · coverage 93.5%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +255.5 (threshold 7.1) 
+   E-0002 fix       site_code,technician_id            accepted    gain +110.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   move  step 0: fix fault_code (trainer) · The labels follow the fault class at 58 of 60 cells, and the documents are silent on the code. The card's rule
+   move  step 1: fix asset_tag (code, overruling the trainer: the reply named no move) · 
+round 2: 2 experiments · working v003 · train raw 89.0% clean 94.0% · val raw 89.1% · coverage 93.5%
+   E-0003 fix       fault_code                         accepted    gain +58.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0004 fix       asset_tag                          no_change    · the trainer proposed no edits [9 notes]
+   move  step 0: survey  (trainer) · Six fields still have stable errors (asset_tag 9, priority 6, total_cost 5, follow_up 5, labour_hours 1, warra
+   move  step 1: stop  (trainer) · Both asset_tag causes are label-side. The remaining stable errors across the board are mostly label_not_in_doc
+round 3: 0 experiments · working v003 · train raw 89.0% clean 94.0% · val raw 89.1% · coverage 93.5%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v003 raw 87.8% · empty bundle 49.3%
+spent $1.35

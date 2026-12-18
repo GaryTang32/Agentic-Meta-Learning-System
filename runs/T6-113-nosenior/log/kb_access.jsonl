@@ -1,0 +1,2 @@
+{"action": "hitlist", "context": "fix-r2-fault_code", "ids": ["K-0001"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported fault code", "role": "trainer", "ts": "2026-12-18T05:34:03Z"}
+{"action": "hitlist", "context": "fix-r2-asset_tag", "ids": ["K-0002", "K-0001"], "query": "the label appears nowhere in the documents: mapped, derived, default or unsupported asset tag", "role": "trainer", "ts": "2026-12-18T05:39:09Z"}
