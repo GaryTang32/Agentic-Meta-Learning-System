@@ -1,0 +1,11 @@
+(survey of round 2)
+1. **asset_tag (deterministic post tool, first).** Cause: digit-width mismatch, extractor pads `AT-` numbers to five digits. Confirm the label's usual width with `label_profile` and the document form with `doc_search` before writing the tool. The tool must leave two-digit-different values alone. Expect about 16 of 22 cells.
+2. **warranty (rule or if_silent default, second).** Cause: extractor says NO where labels say YES. Check among cases the documents are silent on whether YES dominates (`crosstab` with `only_unexplained`). Write the default only if that count supports it, and count the labels it will decide first. If the documents state a warranty period, use a date-comparison tool instead. Expect up to 12 cells, with a break count to watch.
+3. **priority (tool if a matrix is visible, third).** Cause: the extractor takes the more urgent of two candidates; labels are derived. Look for impact and urgency terms in the documents. If the matrix is present, write a tool with tests. Otherwise write a card rule for which candidate wins. Expect about 7 cells.
+4. **fault_code (discovery, then either a keyed mapping or no edit).** Cause: a derived code the extractor never produces, 55 cells. Use the `fault_class` crosstab consistency as the key test. If no visible key separates the codes, propose no edit and ask the senior before that is final. Expect 0 until the test passes, then up to 55 if the mapping holds.
+5. **total_cost (check, then tool or label-noise call).** Cause: off-by-one-cent totals plus two misreads. Test whether labels equal the sum of the line items in the documents. If they do, write a sum tool. If not, the one-cent cases are label noise, which goes to the senior as three cases.
+6. **Leave alone:** labour_hours, reported_date, completed_date (one-off each). Ask the senior about the conflicting-label group (work_order_number, site_name, site_code, manufacturer, fault_class, technician_name) before treating them as wrong labels. Follow_up (two cases) is checked under step 2 for the same YES default.
+
+Expected total this round: about 35 cells fixed, at most 3 broken. The fault_code figure is the least certain.
+
+Doubts: the cause of fault_code, and whether the warranty default is supported by the count of silent cases.

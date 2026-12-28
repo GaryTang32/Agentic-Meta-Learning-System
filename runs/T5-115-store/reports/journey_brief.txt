@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 7 · working bundle v007 · shipped bundle v005
+
+Accuracy by sealed bundle (training clean / validation raw): v003 91% / 84% → v005 96% / 88% → v007 98% / 88% → v007 98% / 88% → v007 98% / 88% → v007 98% / 88%
+Stable errors per field now (of clean training cells): asset_tag 0/56 · completed_date 1/53 · downtime_minutes 0/57 · fault_class 0/58 · fault_code 0/53 · follow_up 2/55 · labour_hours 2/57 · manufacturer 0/58 · parts_cost 0/57 · priority 0/56 · reported_date 1/57 · site_code 0/58 · site_name 0/59 · technician_id 0/59 · technician_name 0/57 · total_cost 7/60 · warranty 8/60 · work_order_number 0/57
+Noise: 6 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0009 warranty: no_change (the trainer proposed no edits)
+  E-0010 total_cost: lint_failed (tool labour_charge_note: test on 'c0018' raised NameError: name 'format' is not defined)
+  E-0011 total_cost: predicted 3 fixed, measured 3 fixed / 1 broken, gain +2.0 → rejected (no gain on cases the trainer was not shown (-1.0 over 2 error cells))
+  E-0012 total_cost: lint_failed (tool labour_total_note: test failed on case c0079: output 'Computed total from printed hours, rate and parts: 51.38. Cop)
+Your prediction record: predicted minus measured fixes averages -26.0 cells over 8 experiments; 7 of 8 proposals passed the gate.
+Bundle: 119 card lines · 0 tools · 26 memory entries · 11608 characters
+Knowledge base: 41 items (0 proven, 19 transferred and unverified here)
+Coaching from the senior after round 6: Before writing a tool's pattern, open each test case and copy the exact printed line for every input; if you have not seen the line, do not submit the tool. · When two rules fit the same errors, compute both on cases that are currently correct and report where they differ before choosing one. · After a rejection with a break you cannot identify, write "cause of the break unknown" and do not treat it as support for the rival rule.
+Budget: $9.70 of $10.00 spent

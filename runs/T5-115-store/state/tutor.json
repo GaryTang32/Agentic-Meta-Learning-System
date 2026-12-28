@@ -1,0 +1,5 @@
+{
+  "consult": "C-0006",
+  "round": 4,
+  "state": "Topic: warranty, silent NO labels\nSkill map: filter bias 3/5; comparing NO against YES 1/5; noise vs missed key 1/5; predicting breaks 1/5 (not tested here)\nMisconceptions: reused 21 of 24 after rejecting it; treats variety among NO cases as proof of no key; splits one pattern into two causes\nCovered: substring filter, unfiltered crosstab, bar for a split. Tally not reported. fix=\"none\" proposed, not agreed."
+}

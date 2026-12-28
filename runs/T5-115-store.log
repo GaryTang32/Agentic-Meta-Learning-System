@@ -1,0 +1,56 @@
+round 0: baseline train raw 49.9% · val raw 47.6% · 17 training cells flipped between identical runs · 67.1% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id (trainer) · The board shows 38 of 38 site_code and 39 of 39 technician_id errors, all with the label absent from the docum
+   asked the senior C-0001 while writing the first bundle (round 1): 'label noise on work_order_number and asset_tag; priority map' · 1 round(s) · closed by the trainer's step ending · $0.29
+   asked the senior C-0002 while fixing site_code, technician_id (round 1): 'technician_id: codes not printed' · 1 round(s) · closed by the trainer's step ending · $0.22
+round 1: 2 experiments · working v002 · train raw 85.0% clean 88.5% · val raw 82.2% · coverage 94.1%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +261.0 (threshold 6.5) 
+          first try gained +237.0 but damaged manufacturer; repair: accepted after repair
+   E-0002 fix       site_code,technician_id            accepted    gain +117.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: survey  (trainer) · Nine fields still have stable errors, so more than three, and the dominant hint (label_not_in_docs) appears ac
+   move  step 1: fix asset_tag (trainer) · Asset_tag has the most stable errors (22 of 60) and a single suspected mechanism, digit-width padding, which a
+   move  step 2: fix asset_tag (trainer) · Digit-width mismatch on AT- asset tags (the extractor pads to five digits). One cause, one field. Write a post
+   asked the senior C-0003 while fixing asset_tag (round 2): 'zero-drop cells: site convention or label noise' · 1 round(s) · closed by the trainer's step ending · $0.38
+   asked the senior C-0004 while fixing asset_tag (round 2): 'asset_tag keyed strip rule' · 1 round(s) · closed by the trainer's step ending · $0.36
+   suspect labels: the trainer named 2, the senior's blind check agreed on 2
+round 2: 2 experiments · working v003 · train raw 86.7% clean 90.7% · val raw 83.9% · coverage 93.7%
+   E-0003 fix       asset_tag                          lint_failed  · memory site_name=Marlow Creek Dairy|asset_tag: contains a case identifier; the bundle must [12 notes]
+   E-0004 fix       asset_tag                          accepted    gain +18.0 (threshold 2.0)  [1 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty (trainer) · Warranty has 14 stable errors with a named cause (NO where labels say YES) and a testable default, unlike faul
+   move  step 1: fix fault_code (trainer) · fault_code has the most stable errors on every count (55 in the brief, 36 on the board, 30 in the errors tool)
+   asked the senior C-0005 while fixing warranty (round 3): 'warranty: no warranty line, label YES' · 2 round(s) · closed by the trainer's step ending · $0.40
+   suspect labels: the trainer named 1, the senior's blind check agreed on 1
+round 3: 2 experiments · working v005 · train raw 92.1% clean 96.3% · val raw 88.1% · coverage 94.0%
+   E-0005 fix       warranty                           accepted    gain +4.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0006 fix       fault_code                         accepted    gain +53.0 (threshold 2.0)  [12 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty (trainer) · Warranty has the most stable errors, and the last accepted edit broke 13 right cells, so the rule is too broad
+   move  step 1: fix priority (trainer) · Priority has the most stable errors (7 of 40) and no proposal yet, and its errors are all labels absent from t
+   asked the senior C-0006 while fixing warranty (round 4): 'warranty silent NO labels' · 3 round(s) · closed by the senior · $0.58
+   asked the senior C-0007 while fixing warranty (round 4): 'warranty silent split by manufacturer' · 1 round(s) · closed by the trainer's step ending · $0.41
+   suspect labels: the trainer named 4, the senior's blind check agreed on 0
+round 4: 2 experiments · working v007 · train raw 93.1% clean 97.7% · val raw 88.1% · coverage 94.0%
+   E-0007 fix       warranty                           accepted    gain +5.5 (threshold 2.0)  [11 notes · 1 test run(s)]
+   E-0008 fix       priority                           accepted    gain +5.0 (threshold 2.0)  [7 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty (trainer) · Three of the six warranty errors are reading errors where the documents state the answer. This is a separate c
+   move  step 1: fix total_cost (trainer) · total_cost has the most stable errors left (5 of 40 clean cells), and its plan item is still open: test whethe
+   asked the senior C-0008 while fixing warranty (round 5): 'warranty: reading cause and Hartwell memory' · 1 round(s) · closed by the trainer's step ending · $0.39
+   suspect labels: the trainer named 2, the senior's blind check agreed on 2
+round 5: 2 experiments · working v007 · train raw 93.1% clean 97.7% · val raw 88.1% · coverage 94.0%
+   E-0009 fix       warranty                           no_change    · the trainer proposed no edits [1 notes]
+   E-0010 fix       total_cost                         lint_failed  · tool labour_charge_note: test on 'c0018' raised NameError: name 'format' is not defined [5 notes]
+   senior: 3 knowledge operations applied, 1 rejected by code
+   move  step 0: fix total_cost (trainer) · The lint failure on labour_charge_note is a repair I must make and test before resubmitting. The one-cent case
+   asked the senior C-0009 while fixing total_cost (round 6): 'truncation vs half-down' · 1 round(s) · closed by the trainer's step ending · $0.39
+   code escalated to the senior C-0010 while fixing total_cost (round 6): 'escalated by code: Proposals for total_cost have failed 1 ti' · 2 round(s) · closed by the trainer's step ending · $0.46
+round 6: 2 experiments · working v007 · train raw 93.1% clean 97.7% · val raw 88.1% · coverage 94.0%
+   E-0011 fix       total_cost                         rejected    gain +2.0 (threshold 2.0) · no gain on cases the trainer was not shown (-1.0 over 2 error cells) [1 test run(s)]
+   E-0012 fix       total_cost                         lint_failed  · tool labour_total_note: test failed on case c0079: output 'Computed total from printed hou [1 test run(s)]
+   senior: 3 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Remaining training errors are one-offs (one cell each in four fields) or sit in warranty and total_cost, which
+round 7: 0 experiments · working v007 · train raw 93.1% clean 97.7% · val raw 88.1% · coverage 94.0%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v005 raw 90.1% · empty bundle 50.1%
+spent $9.91

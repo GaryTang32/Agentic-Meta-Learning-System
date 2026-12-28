@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before writing a tool's pattern, open each test case and copy the exact printed line for every input; if you have not seen the line, do not submit the tool.",
+    "When two rules fit the same errors, compute both on cases that are currently correct and report where they differ before choosing one.",
+    "After a rejection with a break you cannot identify, write \"cause of the break unknown\" and do not treat it as support for the rival rule."
+  ],
+  "round": 6
+}
