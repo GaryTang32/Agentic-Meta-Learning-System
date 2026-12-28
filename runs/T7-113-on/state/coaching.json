@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before opening a fix step on a field, write one note for each of its stable errors; a step with fewer than two fixable cells noted ends without a run.",
+    "Before marking a note \"none\", ask whether a default or a keyed rule across cases could turn the cell, and record that answer in the note.",
+    "When a keyed majority looks promising, report its hits beside those of the best constant default on the same cases, and say how many keys supply the difference."
+  ],
+  "round": 5
+}

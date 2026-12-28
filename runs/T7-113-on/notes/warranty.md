@@ -1,0 +1,1 @@
+- E-0004 (round 3, no_change): code ended the step after the notes: the open notes of warranty name 0 cell(s) a fix could turn right (24 open note(s) in all), and a fix needs 2

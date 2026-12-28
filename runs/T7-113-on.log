@@ -1,0 +1,30 @@
+resuming from the records (907 model calls so far; code c27f96d)
+round 0: baseline train raw 49.1% · val raw 51.4% · 22 training cells flipped between identical runs · 65.5% of training labels have a known path from the documents
+   move  step 0: fix warranty (trainer) · Warranty has the largest open block, with 11 empty outputs where the documents may support an answer. I will r
+   move  step 1: fix asset_tag (code, overruling the trainer: `stop` is not open now (open: fix, survey)) · Warranty has no edit that passes the evidence bar: the manufacturer key adds nothing over a plain YES default 
+   asked the senior C-0005 while fixing warranty (round 3): 'warranty silent cases: default or label noise' · 1 round(s) · closed by the trainer's step ending · $0.38
+   asked the senior C-0006 while choosing the next move (round 3): 'warranty empty answers' · 1 round(s) · closed by the trainer's step ending · $0.26
+   asked the senior C-0007 while fixing asset_tag (round 3): 'asset_tag Aldgate convention and E-0003 result' · 1 round(s) · closed by the trainer's step ending · $0.42
+   suspect labels: the trainer named 8, the senior's blind check agreed on 0
+round 3: 2 experiments · working v003 · train raw 89.2% clean 93.9% · val raw 88.6% · coverage 94.3%
+   E-0004 fix       warranty                           no_change    · code ended the step after the notes: the open notes of warranty name 0 cell(s) a fix could [12 notes]
+   E-0005 fix       asset_tag                          accepted    gain +12.0 (threshold 2.0)  [6 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · The three empty outputs and the High mapping are one cause with three cases, so a card rule for the printed wo
+   move  step 1: fix follow_up (code, overruling the trainer: `stop` is not open now (open: fix, survey)) · Warranty is closed and the manufacturer pattern needs senior review before any edit. The other errors are one-
+   asked the senior C-0008 while fixing priority (round 4): 'priority window gap 25-71h' · 1 round(s) · closed by the trainer's step ending · $0.44
+   suspect labels: the trainer named 8, the senior's blind check agreed on 2
+round 4: 2 experiments · working v004 · train raw 90.3% clean 95.5% · val raw 90.0% · coverage 94.0%
+   E-0006 fix       priority                           accepted    gain +12.0 (threshold 2.0)  [9 notes · 1 test run(s)]
+   E-0007 fix       follow_up                          no_change    · code ended the step after the notes: the open notes of follow_up name 0 cell(s) a fix coul [1 notes]
+   senior: 4 knowledge operations applied, 0 rejected by code
+   move  step 0: fix labour_hours (code, overruling the trainer: warranty is closed: its open errors are diagnosed and fewer than two could carry a fix) · Warranty is the only field with a single cause that a fix can reach: 23 silent cells, all answered empty where
+   asked the senior C-0009 while choosing the next move (round 5): 'warranty silent-document cases' · 1 round(s) · closed by the trainer's step ending · $0.30
+   suspect labels: the trainer named 8, the senior's blind check agreed on 0
+round 5: 1 experiments · working v004 · train raw 90.3% clean 95.5% · val raw 90.0% · coverage 94.0%
+   E-0008 fix       labour_hours                       no_change    · code ended the step after the notes: the open notes of labour_hours name 0 cell(s) a fix c [1 notes]
+   senior: 2 knowledge operations applied, 0 rejected by code
+round 6: 0 experiments · working v004 · train raw 90.3% clean 95.5% · val raw 90.0% · coverage 94.0%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 2): shipped bundle v004 raw 89.8% · empty bundle 49.5%
+spent $6.00
