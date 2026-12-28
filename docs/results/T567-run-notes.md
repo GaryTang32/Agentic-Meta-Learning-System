@@ -48,7 +48,7 @@ $0.50; 2,296 model calls). Rounds 1 to 5 are sealed. The registration says "A ru
 analysed as it stands", so the run ends there. It has no locked test, because the test is paid from the same cap.
 `amls verify` passes 16 of 16. The cap was not raised.
 
-The driver waited for a locked test and so held the lane of the store runs from 09:13 to 10:01. From then it takes
+The driver waited for a locked test and so held the lane of the store runs from 09:13 to 09:58. From then it takes
 a run stopped by its cap as finished, commits it as it stands and goes on.
 
 ## What was seen before the analysis
