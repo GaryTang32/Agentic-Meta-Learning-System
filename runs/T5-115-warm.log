@@ -1,0 +1,31 @@
+round 0: baseline train raw 49.8% · val raw 47.6% · 15 training cells flipped between identical runs · 67.1% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · The three codes are lookups from approved memory keys (site_name, technician_name, fault_class) that the docum
+   asked the senior C-0001 while writing the first bundle (round 1): 'asset_tag and work_order_number labels not in the documents' · 1 round(s) · closed by the trainer's step ending · $0.28
+   asked the senior C-0002 while fixing site_code, technician_id, fault_code (round 1): 'technician_id: recurring names left as wrong labels' · 1 round(s) · closed by the trainer's step ending · $0.42
+   suspect labels: the trainer named 6, the senior's blind check agreed on 0
+round 1: 2 experiments · working v002 · train raw 92.6% clean 97.1% · val raw 88.2% · coverage 93.6%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +290.5 (threshold 5.8) 
+   E-0002 fix       site_code,technician_id,fault_code accepted    gain +170.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty (trainer) · Warranty holds 14 of the 16 remaining stable errors, all `label_not_in_docs`, which points to a default the do
+   move  step 1: fix warranty (trainer) · Warranty is the only field with a material error count (14 of 38), and its last proposal failed on the gate. I
+   asked the senior C-0003 while fixing warranty (round 2): 'warranty default with no Warranty line' · 2 round(s) · closed by the trainer's step ending · $0.42
+   asked the senior C-0004 while fixing warranty (round 2): 'warranty silent-case default' · 3 round(s) · closed by the senior · $0.51
+   suspect labels: the trainer named 1, the senior's blind check agreed on 1
+round 2: 2 experiments · working v002 · train raw 92.6% clean 97.1% · val raw 88.2% · coverage 93.6%
+   E-0003 fix       warranty                           rejected    gain +0.5 (threshold 2.0) · target gain +0.5 cells is below the threshold 2.0 (noise ±0.5 cells) [12 notes · 1 test run(s)]
+   E-0004 fix       warranty                           no_change    · the trainer proposed no edits [2 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+resuming from the records (888 model calls so far; code 7ef7bc4)
+round 0: baseline train raw 49.8% · val raw 47.6% · 15 training cells flipped between identical runs · 67.1% of training labels have a known path from the documents
+   move  step 0: survey  (trainer) · Five fields still have stable errors, and three of them (reported_date, completed_date, labour_hours, total_co
+   move  step 1: fix warranty (trainer) · Warranty has 14 stable errors, most of them silent cases where the card's "answer NO" default overrides the Ta
+   move  step 2: fix warranty (trainer) · Add a Bexley Controls if_silent value entry, matching the accepted E-0005 entries. It rests on three agreeing 
+   move  step 2: stop  (trainer) · Every remaining cluster is a label or candidate problem with no shared instruction that would fix it, and the 
+   asked the senior C-0005 while surveying every field's errors (round 3): 'label-not-in-docs cluster' · 1 round(s) · closed by the trainer's step ending · $0.24
+   asked the senior C-0006 while choosing the next move (round 3): 'stop or fix for remaining errors' · 3 round(s) · closed by the senior · $0.58
+   asked the senior C-0007 while fixing warranty (round 3): 'maker printed on silent cases' · 2 round(s) · closed by the trainer's step ending · $0.65
+round 3: 0 experiments · working v003 · train raw 93.8% clean 98.8% · val raw 88.9% · coverage 93.5%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v003 raw 91.5% · empty bundle 49.9%
+spent $6.09

@@ -1,0 +1,9 @@
+{
+  "done": [
+    "survey",
+    "fix:warranty",
+    "stop"
+  ],
+  "n": 3,
+  "open": false
+}

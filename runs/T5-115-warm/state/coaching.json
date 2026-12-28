@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "When a run fixes zero cells, establish whether the edit reached the extractor and what overrode it before you doubt the pattern behind it.",
+    "Before predicting fixes from a new entry, read the field's current card and name any instruction that would give a different answer on the same case.",
+    "If you end a step with \"needs a count\", make that count the first action of the next step, and do not repeat crosstabs you have already judged biased."
+  ],
+  "round": 2
+}

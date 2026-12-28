@@ -1,0 +1,5 @@
+{
+  "consult": "C-0006",
+  "round": 3,
+  "state": "Topic: warranty silent-case default\nSkill map (provisional):\n- reading error patterns 2/5\n- validating a count before using it 2/5\n- choosing key vs default 2/5\n- diagnosing a failed experiment 2/5 (agreed with the recommended answer; no independent check yet)\n- calibrating predictions 1/5\nMisconceptions: read a negative predicted-minus-measured average as over-prediction; treated \"label not in docs\" as \"no line printed\"; read v002 transcripts as E-0003 evidence (corrected).\nCovered: load vs override (awaiting the run), one order of precedence, total_cost left as suspect labels, gate ceiling argument dropped for total_cost.\nNext check: have it explain the retest from the transcripts, unprompted."
+}
