@@ -1,0 +1,63 @@
+round 0: baseline train raw 49.8% · val raw 47.7% · 14 training cells flipped between identical runs · 67.1% of training labels have a known path from the documents
+   move  step 1: fix site_code,technician_id,fault_code (trainer) · Three fields fail for one reason: their labels are stable codes that follow a name or class printed in the doc
+round 1: 2 experiments · working v001 · train raw 71.4% clean 74.5% · val raw 69.2% · coverage 94.1%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +233.0 (threshold 6.0) 
+   E-0002 fix       site_code,technician_id,fault_code rejected    gain +1.5 (threshold 3.0) · target gain +1.5 cells is below the threshold 3.0 (noise ±1.5 cells) [36 notes · 1 test run(s)]
+   move  step 0: survey  (trainer) · Five or more fields still carry stable errors (fault_code 55, site_code 58, technician_id 59, priority 38, ass
+   move  step 1: fix site_code,technician_id (trainer) · Both fields are empty lookups from printed names that separate the cases: site_name → site_code and technician
+   move  step 2: fix site_code,technician_id (trainer) · The memory mappings load (c0009 shows site_code=S-2604 loaded) but the cards forbid using them ("do not guess 
+round 2: 2 experiments · working v003 · train raw 82.4% clean 85.9% · val raw 78.9% · coverage 94.0%
+   E-0003 fix       site_code,technician_id            accepted    gain +5.5 (threshold 3.6)  [24 notes · 1 test run(s)]
+   E-0004 fix       site_code,technician_id            accepted    gain +111.5 (threshold 3.6)  [24 notes · 1 test run(s)]
+   move  step 0: fix fault_code (trainer) · The fault_code errors are all on cells the documents do not state, and fault_class is a visible key that predi
+   move  step 1: fix priority (trainer) · Priority has the most stable errors left (27 of 40 clean cells), and all its hints are label_not_in_docs, whic
+round 3: 2 experiments · working v005 · train raw 88.5% clean 92.4% · val raw 85.0% · coverage 93.7%
+   E-0005 fix       fault_code                         accepted    gain +53.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0006 fix       priority                           accepted    gain +14.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   move  step 0: fix warranty (trainer) · Warranty's silent cases follow site_name: 21 of 24 are YES, and the three largest sites are all YES. A `learn_
+   move  step 1: fix priority,warranty (trainer) · Both fields have their remaining stable errors tagged label_not_in_docs, meaning the label is a silent default
+round 4: 2 experiments · working v005 · train raw 88.5% clean 92.4% · val raw 85.0% · coverage 93.7%
+   E-0007 fix       warranty                           rejected    gain +0.0 (threshold 2.0) · target gain +0.0 cells is below the threshold 2.0 (noise ±0.0 cells) [12 notes · 1 test run(s)]
+   E-0008 fix       priority,warranty                  no_change    · the trainer proposed no edits [13 notes]
+   move  step 0: fix priority (trainer) · Priority's errors are mostly empty answers on silent cases, which a default can only improve. The one untried 
+   move  step 1: fix asset_tag (trainer) · asset_tag has the most stable errors left (22 of 60), and the hint "label_not_in_docs" may mean the printed fo
+round 5: 2 experiments · working v006 · train raw 90.4% clean 94.7% · val raw 86.7% · coverage 93.4%
+   E-0009 fix       priority                           no_change    · the answer had no <edits> block
+   E-0010 fix       asset_tag                          accepted    gain +18.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   move  step 0: stop  (trainer) · Nothing I can express in the bundle would fix the remaining open errors. The four total_cost errors are two on
+round 6: 0 experiments · working v006 · train raw 90.4% clean 94.7% · val raw 86.7% · coverage 93.4%
+   the trainer chose to stop; no proposal was made this round
+the rounds of this run had ended before it was cut short; taking only the locked test
+{
+  "version": "v006",
+  "use": 1,
+  "test_raw": 0.8963,
+  "test_totals": [
+    484,
+    484,
+    484
+  ],
+  "cells": 540,
+  "coverage": 0.9833,
+  "fields": {
+    "work_order_number": 0.9667,
+    "site_name": 0.9,
+    "site_code": 0.8667,
+    "asset_tag": 0.9,
+    "manufacturer": 1.0,
+    "fault_class": 1.0,
+    "fault_code": 0.9,
+    "priority": 0.7,
+    "reported_date": 0.9667,
+    "completed_date": 0.7667,
+    "technician_name": 0.9333,
+    "technician_id": 1.0,
+    "labour_hours": 0.9,
+    "downtime_minutes": 0.9,
+    "parts_cost": 0.9,
+    "total_cost": 0.8667,
+    "warranty": 0.7667,
+    "follow_up": 0.9
+  },
+  "test_raw_v000": 0.4994
+}
