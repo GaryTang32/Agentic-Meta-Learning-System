@@ -89,11 +89,12 @@ def digest(ctx, round_no: int) -> str:
     if changes:
         cnt = Counter((c["to"], c["cell"].split("|")[1]) for c in changes)
         out += ["", "## Label status changes made by code this round"] + [f"- {n} cells of {f} → {to}" for (to, f), n in cnt.most_common()]
-    moves = [m for m in ws.read("moves") if m["round"] == round_no and (m["chosen_by"] == "trainer" or m.get("overruled"))]
+    moves = [m for m in ws.read("moves") if m["round"] == round_no and (m["chosen_by"] in ("trainer", "senior") or m.get("overruled"))]
     if moves:
         out += ["", "## Moves the trainer chose this round"] + [
             f"- step {m['step']}: {m['move']} {','.join(m['fields'])} · {clip(m['reason'], 160)}"
-            + (f" · OVERRULED by code: {m['overruled']}" if m.get("overruled") else "") for m in moves]
+            + (f" · OVERRULED by code: {m['overruled']}" if m.get("overruled") else "")
+            + (f" · asked for by you: {m['set_aside']}" if m.get("set_aside") else "") for m in moves]
     consults = [c for c in ws.read("consults") if c["round"] == round_no]
     if consults:
         out += ["", "## Consultations this round (the trainer asked you; you answered with questions)"] + [

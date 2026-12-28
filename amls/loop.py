@@ -13,7 +13,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
-from . import audit, brief, gate, senior, trainer
+from . import audit, brief, gate, senior, stopcheck, trainer
 from . import graph as graphmod
 from .bundle import Bundle, apply_edits, lint
 from .context import DEFAULTS, Context
@@ -661,6 +661,9 @@ def _steps_chosen(ctx, n: int, st: dict, base: Bundle, runs: list[dict], results
             open_moves["survey"] = moves["survey"]
         if moves["stop"]["enabled"]:
             open_moves["stop"] = moves["stop"]
+            if moves["stop"].get("review"):
+                open_moves["stop"] = {**moves["stop"], "when": moves["stop"]["when"] + " The senior checks a stop before code "
+                                      "honours it, so say what you looked at and why nothing is left."}
         step = len(st["done"])
         tried = {f for d in st["done"] if d.startswith("fix:") for f in d.split(":", 1)[1].split("+")}
         stuck = None if empty else forced_escalation(ctx, n, errors, need, open_moves)
@@ -678,10 +681,30 @@ def _steps_chosen(ctx, n: int, st: dict, base: Bundle, runs: list[dict], results
             c = flow["consult"]
             left = c["max_per_round"] - sum(1 for x in ws.read("consults") if x["round"] == n) if c["enabled"] else 0
             d = check_move(ctx, d, open_moves, errors, tried, empty, round_no=n, consults_left=left)
-            mv = _move(ctx, n, step, d["move"], d["fields"], d["reason"], "code" if d["overruled"] else "trainer",
+            by, rev = "code" if d["overruled"] else "trainer", None
+            if d["move"] == "stop" and not d["overruled"]:
+                # The trainer chose to stop. With `moves.stop.review` on, the senior checks that once before it is honoured.
+                candidates = stopcheck.candidates(ctx, errors, need)
+                yes, why_not = stopcheck.due(ctx, n, candidates) if "fix" in open_moves else (False, "the fix move is not open")
+                # A run cut off before the step the senior asked for uses the stored answer and does not ask again.
+                waiting = stopcheck.unused(ctx, n, candidates) if moves["stop"].get("review") and "fix" in open_moves else None
+                if waiting or yes:
+                    rev = waiting or stopcheck.review(ctx, n, step, runs, d["reason"], candidates)
+                    if rev["set_aside"]:
+                        by = "senior"
+                        d = {**d, "move": "fix", "fields": [rev["field"]], "asked_for": {"move": "stop", "fields": []},
+                             "set_aside": f"the trainer chose to stop; the senior reviewed the stop ({rev['id']}) and asked for one "
+                                          f"more step on {rev['field']}",
+                             "reopened": [rev["field"]] if rev["reopened"] else [], "escalate": [],
+                             "reason": clip(rev["reason"], 400), "direction": stopcheck.direction_text(rev)}
+                elif moves["stop"].get("review"):
+                    ws.event("stop_not_reviewed", round=n, step=step, why=why_not)
+            mv = _move(ctx, n, step, d["move"], d["fields"], d["reason"], by,
                        overruled=d["overruled"], asked_for=d.get("asked_for"), reopened=d["reopened"], escalate=d.get("escalate", []),
                        dropped_fields=d.get("dropped_fields", []), open_moves=list(open_moves), consults=d.get("consults", []),
-                       planner_calls=d.get("call_ids", []), cost=d.get("cost", 0.0))
+                       planner_calls=d.get("call_ids", []), cost=d.get("cost", 0.0),
+                       **({"review": rev["id"], "review_verdict": rev["verdict"]} if rev else {}),
+                       **({"set_aside": d["set_aside"]} if d.get("set_aside") else {}))
         if d["move"] == "stop":
             st["done"].append("stop")
             ws.save_state("round", st)
@@ -712,10 +735,12 @@ def _steps_chosen(ctx, n: int, st: dict, base: Bundle, runs: list[dict], results
                 esc = ws.state("escalated", {})
                 esc.update({f: n for f in d["escalate"]})
                 ws.save_state("escalated", esc)
-            prop = trainer.fix_fields(ctx, n, fields, runs, step, kb_on, reason=d["reason"], escalate=why)
+            prop = trainer.fix_fields(ctx, n, fields, runs, step, kb_on, reason="" if d.get("direction") else d["reason"],
+                                      escalate=why, direction=d.get("direction", ""))
             label = "fix:" + "+".join(fields)
         prop["consults"] = list(d.get("consults", [])) + prop.get("consults", [])
-        prop["move"] = {"step": mv["step"], "chosen_by": mv["chosen_by"], "reason": mv["reason"]}
+        prop["move"] = {"step": mv["step"], "chosen_by": mv["chosen_by"], "reason": mv["reason"],
+                        **({"review": mv["review"]} if mv.get("review") else {})}
         rec, base, runs = test_proposal(ctx, n, prop, base, runs)
         results.append(rec)
         if d["move"] == "fix":
@@ -764,7 +789,7 @@ def run_round(ctx) -> dict:
              working=ws.state("pointers")["working"], champion=ws.state("pointers")["champion"],
              val_raw=sealed["val_raw"], cost_so_far=round(ctx.llm.spent, 4))
     return {"round": n, "experiments": results, "seal": sealed, "senior": distilled,
-            "suspects": suspects,
+            "suspects": suspects, "reviews": [r for r in ws.read("reviews") if r["round"] == n],
             "moves": [m for m in ws.read("moves") if m["round"] == n],
             "consults": [c for c in ws.read("consults") if c["round"] == n]}
 

@@ -24,10 +24,24 @@ def test_the_difference_is_with_the_senior_minus_without():
     assert v["positive"] == 5 and v["mean_difference"] == 0.03 and v["p_one_sided_sign_flip"] == 0.0312
 
 
-def test_the_flow_without_the_senior_differs_from_the_full_flow_in_three_lines_only():
+def test_the_flow_without_the_senior_differs_from_the_full_flow_in_three_settings_only():
+    """The file is kept as the registered runs used it, so it is compared by what it means and not line by line: a
+    setting added to the `full` flow since then takes its default in both."""
+    from amls import flow as flowmod
     root = Path(__file__).resolve().parents[1]
-    full = (root / "amls" / "flows" / "full.toml").read_text(encoding="utf-8").splitlines()
-    without = (root / "scripts" / "flows" / "full-no-senior.toml").read_text(encoding="utf-8").splitlines()
-    assert len(full) == len(without)
-    changed = [b.split("#")[0].strip() for a, b in zip(full, without) if a != b]
-    assert changed == ["enabled = false", "ask_when_in_doubt = false", "escalate_after_rejections = 0"]
+    full, p1 = flowmod.parse((root / "amls" / "flows" / "full.toml").read_text(encoding="utf-8"))
+    without, p2 = flowmod.parse((root / "scripts" / "flows" / "full-no-senior.toml").read_text(encoding="utf-8"))
+    assert not p1 and not p2
+
+    def flat(d, at=""):
+        out = {}
+        for key, val in d.items():
+            if isinstance(val, dict):
+                out.update(flat(val, f"{at}{key}."))
+            elif not key.startswith("_"):
+                out[f"{at}{key}"] = val
+        return out
+    a, b = flat(full), flat(without)
+    assert set(a) == set(b)
+    assert {k: b[k] for k in a if a[k] != b[k]} == {"consult.enabled": False, "consult.ask_when_in_doubt": False,
+                                                   "consult.escalate_after_rejections": 0}

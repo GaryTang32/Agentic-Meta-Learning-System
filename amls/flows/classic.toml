@@ -38,6 +38,12 @@ when = ""
 [moves.stop]
 enabled = true
 when = "Nothing the bundle can express would fix the errors that are left."
+review = false                 # true: when the trainer chooses to stop, the senior checks that stop once before code
+                               # honours it. If the senior names a field that still has a shared, untested cause, the
+                               # stop is set aside and one more fix step is made on that field, with the senior's
+                               # direction. The senior writes no edit, and the gate judges the step as any other.
+review_max = 3                 # stops the senior may review in one run. A stop is not reviewed twice in a round, and
+                               # not again until a proposal has been accepted since the last stop it set aside.
 
 [consult]
 enabled = false
@@ -95,3 +101,4 @@ trainer_consult = ["trainer_consult", "vendor/grill-me", "vendor/socratic-tutor"
 trainer_graph = ["trainer_graph"]
 senior_distil = ["senior_role", "scientific_method"]
 senior_consult = ["senior_consult_role", "vendor/socratic-tutor", "vendor/grilling", "scientific_method"]
+senior_stop_review = ["senior_stop_review", "scientific_method"]

@@ -54,9 +54,14 @@ def cmd_init(a) -> None:
 def _round_line(r: dict) -> None:
     s = r["seal"]
     for m in r.get("moves", []):
-        if m["chosen_by"] == "trainer" or m.get("overruled"):
-            who = "code, overruling the trainer: " + m["overruled"] if m.get("overruled") else "trainer"
+        if m["chosen_by"] in ("trainer", "senior") or m.get("overruled"):
+            who = ("the senior, after reviewing the trainer's stop" if m["chosen_by"] == "senior"
+                   else "code, overruling the trainer: " + m["overruled"] if m.get("overruled") else "trainer")
             print(f"   move  step {m['step']}: {m['move']} {','.join(m['fields'])} ({who}) · {m['reason'][:110]}")
+    for v in r.get("reviews", []):
+        print(f"   stop review {v['id']} at step {v['step']}: the senior "
+              + (f"asked for one more step on {v['field']}" if v["set_aside"] else "agreed with the stop" if v["verdict"] == "stop"
+                 else f"did not agree, but the stop stands: {v['why_not']}") + f" · ${v['cost']:.2f}")
     for c in r.get("consults", []):
         who = "code escalated to the senior" if c.get("opened_by") == "code" else "asked the senior"
         print(f"   {who} {c['id']} while {c['step']}: {c['topic'][:60]!r} · {c['rounds']} round(s) · closed by {c['closed_by']} · ${c['cost']:.2f}")
@@ -117,8 +122,9 @@ def cmd_run(a) -> None:
         if not r["experiments"]:
             stop = next((m for m in reversed(r.get("moves") or []) if m["move"] == "stop"), None)
             if stop and stop.get("chosen_by") == "trainer":
-                why = "the trainer chose to stop"
-                print("   the trainer chose to stop; no proposal was made this round")
+                agreed = stop.get("review_verdict") == "stop"
+                why = "the trainer chose to stop" + (" and the senior agreed" if agreed else "")
+                print(f"   {why}; no proposal was made this round")
             else:
                 why = "code found nothing a proposal could be judged on"
                 print("   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping")
@@ -166,10 +172,15 @@ def cmd_log(a) -> None:
                   f"val raw {r['val_raw']:.3f} clean {r['val_clean']:.3f} cov {r['coverage']:.3f} flips {r['train_flips']} ${r['cost_so_far']:.2f}")
         elif a.name == "moves":
             print(f"r{r['round']} step {r['step']} {r['move']:9} {','.join(r['fields'])[:34]:34} by {r['chosen_by']:7} "
-                  + (f"OVERRULED: {r['overruled'][:70]} " if r.get("overruled") else "") + f"| {r['reason'][:110]}")
+                  + (f"OVERRULED: {r['overruled'][:70]} " if r.get("overruled") else "")
+                  + (f"STOP SET ASIDE ({r['review']}) " if r.get("set_aside") else "") + f"| {r['reason'][:110]}")
         elif a.name == "consults":
             print(f"{r['id']} r{r['round']} {r['step'][:40]:40} {r['rounds']} round(s) closed by {r['closed_by']:22} ${r['cost']:.2f} "
                   f"edits removed {r['edits_removed']} | {r['topic'][:70]}")
+        elif a.name == "reviews":
+            print(f"{r['id']} r{r['round']} step {r['step']} verdict {r['verdict']:6} "
+                  + (f"one more step on {r['field']}" if r["set_aside"] else f"the stop stands{': ' + r['why_not'] if r['why_not'] else ''}")
+                  + f" ${r['cost']:.2f} edits removed {r['edits_removed']} | {r['reason'][:110]}")
         elif a.name == "notes":
             print(f"{r['id']} r{r['round']} {r['field']:18} {r['case']} fix={r['fix']:7} cause \"{r['cause'][:50]}\" | {r['text'][:110]}")
         elif a.name == "trials":
@@ -223,12 +234,14 @@ def cmd_flow(a) -> None:
     for name in flowmod.MOVES:
         m = flow["moves"][name]
         extra = f" · up to {m['max_fields']} fields" if name == "fix" else (f" · at most {m['max_per_round']} per round" if name == "survey" else "")
+        if name == "stop" and m["enabled"]:
+            extra = f" · reviewed by the senior before it is honoured, up to {m['review_max']} times a run" if m["review"] else " · not reviewed"
         print(f"  move {name:9} {'on ' if m['enabled'] else 'off'}{extra}" + (f" · {m['when'][:90]}" if m["enabled"] and m["when"] else ""))
     print(f"  asking the senior: {'on' if c['enabled'] else 'off'}" + (f" · {c['max_per_round']} per round · {c['max_rounds']} rounds each" if c["enabled"] else ""))
     print("  prompts (skill files, in order; 'workspace' means this workspace's own copy is used):")
     for which in flowmod.PROMPTS:
         parts = [f"{n} [{flowmod.skill_path(n, ctx.ws.root)[1]}]" for n in flow["prompts"][which]]
-        print(f"    {which:16} {' + '.join(parts)}")
+        print(f"    {which:18} {' + '.join(parts)}")
     seen = ctx.ws.state("flow", {"versions": []})
     print(f"  versions that have run: {len(seen['versions'])} (kept in {ctx.ws.root / 'flow_history'})")
 
@@ -418,7 +431,7 @@ def main(argv=None) -> None:
     ws_cmd("status", cmd_status, "the journey brief")
     lg = ws_cmd("log", cmd_log, "print a log")
     lg.add_argument("name", choices=["experiments", "seals", "events", "kb_ops", "tests", "ledger_changes", "kb_access", "llm_calls", "probes",
-                                     "moves", "consults", "notes", "trials"])
+                                     "moves", "consults", "reviews", "notes", "trials"])
     lg.add_argument("--tail", type=int, default=40)
     kb = ws_cmd("kb", cmd_kb, "the knowledge base")
     kb.add_argument("action", choices=["list", "show", "search", "handbook", "plant"])

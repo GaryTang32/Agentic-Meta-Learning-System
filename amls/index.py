@@ -34,6 +34,7 @@ def build(ctx) -> Path:
     create virtual table kb_fts using fts5(id, applies_when, statement, general);
     create table llm_calls(id primary key, role, model, purpose, cost, seconds, input_tokens, output_tokens);
     create table moves(round, step, move, fields, chosen_by, overruled, reason);
+    create table reviews(id, round, step, verdict, field, set_aside, why_not, cost, edits_removed, reason);
     create table consults(id primary key, round, step, topic, rounds, closed_by, cost, edits_removed, settled);
     create index cells_cf on cells(case_id, field);
     """)
@@ -47,6 +48,9 @@ def build(ctx) -> Path:
     for m in ws.read("moves"):
         db.execute("insert into moves values(?,?,?,?,?,?,?)", (m["round"], m["step"], m["move"], ",".join(m["fields"]), m["chosen_by"],
                                                                m.get("overruled"), m["reason"]))
+    for r in ws.read("reviews"):
+        db.execute("insert into reviews values(?,?,?,?,?,?,?,?,?,?)", (r["id"], r["round"], r["step"], r["verdict"], r["field"],
+                                                                     int(r["set_aside"]), r["why_not"], r["cost"], r["edits_removed"], r["reason"]))
     for c in ws.read("consults"):
         db.execute("insert into consults values(?,?,?,?,?,?,?,?,?)", (c["id"], c["round"], c["step"], c["topic"], c["rounds"], c["closed_by"],
                                                                      c["cost"], c["edits_removed"], c["settled"]))

@@ -23,7 +23,8 @@ from .util import sha
 
 PRESETS = ("full", "dynamic", "classic")
 MOVES = ("bootstrap", "fix", "survey", "stop")
-PROMPTS = ("trainer", "trainer_planner", "trainer_consult", "trainer_graph", "senior_distil", "senior_consult")
+PROMPTS = ("trainer", "trainer_planner", "trainer_consult", "trainer_graph", "senior_distil", "senior_consult",
+           "senior_stop_review")
 # Tools the trainer is offered only when the flow names them. Everything code needs from them it does itself.
 OFFERS = ("try", "use_skill", "kb_search", "patterns", "playbook", "trace", "graph")
 
@@ -51,6 +52,8 @@ _SCHEMA = {
     "moves.survey.when": (str, None, "text"),
     "moves.stop.enabled": (bool, None, "true or false"),
     "moves.stop.when": (str, None, "text"),
+    "moves.stop.review": (bool, None, "true or false"),
+    "moves.stop.review_max": (int, lambda v: 1 <= v <= 6, "between 1 and 6"),
     "consult.enabled": (bool, None, "true or false"),
     "consult.max_per_round": (int, lambda v: 0 <= v <= 6, "between 0 and 6"),
     "consult.max_rounds": (int, lambda v: 1 <= v <= 6, "between 1 and 6"),
@@ -161,6 +164,10 @@ def parse(text: str) -> tuple[dict, list[str]]:
             problems.append("`consult.ask_when_in_doubt` is set but `consult.enabled` is false: there is nobody to ask")
         if raw["consult"]["escalate_after_rejections"] and not raw["consult"]["enabled"]:
             problems.append("`consult.escalate_after_rejections` is set but `consult.enabled` is false: there is nobody to escalate to")
+        if raw["moves"]["stop"]["review"] and not raw["moves"]["stop"]["enabled"]:
+            problems.append("`moves.stop.review` is set but `moves.stop.enabled` is false: there is no stop to review")
+        if raw["moves"]["stop"]["review"] and raw["round"]["planner"] == "code":
+            problems.append("`moves.stop.review` needs `round.planner` to be \"trainer\": under the fixed order the trainer does not choose to stop")
         if raw["audit"]["suspects"] and not raw["method"]["notes"]:
             problems.append("`audit.suspects` needs `method.notes`: a suspect label is named in a note")
         g = raw["graph"]

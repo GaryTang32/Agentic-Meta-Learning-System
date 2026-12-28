@@ -323,6 +323,9 @@ def summary(ctx) -> dict:
         "moves": {f"{m['move']} by {m['chosen_by']}": n for m, n in
                   ((dict(zip(("move", "chosen_by"), k)), v) for k, v in Counter((m["move"], m["chosen_by"]) for m in ws.read("moves")).items())},
         "moves_overruled": sum(1 for m in ws.read("moves") if m.get("overruled")),
+        "stop_reviews": {"n": len(ws.read("reviews")), "set_aside": sum(1 for r in ws.read("reviews") if r["set_aside"]),
+                         "cost": round(sum(r["cost"] for r in ws.read("reviews")), 3),
+                         "steps_ended": [e["verdict"] for e in exps if (e.get("move") or {}).get("review")]},
         "consults": {"n": len(ws.read("consults")), "rounds": sum(c["rounds"] for c in ws.read("consults")),
                      "cost": round(sum(c["cost"] for c in ws.read("consults")), 3),
                      "edits_removed": sum(c["edits_removed"] for c in ws.read("consults")),
@@ -626,14 +629,18 @@ def markdown(ctx, s: dict, t: dict | None) -> str:
             f"Skills the trainer loaded for itself: {s['skills_loaded'] or 'none'}. Mean of predicted minus measured fixes: {s['prediction']['mean_predicted_minus_measured']} "
             f"cells over {s['prediction']['n']} scored predictions.", ""]
     moves = ws.read("moves")
-    if any(m["chosen_by"] == "trainer" or m.get("overruled") for m in moves):
+    if any(m["chosen_by"] in ("trainer", "senior") or m.get("overruled") for m in moves):
         out += ["## The trainer's moves", "",
                 _table(["Round", "Step", "Move", "Fields", "Chosen by", "Why"],
                        [[m["round"], m["step"], m["move"], ", ".join(m["fields"]) or "-",
-                         "code, overruling the trainer" if m.get("overruled") else m["chosen_by"],
+                         "code, overruling the trainer" if m.get("overruled") else
+                         "the senior, after reviewing the trainer's stop" if m["chosen_by"] == "senior" else m["chosen_by"],
                          (f"overruled: {m['overruled']} · " if m.get("overruled") else "") + m["reason"][:140].replace("|", "/").replace("\n", " ")]
                         for m in moves]), "",
-                f"{s['moves_overruled']} of {len(moves)} moves were overruled by code.", ""]
+                f"{s['moves_overruled']} of {len(moves)} moves were overruled by code."
+                + (f" The senior reviewed {s['stop_reviews']['n']} stop(s) and set {s['stop_reviews']['set_aside']} aside; the step(s) it "
+                   f"asked for ended: {', '.join(s['stop_reviews']['steps_ended']) or '-'}. The reviews cost ${s['stop_reviews']['cost']:.2f}."
+                   if s["stop_reviews"]["n"] else ""), ""]
     consults = ws.read("consults")
     if consults:
         c = s["consults"]

@@ -85,6 +85,7 @@ flowchart TB
 | `flow.py` | Reads and validates `flow.toml`, keeps every version that ran, and builds each system prompt from the skill files the flow lists |
 | `trainer.py` | Evidence packs, the trainer's tools, and its steps: plan, survey, bootstrap, notes, fix and repair. Also code's checks of a finished proposal: the evidence bar, decisions not taken alone, one-offs |
 | `consult.py` | A consultation: the trainer asks, the senior answers with questions. Removes any edit the senior writes. Stores the conversation |
+| `stopcheck.py` | The stop check: when the flow asks for it, the senior reviews the trainer's decision to stop before code honours it (section 3.5) |
 | `senior.py` | The round digest, the senior's tools, validation of knowledge operations |
 | `kb.py` | Knowledge items as Markdown, checks, counts, search, transfer, the handbook |
 | `loop.py` | Orchestrates everything above |
@@ -189,7 +190,7 @@ flowchart LR
     RAW --> POST["post tools<br/>run in the sandbox"] --> OUT["Final values"]
 ```
 
-The extractor never receives a label, a case identifier, the experiment log or the knowledge base. `amls verify` scans every stored extractor prompt to confirm it.
+The extractor never receives a label, a case identifier, the experiment log or the knowledge base. The lint refuses a bundle that names a case, an experiment or a knowledge item, and `amls verify` scans every stored extractor prompt for the same three kinds of identifier. Both read one list in `bundle.py`. Until the fifth registered test the lint looked for case identifiers only, and one run of that test put an experiment identifier into a memory note, which reached 73 extractor prompts. That stored run now fails two checks for the one note: the scan of extractor prompts, and the lint of its stored bundle version.
 
 When the bundle's plan has several extraction groups, the picture above happens once per group: each call gets the task, the shared rules and only its own group's cards, and the values are merged afterwards. A memory key counts as visible when it is printed in the documents or written into a tool note by a `pre` tool, so a name that documents print in several forms can still key a memory entry.
 
@@ -205,7 +206,11 @@ flowchart TD
     PL --> CH{"Its choice"}
     CH -- survey --> SU["survey<br/>all fields' errors together,<br/>writes a plan, changes nothing"] --> PL
     CH -- "fix (1 to 3 fields)" --> CK{"Code checks the choice<br/>against the flow"}
-    CH -- stop --> END(["Round ends"])
+    CH -- stop --> RV{"Stop check on,<br/>and a review due?"}
+    RV -- no --> END(["Round ends"])
+    RV -- yes --> SN["The senior reviews the stop"]
+    SN -- agrees --> END
+    SN -- "names one field<br/>and a direction" --> FX
     CK -- allowed --> FX["fix step"]
     CK -- "not allowed" --> OV["Code's own choice<br/>recorded as overruled"] --> FX
     BO --> G["Lint, run, gate<br/>repair turn if another field was damaged"]
@@ -234,6 +239,7 @@ There are three presets. `full` is the default and is the merged design: the blu
 | `round.stall_after`, `reopen_after_consult` | A field closes after this many failed proposals in a row, and reopens when the trainer has asked the senior and chooses it again | 2, yes | 2, yes | 2, no |
 | `round.holdout` | `fixed`: one part of the training cases is hidden from the trainer for the whole run and is what every proposal is tested on as "unseen". `per_step`: a fresh part at each step | `fixed` | `fixed` | `per_step` |
 | `moves.*` | Which moves exist, their limits, and the guidance shown to the trainer for each | bootstrap, fix (up to 3 fields), survey, stop | the same | bootstrap, fix (1 field) |
+| `moves.stop.review`, `review_max` | The stop check: the senior reviews the trainer's stop before code honours it, and how many stops it may review in a run | off, 3 | off, 3 | off, 3 |
 | `skills.trainer` | Skills the trainer may load and apply to itself | critical_thinking, grilling, socratic-tutor | the same | none |
 | `rethink.required_after_rejections` | When a written rethink is required | 1 | 1 | never |
 | `consult.*` | Whether the trainer may ask the senior, how often, and how many rounds | on, 3 per round, 3 rounds | on, 2 per round, 3 rounds | off |
@@ -250,6 +256,23 @@ Rules that keep an edited flow safe:
 Skills are Markdown files. A file `<workspace>/skills/<name>.md` replaces the built-in skill of the same name, and `amls flow edit-skill <name>` copies a built-in one there for editing. Every system prompt is stored with each call, so a run remains readable after its skills change.
 
 **The planning turn.** The trainer is shown a situation board built by code: for each field the stable errors, the mix of error hints, whether its card is empty, the last proposal and why it failed, and whether the field is closed. It answers with one `<move>`. Code checks the move: the name must be open now, the fields must exist, a group may not be larger than the flow allows, a field with fewer than two stable errors is dropped, and a closed field is refused unless the trainer asked the senior in that turn. A choice that fails the check is replaced by the fixed-order choice, and `moves.jsonl` records what was asked for and why it was overruled.
+
+**The stop check.** A run ends when a round makes no proposal, and the usual way to that is the trainer choosing `stop`. The seventh registered test switched the stop off in five runs that had stopped. Its verdict was "not shown": two of the five gained. Those two had stopped earliest, after rounds 2 and 3, and then had seven more proposals accepted between them; the other three had none (section 24 of [results.md](results.md)). So a stop can be early, in some runs. Switching it off is not a design: it takes the choice away and spends a step where the stop was right.
+
+With `moves.stop.review = true` the choice stays the trainer's and is checked once. Code gives the senior the journey brief, the trainer's reason, the situation board, the list of fields a proposal could still be judged on, and the open errors, card and history of the three fields with the most. The senior has the same read-only tools as in a consultation, on the training cases the trainer may see. It answers `stop` or `go_on`. With `go_on` it names one field from the list and gives a direction: the smallest next experiment, with its own prediction. Code then sets the stop aside, and the next step is a fix on that field with the direction at the top of the trainer's evidence pack. The move is recorded as chosen by the senior.
+
+| Rule | Why |
+| --- | --- |
+| The senior writes no edit. Code removes any edit block from its answer | The senior never writes the bundle (section 8) |
+| It may name only a field with enough stable errors for the gate to judge a change, and not one already left as it is after a consultation | A step on any other field could not be judged |
+| An answer code cannot act on (no field, an unknown field, no direction, no verdict) leaves the stop standing | The default is the trainer's choice |
+| The step it asks for is judged by the gate like any other, and the evidence bar is not lowered for it | The senior read the trainer's reason first, so it is not the independent opinion that a consultation's blind opinion is |
+| One review in a round, at most `review_max` in a run, and none while nothing has been accepted since the last stop it set aside | The check cannot keep a run alive |
+| A run without the senior (`--no-senior`) reviews nothing | |
+
+Every review is stored in `log/reviews.jsonl` with the trainer's reason, the candidates, the verdict, the direction, the senior's calls and the cost. `amls log reviews` prints them, and `amls verify` checks them with the consultations. If a run is cut off between a review and the step it asked for, the restarted run uses the stored answer and does not ask the senior again.
+
+The setting is **off in all three presets**. `scripts/flows/full-stop-check.toml` is the `full` flow with this one line changed. The check has been run on the simulator only. Whether it helps a real trainer, and what it costs, is not measured yet.
 
 **The fixed holdout.** In the `dynamic` flow the planning turn, the survey and the senior all read training cases, and a plan written from them is carried into later steps. If the gate's "unseen" cases changed at every step, some of them would already have been seen. So one third of the training cases is reserved for the whole run: no tool shows them, in any step, to the trainer or to the senior, and every proposal is tested on them.
 
@@ -760,6 +783,7 @@ runs/<name>/
     journey.jsonl          the trainer's own account of each fix: causes, approach, solutions, rivals
     moves.jsonl            every move: what was chosen, by whom, why, and whether code overruled it
     consults.jsonl         every consultation with the senior, word for word
+    reviews.jsonl          every stop the senior reviewed: the trainer's reason, the verdict, the direction
     seals.jsonl            accuracy at every sealed bundle
     kb_ops.jsonl           every knowledge operation, applied or rejected, with the reason
     kb_access.jsonl        every hit list, search and open
@@ -773,6 +797,7 @@ runs/<name>/
 
 - A run is keyed by (bundle content hash, model, case, repeat). Asking for an existing run returns the stored one, which makes a round resumable and lets `amls verify` recompute every score.
 - Each event carries the hash of the one before it. Editing or deleting a line breaks the chain.
+- A run whose rounds have ended records that it owes its locked test before it takes it. If it is cut off there, `amls run` takes the test on restart and makes no new round. Before this was recorded, a restart read only the round counter, and one run of the fifth registered test was given the start of a round it had not asked for.
 - `amls index` rebuilds `index.sqlite` from these files: tables for cells, experiments, seals, the ledger and knowledge items, and a full-text index over knowledge items. It is for a person's SQL.
 - The links between records are kept in the journey graph, `graph.lbug` (section 3.9). It too is rebuilt from these files, and `log/journey.jsonl` holds the one part of it that only the trainer can supply: its own account of each step.
 
@@ -782,7 +807,7 @@ runs/<name>/
 | --- | --- | --- | --- |
 | Only the extractor extracts | Values exist only in `extractions.jsonl`, written by `extractor.py` | `test_the_extractor_prompt_never_contains_labels…` | Every value has a recorded extractor call |
 | The trainer provides only tools, skills and instructions | Its only output path is `apply_edits` | `test_lint_*` | Every bundle version traces to an accepted experiment |
-| No answers in the bundle | `lint`: case identifiers, lists of single-case answers, memory key types, evidence bar | `test_lint_rejects_*` | Every bundle version passes lint |
+| No answers in the bundle | `lint`: case, experiment and knowledge-base identifiers, lists of single-case answers, memory key types, evidence bar | `test_lint_rejects_*` | Every bundle version passes lint |
 | The trainer never sees validation or test | `dataset.View`, `TrainerTools` | `test_trainer_tools_refuse_*`, `test_the_verifier_catches_a_real_leak…` | Stored trainer and senior prompts are scanned for markers unique to validation and test cases: case identifiers, reference-like labels, and document lines found in no training case |
 | Measured results only | `gate.decide` reads runs, never the form | `test_gate_*` | Every sealed score recomputes from stored outputs; no accepted change is below its threshold |
 | A change that damages another field is not kept | `gate.decide` condition 3; the repair turn faces the same gate | `test_gate_rejects_a_fix_that_breaks_another_field`, `test_a_field_fix_that_damages_another_field_may_repair…`, `test_without_repair_the_same_proposal_is_rejected…` | Every repair followed measured damage and edited only the target and the damaged fields |
@@ -790,7 +815,7 @@ runs/<name>/
 | A cause in a single case gets no fix, and several cases of one pattern count together | `audit.diff_patterns`, `trainer.one_offs`, and the evidence bar, which counts the cases of all the notes an edit names | `test_a_cause_that_stands_alone_is_a_one_off…`, `test_leaving_a_single_open_error_is_the_rule…` | The check in the row above |
 | A judgement about the labels is not made alone | `trainer.judged_alone`, `proposal_check` | `test_leaving_errors_unfixed_goes_to_the_senior…` | Recorded with each experiment as its `doubt`; it has no check of its own |
 | The journey graph is true to the records and holds nothing an agent may not see | `graph.ensure` rebuilds it from the logs; every query opens it read-only | `test_the_graph_is_rebuilt_from_the_records…`, `test_the_graph_holds_no_case_the_trainer_may_not_see…` | The journey graph matches the record and holds no case the trainer may not see |
-| The senior never writes the bundle | `senior.py` has no edit path; operations are validated. In a consultation `consult.strip_edits` removes any edit block | `test_senior_operations_are_validated_by_code`, `test_the_senior_cannot_write_edits_through_a_consultation` | Every item traces to a validated operation or an import; no stored message of the senior contains an edit block |
+| The senior never writes the bundle | `senior.py` has no edit path; operations are validated. In a consultation and in a stop review `consult.strip_edits` removes any edit block | `test_senior_operations_are_validated_by_code`, `test_the_senior_cannot_write_edits_through_a_consultation`, `test_the_senior_sets_an_early_stop_aside_and_a_fix_step_follows` | Every item traces to a validated operation or an import; no stored message of the senior, in a consultation or a stop review, contains an edit block |
 | The senior sees only what the trainer may see | The senior's tools in a consultation are the trainer's tools for that step | `test_in_a_consultation_the_senior_sees_only_what_the_trainer_may_see` | Senior prompts are scanned for validation and test markers |
 | An edited flow cannot run unchecked or unrecorded | `flow.parse`, `flow.active` | `test_an_invalid_flow_file_stops_the_run…`, `test_an_edit_to_the_flow_takes_effect_next_round…` | Every flow version that ran is on file, unchanged and valid; consultations stayed inside the flow's limits |
 | A lesson gains no credit from a proposal that argued against it | `kb.citations`, `kb.refresh_counts` | `test_naming_a_lesson_is_not_relying_on_it`, `test_a_contradicted_lesson_is_marked_disputed…` | |
@@ -843,6 +868,8 @@ The sealed truth file records, for every cell, the true value and whether its la
 
 `sim.py` replaces the three models with deterministic functions so that the whole machine runs in seconds for tests. In its closed world the extractor answers a cell correctly only when the bundle carries every capability tag that cell needs, the trainer proposes the tag the errors most need, sometimes proposes a harmful edit first, and sometimes words a correct fix so loosely that it damages another field and has to repair it. The senior writes a templated lesson. On the `dynamic` flow the simulated trainer chooses the open field with the most errors, surveys now and then, and after a failure loads the critical-thinking skill, writes the rethink and asks the senior. The simulated senior asks one round of questions, tries once to write an edit, which code must remove, and closes with a skill map.
 
+Its trainer never stops early, so the tests of the stop check make it stop; its senior then asks for one more step when a field that can still be judged lacks a capability, and agrees otherwise.
+
 It tests the machinery: scoring, repeats, noise, lint, the gate, sealing, statuses, the knowledge base, logging and resume. It says nothing about whether real models learn. No result in [results.md](results.md) comes from it.
 
 ## 11. Command line
@@ -859,6 +886,7 @@ amls flow edit-skill trainer_role --workspace runs/A
 amls run --workspace runs/A --rounds 4 --test
 amls consult --workspace runs/A --id C-0001  # a consultation, word for word
 amls log moves --workspace runs/A
+amls log reviews --workspace runs/A          # the stops the senior reviewed, when the flow turns the stop check on
 amls status --workspace runs/A
 amls log experiments --workspace runs/A
 amls kb handbook --workspace runs/A

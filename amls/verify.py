@@ -175,11 +175,25 @@ def run(ctx) -> list[tuple[str, bool, str]]:
             wrong.append(f"{c['id']}: an edit block from the senior reached the trainer")
         if any(by_id.get(x, {}).get("role") != "senior" for x in c["senior_calls"]):
             wrong.append(f"{c['id']}: a turn of the senior has no recorded senior call")
+    reviews = ws.read("reviews")
+    for r in reviews:
+        if re.search(r"<edits?\b", r["direction"] + r["reason"] + r["prediction"]):
+            wrong.append(f"{r['id']}: an edit block from the senior reached the trainer in a stop review")
+        if any(by_id.get(x, {}).get("role") != "senior" for x in r["senior_calls"]) or not r["senior_calls"]:
+            wrong.append(f"{r['id']}: a stop review has no recorded senior call")
+        if r["set_aside"] and r["field"] not in r["candidates"]:
+            wrong.append(f"{r['id']}: a stop was set aside for a field no proposal could be judged on")
+    if reviews and len(reviews) > min(r["limits"]["review_max"] for r in reviews):
+        wrong.append(f"{len(reviews)} stop reviews, the flow allowed {min(r['limits']['review_max'] for r in reviews)}")
+    if any(n > 1 for n in Counter(r["round"] for r in reviews).values()):
+        wrong.append("a round had more than one stop review")
     known_c = {c["id"] for c in consults}
     wrong += [f"{e['id']}: cites a consultation that is not on record" for e in exps if set(e.get("consults", [])) - known_c]
     add("Every consultation stayed within the flow's limits, and no edit written by the senior reached the trainer", not wrong,
         f"{len(consults)} consultations, {sum(c['rounds'] for c in consults)} rounds, "
-        f"{sum(c['edits_removed'] for c in consults)} edit blocks removed by code" + (": " + "; ".join(wrong[:3]) if wrong else ""))
+        f"{sum(c['edits_removed'] for c in consults) + sum(r['edits_removed'] for r in reviews)} edit blocks removed by code"
+        + (f", {len(reviews)} stop reviews of which {sum(r['set_aside'] for r in reviews)} set the stop aside" if reviews else "")
+        + (": " + "; ".join(wrong[:3]) if wrong else ""))
 
     # 6d. Every flow that ran is on file, unchanged and valid.
     from . import flow as flowmod

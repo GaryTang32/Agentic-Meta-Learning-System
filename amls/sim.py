@@ -26,6 +26,9 @@ models learn. The simulated world is closed:
     failure, writes a lesson with each proposal, and repairs collateral damage
     half the time by moving its field to another extraction group.
   * The senior writes a templated lesson for each accepted fix.
+  * Asked to review a stop, the senior asks for one more step when a field that can still be judged lacks a
+    capability, and agrees otherwise. The simulated trainer itself never stops early, so a test of the review
+    makes it stop.
 """
 from __future__ import annotations
 
@@ -98,6 +101,8 @@ def respond(role: str, purpose: str, meta: dict) -> str:
             return "<verdicts>\n" + "\n".join(
                 f'<v case="{c}" field="{f}" verdict="{"label_wrong" if truth[c]["cells"][f]["planted"] == "corrupt" else "label_plausible"}">'
                 f"the documents give another value</v>" for c, f in meta["cells"]) + "\n</verdicts>"
+        if step == "stop_review":
+            return _stop_review(meta)
         return _consult(meta) if step == "consult" else _distil(meta)
     raise ValueError(role)
 
@@ -291,6 +296,22 @@ def _talk(meta: dict) -> str | None:
                 "Q2: I don't know yet; I will test the fix on its own.</call>")
     return (f'<call tool="ask_senior" topic="why {meta["field"]} keeps failing">My last proposal for {meta["field"]} was rejected. '
             "I think the errors need one capability the card does not have. My plan is to add it and nothing else.</call>")
+
+
+def _stop_review(meta: dict) -> str:
+    """The simulated senior reviewing a stop: it asks for one more step when a field that can still be judged lacks a
+    capability the bundle could give it, and agrees otherwise. It also tries to write an edit, which code must remove."""
+    open_fields = {f: n for f, n in meta["candidates"].items() if _unmet(meta, f)}
+    if not open_fields:
+        return ("<review>\n<verdict>stop</verdict>\n<field></field>\n<direction></direction>\n<prediction>0</prediction>\n"
+                "<reason>The errors that are left lack nothing a card, a tool or memory could give.</reason>\n</review>")
+    f = max(open_fields, key=open_fields.get)
+    cap = _unmet(meta, f).most_common(1)[0][0]
+    return (f"<review>\n<verdict>go_on</verdict>\n<field>{f}</field>\n<direction>Several open errors of {f} share one cause that "
+            f"no proposal has tested. Read one transcript of a failing cell and test the single missing capability on its own."
+            f'<edits><edit op="set_card" field="{f}"><how_to_get>Apply {{cap:{cap}}}.</how_to_get></edit></edits></direction>\n'
+            f"<prediction>{open_fields[f]}</prediction>\n<reason>The open errors of {f} are one pattern, and the history shows no "
+            "proposal aimed at it.</reason>\n</review>")
 
 
 def _consult(meta: dict) -> str:

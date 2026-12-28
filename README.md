@@ -87,7 +87,7 @@ pip install -e ".[dev,report]"
 | The simulator (`--backend sim`) and the tests | Nothing else. No network, no account |
 | Real models (`--backend claude-cli`) | The `claude` command (Claude Code), installed and logged in |
 
-Check the install. The 200 tests run on the simulator and take about four minutes.
+Check the install. The 218 tests run on the simulator and take about four minutes.
 
 ```bash
 pytest -q

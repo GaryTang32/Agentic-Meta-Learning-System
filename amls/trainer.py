@@ -1087,8 +1087,12 @@ def evidence_bar(edits: list[dict], notes: list[dict], fields: list[str], min_ca
 # ---- fix: one field, or a few that fail for the same reason ------------------------------------------------
 
 def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no: int, kb_on: bool | None = None,
-               reason: str = "", escalate: str = "") -> dict:
+               reason: str = "", escalate: str = "", direction: str = "") -> dict:
     """Aimed at the stable errors of the target fields. Part of the cases is held back for the gate.
+
+    `direction` is what the senior said when it reviewed a stop and asked for this step (stopcheck.py). It is shown
+    to the trainer first. It does not lower the evidence bar: the senior read the trainer's reason before it answered,
+    so it is not the independent confirmation that a consultation's blind opinion is.
 
     With `method.notes` on, this is the blueprint's learning round: first one note per error cell, then one
     consolidated rewrite of the card from all the notes of the field, each edit naming the notes behind it."""
@@ -1129,6 +1133,8 @@ def fix_fields(ctx, round_no: int, fields: list[str], runs: list[dict], step_no:
             f"# This step: fix the field{'s' if len(fields) > 1 else ''} {names}"]
     if reason:
         pack.append(f"Why you chose this move: {reason}")
+    if direction:
+        pack += ["", "## Why this step is made: the senior reviewed your stop", direction, ""]
     pack += [f"Your edits must concern {names} only: the card, post tools and memory of "
              + ("that field" if len(fields) == 1 else "those fields") + ", and pre tools. Edits to other fields are dropped.",
              f"Approved memory key types: {ctx.approved_keys or 'none'}"]
