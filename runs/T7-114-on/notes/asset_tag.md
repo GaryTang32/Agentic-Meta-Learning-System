@@ -1,0 +1,1 @@
+- E-0009 (round 6, accepted): The asset_tag errors are a site convention, not a general rule: the label drops the zero only where the site holds four-digit tags. Check the two five-digit exceptions at these sites before the next move. Next, the priority and labour_hours fields.

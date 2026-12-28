@@ -1,0 +1,12 @@
+(survey of round 6)
+1. Reconcile the counts (no edit). Open c0095 and c0016 with `case` and compare the board's "0 stable errors" with the listed cells for site_name, fault_code and manufacturer. Decide which basis the gate uses. Expect the summary numbers to be the real ones.
+
+2. Case-level cluster (no edit). Open c0095, c0016, c0021, c0043, c0045, c0046, c0032 and c0055. c0095 alone misses completed_date, labour_hours, downtime_minutes, parts_cost, total_cost and follow_up with empty answers. If these are scanned, truncated or unreadable documents, treat them as one cause per case and leave them alone as one-offs. Do not write field rules for them.
+
+3. asset_tag: zero-padding. Label "AT-4264" vs extractor "AT-04264" (8 of 14 listed errors show this). Check with `doc_search` on "4264" which form the documents print. Fix with a post tool that removes a leading zero from the four-digit number after "AT-" and returns other values unchanged, with tests for an instance and for a value it must leave alone. Kind: tool (post). Expect 14 on the board basis, up to 23 on the summary basis. Independent of other fields, so it goes first among the fixes.
+
+4. priority: empty answers. The listed errors are all empty answers for labels P1/P2/P3, which are not in the documents. E-0004 already fixed 33 cells. First run `label_profile` and `crosstab` on priority against fault_class and downtime_minutes, then regroup the remaining 17 by answer and label. Kind: keyed rule or mapping, only for a key that separates the labels. Expect about 10, because my last prediction ran 18 cells low.
+
+5. labour_hours, then total_cost. Dependency: total_cost depends on labour_hours and parts_cost. Fix the labour_hours readings (c0018 reads 2.50 for 4.00; c0035 reads 8.00 for 3.00) first, with a card rule that names the labour line. Then check whether total = labour × rate + parts reproduces the label. If so, a post tool for total_cost. c0043 is a rounding case (164.48 vs 164.47), so keep the tool's rounding explicit. Kind: rule, then tool. Expect 2–4 for total_cost.
+
+6. site_name and site_code: fallback answer. Garrow Hill Quarry is the extractor's answer for three different labels (c0001, c0031, c0043). This looks like a default fill. Check with `crosstab` whether the labels are conflicting or whether the documents name a site that the extractor skips. Three or more cases show the same cause, so as …[truncated]

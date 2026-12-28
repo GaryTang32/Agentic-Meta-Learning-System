@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before choosing a field, match its current stable errors to its open notes by case id, and write a note for every error that has none.",
+    "When an answer is empty although a tool should have supplied it, record which condition kept the tool silent before writing \"fix none\".",
+    "When comparing an error group with controls, list every member of the group by case id first, and record the numeric inputs as well as the wording."
+  ],
+  "round": 8
+}

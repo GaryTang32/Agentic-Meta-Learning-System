@@ -1,0 +1,5 @@
+{
+  "consult": "C-0007",
+  "round": 5,
+  "state": "Topic: warranty with no printed line\nSkill map (provisional):\n- filters and hints: 3/5\n- key against baseline: 1/5\n- noise or hidden rule: 1/5\n- line before key: 2/5, untested\n- did the edit fire: 2/5\nMisconceptions: \"not printed\" means \"not derivable\"; many similar errors mean wrong labels.\nCovered: filter dropped 8 NO cells; \"direct\" tag is not proof of a line; always-NO baseline 9/14.\nOpen: paper table not reported; E-0005 loading unknown; Q1 unanswered."
+}

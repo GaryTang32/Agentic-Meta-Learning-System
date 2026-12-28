@@ -1,0 +1,21 @@
+{
+  "priority": {
+    "cells": [
+      "c0077"
+    ],
+    "experiment": "E-0012",
+    "round": 8
+  },
+  "total_cost": {
+    "cells": [
+      "c0001",
+      "c0043",
+      "c0048",
+      "c0050",
+      "c0078",
+      "c0095"
+    ],
+    "experiment": "E-0010",
+    "round": 7
+  }
+}

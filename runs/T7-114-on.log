@@ -1,0 +1,50 @@
+resuming from the records (986 model calls so far; code 3bf6d43)
+round 0: baseline train raw 49.2% · val raw 49.1% · 17 training cells flipped between identical runs · 58.1% of training labels have a known path from the documents
+   move  step 0: fix priority (trainer) · Priority is wrong on all 40 clean cells and its label is never printed in the documents, so the extractor cann
+   move  step 1: fix warranty (trainer) · Warranty has 8 empty outputs where a label exists and 7 cases where the label is not stated in the documents. 
+   asked the senior C-0004 while fixing priority (round 4): 'priority response-time cases' · 1 round(s) · closed by the trainer's step ending · $0.34
+   asked the senior C-0005 while fixing warranty (round 4): 'warranty label NO with no warranty line' · 3 round(s) · closed by the senior · $0.56
+   asked the senior C-0006 while fixing warranty (round 4): 'warranty silent-case filter and default' · 1 round(s) · closed by the trainer's step ending · $0.38
+   suspect labels: the trainer named 8, the senior's blind check agreed on 2
+round 4: 2 experiments · working v004 · train raw 86.2% clean 90.5% · val raw 86.8% · coverage 95.3%
+   E-0004 fix       priority                           accepted    gain +33.0 (threshold 2.0)  [12 notes]
+   E-0005 fix       warranty                           rejected    gain +0.0 (threshold 2.0) · target gain +0.0 cells is below the threshold 2.0 (noise ±0.0 cells) [12 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix warranty (trainer) · Warranty has 15 stable errors, 8 of them empty outputs, and its last proposal scored exactly 0/0, which is the
+   move  step 1: fix warranty (trainer) · Warranty has 8 of 11 board errors as empty output, a fixable mechanism, and E-0006 showed the field moves with
+   asked the senior C-0007 while fixing warranty (round 5): 'warranty NO labels with no Warranty line' · 3 round(s) · closed by the senior · $0.73
+   asked the senior C-0008 while fixing warranty (round 5): 'warranty: silent-case form, and why E-0005 changed nothing' · 1 round(s) · closed by the trainer's step ending · $0.43
+   asked the senior C-0009 while fixing warranty (round 5): 'silent warranty default direction' · 1 round(s) · closed by the trainer's step ending · $0.46
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 5: 2 experiments · working v005 · train raw 87.7% clean 92.3% · val raw 87.4% · coverage 95.2%
+   E-0006 fix       warranty                           accepted    gain +9.0 (threshold 2.0)  [8 notes · 1 test run(s)]
+   E-0007 fix       warranty                           no_change    · the trainer proposed no edits [10 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: survey  (trainer) · Priority (17 visible stable errors), asset_tag (14) and total_cost (5) still fail, and all but two of the hint
+   move  step 1: fix priority (code, overruling the trainer: `stop` is not open now (open: fix)) · Nothing I can check in this round supports an edit. The asset_tag pattern has no printed key, and the priority
+   move  step 2: fix asset_tag (trainer) · Asset_tag has 14 stable errors on 40 clean cells, and the listed errors mostly show one mechanism: a leading z
+   asked the senior C-0010 while choosing the next move (round 6): 'asset_tag four-digit labels' · 1 round(s) · closed by the trainer's step ending · $0.25
+   asked the senior C-0011 while fixing priority (round 6): '4 h band in the response-time table' · 1 round(s) · closed by the trainer's step ending · $0.32
+   suspect labels: the trainer named 2, the senior's blind check agreed on 1
+round 6: 2 experiments · working v007 · train raw 90.4% clean 95.3% · val raw 89.1% · coverage 94.8%
+   E-0008 fix       priority                           accepted    gain +19.0 (threshold 2.0)  [8 notes · 1 test run(s) · 2 groups]
+   E-0009 fix       asset_tag                          accepted    gain +12.0 (threshold 3.5)  [12 notes · 2 groups]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix total_cost (trainer) · total_cost has the most open errors of any field that is still open (6 stable on the board, 8 in the summary),
+   move  step 1: fix warranty (trainer) · The senior reopened warranty (C-0012). The 9 silent NO cells are one cause, so one card edit for the silent ca
+   asked the senior C-0012 while choosing the next move (round 7): 'follow_up: checkbox vs label' · 2 round(s) · closed by the trainer's step ending · $0.60
+   asked the senior C-0013 while fixing warranty (round 7): 'warranty silent NO keys' · 1 round(s) · closed by the trainer's step ending · $0.46
+   suspect labels: the trainer named 5, the senior's blind check agreed on 1
+round 7: 2 experiments · working v008 · train raw 91.7% clean 97.2% · val raw 91.0% · coverage 94.1%
+   E-0010 fix       total_cost                         no_change    · code ended the step after the notes: the open notes of total_cost name 1 cell(s) a fix cou [6 notes · 2 groups]
+   E-0011 fix       warranty                           accepted    gain +11.0 (threshold 2.0)  [1 test run(s) · 2 groups]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (code, overruling the trainer: `stop` is not open now (open: fix, survey)) · No edit can be justified now. Both open total_cost cases are parts-only labels, and the 8 other no-printed-tot
+   asked the senior C-0014 while choosing the next move (round 8): 'total_cost closed after failed proposal' · 1 round(s) · closed by the trainer's step ending · $0.25
+round 8: 1 experiments · working v008 · train raw 91.7% clean 97.2% · val raw 91.0% · coverage 94.1%
+   E-0012 fix       priority                           no_change    · code ended the step after the notes: the open notes of priority name 1 cell(s) a fix could [2 groups]
+   senior: 3 knowledge operations applied, 0 rejected by code
+round 9: 0 experiments · working v008 · train raw 91.7% clean 97.2% · val raw 91.0% · coverage 94.1%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 2): shipped bundle v008 raw 89.5% · empty bundle 49.3%
+spent $12.23

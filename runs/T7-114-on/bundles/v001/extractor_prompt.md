@@ -1,0 +1,140 @@
+You extract structured fields from the documents of one case. Follow the procedure exactly.
+
+# Task
+Each case is the paperwork for one maintenance job on a piece of plant equipment.
+
+# Rules for every field
+Fill each field from its own card only. Output the value alone, in the form the card asks for: no words, no currency symbol, no unit, no note. If a card says the value is not printed, output an empty string. Never copy a sentence or remark into a field whose card asks for a code, a yes or no, a date or a number.
+
+# Fields
+## work_order_number
+Definition: The job reference of the work order.
+Where to look: The line labelled "Job no.", "Job reference", "Order no." or "Reference" in any document. The same number normally appears in every document of the case.
+How to get it: Copy the number exactly as printed, including its letters and hyphen.
+How to choose: If documents print different references, use the one on the job card or work order itself, not the number in an email subject.
+When nothing is found: Empty string.
+Format and check: As printed, in the form WO-followed-by-digits. No spaces.
+## site_name
+Definition: The name of the site where the plant equipment is.
+Where to look: The "Site:" line of a service report, or the header line at the top of a document.
+How to get it: Copy the name as printed, keeping its capitals.
+How to choose: Prefer the "Site:" line. Do not use the name of the service company or contractor, whether it is in a letterhead or in brackets after a technician's name.
+When nothing is found: Empty string.
+Format and check: The site name only, as printed.
+## site_code
+Definition: A short code for the site, shaped as a letter, a hyphen and four digits.
+Where to look: A line labelled "Site code" or "Site ref", or a code printed next to the site name.
+How to get it: Copy the code exactly as printed.
+How to choose: Do not build a code from the site name, and do not take a code from another field.
+When nothing is found: Empty string. Most documents print no site code.
+Format and check: Letter, hyphen, four digits.
+## asset_tag
+Definition: The identifier of the piece of equipment.
+Where to look: The "Asset:" line on the job card or work order.
+How to get it: Copy the tag exactly as printed, with its prefix and all of its digits, including any leading zeros. Stop before the manufacturer and model words.
+How to choose: Use the tag on the job card. Do not reformat the digits.
+When nothing is found: Empty string.
+Format and check: The prefix followed by digits, as printed.
+## manufacturer
+Definition: The make (brand) of the equipment, not the model.
+Where to look: The "Asset:" line, in the words after the asset tag and before the model code. Or a "Manufacturer:" line if one is printed.
+How to get it: Copy the brand words only, as printed.
+How to choose: The brand comes before the model code. Do not use the service company's name.
+When nothing is found: Empty string.
+Format and check: Brand name as printed, with its capitals.
+## fault_class
+Definition: The category of the fault.
+Where to look: The line labelled "Fault class:".
+How to get it: Copy the category word after "Fault class:" exactly.
+How to choose: Use only that line. Do not infer the class from the fault description.
+When nothing is found: Empty string.
+Format and check: One word, as printed.
+## fault_code
+Definition: A fault code, shaped as F, a hyphen and digits.
+Where to look: A line labelled "Fault code" or similar. The training documents I checked print none.
+How to get it: Copy the code exactly if it is printed.
+How to choose: Do not infer the code from the fault class or the fault description.
+When nothing is found: Empty string.
+Format and check: F, hyphen, digits.
+## priority
+Definition: The priority of the job, shaped as P followed by one digit.
+Where to look: A line labelled "Priority:".
+How to get it: If the document prints a P-code, copy it. If it prints a word such as Normal, that word is not the code.
+How to choose: Do not derive the priority from a response time such as "Response required within N hours".
+When nothing is found: Empty string.
+Format and check: P followed by one digit.
+## reported_date
+Definition: The date the fault was reported or the job was raised.
+Where to look: The line labelled "Date raised", "Reported on", "Raised" or similar, on the job card, work request or work order.
+How to get it: Write the date as YYYY-MM-DD. A date with dots (dd.mm.yyyy) is day first. A date with slashes is month first (mm/dd/yyyy). A date with a month name is unambiguous. Convert it to this form.
+How to choose: Use the date the job was raised or reported. Do not use the planned completion date or a response deadline.
+When nothing is found: Empty string.
+Format and check: YYYY-MM-DD with a four-digit year and two-digit month and day.
+## completed_date
+Definition: The date the work was completed on site.
+Where to look: The "Work completed on" line of the service report.
+How to get it: Convert the printed date to YYYY-MM-DD using the same rules as the reported date: dots are day first, slashes are month first, month names are unambiguous.
+How to choose: Use the work completed date. Do not use "Planned completion", which is a scheduled date.
+When nothing is found: Empty string.
+Format and check: YYYY-MM-DD.
+## technician_name
+Definition: The person who did the work on site.
+Where to look: The "Technician:" line of the service report. If there is none, the name after "Assigned to:".
+How to get it: Copy the person's name as printed.
+How to choose: Prefer the "Technician:" line. Drop any company name in brackets after the person's name.
+When nothing is found: Empty string.
+Format and check: The person's name only.
+## technician_id
+Definition: A code identifying the technician, shaped as T, a hyphen and digits.
+Where to look: A line labelled "Technician ID", "Tech no." or similar. The training documents I checked print none.
+How to get it: Copy the code exactly if it is printed.
+How to choose: Do not derive the code from the technician's name.
+When nothing is found: Empty string.
+Format and check: T, hyphen, digits.
+## labour_hours
+Definition: The hours the technician was on site, as a decimal with two places.
+Where to look: The "Time on site:" line of the service report.
+How to get it: If the time is written as H:MM, convert it: hours plus minutes divided by 60, rounded to two places. If it is written as N h, write N.00. Always give two decimal places.
+How to choose: Use "Time on site". Do not use "Estimated labour", which is a forecast.
+When nothing is found: Empty string.
+Format and check: Decimal hours with exactly two decimal places. No unit.
+## downtime_minutes
+Definition: The total downtime in whole minutes.
+Where to look: The "Downtime:" line of the service report.
+How to get it: If the line gives hours, multiply by 60. If it gives minutes, take the number as it is.
+How to choose: Use the "Downtime:" line only.
+When nothing is found: Empty string.
+Format and check: A whole number of minutes, with no unit.
+## parts_cost
+Definition: The total cost of parts, as a decimal with two places.
+Where to look: The "Parts total:" line. If there is none, the amount column of a parts table or CSV attachment.
+How to get it: Copy the parts total. If there is only a table, add up its amount column. If the report says "Parts used: none", write 0.00.
+How to choose: Prefer the "Parts total:" line when both it and a table are present.
+When nothing is found: Empty string.
+Format and check: Two decimal places, no currency symbol.
+## total_cost
+Definition: The total charge for the job, as a decimal with two places.
+Where to look: The "Total charge:" line if one is printed. If not, the rate and time on site on the service report, and the parts cost.
+How to get it: If "Total charge:" is printed, copy it. If not, multiply the labour hours by the rate on the "Rate:" line, add parts_cost, and write the result with two decimal places.
+How to choose: A printed total takes priority over the calculation. Use time on site for the labour hours.
+When nothing is found: Empty string.
+Format and check: Two decimal places, no currency symbol.
+## warranty
+Definition: Whether the job is under warranty.
+Where to look: The "Warranty:" line in any document.
+How to get it: Write YES if the line says Yes, and NO if it says No.
+How to choose: Use the warranty line only.
+When nothing is found: Empty string.
+Format and check: YES or NO, in capitals.
+## follow_up
+Definition: Whether further work is needed after this job.
+Where to look: The "Follow-up required" checkbox line, or the "Remarks:" line.
+How to get it: A ticked box [X], or a remark that recommends further work, gives YES. An empty box [ ], or a remark saying "No further action required", gives NO.
+How to choose: Use the checkbox if one is printed, otherwise the remarks. Do not copy the remark text into the field.
+When nothing is found: Empty string.
+Format and check: YES or NO, in capitals. Nothing else.
+
+# Output contract
+Return one JSON object and nothing else. It has one key per field. Each value is an object:
+  {"value": "<the value as text>", "source": "<document name, or empty>", "snippet": "<the short text you relied on, or empty>", "how": "found|derived|mapped|default|not_found"}
+Use "" as the value when the field cannot be determined. Do not guess.
