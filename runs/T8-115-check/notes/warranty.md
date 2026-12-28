@@ -1,0 +1,3 @@
+- E-0002 (round 1, accepted): The NO-majority makers (Sumida, Calder, Hartwell, Bexley) have mixed silent cases and no pattern the run can use. The eight silent NO cases look like labels the documents do not state. Check after this run whether the if_silent mapping reaches Orsini and Tannhauser without breaking the printed-line cells. The "label support direct" marking in the errors tool may be a token match on "No" and should be checked before anyone relies on it.
+- E-0004 (round 2, no_change): code ended the step after the notes: the open notes of warranty name 0 cell(s) a fix could turn right (13 open note(s) in all), and a fix needs 2
+- E-0008 (round 4, rejected): changed while repairing priority

@@ -1,0 +1,13 @@
+resuming from the records (1900 model calls so far; code 3574764)
+round 0: baseline train raw 50.2% · val raw 49.6% · 11 training cells flipped between identical runs · 60.7% of training labels have a known path from the documents
+   move  step 0: fix priority (trainer) · The four remaining priority errors are all empty answers where the label is not stated in the documents. The o
+   move  step 1: stop  (trainer) · Every field except site_code and priority has 0 stable errors, or only one open error in a single case (fault_
+   asked the senior C-0010 while fixing priority (round 6): 'priority: no edit for the silent cells' · 2 round(s) · closed by the trainer's step ending · $0.57
+round 6: 1 experiments · working v006 · train raw 91.2% clean 97.6% · val raw 90.5% · coverage 93.2%
+   E-0009 fix       priority                           no_change    · the trainer proposed no edits
+   senior: 1 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Nothing the bundle can express would fix the remaining errors. The only open stable cells are one-offs (fault_
+round 7: 0 experiments · working v006 · train raw 91.2% clean 97.6% · val raw 90.5% · coverage 93.2%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 2): shipped bundle v006 raw 90.5% · empty bundle 49.4%
+spent $8.82

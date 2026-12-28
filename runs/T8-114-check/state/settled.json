@@ -1,0 +1,17 @@
+{
+  "priority": {
+    "cells": [
+      "c0029",
+      "c0077"
+    ],
+    "experiment": "E-0010",
+    "round": 7
+  },
+  "warranty": {
+    "cells": [
+      "c0046"
+    ],
+    "experiment": "E-0012",
+    "round": 8
+  }
+}

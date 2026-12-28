@@ -54,7 +54,7 @@ flowchart LR
 
 ## Status
 
-A proof of concept, measured on five synthetic problems (120 cases each, plain-text documents) over 82 runs with real models. Fifty of those runs, and five more that continue a stopped run, are seven tests whose pass marks were written before the runs.
+A proof of concept, measured on five synthetic problems (120 cases each, plain-text documents) over 82 runs with real models. Fifty of those runs, and ten more that continue a stopped run, are eight tests whose pass marks were written before the runs.
 
 | | |
 | --- | --- |
@@ -64,6 +64,7 @@ A proof of concept, measured on five synthetic problems (120 cases each, plain-t
 | **Evidence against** | That a run keeps improving when it is given more rounds. A weaker trainer asked for ten rounds stopped by round 6 in every run, and none improved after round 3 |
 | **Not shown** | That the senior makes a run end higher. With and without it the weaker trainer ended at the same score on average; the senior doubled the cost, and only with it were wrong labels marked |
 | **Not shown** | That a run which stopped improves when made to go on. Two of five continued runs gained, by 1.7 and 8.1 points; three gained nothing |
+| **Not shown** | That a check of the trainer's stop by the senior makes a stopped run end higher. Two of five gained, by 0.5 and 8.6 points; the senior set aside all three stops it reviewed, and none of the steps it asked for was accepted |
 | **Not built** | Reading PDFs, scans and Excel files. The real dataset has not been used. The Bedrock backend has not been run |
 
 ## Setup
@@ -87,7 +88,7 @@ pip install -e ".[dev,report]"
 | The simulator (`--backend sim`) and the tests | Nothing else. No network, no account |
 | Real models (`--backend claude-cli`) | The `claude` command (Claude Code), installed and logged in |
 
-Check the install. The 218 tests run on the simulator and take about four minutes.
+Check the install. The 222 tests run on the simulator and take about four minutes.
 
 ```bash
 pytest -q

@@ -1,6 +1,6 @@
 # Results of the proof of concept
 
-Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer, or Haiku in the runs that say so, Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, in 15.6 what the earlier runs show about writing a fix for a pattern, and in 15.7 a run with that step on. Section 16 is a pre-registered test on a fresh problem: ten more runs, with the criteria written before them. Section 17 is an audit of all of it: what each claim rests on, what the records say about the gate and the evidence bar, and what weakens the evidence. Sections 18 and 19 are the second and third registered tests of carried knowledge. Section 20 is a registered test of a weaker trainer asked for twice the rounds. Section 21 holds two small checks. Sections 22 to 24 are three more registered tests with the weaker trainer: carried knowledge, the senior on and off, and a stopped run made to go on. The design is in [design.md](design.md); the concept is in the [overview](overview.md).
+Everything here was measured with real models through the `amls` command line: Haiku as the extractor, Sonnet as the trainer, or Haiku in the runs that say so, Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, in 15.6 what the earlier runs show about writing a fix for a pattern, and in 15.7 a run with that step on. Section 16 is a pre-registered test on a fresh problem: ten more runs, with the criteria written before them. Section 17 is an audit of all of it: what each claim rests on, what the records say about the gate and the evidence bar, and what weakens the evidence. Sections 18 and 19 are the second and third registered tests of carried knowledge. Section 20 is a registered test of a weaker trainer asked for twice the rounds. Section 21 holds two small checks. Sections 22 to 24 are three more registered tests with the weaker trainer: carried knowledge, the senior on and off, and a stopped run made to go on. Section 25 is an eighth registered test: the same stopped runs continued with the senior checking the trainer's stop. The design is in [design.md](design.md); the concept is in the [overview](overview.md).
 
 ## In short
 
@@ -21,12 +21,13 @@ Everything here was measured with real models through the `amls` command line: H
 | **Pre-registered, fifth test: not shown** | That carried knowledge makes a weaker trainer learn faster. A Haiku trainer was given nine lessons from one Sonnet run, or a store of 29 built up over five Sonnet runs, on five instances. With the nine lessons the registered measure was 2.2 points higher, in four of five pairs, p = 0.22. With the store it was 0.1 points lower, in three of five higher, p = 0.56. Carried knowledge has now been through four tests and was not once shown to help. Section 22. |
 | **Pre-registered, sixth test: not shown** | That the senior makes a run end higher. The Haiku trainer ran on five instances with the senior and without it. The final validation scores differ by −0.04 points on average, with the senior higher in two of five pairs, p = 0.56. The senior doubled the cost, and without it no label was marked as wrong. Section 23. |
 | **Pre-registered, seventh test: not shown** | That a run which stopped improves when it is made to go on. The five Haiku runs of the fourth test were continued with the trainer's stop switched off. The two that had stopped earliest gained 1.7 and 8.1 points. The other three gained nothing and code ended them. p = 0.25, where a gain in all five was required. Section 24. |
+| **Pre-registered, eighth test: not shown** | That a check of the trainer's stop by the senior makes a stopped run end higher. The same five runs were continued with the check on. They gained 0.0, 0.0, 0.5, 8.6 and 0.0 points; p = 0.25. The senior reviewed three stops, on two runs, and set all three aside. None of the three steps it asked for was accepted, and one later step was accepted in each of the two runs. Most of the largest gain came before any review: asked again, the trainer did not stop. Section 25. |
 | **Not shown** | That the knowledge base makes learning faster or better. With and without it, runs end within noise of each other. These problems are solved in one or two rounds without any lessons, so there is no room for lessons to help. |
 | **Not shown** | That asking the senior helps in general. The Sonnet trainer never judged itself lost and never asked. The Haiku trainer's two consultations are one case: the field was fixed afterwards, and nothing shows it would not have been fixed anyway. The sixth registered test, three rows up, compared whole runs with and without the senior and did not show a difference. |
 | **Found and fixed** | Seven design flaws that only real runs exposed. They are listed in section 10 with the records that show each one. |
 | **Found and fixed** | Five more gaps that the first runs on noisy data exposed, among them a convention that memory could not hold and an escalation to the senior that could never fire. Section 14. |
 | **Audited from the records** | The gate accepts noise seldom: with nothing changed, 3 of 834 comparisons were accepted. Its noise estimate is about right for one field and too small for many fields at once. A cause that one case shows sits on a wrong label 78% of the time, against 16% for a cause in three or more. The trainer has not once run a small test or loaded a skill by its own choice, and it looked into the graph three times in 171 steps. Section 17. Six weaknesses of the design followed from the audit. Each has a fix in the code, tested on the simulator and replayed on the stored records. Five fresh real runs then showed that each fix works as built and does no harm; a gain cannot be shown that way. Sections 17.8 and 17.9. |
-| **Limits** | Synthetic text documents, 120 cases per problem. Outside the seven pre-registered tests every setting was run once, and the loop was adjusted on the problems it was then measured on. The Bedrock backend is written and was never run. Section 17.5 lists what weakens the evidence. |
+| **Limits** | Synthetic text documents, 120 cases per problem. Outside the eight pre-registered tests every setting was run once, and the loop was adjusted on the problems it was then measured on. The Bedrock backend is written and was never run. Section 17.5 lists what weakens the evidence. |
 
 ## 1. What was run
 
@@ -351,7 +352,9 @@ In the first eight runs the extractor makes 96 to 99% of the model calls and acc
 | Senior on and off (T6): pilot | 1 | 1,773 | $2.38 |
 | Senior on and off (T6): five runs without the senior | 5 | 11,295 | $13.12 |
 | A stopped run made to go on (T7): what five continuations added | 5 continuations | 2,577 | $14.62 |
-| **Total** | | 144,571 | **$434.32** |
+| The stop check (T8): what the pilot continuation added | 1 continuation | 336 | $1.29 |
+| The stop check (T8): what five continuations added | 5 continuations | 2,123 | $15.72 |
+| **Total** | | 147,030 | **$451.33** |
 
 A run that converges costs about $1.50 to $1.80: roughly $1.00 for about a thousand extractor calls, $0.30 to $0.45 for the trainer and $0.20 to $0.40 for the senior. The Haiku-trainer run cost $2.31: the trainer itself only $0.15, the senior $0.86, of which $0.28 was the two consultations. Runs are slow for a different reason: each extractor call starts a `claude` process, and four cores handle two to three calls a second in total.
 
@@ -1442,7 +1445,7 @@ Two runs gained and three did not. The registration named this beforehand as the
 - **The gap to the stronger trainer shrank.** After the continuations the Haiku trainer's final validation score is 0.8 points below the stored Sonnet runs on average. It was 2.7 points below. On the locked test the gap is 0.6 points, from 3.1. This is reported, not tested.
 - **No continuation went to round 10.** They made 7, 7, 6, 9 and 7 rounds in all. With the stop off the trainer asked for it anyway, and code refused it 6 times.
 - **It does not show that going on helps in general.** Two runs of five gained, and five runs cannot separate "the earliest stops were too early" from chance.
-- **Switching the stop off is not a design.** It takes the trainer's choice away. A check of the stop before it is honoured was built after this test: with `moves.stop.review` on, the senior reviews the stop and may ask for one more step on one field ([design, section 3.5](design.md#35-the-trainers-loop-is-a-file)). It is off by default and has not been run with real models.
+- **Switching the stop off is not a design.** It takes the trainer's choice away. A check of the stop before it is honoured was built after this test: with `moves.stop.review` on, the senior reviews the stop and may ask for one more step on one field ([design, section 3.5](design.md#35-the-trainers-loop-is-a-file)). It is off by default. Section 25 runs it with real models.
 
 ### 24.4 Deviations and limits
 
@@ -1450,3 +1453,78 @@ Two runs gained and three did not. The registration named this beforehand as the
 - **The continuations ran 13 days after their sources,** on 28 December against 15 December.
 - **Cost.** $14.62 added by the five continuations, against "at most about $30" registered. Run 114 spent $12.23 in all, above the $10 cap of the run it continues.
 - **Limits:** five runs; one family of problems; synthetic text documents; one weaker trainer; a locked test used a second time, which the measure does not use.
+
+## 25. The stop check, with real models
+
+Section 24 ended on a check of the stop that was built and not run. This test runs it. It was run under an eighth registration, [`prereg/T8.md`](prereg/T8.md), committed before the first run. The table of every run is [`results/T8/analysis.md`](results/T8/analysis.md).
+
+### 25.1 What was run
+
+- **The five runs of section 20 were copied again,** records and all. They are the same sources as in section 24.
+- **In the copy the stop check is switched on,** one line in the flow file, and the spending cap is set to $20 for the whole run. The stop stays the trainer's. When the trainer chooses it and a field is left on which a proposal could be judged, the senior reviews the stop once. It agrees, or it asks for one step on one field.
+- **The copy runs on until round 10** or until a round makes no proposal, and then takes the locked test as its second use.
+- **The measure and the rule are those of section 24:** the gain in validation against the sealed truth, and a gain in all five runs for "supported".
+- **The registration said beforehand that "supported" was not expected,** because section 24 had found nothing to gain on three of the five. It fixed four counts by which the check would be read instead.
+- **A pilot on development data came first** and cost $1.29. The senior set one stop aside and the step it asked for was accepted. It agreed with the next stop.
+
+### 25.2 The verdict
+
+| | |
+| --- | --- |
+| **Verdict by the registered rule** | **Not shown** |
+| Gain of the continued run over the run that stopped, by instance | 0.0, 0.0, +0.5, +8.6 and 0.0 points |
+| Mean gain | +1.8 points |
+| Runs with a gain | 2 of 5 |
+| One-sided p for "the gain is above zero" | 0.25 (the smallest possible with five runs is 0.0312) |
+
+| Data seed | Rounds before the stop | Rounds added | Validation against the truth, at the stop → at the end | Gain | Proposals added: accepted, no change, rejected | Fields of the accepted | Locked test, first use → second | Cost added (of which reviews) | With the stop off (section 24): gain, cost added |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 111 | 6 | 1 | 94.0% → 94.0% | 0.0 | 0, 0, 0 | none | 94.0% → 94.0% | $0.00 ($0.00) | 0.0, $0.00 |
+| 112 | 5 | 2 | 94.9% → 94.9% | 0.0 | 0, 1, 0 | none | 95.8% → 95.8% | $0.81 ($0.00) | 0.0, $1.07 |
+| 113 | 2 | 5 | 93.5% → 94.1% | +0.5 | 1, 5, 2 | `priority` | 91.5% → 92.7% | $7.46 ($0.38) | +1.7, $3.79 |
+| 114 | 3 | 6 | 87.9% → 96.5% | +8.6 | 5, 4, 0 | `asset_tag`, `follow_up`, `priority`, `warranty` | 87.5% → 96.7% | $7.44 ($0.16) | +8.1, $9.51 |
+| 115 | 6 | 1 | 91.7% → 91.7% | 0.0 | 0, 0, 0 | none | 94.3% → 94.3% | $0.01 ($0.00) | 0.0, $0.25 |
+
+Two runs gained and three did not, as in section 24, and the verdict is the same.
+
+### 25.3 The reviews
+
+Three stops were reviewed, all on instances 113 and 114. The senior set all three aside.
+
+| Data seed | Stops the trainer chose | Review | Round | The senior's verdict | Field it named | The step it asked for | Accepted at that step or later | Cost of the review |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 111 | 0 | none: the trainer chose no stop | | | | | | |
+| 112 | 2 | none: no field was left that the senior could name | | | | | | |
+| 113 | 2 | R-0001 | 3 | go on | `warranty` | E-0004, no change | 1 | $0.21 |
+| 113 | | R-0002 | 5 | go on | `priority` | E-0009, rejected | 0 | $0.18 |
+| 114 | 2 | R-0001 | 7 | go on | `priority` | E-0010, no change | 1 | $0.16 |
+| 115 | 1 | none: no field was left that the senior could name | | | | | | |
+
+The registration fixed four counts. None is a test and none is a verdict.
+
+| Reading of section 5 | Count |
+| --- | --- |
+| **The check caught an early stop:** the senior set a stop aside, and a proposal was accepted at that step or later | 2 instances of 5: 113 and 114 |
+| **A false alarm:** the senior set a stop aside, and the step it asked for was not accepted | 3 of the 3 stops set aside |
+| **The senior agreed** with a stop | 0 |
+| **The check missed what T7 found:** T7 gained at least one point and this continuation gains less than one | 1 instance: 113, +0.5 here against +1.7 |
+
+The first two counts hold together because the first counts a proposal accepted "at that step or later". No step the senior asked for was accepted. The accepted proposals came on later steps.
+
+### 25.4 What this does and does not say
+
+- **The senior never agreed with a stop.** Three reviews, three stops set aside. That does not show it can tell an early stop from a right one.
+- **None of the three steps it asked for was accepted.** Two changed nothing and the gate rejected one.
+- **In both runs a later step was accepted.** A stop with no proposal in its round ends the run, so those steps were made only because a stop had been set aside. On instance 113 that is the whole gain, +0.5 points for $7.46. On instance 114 it is the last 1.6 of the 8.6 points.
+- **Most of the gain on instance 114 is not the check's.** Asked again in round 4, the trainer did not stop. Over rounds 4 to 6 four proposals were accepted and validation went from 87.9% to 94.9%. The first review came in round 7. The registration had named this case: the trainer is asked again and may choose a fix.
+- **On the three other instances no review was made.** A review needs a field the senior can name, and none was left. So the stops the senior could have agreed with never reached it. What held on those instances was code's rule, not the senior's judgement.
+- **Beside section 24, which is not a matched arm.** On instance 113 the stop off gained 1.7 points for $3.79, and the check gained 0.5 points for $7.46. On instance 114 the stop off gained 8.1 points for $9.51, and this continuation gained 8.6 points for $7.44.
+- **A review is cheap and what follows it is not.** The three reviews cost $0.54 together. From its first review on, the two reviewed runs spent about $9.40 of the $15.72.
+- **It does not show that the check makes a run end higher,** and it does not separate the check from asking the trainer again.
+
+### 25.5 Deviations and limits
+
+- **Run as registered.** The analysis was run once, on all five runs. No continuation was interrupted and none met the cap. All five pass 16 of 16 checks.
+- **The continuations ran 13 days after their sources,** on 28 December against 15 December.
+- **Cost.** $15.72 added by the five continuations, against "at most about $30" registered.
+- **Limits:** the check was designed with these five runs known; five runs; one family of problems; synthetic text documents; one weaker trainer; a locked test used a second time, which the measure does not use.

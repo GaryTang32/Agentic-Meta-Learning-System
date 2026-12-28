@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 9 · working bundle v008 · shipped bundle v008
+
+Accuracy by sealed bundle (training clean / validation raw): v004 92% / 87% → v006 95% / 90% → v007 96% / 90% → v007 96% / 90% → v008 98% / 92% → v008 98% / 92%
+Stable errors per field now (of clean training cells): asset_tag 0/57 · completed_date 0/58 · downtime_minutes 0/57 · fault_class 0/58 · fault_code 0/54 · follow_up 1/57 · labour_hours 1/58 · manufacturer 0/58 · parts_cost 0/53 · priority 8/60 · reported_date 0/57 · site_code 0/54 · site_name 0/54 · technician_id 0/55 · technician_name 0/55 · total_cost 8/60 · warranty 2/56 · work_order_number 0/55
+Noise: 4 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0009 total_cost: no_change (the trainer proposed no edits)
+  E-0010 priority: no_change (code ended the step after the notes: the open notes of priority name 0 cell(s) a fix could turn right (2 open note(s) in)
+  E-0011 warranty: predicted 15 fixed, measured 20 fixed / 0 broken, gain +20.0 → accepted
+  E-0012 warranty: no_change (code ended the step after the notes: the open notes of warranty name 1 cell(s) a fix could turn right (2 open note(s) in)
+Your prediction record: predicted minus measured fixes averages -26.5 cells over 8 experiments; 8 of 8 proposals passed the gate.
+Bundle: 122 card lines · 1 tools · 22 memory entries · 12071 characters
+Knowledge base: 17 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 8: Write the predicted-fixed number as two parts, visible errors plus expected hidden errors, and submit the sum. · After each run, compare the result with your own "would disprove" line and write down whether it was met: E-0011 set 8 held-back cells and measured 7, and its note does not mention it. · When a proposal combines a default with keyed exceptions, state the expected gain of each part, so the run can show which part is weak.
+Budget: $10.04 of $20.00 spent

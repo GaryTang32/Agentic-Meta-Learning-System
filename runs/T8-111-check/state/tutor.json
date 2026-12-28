@@ -1,0 +1,5 @@
+{
+  "consult": "C-0005",
+  "round": 3,
+  "state": "Topic: asset_tag leading zeros, label convention or keyed rule.\nSkill map:\n- Splitting check before gating (counting correct cases too): 1/5\n- Deriving a count from existing tools (shape as a proxy for KEEP/DROP): 1/5\n- Tool mechanism, pre vs post, and conflict with card lines: 2/5\n- Leaving one-offs alone: 3/5\n- Reading a zero-gain result (didn't fire vs wrong key): 1/5\nMisconceptions:\n- Treats a gain of 0 from a rule that never fired as evidence about the convention.\n- Believes the KEEP/DROP count needs a new tool.\n- Answers \"agreed\" without defending the answer.\nCovered: C-0003 header 2×2, C-0004 site crosstab, C-0005 site rejected and the JOB CARD 2×2 given as a checklist. Third repeat on the same ground.\nNext: confirm the 2×2 was actually filled in before discussing anything else."
+}

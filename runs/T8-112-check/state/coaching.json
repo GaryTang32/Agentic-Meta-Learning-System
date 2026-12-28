@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "When the best single value for a group of open cells has a visible net gain below the gate threshold and no key separates them, close the field in that step without a second consultation.",
+    "Before you rely on an older note about what the extractor answered, re-read that case's transcript under the current bundle, as you did in E-0009, and mark the note stale if it differs.",
+    "Before reopening a field you closed with no edit, name the new evidence that has appeared since; if there is none, choose another move or stop."
+  ],
+  "round": 6
+}

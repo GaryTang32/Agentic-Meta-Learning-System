@@ -31,8 +31,9 @@ Every document here is Markdown. The four main ones are also built into HTML pag
 | A registered test of the weaker trainer with and without the senior | [`prereg/T6.md`](prereg/T6.md) |
 | The outcome of that test, run by run | [`results/T6/analysis.md`](results/T6/analysis.md), and section 23 of [`results.md`](results.md) |
 | A registered test of a run that stopped and is made to go on | [`prereg/T7.md`](prereg/T7.md) |
-| A registered test of the stop check: the senior reviews the trainer's stop | [`prereg/T8.md`](prereg/T8.md) |
 | The outcome of that test, run by run | [`results/T7/analysis.md`](results/T7/analysis.md), and section 24 of [`results.md`](results.md) |
+| A registered test of the stop check: the senior reviews the trainer's stop | [`prereg/T8.md`](prereg/T8.md) |
+| The outcome of that test, run by run | [`results/T8/analysis.md`](results/T8/analysis.md), and section 25 of [`results.md`](results.md) |
 | What did not go as registered while the runs of those three tests were made | [`results/T567-run-notes.md`](results/T567-run-notes.md) |
 | A registered replay of one stored step, with the pattern step off and on | [`prereg/R1.md`](prereg/R1.md) |
 | The replay's outcome, and the gate checked on trained bundles with nothing changed | [`results/R1/analysis.md`](results/R1/analysis.md), [`results/gate-null-trained/facts.md`](results/gate-null-trained/facts.md), and section 21 of [`results.md`](results.md) |

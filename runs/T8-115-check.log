@@ -1,0 +1,8 @@
+resuming from the records (1654 model calls so far; code 3574764)
+round 0: baseline train raw 49.7% · val raw 47.6% · 10 training cells flipped between identical runs · 67.1% of training labels have a known path from the documents
+   move  step 0: survey  (trainer) · Four open fields hold 6 stable cells in total, below what the gate can reliably pass, so I need to know whethe
+   move  step 1: stop  (trainer) · Nothing reachable clears the gate: the four open fields top out below the threshold, and the closed fields wer
+round 7: 0 experiments · working v005 · train raw 91.0% clean 95.7% · val raw 85.9% · coverage 93.2%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 2): shipped bundle v005 raw 89.1% · empty bundle 50.2%
+spent $7.17

@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Write the predicted-fixed number as two parts, visible errors plus expected hidden errors, and submit the sum.",
+    "After each run, compare the result with your own \"would disprove\" line and write down whether it was met: E-0011 set 8 held-back cells and measured 7, and its note does not mention it.",
+    "When a proposal combines a default with keyed exceptions, state the expected gain of each part, so the run can show which part is weak."
+  ],
+  "round": 8
+}

@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 7 · working bundle v003 · shipped bundle v003
+
+Accuracy by sealed bundle (training clean / validation raw): v002 92% / 88% → v002 92% / 88% → v002 92% / 88% → v003 93% / 89% → v003 93% / 89% → v003 93% / 89%
+Stable errors per field now (of clean training cells): asset_tag 17/60 · completed_date 1/53 · downtime_minutes 1/54 · fault_class 0/58 · fault_code 0/58 · follow_up 6/60 · labour_hours 5/60 · manufacturer 0/57 · parts_cost 0/55 · priority 9/60 · reported_date 0/58 · site_code 0/56 · site_name 0/54 · technician_id 0/54 · technician_name 0/56 · total_cost 2/52 · warranty 31/60 · work_order_number 0/60
+Noise: 0 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0008 priority: predicted 3 fixed, measured 4 fixed / 0 broken, gain +5.0 → accepted
+  E-0009 priority: predicted 4 fixed, measured 6 fixed / 1 broken, gain +3.5 → rejected (no gain on cases the trainer was not shown (+0.0 over 3 error cells))
+  E-0010 priority: no_change (the trainer proposed no edits)
+  E-0011 labour_hours: no_change (code ended the step after the notes: the open notes of labour_hours name 0 cell(s) a fix could turn right (1 open note(s)
+Your prediction record: predicted minus measured fixes averages -36.3 cells over 6 experiments; 3 of 6 proposals passed the gate.
+Bundle: 73 card lines · 0 tools · 22 memory entries · 8447 characters
+Knowledge base: 10 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 6: Before diagnosing an empty answer, list which other fields are empty in the same case and open the source document they share. · Name your move explicitly in the reply and check that the field is not closed; both moves this round were overruled by code. · Mark a knowledge item false only when you have a case or run that contradicts it; if you could not open a cited case, write "not verifiable" instead.
+Budget: $9.56 of $20.00 spent

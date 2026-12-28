@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before diagnosing an empty answer, list which other fields are empty in the same case and open the source document they share.",
+    "Name your move explicitly in the reply and check that the field is not closed; both moves this round were overruled by code.",
+    "Mark a knowledge item false only when you have a case or run that contradicts it; if you could not open a cited case, write \"not verifiable\" instead."
+  ],
+  "round": 6
+}

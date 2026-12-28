@@ -272,7 +272,7 @@ With `moves.stop.review = true` the choice stays the trainer's and is checked on
 
 Every review is stored in `log/reviews.jsonl` with the trainer's reason, the candidates, the verdict, the direction, the senior's calls and the cost. `amls log reviews` prints them, and `amls verify` checks them with the consultations. If a run is cut off between a review and the step it asked for, the restarted run uses the stored answer and does not ask the senior again.
 
-The setting is **off in all three presets**. `scripts/flows/full-stop-check.toml` is the `full` flow with this one line changed. The check has been run on the simulator only. Whether it helps a real trainer, and what it costs, is not measured yet.
+The setting is **off in all three presets**. `scripts/flows/full-stop-check.toml` is the `full` flow with this one line changed. The eighth registered test ran the check with real models on the same five stopped runs (section 25 of [results.md](results.md)). Its verdict was "not shown". The senior reviewed three stops, on two runs, and set all three aside. None of the three steps it asked for was accepted, and one later step was accepted in each of the two runs. On the other three runs no field was left for the senior to name, so no review was made. A review cost $0.16 to $0.21.
 
 **The fixed holdout.** In the `dynamic` flow the planning turn, the survey and the senior all read training cases, and a plan written from them is carried into later steps. If the gate's "unseen" cases changed at every step, some of them would already have been seen. So one third of the training cases is reserved for the whole run: no tool shows them, in any step, to the trainer or to the senior, and every proposal is tested on them.
 
