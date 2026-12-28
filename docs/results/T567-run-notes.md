@@ -10,6 +10,7 @@ of the three registrations repeat them.
 |---|---|---|
 | 16 Dec 12:36 | The subscription's 5-hour usage limit stopped all three lanes. Nothing restarted them until 18 Dec 04:08, about 40 hours later. | `T5-111-warm` (round 5), `T6-111-nosenior` (round 5), `T5-link-108` (round 3) |
 | 18 Dec 06:08 | The shell's two-hour limit stopped the job. The machine was then off until 28 Dec 08:07, about ten days. | `T5-111-store` (round 3), `T6-114-nosenior` (round 2) |
+| 28 Dec, about 08:25 | I stopped two lanes by hand, a few minutes after their restart, to move them to the driver that has the check described below. They restarted at once. | `T5-111-store` (round 3), `T6-114-nosenior` (round 2) |
 
 Each of these runs continued from its records inside the round it was in. The records show every restart as an
 event `run_resumed`.
