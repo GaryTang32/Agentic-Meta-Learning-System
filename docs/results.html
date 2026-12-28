@@ -86,11 +86,11 @@ td code{font-size:.84em}
 <div class="right"><button id="theme" type="button" aria-label="Switch between light and dark">Theme</button><a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System">GitHub</a></div>
 </header>
 <div class="shell">
-<aside class="side"><details open><summary>On this page</summary><nav class="toc" aria-label="On this page"><ul><li><a href="#in-short">In short</a></li><li><a href="#1-what-was-run">1. What was run</a></li><li><a href="#2-the-scenarios">2. The scenarios</a></li><li><a href="#3-learning-from-zero">3. Learning from zero</a></li><li><a href="#4-noise-and-the-gate">4. Noise, and the gate</a></li><li><a href="#5-unclean-labels">5. Unclean labels</a></li><li><a href="#6-the-hard-rules">6. The hard rules</a></li><li><a href="#7-when-a-fix-for-one-field-damages-another">7. When a fix for one field damages another</a></li><li><a href="#8-the-new-design-a-trainer-that-chooses-rethinks-and-may-ask">8. The new design: a trainer that chooses, rethinks and may ask</a></li><li><a href="#9-the-knowledge-base">9. The knowledge base</a></li><li><a href="#10-what-the-runs-exposed">10. What the runs exposed</a></li><li><a href="#11-cost-and-the-usage-limit">11. Cost, and the usage limit</a></li><li><a href="#12-how-to-check-any-of-this">12. How to check any of this</a></li><li><a href="#13-limits">13. Limits</a></li><li><a href="#14-noisy-data-the-merged-design-in-two-passes">14. Noisy data: the merged design, in two passes</a><ul><li><a href="#141-the-result">14.1 The result</a></li><li><a href="#142-what-it-shows">14.2 What it shows</a></li><li><a href="#143-what-the-first-pass-exposed">14.3 What the first pass exposed</a></li><li><a href="#144-the-second-pass">14.4 The second pass</a></li><li><a href="#145-what-this-does-and-does-not-establish">14.5 What this does and does not establish</a></li></ul></li><li><a href="#15-the-journey-graph-and-asking-the-senior-when-in-doubt">15. The journey graph, and asking the senior when in doubt</a><ul><li><a href="#151-the-result">15.1 The result</a></li><li><a href="#152-asking-in-place-of-guessing">15.2 Asking in place of guessing</a></li><li><a href="#153-the-journey-graph">15.3 The journey graph</a></li><li><a href="#154-what-this-does-and-does-not-establish">15.4 What this does and does not establish</a></li><li><a href="#155-the-re-run">15.5 The re-run</a></li><li><a href="#156-the-decision-no-fix-for-one-label-one-fix-for-a-pattern">15.6 The decision: no fix for one label, one fix for a pattern</a></li><li><a href="#157-a-run-with-the-step-on-and-why-it-does-not-test-the-step">15.7 A run with the step on, and why it does not test the step</a></li></ul></li><li><a href="#16-a-pre-registered-test-a-fresh-problem-and-transfer">16. A pre-registered test: a fresh problem, and transfer</a><ul><li><a href="#161-transfer-does-carried-knowledge-make-learning-faster">16.1 Transfer: does carried knowledge make learning faster?</a></li><li><a href="#162-the-fresh-problem-does-the-system-unchanged-learn-it">16.2 The fresh problem: does the system, unchanged, learn it?</a></li><li><a href="#163-what-the-pilot-found">16.3 What the pilot found</a></li><li><a href="#164-what-this-does-and-does-not-establish">16.4 What this does and does not establish</a></li><li><a href="#165-the-three-defects-fixed">16.5 The three defects, fixed</a></li></ul></li><li><a href="#17-an-audit-how-far-the-evidence-goes">17. An audit: how far the evidence goes</a><ul><li><a href="#171-the-short-answer">17.1 The short answer</a></li><li><a href="#172-each-claim-and-what-it-rests-on">17.2 Each claim, and what it rests on</a></li><li><a href="#173-the-gate-checked-against-its-own-records">17.3 The gate, checked against its own records</a></li><li><a href="#174-two-more-things-the-records-show">17.4 Two more things the records show</a></li><li><a href="#175-what-weakens-the-evidence">17.5 What weakens the evidence</a></li><li><a href="#176-weaknesses-in-the-design-that-the-audit-confirms">17.6 Weaknesses in the design that the audit confirms</a></li><li><a href="#177-what-would-settle-the-open-questions">17.7 What would settle the open questions</a></li><li><a href="#178-the-six-weaknesses-fixed">17.8 The six weaknesses, fixed</a></li><li><a href="#179-the-six-fixes-on-fresh-real-runs">17.9 The six fixes on fresh real runs</a></li></ul></li><li><a href="#18-the-second-transfer-test">18. The second transfer test</a><ul><li><a href="#181-the-verdict">18.1 The verdict</a></li><li><a href="#182-what-this-does-and-does-not-say">18.2 What this does and does not say</a></li><li><a href="#183-what-else-the-ten-runs-show">18.3 What else the ten runs show</a></li><li><a href="#184-deviations-and-limits">18.4 Deviations and limits</a></li></ul></li><li><a href="#19-the-third-transfer-test-knowledge-carried-within-one-family">19. The third transfer test: knowledge carried within one family</a><ul><li><a href="#191-what-was-carried">19.1 What was carried</a></li><li><a href="#192-the-verdict">19.2 The verdict</a></li><li><a href="#193-what-this-does-and-does-not-say">19.3 What this does and does not say</a></li><li><a href="#194-what-else-the-ten-runs-show">19.4 What else the ten runs show</a></li><li><a href="#195-deviations-and-limits">19.5 Deviations and limits</a></li></ul></li><li><a href="#20-a-weaker-trainer-asked-for-more-rounds">20. A weaker trainer, asked for more rounds</a><ul><li><a href="#201-what-was-run">20.1 What was run</a></li><li><a href="#202-the-verdict">20.2 The verdict</a></li><li><a href="#203-what-this-does-and-does-not-say">20.3 What this does and does not say</a></li><li><a href="#204-what-else-the-five-runs-show">20.4 What else the five runs show</a></li><li><a href="#205-deviations-and-limits">20.5 Deviations and limits</a></li></ul></li></ul></nav></details></aside>
+<aside class="side"><details open><summary>On this page</summary><nav class="toc" aria-label="On this page"><ul><li><a href="#in-short">In short</a></li><li><a href="#1-what-was-run">1. What was run</a></li><li><a href="#2-the-scenarios">2. The scenarios</a></li><li><a href="#3-learning-from-zero">3. Learning from zero</a></li><li><a href="#4-noise-and-the-gate">4. Noise, and the gate</a></li><li><a href="#5-unclean-labels">5. Unclean labels</a></li><li><a href="#6-the-hard-rules">6. The hard rules</a></li><li><a href="#7-when-a-fix-for-one-field-damages-another">7. When a fix for one field damages another</a></li><li><a href="#8-the-new-design-a-trainer-that-chooses-rethinks-and-may-ask">8. The new design: a trainer that chooses, rethinks and may ask</a></li><li><a href="#9-the-knowledge-base">9. The knowledge base</a></li><li><a href="#10-what-the-runs-exposed">10. What the runs exposed</a></li><li><a href="#11-cost-and-the-usage-limit">11. Cost, and the usage limit</a></li><li><a href="#12-how-to-check-any-of-this">12. How to check any of this</a></li><li><a href="#13-limits">13. Limits</a></li><li><a href="#14-noisy-data-the-merged-design-in-two-passes">14. Noisy data: the merged design, in two passes</a><ul><li><a href="#141-the-result">14.1 The result</a></li><li><a href="#142-what-it-shows">14.2 What it shows</a></li><li><a href="#143-what-the-first-pass-exposed">14.3 What the first pass exposed</a></li><li><a href="#144-the-second-pass">14.4 The second pass</a></li><li><a href="#145-what-this-does-and-does-not-establish">14.5 What this does and does not establish</a></li></ul></li><li><a href="#15-the-journey-graph-and-asking-the-senior-when-in-doubt">15. The journey graph, and asking the senior when in doubt</a><ul><li><a href="#151-the-result">15.1 The result</a></li><li><a href="#152-asking-in-place-of-guessing">15.2 Asking in place of guessing</a></li><li><a href="#153-the-journey-graph">15.3 The journey graph</a></li><li><a href="#154-what-this-does-and-does-not-establish">15.4 What this does and does not establish</a></li><li><a href="#155-the-re-run">15.5 The re-run</a></li><li><a href="#156-the-decision-no-fix-for-one-label-one-fix-for-a-pattern">15.6 The decision: no fix for one label, one fix for a pattern</a></li><li><a href="#157-a-run-with-the-step-on-and-why-it-does-not-test-the-step">15.7 A run with the step on, and why it does not test the step</a></li></ul></li><li><a href="#16-a-pre-registered-test-a-fresh-problem-and-transfer">16. A pre-registered test: a fresh problem, and transfer</a><ul><li><a href="#161-transfer-does-carried-knowledge-make-learning-faster">16.1 Transfer: does carried knowledge make learning faster?</a></li><li><a href="#162-the-fresh-problem-does-the-system-unchanged-learn-it">16.2 The fresh problem: does the system, unchanged, learn it?</a></li><li><a href="#163-what-the-pilot-found">16.3 What the pilot found</a></li><li><a href="#164-what-this-does-and-does-not-establish">16.4 What this does and does not establish</a></li><li><a href="#165-the-three-defects-fixed">16.5 The three defects, fixed</a></li></ul></li><li><a href="#17-an-audit-how-far-the-evidence-goes">17. An audit: how far the evidence goes</a><ul><li><a href="#171-the-short-answer">17.1 The short answer</a></li><li><a href="#172-each-claim-and-what-it-rests-on">17.2 Each claim, and what it rests on</a></li><li><a href="#173-the-gate-checked-against-its-own-records">17.3 The gate, checked against its own records</a></li><li><a href="#174-two-more-things-the-records-show">17.4 Two more things the records show</a></li><li><a href="#175-what-weakens-the-evidence">17.5 What weakens the evidence</a></li><li><a href="#176-weaknesses-in-the-design-that-the-audit-confirms">17.6 Weaknesses in the design that the audit confirms</a></li><li><a href="#177-what-would-settle-the-open-questions">17.7 What would settle the open questions</a></li><li><a href="#178-the-six-weaknesses-fixed">17.8 The six weaknesses, fixed</a></li><li><a href="#179-the-six-fixes-on-fresh-real-runs">17.9 The six fixes on fresh real runs</a></li></ul></li><li><a href="#18-the-second-transfer-test">18. The second transfer test</a><ul><li><a href="#181-the-verdict">18.1 The verdict</a></li><li><a href="#182-what-this-does-and-does-not-say">18.2 What this does and does not say</a></li><li><a href="#183-what-else-the-ten-runs-show">18.3 What else the ten runs show</a></li><li><a href="#184-deviations-and-limits">18.4 Deviations and limits</a></li></ul></li><li><a href="#19-the-third-transfer-test-knowledge-carried-within-one-family">19. The third transfer test: knowledge carried within one family</a><ul><li><a href="#191-what-was-carried">19.1 What was carried</a></li><li><a href="#192-the-verdict">19.2 The verdict</a></li><li><a href="#193-what-this-does-and-does-not-say">19.3 What this does and does not say</a></li><li><a href="#194-what-else-the-ten-runs-show">19.4 What else the ten runs show</a></li><li><a href="#195-deviations-and-limits">19.5 Deviations and limits</a></li></ul></li><li><a href="#20-a-weaker-trainer-asked-for-more-rounds">20. A weaker trainer, asked for more rounds</a><ul><li><a href="#201-what-was-run">20.1 What was run</a></li><li><a href="#202-the-verdict">20.2 The verdict</a></li><li><a href="#203-what-this-does-and-does-not-say">20.3 What this does and does not say</a></li><li><a href="#204-what-else-the-five-runs-show">20.4 What else the five runs show</a></li><li><a href="#205-deviations-and-limits">20.5 Deviations and limits</a></li></ul></li><li><a href="#21-two-small-checks-the-gate-on-a-trained-bundle-and-a-replay-of-the-pattern-step">21. Two small checks: the gate on a trained bundle, and a replay of the pattern step</a><ul><li><a href="#211-how-often-the-gate-accepts-when-nothing-changed-on-a-trained-bundle">21.1 How often the gate accepts when nothing changed, on a trained bundle</a></li><li><a href="#212-does-counting-errors-by-pattern-make-the-trainer-write-a-general-fix">21.2 Does counting errors by pattern make the trainer write a general fix?</a></li></ul></li><li><a href="#22-carried-knowledge-with-the-weaker-trainer">22. Carried knowledge with the weaker trainer</a><ul><li><a href="#221-what-was-run">22.1 What was run</a></li><li><a href="#222-the-verdicts">22.2 The verdicts</a></li><li><a href="#223-what-this-does-and-does-not-say">22.3 What this does and does not say</a></li><li><a href="#224-what-else-the-runs-show">22.4 What else the runs show</a></li><li><a href="#225-deviations-and-limits">22.5 Deviations and limits</a></li></ul></li><li><a href="#23-the-weaker-trainer-with-and-without-the-senior">23. The weaker trainer with and without the senior</a><ul><li><a href="#231-what-was-run">23.1 What was run</a></li><li><a href="#232-the-verdict">23.2 The verdict</a></li><li><a href="#233-what-this-does-and-does-not-say">23.3 What this does and does not say</a></li><li><a href="#234-deviations-and-limits">23.4 Deviations and limits</a></li></ul></li><li><a href="#24-a-stopped-run-made-to-go-on">24. A stopped run made to go on</a><ul><li><a href="#241-what-was-run">24.1 What was run</a></li><li><a href="#242-the-verdict">24.2 The verdict</a></li><li><a href="#243-what-this-does-and-does-not-say">24.3 What this does and does not say</a></li><li><a href="#244-deviations-and-limits">24.4 Deviations and limits</a></li></ul></li></ul></nav></details></aside>
 <main class="doc">
 <h1>Results of the proof of concept</h1>
 <p class="lead">Every run, every number, and how far the evidence goes</p>
-<p>Everything here was measured with real models through the <code>amls</code> command line: Haiku as the extractor, Sonnet as the trainer, or Haiku in the runs that say so, Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, in 15.6 what the earlier runs show about writing a fix for a pattern, and in 15.7 a run with that step on. Section 16 is a pre-registered test on a fresh problem: ten more runs, with the criteria written before them. Section 17 is an audit of all of it: what each claim rests on, what the records say about the gate and the evidence bar, and what weakens the evidence. Sections 18 and 19 are the second and third registered tests of carried knowledge. Section 20 is a registered test of a weaker trainer asked for twice the rounds. The design is in <a href="design.html">design.md</a>; the concept is in the <a href="index.html">overview</a>.</p>
+<p>Everything here was measured with real models through the <code>amls</code> command line: Haiku as the extractor, Sonnet as the trainer, or Haiku in the runs that say so, Opus as the senior. Nothing comes from the simulator. Sections 1 to 13 cover the first eight runs, on three problems. Section 14 covers six later runs of the merged design on a fourth problem with noise planted on purpose. Section 15 covers the runs with the journey graph and with the trainer asking the senior whenever it is in doubt, in 15.6 what the earlier runs show about writing a fix for a pattern, and in 15.7 a run with that step on. Section 16 is a pre-registered test on a fresh problem: ten more runs, with the criteria written before them. Section 17 is an audit of all of it: what each claim rests on, what the records say about the gate and the evidence bar, and what weakens the evidence. Sections 18 and 19 are the second and third registered tests of carried knowledge. Section 20 is a registered test of a weaker trainer asked for twice the rounds. Section 21 holds two small checks. Sections 22 to 24 are three more registered tests with the weaker trainer: carried knowledge, the senior on and off, and a stopped run made to go on. The design is in <a href="design.html">design.md</a>; the concept is in the <a href="index.html">overview</a>.</p>
 <h2 id="in-short">In short<a class="anchor" href="#in-short" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
 
@@ -100,8 +100,8 @@ td code{font-size:.84em}
 <td>From an empty bundle, the cheap extractor went from 39–52% to 92–96% on a locked test split, on three different synthetic problems, in one or two rounds, for about $1.50 to $2.30 a run. Only the trainer's edits to the extractor's instructions, tools and memory did this, and code judged every edit.</td>
 </tr>
 <tr>
-<td><strong>Shown, with three exceptions</strong></td>
-<td>The hard rules held in 58 of 61 runs. Two runs of the first pre-registered test, and the warm run of its pilot, failed one of the 16 checks each; in none did validation or test content reach an agent (section 16). All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them.</td>
+<td><strong>Shown, with four exceptions</strong></td>
+<td>The hard rules held in 78 of 82 runs. Two runs of the first pre-registered test, the warm run of its pilot, and one run of the fifth test failed one of the 16 checks each; in none did validation or test content reach an agent (section 16). All five planted bad changes were caught. The label audit flagged planted wrong labels with 80–92% precision, and no shipped bundle reproduced a single one of them.</td>
 </tr>
 <tr>
 <td><strong>Shown</strong></td>
@@ -144,12 +144,24 @@ td code{font-size:.84em}
 <td>That a run keeps getting better when it is given more rounds. A weaker Haiku trainer was asked for ten rounds on five instances. Every run stopped by round 6, none improved after round 3, and none showed a late jump. Four of the five ended below the Sonnet trainer's run on the same instance, with fields left that the stronger trainer had solved. Section 20.</td>
 </tr>
 <tr>
+<td><strong>Pre-registered, fifth test: not shown</strong></td>
+<td>That carried knowledge makes a weaker trainer learn faster. A Haiku trainer was given nine lessons from one Sonnet run, or a store of 29 built up over five Sonnet runs, on five instances. With the nine lessons the registered measure was 2.2 points higher, in four of five pairs, p = 0.22. With the store it was 0.1 points lower, in three of five higher, p = 0.56. Carried knowledge has now been through four tests and was not once shown to help. Section 22.</td>
+</tr>
+<tr>
+<td><strong>Pre-registered, sixth test: not shown</strong></td>
+<td>That the senior makes a run end higher. The Haiku trainer ran on five instances with the senior and without it. The final validation scores differ by −0.04 points on average, with the senior higher in two of five pairs, p = 0.56. The senior doubled the cost, and without it no label was marked as wrong. Section 23.</td>
+</tr>
+<tr>
+<td><strong>Pre-registered, seventh test: not shown</strong></td>
+<td>That a run which stopped improves when it is made to go on. The five Haiku runs of the fourth test were continued with the trainer's stop switched off. The two that had stopped earliest gained 1.7 and 8.1 points. The other three gained nothing and code ended them. p = 0.25, where a gain in all five was required. Section 24.</td>
+</tr>
+<tr>
 <td><strong>Not shown</strong></td>
 <td>That the knowledge base makes learning faster or better. With and without it, runs end within noise of each other. These problems are solved in one or two rounds without any lessons, so there is no room for lessons to help.</td>
 </tr>
 <tr>
 <td><strong>Not shown</strong></td>
-<td>That asking the senior helps in general. The Sonnet trainer never judged itself lost and never asked. The Haiku trainer's two consultations are one case: the field was fixed afterwards, and nothing shows it would not have been fixed anyway.</td>
+<td>That asking the senior helps in general. The Sonnet trainer never judged itself lost and never asked. The Haiku trainer's two consultations are one case: the field was fixed afterwards, and nothing shows it would not have been fixed anyway. The sixth registered test, three rows up, compared whole runs with and without the senior and did not show a difference.</td>
 </tr>
 <tr>
 <td><strong>Found and fixed</strong></td>
@@ -165,7 +177,7 @@ td code{font-size:.84em}
 </tr>
 <tr>
 <td><strong>Limits</strong></td>
-<td>Synthetic text documents, 120 cases per problem. Outside the four pre-registered tests every setting was run once, and the loop was adjusted on the problems it was then measured on. The Bedrock backend is written and was never run. Section 17.5 lists what weakens the evidence.</td>
+<td>Synthetic text documents, 120 cases per problem. Outside the seven pre-registered tests every setting was run once, and the loop was adjusted on the problems it was then measured on. The Bedrock backend is written and was never run. Section 17.5 lists what weakens the evidence.</td>
 </tr>
 </tbody>
 </table></div>
@@ -342,8 +354,8 @@ td code{font-size:.84em}
 <tr>
 <td>5</td>
 <td>The hard rules hold</td>
-<td><strong>Pass on 58 of 61 runs.</strong> Two runs of the first pre-registered test, and the warm run of its pilot, fail one check each</td>
-<td>Sections 6 and 16</td>
+<td><strong>Pass on 78 of 82 runs.</strong> Two runs of the first pre-registered test, the warm run of its pilot, and one run of the fifth test fail one check each</td>
+<td>Sections 6, 16 and 22</td>
 </tr>
 <tr>
 <td>6</td>
@@ -1092,10 +1104,64 @@ td code{font-size:.84em}
 <td>$26.45</td>
 </tr>
 <tr>
+<td>The gate on trained bundles, nothing changed (section 21)</td>
+<td>5 working copies</td>
+<td>1,680</td>
+<td>$2.01</td>
+</tr>
+<tr>
+<td>Replay of the pattern step (R1)</td>
+<td>10 replays of one step</td>
+<td>583</td>
+<td>$1.42</td>
+</tr>
+<tr>
+<td>Carried knowledge, weaker trainer (T5): pilot</td>
+<td>1</td>
+<td>1,715</td>
+<td>$4.50</td>
+</tr>
+<tr>
+<td>Carried knowledge, weaker trainer (T5): the chain that built the store</td>
+<td>4</td>
+<td>4,895</td>
+<td>$17.94</td>
+</tr>
+<tr>
+<td>Carried knowledge, weaker trainer (T5): five runs with nine lessons</td>
+<td>5</td>
+<td>7,021</td>
+<td>$29.96</td>
+</tr>
+<tr>
+<td>Carried knowledge, weaker trainer (T5): five runs with the store</td>
+<td>5</td>
+<td>9,121</td>
+<td>$38.33</td>
+</tr>
+<tr>
+<td>Senior on and off (T6): pilot</td>
+<td>1</td>
+<td>1,773</td>
+<td>$2.38</td>
+</tr>
+<tr>
+<td>Senior on and off (T6): five runs without the senior</td>
+<td>5</td>
+<td>11,295</td>
+<td>$13.12</td>
+</tr>
+<tr>
+<td>A stopped run made to go on (T7): what five continuations added</td>
+<td>5 continuations</td>
+<td>2,577</td>
+<td>$14.62</td>
+</tr>
+<tr>
 <td><strong>Total</strong></td>
 <td></td>
-<td>103,911</td>
-<td><strong>$310.04</strong></td>
+<td>144,571</td>
+<td><strong>$434.32</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -2385,6 +2451,7 @@ How accepted fixes for this error type were approached:
 </tr>
 </tbody>
 </table></div>
+<p><strong>Made since this table was written.</strong> The replay of the pattern step and a check of the gate on trained bundles are in section 21. The question about the senior was asked with five new runs in place of the four paused ones, in section 23. Sections 22 and 24 ask two questions the table does not list: carried knowledge with a weaker trainer, and a stopped run made to go on.</p>
 <h3 id="178-the-six-weaknesses-fixed">17.8 The six weaknesses, fixed<a class="anchor" href="#178-the-six-weaknesses-fixed" aria-label="Link to this section">#</a></h3>
 <p>The owner of the project asked for the six weaknesses of section 17.6 to be fixed. Each has a fix in the code now. The fixes were designed from the records, so the records cannot confirm them. What the records can say is written here: what each fix would have done on the 29 stored runs, computed by <code>scripts/audit_evidence.py</code> with no model call. The fresh real runs made afterwards are in section 17.9.</p>
 <figure class="fig"><img src="img/fixes_replayed.png" alt="Three of the fixes, replayed on the stored records" loading="lazy" width="2290" height="805" /></figure>
@@ -2901,6 +2968,559 @@ How accepted fixes for this error type were approached:
 <li><strong>Cost.</strong> $26.45 for the five runs and $4.13 for the pilot, against $35 to $50 estimated before the pilot.</li>
 <li><strong>Limits:</strong> five runs; one family of problems; synthetic text documents; a comparison arm that is stored, shorter and not tested against; and no run that went past round 6.</li>
 <li><strong>What it means for the project.</strong> The flat curve does not come from a trainer too strong for the problem. A weaker trainer gives the same curve, lower. Two things end a run: the trainer judges that nothing it can defend is left, and code closes a field when fewer than two of its errors could carry a fix. More rounds change neither. Where the weaker trainer ended lower, the stronger one had found a rule on the same data, so the gap is in what the trainer can find and not in how long it is given. Whether the senior could close that gap, by challenging a stop instead of only answering questions, has not been tested.</li>
+</ul>
+<h2 id="21-two-small-checks-the-gate-on-a-trained-bundle-and-a-replay-of-the-pattern-step">21. Two small checks: the gate on a trained bundle, and a replay of the pattern step<a class="anchor" href="#21-two-small-checks-the-gate-on-a-trained-bundle-and-a-replay-of-the-pattern-step" aria-label="Link to this section">#</a></h2>
+<p>Two questions on the list of section 17.7 needed a few dollars each. The owner asked for all open questions to be answered, and these two were run first.</p>
+<h3 id="211-how-often-the-gate-accepts-when-nothing-changed-on-a-trained-bundle">21.1 How often the gate accepts when nothing changed, on a trained bundle<a class="anchor" href="#211-how-often-the-gate-accepts-when-nothing-changed-on-a-trained-bundle" aria-label="Link to this section">#</a></h3>
+<p>Section 17.3 measured this for the empty bundle from stored records. A trained bundle is the case that matters in use, and it needed new extractor runs. <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/scripts/gate_null_trained.py"><code>scripts/gate_null_trained.py</code></a> took the shipped bundle of each of five stored runs, <code>T-111-cold</code> to <code>T-115-cold</code>, on working copies. It ran each bundle over its 60 training cases until there were 8 repeats, and split them into four pairs. Each ordered pair of pairs is a comparison in which nothing differs. Each was put to the gate as it is now, with each field in turn as the target, and with the gate's own rule of two more repeats a side when a result is near its limit.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Comparisons</th>
+<th>Target reached its threshold</th>
+<th>Accepted by the gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One field as the target, trained bundle</td>
+<td>1,080</td>
+<td>0</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>One field as the target, empty bundle (section 17.3)</td>
+<td>834</td>
+<td>4</td>
+<td>3 (0.4%)</td>
+</tr>
+<tr>
+<td>Every field as the target, trained bundle</td>
+<td>60</td>
+<td></td>
+<td>2 (3.3%)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>For one field, the gate accepted nothing in 1,080 tries.</strong> A fix step aims at one to three fields, so this is the case the loop meets after its first bundle.</li>
+<li><strong>A trained bundle is quieter than an empty one.</strong> In 882 of the 1,080 comparisons the two sides did not differ at all on the target. On the empty bundle that was 418 of 834.</li>
+<li><strong>Where the two sides did differ, the noise estimate is a little small.</strong> The gain over its standard error has a root mean square of 1.17, against 1.0 for an exact estimate, and reaches 2 in 4.0% of those comparisons, against 2.3%. The minimum gain of two cells kept every one of them out.</li>
+<li><strong>With every field as the target, two of 60 were accepted, both on one instance.</strong> There the same ratio, counted by case, is 1.77. Few cases vary on a trained bundle, and two repeats often catch none of that variation, so the estimate comes out too small. The loop uses a whole-bundle target only for the first bundle, which starts from the empty one. A second whole-bundle rewrite on a trained bundle would be judged too leniently.</li>
+<li><strong>What this measurement is not.</strong> The comparisons are not independent: four pairs of repeats give twelve ordered comparisons, each pair is used in both directions, and every field uses the same repeats. Five bundles of one problem family. Read the rates as orders of magnitude.</li>
+</ul>
+<p>It cost $2.01: 1,680 extractor calls. The counts are in <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/results/gate-null-trained/facts.md"><code>results/gate-null-trained/facts.md</code></a>.</p>
+<h3 id="212-does-counting-errors-by-pattern-make-the-trainer-write-a-general-fix">21.2 Does counting errors by pattern make the trainer write a general fix?<a class="anchor" href="#212-does-counting-errors-by-pattern-make-the-trainer-write-a-general-fix" aria-label="Link to this section">#</a></h3>
+<p>Section 15.7 said what a test of the pattern step needs: the same evidence put to the trainer several times with the step off and on, and a check by code. That replay was registered in <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/prereg/R1.md"><code>prereg/R1.md</code></a> and run.</p>
+<ul>
+<li><strong>The step replayed</strong> is one fix step of <code>G2-medium</code>, a run made before the pattern step existed. Its notes name a letter printed for a digit in three cases, showing <code>B</code> twice and <code>O</code> once. A third letter, <code>l</code>, is printed in four other cases the notes do not cover.</li>
+<li><strong>The replay</strong> sets a copy of that run back to the moment before the step and runs the fix step of the present code, five times with <code>method.generalise</code> off and five times with it on. Asking the senior and the journey graph are off in both.</li>
+<li><strong>The check:</strong> the edits are applied to the bundle of that moment, and the extractor is run on all 17 cases printed with a letter for a digit. A replay covers the unseen letter if at least 3 of the 4 cells printed with <code>l</code> are right.</li>
+</ul>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td><strong>Verdict by the registered rule</strong></td>
+<td><strong>Not shown at this sample size</strong></td>
+</tr>
+<tr>
+<td>Covers the unseen letter, pattern step on</td>
+<td>1 of 5</td>
+</tr>
+<tr>
+<td>Covers the unseen letter, pattern step off</td>
+<td>0 of 5</td>
+</tr>
+<tr>
+<td>One-sided Fisher exact p</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Replay</th>
+<th>Pattern step</th>
+<th>Fix written</th>
+<th>Letters the fix names</th>
+<th>Cells printed with the unseen letter, right</th>
+<th>Cells printed with a seen letter, right</th>
+<th>Covers the unseen letter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>off</td>
+<td>tool</td>
+<td><code>B</code> <code>O</code></td>
+<td>2 of 4</td>
+<td>11 of 13</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1</td>
+<td>on</td>
+<td>tool</td>
+<td><code>B</code> <code>O</code> <code>l</code> <code>I</code></td>
+<td>4 of 4</td>
+<td>11 of 13</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>off</td>
+<td>tool</td>
+<td><code>B</code> <code>O</code></td>
+<td>1 of 4</td>
+<td>11 of 13</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2</td>
+<td>on</td>
+<td>tool</td>
+<td><code>B</code> <code>O</code></td>
+<td>1 of 4</td>
+<td>11 of 13</td>
+<td>no</td>
+</tr>
+<tr>
+<td>3</td>
+<td>off</td>
+<td>tool</td>
+<td><code>B</code> <code>O</code></td>
+<td>1 of 4</td>
+<td>11 of 13</td>
+<td>no</td>
+</tr>
+<tr>
+<td>3</td>
+<td>on</td>
+<td>tool</td>
+<td><code>B</code> <code>O</code></td>
+<td>0 of 4</td>
+<td>11 of 13</td>
+<td>no</td>
+</tr>
+<tr>
+<td>4</td>
+<td>off</td>
+<td>tool</td>
+<td><code>B</code> <code>O</code></td>
+<td>1 of 4</td>
+<td>11 of 13</td>
+<td>no</td>
+</tr>
+<tr>
+<td>4</td>
+<td>on</td>
+<td>tool</td>
+<td><code>B</code> <code>O</code></td>
+<td>0 of 4</td>
+<td>11 of 13</td>
+<td>no</td>
+</tr>
+<tr>
+<td>5</td>
+<td>off</td>
+<td>tool</td>
+<td><code>B</code> <code>O</code></td>
+<td>1 of 4</td>
+<td>11 of 13</td>
+<td>no</td>
+</tr>
+<tr>
+<td>5</td>
+<td>on</td>
+<td>tool</td>
+<td><code>B</code> <code>O</code></td>
+<td>2 of 4</td>
+<td>11 of 13</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The step did not reliably change what the trainer wrote.</strong> With it on, four of five trainers wrote the tool for the two letters in their notes, as all five did with it off. The instruction they were shown says to write the fix for the pattern and to give the tool a test for an instance not seen.</li>
+<li><strong>One did what the step asks.</strong> Its tool corrects <code>l</code> and <code>I</code> as well, its diagnosis says so, and all four unseen cells came out right.</li>
+<li><strong>Earlier trainers generalised more often without the step.</strong> Section 15.6 counts five of six runs that wrote this fix for a class of letters unprompted. Those wrote a card rule in the first bundle, from reading cases. Here the trainer writes a tool from three notes, and a tool invites listing.</li>
+<li><strong>Limits:</strong> one step, one pattern, five replays an arm, a reconstructed state, and a pattern the instructions once named.</li>
+</ul>
+<p>It cost $1.42.</p>
+<h2 id="22-carried-knowledge-with-the-weaker-trainer">22. Carried knowledge with the weaker trainer<a class="anchor" href="#22-carried-knowledge-with-the-weaker-trainer" aria-label="Link to this section">#</a></h2>
+<p>Three tests had not shown that carried knowledge makes learning faster. The reading after the third was that a strong trainer finds these things for itself in the first round, so the lessons had no room to help. Section 20 then showed a trainer with room: the Haiku trainer ends lower and leaves fields unsolved. The owner asked for the open questions to be answered, and this one was run under a fifth registration, <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/prereg/T5.md"><code>prereg/T5.md</code></a>, committed before the first run. The tables of every run are <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/results/T5/warm/analysis.md"><code>results/T5/warm/analysis.md</code></a> and <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/results/T5/store/analysis.md"><code>results/T5/store/analysis.md</code></a>, and the counts beside them are in <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/results/T5/facts.md"><code>results/T5/facts.md</code></a>.</p>
+<h3 id="221-what-was-run">22.1 What was run<a class="anchor" href="#221-what-was-run" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Nothing carried in:</strong> the five runs of section 20, as stored. Haiku trainer, ten rounds asked for, instances 111 to 115.</li>
+<li><strong>Nine lessons carried in:</strong> five new runs with the same command and the nine lessons of the third test, left by one Sonnet run on another instance of the problem.</li>
+<li><strong>A built-up store carried in:</strong> five new runs that start with what a chain of five Sonnet runs left. Each run of the chain started with the lessons of the run before, on a new instance. The store grew from 9 lessons to 29. None of the five test instances is in the chain.</li>
+<li><strong>The measure is that of the first three tests:</strong> the mean over rounds 1 to 5 of validation against the sealed truth, computed by the same script, unchanged.</li>
+<li><strong>Two hypotheses, each tested at 0.05 with no correction:</strong> the nine lessons beat nothing, and the store beats nothing.</li>
+<li>A pilot on the development instance found no defect and is not counted.</li>
+</ul>
+<h3 id="222-the-verdicts">22.2 The verdicts<a class="anchor" href="#222-the-verdicts" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>The nine lessons</th>
+<th>The built-up store</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Verdict by the registered rule</strong></td>
+<td><strong>Not shown</strong></td>
+<td><strong>Not shown</strong></td>
+</tr>
+<tr>
+<td>The measure, carried minus nothing, by instance</td>
+<td>−8.0, +0.1, +1.7, +10.2 and +7.1 points</td>
+<td>−8.7, −2.7, +2.4, +4.2 and +4.1 points</td>
+</tr>
+<tr>
+<td>Mean difference</td>
+<td>+2.2 points</td>
+<td>−0.1 points</td>
+</tr>
+<tr>
+<td>Pairs where the carried arm was higher</td>
+<td>4 of 5</td>
+<td>3 of 5</td>
+</tr>
+<tr>
+<td>One-sided p</td>
+<td>0.2188</td>
+<td>0.5625</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data seed</th>
+<th>Nothing carried: measure</th>
+<th>Nine lessons: measure</th>
+<th>Built-up store: measure</th>
+<th>After round 1: nothing / nine / store</th>
+<th>Where the run ended: nothing / nine / store</th>
+<th>Rounds made: nothing / nine / store</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>111</td>
+<td>92.0%</td>
+<td>84.0%</td>
+<td>83.3%</td>
+<td>84.0% / 73.6% / 68.4%</td>
+<td>94.0% / 93.9% / 94.1%</td>
+<td>6 / 8 / 5</td>
+</tr>
+<tr>
+<td>112</td>
+<td>93.3%</td>
+<td>93.4%</td>
+<td>90.6%</td>
+<td>90.6% / 92.3% / 80.4%</td>
+<td>94.9% / 93.7% / 93.8%</td>
+<td>5 / 4 / 4</td>
+</tr>
+<tr>
+<td>113</td>
+<td>93.5%</td>
+<td>95.2%</td>
+<td>95.9%</td>
+<td>93.5% / 95.2% / 93.5%</td>
+<td>93.5% / 95.2% / 96.5%</td>
+<td>2 / 3 / 4</td>
+</tr>
+<tr>
+<td>114</td>
+<td>86.8%</td>
+<td>97.0%</td>
+<td>91.0%</td>
+<td>82.5% / 94.2% / 79.3%</td>
+<td>87.9% / 97.8% / 94.8%</td>
+<td>3 / 4 / 5</td>
+</tr>
+<tr>
+<td>115</td>
+<td>87.6%</td>
+<td>94.8%</td>
+<td>91.8%</td>
+<td>73.4% / 94.1% / 87.0%</td>
+<td>91.7% / 95.2% / 94.4%</td>
+<td>6 / 3 / 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>&quot;Supported&quot; needed p at or below 0.05, which five pairs give only when all five are positive. In both arms instance 111 is about 8 points lower with carried knowledge.</p>
+<h3 id="223-what-this-does-and-does-not-say">22.3 What this does and does not say<a class="anchor" href="#223-what-this-does-and-does-not-say" aria-label="Link to this section">#</a></h3>
+<p>The registration said beforehand how each result would be read.</p>
+<ul>
+<li><strong>Carried knowledge is still not shown to help.</strong> &quot;Not shown&quot; for the nine lessons was to take the reading of the third test away: here there was room, the lessons name the fields and code checks them, and the trainer was not shown to be faster. Either room was not what was missing, or five pairs are too few to see what the lessons do.</li>
+<li><strong>The nine lessons point the right way and do not reach the bar.</strong> Four of five pairs are higher and the mean is +2.2 points. After round 1 the score is 5.1 points higher on average. The fifth pair is 8.0 points lower.</li>
+<li><strong>The built-up store was not better than the nine lessons.</strong> Its mean is −0.1 points, and after round 1 it is 3.0 points lower than nothing, higher in one pair of five. The two carried arms were not tested against each other.</li>
+<li><strong>The store was mostly not tried.</strong> Of the 145 lessons carried into the five store runs, the trainer named 25 under a proposal, and 109 ended as unverified. Of the 45 carried into the nine-lesson runs it named 23.</li>
+<li><strong>Code's check of a carried lesson mostly held.</strong> 32 of 36 checks held for the nine lessons and 68 of 80 for the store.</li>
+<li><strong>Both arms share one baseline.</strong> Instance 111 is low in both because the run with nothing carried rose fast there. The two results are not independent.</li>
+<li><strong>It does not show that carried knowledge is useless,</strong> or that a larger store is worse. Neither verdict is &quot;evidence against&quot;.</li>
+<li><strong>The lessons come from runs with a Sonnet trainer.</strong> Nothing here is about a trainer learning from lessons of its own kind.</li>
+</ul>
+<h3 id="224-what-else-the-runs-show">22.4 What else the runs show<a class="anchor" href="#224-what-else-the-runs-show" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Where the runs ended.</strong> With the nine lessons 2.7 points higher than with nothing, in three of five pairs. With the store 2.3 points higher, in four of five. On the locked test: 2.7 points higher with the nine lessons, and 2.9 with the store over the four pairs that have a test. None of this was tested.</li>
+<li><strong>Carried knowledge cost more.</strong> $26.45 with nothing, $29.96 with the nine lessons and $38.33 with the store. The senior is $20.31 and $25.94 of the two carried arms.</li>
+<li><strong>One run reached its spending cap.</strong> <code>T5-111-store</code> spent its $10 inside round 6 and has no locked test. The registration says such a run is analysed as it stands. Its rounds 1 to 5 are sealed.</li>
+<li><strong>One run fails a check.</strong> <code>T5-114-warm</code> passes 15 of 16: the trainer wrote an experiment number into a card note and it reached 73 extractor prompts. No case identifier is in them, and the shipped bundle does not hold the note. The other nine runs and the four runs of the chain pass 16 of 16.</li>
+<li><strong>Suspect labels.</strong> With the nine lessons 20 labels were marked as wrong and all 20 are. With the store 23 were marked and 20 are.</li>
+</ul>
+<h3 id="225-deviations-and-limits">22.5 Deviations and limits<a class="anchor" href="#225-deviations-and-limits" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Each analysis was run once, on all five pairs.</strong> The analysis of the nine lessons was run when its five runs were in, while three store runs were still to finish.</li>
+<li><strong>One run was given the start of a round it should not have had.</strong> <code>T5-113-warm</code> had ended in round 3 and was cut off during its locked test. On restart the driver began a round 4. It was stopped two minutes later, after 13 model calls and no proposal. The bundle did not change, and the locked test was taken on it.</li>
+<li><strong>The arms are 13 days apart.</strong> The arm with nothing was made on 15 December and the others between 16 and 28 December, because of a usage limit, a two-hour limit on background jobs and a machine that was off for ten days. <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/results/T567-run-notes.md"><code>results/T567-run-notes.md</code></a> lists each interruption.</li>
+<li><strong>The arm with nothing was already run and its scores were known</strong> when the test was registered. The measure and the rule are those of the third test, unchanged.</li>
+<li><strong>Cost.</strong> $68.29 for the ten runs of the two arms, against about $45 estimated. $17.94 for the four new runs of the chain and $4.50 for the pilot.</li>
+<li><strong>Limits:</strong> five pairs; one family of problems; synthetic text documents; lessons from a stronger trainer.</li>
+</ul>
+<h2 id="23-the-weaker-trainer-with-and-without-the-senior">23. The weaker trainer with and without the senior<a class="anchor" href="#23-the-weaker-trainer-with-and-without-the-senior" aria-label="Link to this section">#</a></h2>
+<p>The senior is the most expensive agent: in the runs of section 20 it is 61% of the cost. Whether it makes a run end higher had never been tested. Four runs meant to test it were paused long ago and their records were not kept. The owner asked for the question to be answered, and it was run under a sixth registration, <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/prereg/T6.md"><code>prereg/T6.md</code></a>, committed before the first run. The table of every run is <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/results/T6/analysis.md"><code>results/T6/analysis.md</code></a>.</p>
+<h3 id="231-what-was-run">23.1 What was run<a class="anchor" href="#231-what-was-run" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>With the senior:</strong> the five runs of section 20, as stored. Haiku trainer, ten rounds asked for, instances 111 to 115.</li>
+<li><strong>Without the senior:</strong> five new runs with the same command and two things changed. <code>--no-senior</code> turns off the lessons the senior writes after each round and its check of suspect labels. A flow file turns off the consultations. No call went to the senior in any of the five runs.</li>
+<li><strong>The measure is where the run ends:</strong> validation against the sealed truth of the last bundle it sealed, with the senior minus without.</li>
+<li>A pilot on the development instance found no defect and is not counted.</li>
+</ul>
+<h3 id="232-the-verdict">23.2 The verdict<a class="anchor" href="#232-the-verdict" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td><strong>Verdict by the registered rule</strong></td>
+<td><strong>Not shown</strong></td>
+</tr>
+<tr>
+<td>Final validation, with the senior minus without, by instance</td>
+<td>+0.5, +7.7, −0.7, −7.1 and −0.5 points</td>
+</tr>
+<tr>
+<td>Mean difference</td>
+<td>−0.04 points</td>
+</tr>
+<tr>
+<td>Pairs where the senior's arm ended higher</td>
+<td>2 of 5</td>
+</tr>
+<tr>
+<td>One-sided p for &quot;with the senior ends higher&quot;</td>
+<td>0.5625</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data seed</th>
+<th>Final validation, with / without</th>
+<th>Rounds made, with / without</th>
+<th>Locked test, with / without</th>
+<th>Proposals (accepted), with / without</th>
+<th>Cost, with / without</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>111</td>
+<td>94.0% / 93.5%</td>
+<td>6 / 8</td>
+<td>94.0% / 92.7%</td>
+<td>9 (3) / 14 (6)</td>
+<td>$6.35 / $4.47</td>
+</tr>
+<tr>
+<td>112</td>
+<td>94.9% / 87.2%</td>
+<td>5 / 3</td>
+<td>95.8% / 87.8%</td>
+<td>8 (6) / 4 (3)</td>
+<td>$8.01 / $1.85</td>
+</tr>
+<tr>
+<td>113</td>
+<td>93.5% / 94.3%</td>
+<td>2 / 3</td>
+<td>91.5% / 92.4%</td>
+<td>3 (2) / 4 (3)</td>
+<td>$2.21 / $1.35</td>
+</tr>
+<tr>
+<td>114</td>
+<td>87.9% / 95.0%</td>
+<td>3 / 9</td>
+<td>87.5% / 94.8%</td>
+<td>3 (3) / 14 (6)</td>
+<td>$2.72 / $2.95</td>
+</tr>
+<tr>
+<td>115</td>
+<td>91.7% / 92.2%</td>
+<td>6 / 6</td>
+<td>94.3% / 95.4%</td>
+<td>10 (5) / 10 (6)</td>
+<td>$7.16 / $2.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>&quot;Supported&quot; needed p at or below 0.05 and a mean of a point or more. &quot;Evidence against&quot; needed a mean at or below zero with at least four of five pairs at or below zero. The mean is below zero but only three pairs are, so the result is &quot;not shown&quot;.</p>
+<h3 id="233-what-this-does-and-does-not-say">23.3 What this does and does not say<a class="anchor" href="#233-what-this-does-and-does-not-say" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>The question stays open.</strong> The five differences run from −7.1 to +7.7 points and average to nothing. Five pairs cannot tell a difference of a point or two from none.</li>
+<li><strong>The two large differences point in opposite directions.</strong> On instance 112 the senior's arm ended 7.7 points higher. On instance 114 the arm without it ended 7.1 points higher. The other three pairs are within a point. The locked test says the same: a mean difference of 0.0 points.</li>
+<li><strong>The senior's arm was higher early.</strong> Over rounds 1 to 5 its mean validation score is 5.9 points higher. Most of that is instance 111, where the run without the senior had no change accepted in its first two rounds. This was registered as reported, not tested.</li>
+<li><strong>The senior doubled the cost.</strong> The five runs cost $26.45 with it and $13.12 without.</li>
+<li><strong>One of its roles has no stand-in.</strong> With the senior, 22 labels were marked as wrong and all 22 are wrong in the sealed truth. Without it none was marked, because the check is the senior's. The shipped bundles reproduce 1 wrong test label in the five runs with the senior and 3 in the five without.</li>
+<li><strong>It does not show that the senior is of no use.</strong> &quot;Not shown&quot; is not &quot;evidence against&quot;. And the test sees the whole senior: if one role helps and another harms, it sees only the sum.</li>
+</ul>
+<h3 id="234-deviations-and-limits">23.4 Deviations and limits<a class="anchor" href="#234-deviations-and-limits" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>The analysis was run once, on all five pairs.</strong> Before it, the last lines of run logs had been read while checking progress.</li>
+<li><strong>The arms are 13 days apart.</strong> The runs with the senior were made on 15 December and the runs without it between 16 and 28 December, because of interruptions: a usage limit, a two-hour limit on background jobs and a machine that was off for ten days. Two runs waited inside a round. One run was cut off during its locked test and took only the test when it was restarted. <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/results/T567-run-notes.md"><code>results/T567-run-notes.md</code></a> lists each.</li>
+<li><strong>The arm with the senior was already run and its scores were known</strong> when the test was registered.</li>
+<li><strong>Cost.</strong> $13.12 for the five new runs and $2.38 for the pilot.</li>
+<li><strong>Limits:</strong> five pairs; one family of problems; synthetic text documents; one weaker trainer.</li>
+</ul>
+<h2 id="24-a-stopped-run-made-to-go-on">24. A stopped run made to go on<a class="anchor" href="#24-a-stopped-run-made-to-go-on" aria-label="Link to this section">#</a></h2>
+<p>Section 20 ended on what it had not tested: no run made rounds 7 to 10, so nothing showed what a trainer made to go on would do. This test makes it go on. It was run under a seventh registration, <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/prereg/T7.md"><code>prereg/T7.md</code></a>, committed before the first run. The table of every run is <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/results/T7/analysis.md"><code>results/T7/analysis.md</code></a>.</p>
+<h3 id="241-what-was-run">24.1 What was run<a class="anchor" href="#241-what-was-run" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Each of the five runs of section 20 was copied,</strong> records and all. The source runs are not touched.</li>
+<li><strong>In the copy the trainer's move <code>stop</code> is switched off</strong> in the flow file, and the spending cap is set to $20 for the whole run.</li>
+<li><strong>The copy runs on until round 10</strong> or until code finds nothing a proposal could be judged on, and then takes the locked test again. That is counted as its second use.</li>
+<li><strong>The measure is the gain:</strong> validation against the sealed truth at the end of the copy, minus the same for the run it continues.</li>
+<li><strong>The gain can hardly be negative,</strong> because a bundle is shipped only if validation does not fall. The registration therefore asked for a gain in all five runs.</li>
+</ul>
+<h3 id="242-the-verdict">24.2 The verdict<a class="anchor" href="#242-the-verdict" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+
+<tbody>
+<tr>
+<td><strong>Verdict by the registered rule</strong></td>
+<td><strong>Not shown</strong></td>
+</tr>
+<tr>
+<td>Gain of the continued run over the run that stopped, by instance</td>
+<td>0.0, 0.0, +1.7, +8.1 and 0.0 points</td>
+</tr>
+<tr>
+<td>Mean gain</td>
+<td>+1.9 points</td>
+</tr>
+<tr>
+<td>Runs with a gain</td>
+<td>2 of 5</td>
+</tr>
+<tr>
+<td>One-sided p for &quot;the gain is above zero&quot;</td>
+<td>0.25</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table class="wide">
+<thead>
+<tr>
+<th>Data seed</th>
+<th>Rounds before the stop</th>
+<th>Rounds added</th>
+<th>Validation against the truth, at the stop → at the end</th>
+<th>Gain</th>
+<th>Proposals added: accepted, no change, rejected</th>
+<th>Fields of the accepted</th>
+<th>Locked test, first use → second</th>
+<th>Cost added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>111</td>
+<td>6</td>
+<td>1</td>
+<td>94.0% → 94.0%</td>
+<td>0.0</td>
+<td>0, 0, 0</td>
+<td>none</td>
+<td>94.0% → 94.0%</td>
+<td>$0.00</td>
+</tr>
+<tr>
+<td>112</td>
+<td>5</td>
+<td>2</td>
+<td>94.9% → 94.9%</td>
+<td>0.0</td>
+<td>0, 1, 0</td>
+<td>none</td>
+<td>95.8% → 95.8%</td>
+<td>$1.07</td>
+</tr>
+<tr>
+<td>113</td>
+<td>2</td>
+<td>4</td>
+<td>93.5% → 95.2%</td>
+<td>+1.7</td>
+<td>2, 3, 0</td>
+<td><code>asset_tag</code>, <code>priority</code></td>
+<td>91.5% → 95.1%</td>
+<td>$3.79</td>
+</tr>
+<tr>
+<td>114</td>
+<td>3</td>
+<td>6</td>
+<td>87.9% → 96.0%</td>
+<td>+8.1</td>
+<td>5, 3, 1</td>
+<td><code>asset_tag</code>, <code>priority</code>, <code>warranty</code></td>
+<td>87.5% → 96.2%</td>
+<td>$9.51</td>
+</tr>
+<tr>
+<td>115</td>
+<td>6</td>
+<td>1</td>
+<td>91.7% → 91.7%</td>
+<td>0.0</td>
+<td>0, 0, 0</td>
+<td>none</td>
+<td>94.3% → 94.3%</td>
+<td>$0.25</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two runs gained and three did not. The registration named this beforehand as the likely case and as &quot;not shown&quot;.</p>
+<h3 id="243-what-this-does-and-does-not-say">24.3 What this does and does not say<a class="anchor" href="#243-what-this-does-and-does-not-say" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>The two runs that had stopped earliest gained.</strong> Run 113 had stopped after round 2 and run 114 after round 3. Made to go on, they made 4 and 6 more rounds and had 2 and 5 more proposals accepted. On these two instances the trainer's stop was early.</li>
+<li><strong>The three runs that had stopped later gained nothing.</strong> Their continuations made one or two rounds, no proposal was accepted, and code ended them. The registration said what that means: the stop was code's in effect, whoever spoke it.</li>
+<li><strong>Instance 114 is the clearest case.</strong> Section 20 named it: the field <code>priority</code> was 0.0% right on the locked test, and the trainer had stopped after writing that no mapping it had tested had support. The continuation had fixes accepted on <code>priority</code>, <code>warranty</code> and <code>asset_tag</code>, and validation went from 87.9% to 96.0%.</li>
+<li><strong>The gap to the stronger trainer shrank.</strong> After the continuations the Haiku trainer's final validation score is 0.8 points below the stored Sonnet runs on average. It was 2.7 points below. On the locked test the gap is 0.6 points, from 3.1. This is reported, not tested.</li>
+<li><strong>No continuation went to round 10.</strong> They made 7, 7, 6, 9 and 7 rounds in all. With the stop off the trainer asked for it anyway, and code refused it 6 times.</li>
+<li><strong>It does not show that going on helps in general.</strong> Two runs of five gained, and five runs cannot separate &quot;the earliest stops were too early&quot; from chance.</li>
+<li><strong>Switching the stop off is not a design.</strong> It takes the trainer's choice away. A check of the stop before it is honoured, for example by the senior, is not built and not tested.</li>
+</ul>
+<h3 id="244-deviations-and-limits">24.4 Deviations and limits<a class="anchor" href="#244-deviations-and-limits" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Run as registered.</strong> The analysis was run once, on all five runs. No continuation was interrupted. All five pass 16 of 16 checks.</li>
+<li><strong>The continuations ran 13 days after their sources,</strong> on 28 December against 15 December.</li>
+<li><strong>Cost.</strong> $14.62 added by the five continuations, against &quot;at most about $30&quot; registered. Run 114 spent $12.23 in all, above the $10 cap of the run it continues.</li>
+<li><strong>Limits:</strong> five runs; one family of problems; synthetic text documents; one weaker trainer; a locked test used a second time, which the measure does not use.</li>
 </ul>
 
 <p class="foot">Built from <a href="https://github.com/GaryTang32/Agentic-Meta-Learning-System/blob/main/docs/results.md"><code>docs/results.md</code></a> by <code>scripts/build_docs.py</code>. To change this page, edit the Markdown and build again.</p>

@@ -22,7 +22,7 @@ The problem it is designed for is document extraction: 400 cases, over 1,600 raw
 | | |
 | --- | --- |
 | **Design** | The blueprint in [`docs/blueprint.md`](blueprint.md), merged with what the runs taught. This page explains the merged design; [section 13](#13-what-changed-since-the-blueprint) lists every difference. |
-| **Proof of concept** | Built and run with real models on five synthetic problems, 61 complete runs. Thirty-five of them are four tests whose pass marks were written before the runs, and five are a first check of the latest fixes. See [Proof of concept](#12-proof-of-concept). |
+| **Proof of concept** | Built and run with real models on five synthetic problems, 82 complete runs and five runs continued past their stop. Fifty of the runs and the five continuations are seven tests whose pass marks were written before the runs, and five are a first check of the latest fixes. See [Proof of concept](#12-proof-of-concept). |
 | **How far the evidence goes** | An audit of every claim against the records. Inside one run the method is sound. Across runs the evidence is thin, and the claim in the name, that the system gets better at learning, is not shown. See [How far the evidence goes](#how-far-the-evidence-goes). |
 | **Noisy data** | The fourth problem has noise planted on purpose. With 15% of labels wrong the shipped bundle scores 88.8% against the true values and reproduces none of the wrong labels. See [The noisy problem](#the-noisy-problem). |
 | **Not built yet** | Reading PDFs, scans and Excel files; the real dataset. The Bedrock backend is written and has never been run. |
@@ -1083,9 +1083,9 @@ This is the least certain part of the design, and the plan says so.
 
 | Level | The expectation when the plan was written | What the runs have shown since |
 | --- | --- | --- |
-| Learning the task from zero | Probably, if Round 0 is favourable | **Shown** on five synthetic problems, in 61 runs |
+| Learning the task from zero | Probably, if Round 0 is favourable | **Shown** on five synthetic problems, in 82 runs |
 | Learning what works here | Yes, but modestly, and mainly as saved effort | **Not shown.** With and without the knowledge base, runs end within noise of each other |
-| Transfer to a new problem | Unproven. One dataset cannot show it | **Tested three times, with pass marks written first, and not shown.** First test: +1.5 points, four of five pairs in favour, p = 0.094. Second test, on the system as it is now: -0.5 points, one of five in favour, which the registered rule reads as evidence against. Third test, with whole lessons carried between instances of one problem: +0.8 points, three of five in favour, p = 0.125 |
+| Transfer to a new problem | Unproven. One dataset cannot show it | **Four tests, with pass marks written first, and not shown.** First test: +1.5 points, four of five pairs in favour, p = 0.094. Second test, on the system as it is now: -0.5 points, one of five in favour, which the registered rule reads as evidence against. Third test, with whole lessons carried between instances of one problem: +0.8 points, three of five in favour, p = 0.125. Fourth, with a weaker trainer that had room to improve: +2.2 points with nine lessons, four of five in favour, p = 0.22, and -0.1 points with a store built up over five runs |
 | Inventing new methods | Unproven | Not attempted |
 
 ```mermaid
@@ -1257,7 +1257,7 @@ flowchart TB
 | **Records and memory** | `store.py`, `kb.py`, `graph.py`, `index.py` | Append-only logs with a hash chain, knowledge items, the journey graph, tables for SQL |
 | **Checking and reporting** | `verify.py`, `report.py`, `brief.py`, `cli.py` | Sixteen checks of a finished run against the hard rules, charts and summaries, the journey brief, the command line |
 | **Test rig** | `sim.py`, `datagen*.py`, `tests/` | A deterministic stand-in for the models, five synthetic problems with sealed truth, the tests |
-| **Analysis** | `scripts/` | The registered analyses of the four tests and of the check of the fixes, the audit of the evidence, the graphs, and the builder of the HTML pages. These read stored records and call no model. Three shell scripts start the registered runs |
+| **Analysis** | `scripts/` | The registered analyses of the seven tests and of the check of the fixes, the audit of the evidence, the graphs, and the builder of the HTML pages. These read stored records and call no model. Three shell scripts start the registered runs |
 
 ![What the system is made of](img/codebase.png)
 
@@ -1418,7 +1418,7 @@ The whole design was built and run end to end on synthetic data, with real model
 
 | | |
 | --- | --- |
-| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 191 tests, the run records and the reports. The same content is on `main` |
+| **Code** | Branch [`claude/modest-allen-d8kjiw`](https://github.com/GaryTang32/Agentic-Meta-Learning-System/tree/claude/modest-allen-d8kjiw): the `amls` package, 200 tests, the run records and the reports. The same content is on `main` |
 | **Data** | Five synthetic problems with a sealed ground truth, so planted label errors and conventions can be checked. The fifth was written for a test whose pass marks were set first |
 | **Models** | Extractor on Haiku, trainer on Sonnet (Haiku in some runs), senior on Opus, through the `claude` command line |
 | **Out of scope** | PDFs and scans (documents are text), Bedrock, the operator queue |
@@ -1472,7 +1472,7 @@ flowchart LR
 
 ![Accuracy per field by bundle version](results/C-claims/fields_heatmap.png)
 
-**What every proposal came to, up to this point.** All 124 proposals of the eight runs above and of the 11 archived runs from before the repair turn existed. Most of the plain rejections on the right are from those archived runs. Over all 61 complete runs the count is 368 proposals: 243 accepted, 100 that proposed no edit, 18 rejected after a full run, 6 stopped by lint and 1 cut off.
+**What every proposal came to, up to this point.** All 124 proposals of the eight runs above and of the 11 archived runs from before the repair turn existed. Most of the plain rejections on the right are from those archived runs. Over all 82 complete runs and the five continuations the count is 538 proposals: 351 accepted, 140 that proposed no edit, 36 rejected after a full run, 10 stopped by lint and 1 cut off.
 
 ```mermaid
 sankey-beta
@@ -1722,6 +1722,17 @@ The registration said beforehand how "not shown" would be read here: this is the
 
 The registration said beforehand that a run which stops is a result, and that evidence against would mean the plateau is not the strong trainer's doing. That is what the runs show: a weaker trainer gives the same curve, lower. It also stopped with things left to learn. On the locked test there are 9 fields where its bundle is 10 points or more below the Sonnet trainer's on the same instance, and 2 where it is above. The test does not show that more rounds cannot help, because no run made rounds 7 to 10: the system does not use the rounds it is given. All five runs pass the 16 checks. The test cost $26.45, and its pilot $4.13. Section 20 of [`docs/results.md`](results.md) has every run.
 
+**The fifth, sixth and seventh tests: three questions the fourth left open.** The fourth test gave a trainer with room to improve: the Haiku trainer ends lower than the Sonnet trainer and leaves fields unsolved. The owner asked for the open questions to be answered, and three were asked of this trainer, each under its own registration: [`docs/prereg/T5.md`](prereg/T5.md), [`docs/prereg/T6.md`](prereg/T6.md) and [`docs/prereg/T7.md`](prereg/T7.md). All three use the five runs of the fourth test as the arm to compare with, so their results are not independent.
+
+| Question | Verdict by the registered rule | What happened |
+| --- | --- | --- |
+| **Do nine carried lessons make the weaker trainer learn faster?** Fifth test, first hypothesis | **Not shown at this sample size** | The registered measure was 2.2 points higher with the lessons, in four of five pairs (differences -8.0, +0.1, +1.7, +10.2, +7.1 points). p = 0.22 and 0.05 was required. The trainer named 23 of the 45 carried lessons under a proposal |
+| **Does a store built up over five runs do it?** Fifth test, second hypothesis | **Not shown at this sample size** | The measure was 0.1 points lower with the store, and higher in three of five pairs (differences -8.7, -2.7, +2.4, +4.2, +4.1 points). p = 0.56. The store held 29 lessons. The trainer named 25 of the 145 carried into the five runs, and 109 ended as unverified |
+| **Does the senior make a run end higher?** Sixth test | **Not shown at this sample size** | Final validation with the senior minus without: +0.5, +7.7, -0.7, -7.1 and -0.5 points, a mean of -0.04. p = 0.56. The senior doubled the cost, $26.45 against $13.12. Without it no label was marked as wrong |
+| **Does a run that stopped improve when it is made to go on?** Seventh test | **Not shown at this sample size** | With the trainer's stop switched off, the two runs that had stopped earliest gained 1.7 and 8.1 points. The other three gained nothing and code ended them. p = 0.25: a gain in all five was required, because a gain cannot be negative here |
+
+Three things follow, and none of them is a verdict. First, carried knowledge has now been through four tests, the last with a trainer that had room to use it, and has not once been shown to help. The nine lessons point the right way and the larger store does not. Second, the senior's cost is not matched by a higher end score on these problems. What it adds that the measure does not see is the check of suspect labels: 22 labels marked with it, all 22 wrong in the sealed truth, and none marked without it. Third, the trainer's own stop was early on two instances of five. Made to go on, the weaker trainer ended 0.8 points below the stored Sonnet runs on average, where it had been 2.7 points below. A check of the stop before it is honoured is not built. One run of the fifth test fails one of the 16 checks: an experiment number the trainer wrote into a card note reached the extractor's prompt. The three tests cost $120.85 with their pilots and the chain that built the store. Sections 22 to 24 of [`docs/results.md`](results.md) have every run.
+
 Three things the first test found that no earlier run had:
 
 - **A case the trainer named in its reasoning was not checked.** In one run the trainer cited a case it had never been shown, and that identifier belongs to a test case. No test content reached it, but code let the reference through. *Fixed:* every reply now passes through a guard that removes such a name before any code reads it, and tells the agent once.
@@ -1738,7 +1749,7 @@ It also found a fault in one of its own criteria: on a yes-or-no field, any wron
 | 2 | Learning from zero | **Pass**, on five problems |
 | 3 | Unclean labels | **Pass.** 80–92% of the cells set aside are planted problems; no shipped bundle reproduces a planted wrong label |
 | 4 | The gate holds | **Pass.** 5 of 5 planted bad changes caught, four by lint and one by measurement |
-| 5 | The hard rules hold | **Pass on 58 of 61 runs.** Two runs of the first registered test, and the warm run of its pilot, fail one of the 16 checks each. In none did validation or test content reach an agent |
+| 5 | The hard rules hold | **Pass on 78 of 82 runs.** Two runs of the first registered test, the warm run of its pilot, and one run of the fifth test fail one of the 16 checks each. In none did validation or test content reach an agent |
 | 6 | Meta-learning: knowledge base on against off | **Not shown.** No measurable difference. The problems are solved in one or two rounds without lessons |
 | 7 | A misleading lesson | **Pass.** The trainer contradicted one planted lesson from the evidence and ignored the other. It exposed a flaw in how lesson use was counted, now fixed |
 | 8 | Everything is recorded | **Pass.** Scores recompute from stored outputs; the event log is hash-chained |
@@ -1764,7 +1775,7 @@ It also found a fault in one of its own criteria: on a yes-or-no field, any wron
 
 **What the runs taught.** Seven design flaws appeared only with real models and were fixed; the runs that show each one are kept. The most important: a card written for one field can change how the extractor reads another. The gate rejected such changes correctly, and the loop then had no way out. See [`docs/results.md`](results.md), sections 7 and 10.
 
-**What is not shown.** That the knowledge base or the senior's help makes learning faster or better in general. On problems A to C the trainer is seldom stuck, so the meta level has little to add, and on the noisy problem the senior's consultations confirmed decisions without changing them. Outside the four pre-registered tests, every result here rests on one run per setting. The next section grades each claim.
+**What is not shown.** That the knowledge base or the senior's help makes learning faster or better in general. On problems A to C the trainer is seldom stuck, so the meta level has little to add, and on the noisy problem the senior's consultations confirmed decisions without changing them. Outside the seven pre-registered tests, every result here rests on one run per setting. The next section grades each claim.
 
 ### How far the evidence goes
 
@@ -1835,7 +1846,7 @@ flowchart TB
 | Most scenarios were judged after the result was seen | Three tests had their pass marks written first | The same |
 | The instructions can carry the answer. It happened once | A test fails if the agents' instructions name a pattern or convention of a test problem | A fresh problem for each test of the instructions |
 | Synthetic data, written by the builder of the system | Sealed truth files allow checks that real data would not | The real dataset |
-| The builder is also the analyst | Scripts and records are committed, the event log is hash-chained, four tests were registered first | A replication by someone else |
+| The builder is also the analyst | Scripts and records are committed, the event log is hash-chained, seven tests were registered first | A replication by someone else |
 
 **Six weaknesses of the design, and the fix for each.** The audit named six. Each now has a fix in the code. The fixes were designed from these records, so the records cannot confirm them; the graph and the table say what each fix would have done on the 29 stored runs. Five real runs were then made on the new code: each fix was reached and did what the code says, all five runs pass the 16 checks, and none shows a sign of harm. They cannot show a gain, and none is claimed. See section 17.9 of [`docs/results.md`](results.md).
 
@@ -1876,9 +1887,11 @@ flowchart LR
 | --- | --- | --- |
 | Does carried knowledge make learning faster? | Five more pairs under a new registration: [`docs/prereg/T2.md`](prereg/T2.md). Made: the verdict is evidence against | $46.75, spent |
 | Does knowledge carried within one family of problems make learning faster? | Five pairs under a third registration: [`docs/prereg/T3.md`](prereg/T3.md). Made: not shown, +0.8 points in three of five pairs. A gain of that size would need about 15 pairs to show. What is left untested is a store built up over many instances, a harder problem, and a weaker trainer | $58.52, spent |
-| With a weaker trainer and more rounds, does a run keep improving? | Five runs under a fourth registration: [`docs/prereg/T4.md`](prereg/T4.md). Made: evidence against. Every run stopped by round 6. What is left untested is a trainer made to go on past its own stop, and a senior that challenges a stop | $26.45, spent |
-| Does counting by pattern make the trainer write a general fix? | A replay of one stored fix step under the old and the new instructions | About $3 |
-| Does the senior help a trainer that gets stuck? | Four paused runs with the weaker trainer, with and without the senior | About $10 to $15 |
+| With a weaker trainer and more rounds, does a run keep improving? | Five runs under a fourth registration: [`docs/prereg/T4.md`](prereg/T4.md). Made: evidence against. Every run stopped by round 6. A trainer made to go on past its own stop was tested next, two rows down | $26.45, spent |
+| Does carried knowledge help a trainer that has room to improve? | Ten runs with the weaker trainer under a fifth registration: [`docs/prereg/T5.md`](prereg/T5.md). Made: not shown, for nine lessons (+2.2 points, four of five pairs) and for a store built up over five runs (-0.1 points). What is left untested is lessons from a trainer of the same kind, and more pairs | $90.73 with the pilot and the chain, spent |
+| Does a run that stopped improve when it is made to go on? | Five continued runs under a seventh registration: [`docs/prereg/T7.md`](prereg/T7.md). Made: not shown. Two of five gained, 1.7 and 8.1 points. What is left untested is a check of the stop before it is honoured, for example by the senior | $14.62, spent |
+| Does counting by pattern make the trainer write a general fix? | A replay of one stored fix step, five times with the step off and five with it on: [`docs/prereg/R1.md`](prereg/R1.md). Made: not shown, 1 of 5 against 0 of 5 | $1.42, spent |
+| Does the senior help? | Five runs with the weaker trainer without the senior, against the five with it, under a sixth registration: [`docs/prereg/T6.md`](prereg/T6.md). Made: not shown, -0.04 points. The four paused runs it replaces were never finished | $15.50 with the pilot, spent |
 | Do the six fixes help on a real run? | One fresh run per problem family on the new code. Made: they work as built and do no harm; a gain cannot be shown this way | $14.22, spent |
 | Does any of this hold on real documents? | The real dataset, which needs document reading first | Not estimated |
 
@@ -1910,6 +1923,9 @@ timeline
     Second transfer test : Five new pairs, pass mark written first : Evidence against a gain from carried knowledge
     Third transfer test : Whole lessons carried within one problem family : A gain is not shown, +0.8 points in three of five pairs
     Weaker trainer, more rounds : A Haiku trainer asked for ten rounds : Every run stopped by round 6, none improved after round 3
+    Carried knowledge, weaker trainer : Nine lessons, and a store built over five runs : Not shown, +2.2 and -0.1 points
+    Senior on and off : Five runs without the senior : Not shown, the same end score at half the cost
+    Stopped runs made to go on : The trainer's stop switched off : Two of five gained, three ended at once
 ```
 
 | Topic | Blueprint | First proof of concept | Now · the `full` flow |
