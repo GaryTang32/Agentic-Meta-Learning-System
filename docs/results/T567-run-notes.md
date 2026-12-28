@@ -12,6 +12,7 @@ of the three registrations repeat them.
 | 18 Dec 06:08 | The shell's two-hour limit stopped the job. The machine was then off until 28 Dec 08:07, about ten days. | `T5-111-store` (round 3), `T6-114-nosenior` (round 2) |
 | 28 Dec 08:14 | I stopped two lanes by hand, a few minutes after their restart, to move them to the driver that has the check described below. They restarted at once. | `T5-111-store` (round 3), `T6-114-nosenior` (round 2) |
 | 28 Dec, about 10:09 | The shell's two-hour limit stopped one lane. It restarted at 10:11. | `T5-115-warm` (round 3) |
+| 28 Dec, about 10:15 | The shell's two-hour limit stopped another lane, while `T6-115-nosenior` was taking its locked test. Its rounds had ended in round 6, when the trainer chose to stop. The driver's check saw this and took only the locked test, with no new round. | none |
 
 Each of these runs continued from its records inside the round it was in. The records show every restart as an
 event `run_resumed`.
