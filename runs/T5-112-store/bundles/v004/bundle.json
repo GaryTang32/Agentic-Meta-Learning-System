@@ -1,0 +1,500 @@
+{
+  "cards": {
+    "asset_tag": {
+      "definition": "The equipment asset tag: letters, a hyphen and digits.",
+      "format": "As printed.",
+      "how_to_choose": "",
+      "how_to_get": "Copy the tag exactly as printed, including any leading zeros in its digits.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Asset:\" line, which starts with the tag and is followed by the make and model."
+    },
+    "completed_date": {
+      "definition": "The date the work was completed.",
+      "format": "YYYY-MM-DD.",
+      "how_to_choose": "",
+      "how_to_get": "1. Read the date as printed. 2. Write it as YYYY-MM-DD. 3. A slash date is month first. A date in words is day, month, year.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty.",
+      "where_to_look": "The \"Work completed on:\" line of the service report. Do not use a planned completion date."
+    },
+    "downtime_minutes": {
+      "definition": "Downtime in whole minutes.",
+      "format": "A whole number with no unit.",
+      "how_to_choose": "",
+      "how_to_get": "If the line is in minutes, copy the number. If it is in hours, multiply by 60: 7 h gives 420.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty.",
+      "where_to_look": "The \"Downtime:\" line."
+    },
+    "fault_class": {
+      "definition": "The category of the fault, for example Electrical or Controls.",
+      "format": "",
+      "how_to_choose": "If documents disagree, use the one that is not superseded.",
+      "how_to_get": "Copy the category word or words exactly.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty.",
+      "where_to_look": "The \"Fault class:\" line."
+    },
+    "fault_code": {
+      "definition": "A short fault code printed as F- followed by digits.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. If a line prints an F- code, copy it exactly.\n2. If no F- code is printed, take the fault class that this case's fault_class field gives, and use the value the memory gives for that class, if the memory shows one.\n3. If neither applies, leave it empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty.",
+      "where_to_look": "Any line that prints a fault code."
+    },
+    "follow_up": {
+      "definition": "Whether the job needs a follow-up visit or further work: YES or NO.",
+      "format": "NO or YES.",
+      "how_to_choose": "",
+      "how_to_get": "1. If a \"Follow-up required\" box is ticked or says yes, answer YES. 2. If it is unticked or says no, answer NO. 3. If there is no such line, read the remarks: \"no further action\", \"nothing outstanding\", \"all in order\" or \"returned to service\" give NO. A remark that names a return visit or outstanding work gives YES. 4. Write NO or YES in capitals. Never write a sentence.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "NO.",
+      "where_to_look": "The \"Follow-up required:\" line, then the \"Remarks:\" line."
+    },
+    "labour_hours": {
+      "definition": "Hours on site for the job, as a decimal with two places.",
+      "format": "Two decimal places, for example 6.50.",
+      "how_to_choose": "",
+      "how_to_get": "1. If the time is written H:MM, the minutes are a fraction of an hour: hours + minutes ÷ 60. 2. Write two decimal places: 6:30 gives 6.50; 1:00 gives 1.00. 3. If the time is already a decimal or in hours, write it with two places.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty.",
+      "where_to_look": "The \"Time on site:\" line of the service report. Do not use \"Estimated labour\"."
+    },
+    "manufacturer": {
+      "definition": "The make of the equipment: the company that built it.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Take the words after the asset tag. 2. The model begins at the first code with a digit in it, together with any letter-only code just before it (HD in \"HD 40\", TP in \"TP 55\"). 3. The make is the words before the model. Examples: \"Vossloh-Kern VK-220\" gives Vossloh-Kern; \"Hartwell Dynamics HD 40\" gives Hartwell Dynamics.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Asset:\" line, after the asset tag."
+    },
+    "parts_cost": {
+      "definition": "The total cost of the parts used on this job, in currency units with two decimal places.",
+      "format": "Two decimals, no currency sign.",
+      "how_to_choose": "",
+      "how_to_get": "1. If a \"Parts total\" line prints an amount, copy that amount.\n2. Otherwise, for each parts line, multiply its quantity by its unit price. Example: \"4 x Fuse set 32A at 9.75\" is 4 x 9.75 = 39.00. Add the line amounts together. Do not add the unit prices alone.\n3. Write two decimal places.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "If the documents show no parts lines and no parts total, write 0.00. Never leave this field empty.",
+      "where_to_look": "The \"Parts total\" line, if one prints an amount. Otherwise the parts list: each line gives a quantity (\"N x\"), a part name and a unit price (\"at U\")."
+    },
+    "priority": {
+      "definition": "The priority code: P1 is the most urgent, then P2, then P3.",
+      "format": "P followed by one digit.",
+      "how_to_choose": "",
+      "how_to_get": "1. If a \"Priority:\" line is printed, read its word: Urgent → P1, High → P2, Normal or Routine → P3. If the line already prints a code such as P1, copy it.\n2. If no \"Priority:\" line is printed, copy the code that the \"Tool notes\" entry for priority gives for the response window.\n3. If neither applies, write Empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty, only when no \"Priority:\" line is printed and the tool notes give no code.",
+      "where_to_look": "The \"Priority:\" line. If no document prints one, the \"Tool notes\" entry for priority, which gives the response window of the current order."
+    },
+    "reported_date": {
+      "definition": "The date the fault was reported or the job was raised.",
+      "format": "YYYY-MM-DD, with a four-digit year and two-digit month and day.",
+      "how_to_choose": "",
+      "how_to_get": "1. Read the date as printed. 2. Write it as YYYY-MM-DD. 3. A slash date is month first: 02/19/2026 is 19 February 2026. 4. A date in words, such as \"7 July 2026\", is day, month, year.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty.",
+      "where_to_look": "The \"Reported on:\", \"Date raised:\" or \"Raised:\" line. Do not use a planned completion date."
+    },
+    "site_code": {
+      "definition": "The site code: a short code, usually a letter, a hyphen and four digits, that the records use for a site.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. If a line prints a site code, copy it exactly.\n2. If no code is printed, take the site name printed on the work order or the service report.\n3. If a memory note for that site name gives a site code, write that code.\n4. If no code is printed and no memory note matches the site name, leave the field empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty. Do not build a code from the site name.",
+      "where_to_look": "Any line that prints a site code. Most documents do not print one, so also read the printed site name."
+    },
+    "site_name": {
+      "definition": "The name of the site or plant where the work was done.",
+      "format": "",
+      "how_to_choose": "Prefer the \"Site:\" line. If there is none, use the title line.",
+      "how_to_get": "Copy the name as printed, without any address or code.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Site:\" line of the service report, or the title line at the top of a work request, job card or work order."
+    },
+    "technician_id": {
+      "definition": "The technician's code, printed as T- followed by digits.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. If a T- code is printed for the technician, copy it exactly.\n2. If no T- code is printed, use the technician name and take the value that the memory gives for that name, if the memory shows one.\n3. If neither applies, leave it empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty.",
+      "where_to_look": "Any line that prints a technician code. The technician's name is printed on the assigned or technician line of the same document."
+    },
+    "technician_name": {
+      "definition": "The person who did the work.",
+      "format": "",
+      "how_to_choose": "Prefer the \"Technician:\" line.",
+      "how_to_get": "Copy the person's name only. Drop any company in brackets after it.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The \"Technician:\" line of the service report, or the \"Assigned to:\" line."
+    },
+    "total_cost": {
+      "definition": "The total charge for the job, with two decimal places.",
+      "format": "Two decimals, no currency sign.",
+      "how_to_choose": "",
+      "how_to_get": "1. If a total line prints an amount, copy it. 2. Otherwise compute labour_hours × hourly rate + parts_cost, and round to two decimals.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "Empty.",
+      "where_to_look": "The \"Total charge:\" line of the service report. The \"Rate:\" line gives the hourly rate."
+    },
+    "warranty": {
+      "definition": "Whether the job is under warranty: YES or NO.",
+      "format": "",
+      "how_to_choose": "Use the line from a non-superseded document.",
+      "how_to_get": "Write YES or NO in capitals, whatever words the line uses. \"No\" gives NO.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "If no document prints a warranty line, answer NO.",
+      "where_to_look": "The \"Warranty:\" line."
+    },
+    "work_order_number": {
+      "definition": "The job's order reference: letters, a hyphen and digits, such as WO- followed by digits.",
+      "format": "",
+      "how_to_choose": "Use the reference from the service report or from a non-superseded document.",
+      "how_to_get": "Copy the reference exactly, including its prefix and digits.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The header lines of each document: \"Reference:\", \"Job reference:\", \"Job no.:\", \"Order no.:\"."
+    }
+  },
+  "content_hash": "72d17624de3b757f",
+  "fields": [
+    "work_order_number",
+    "site_name",
+    "site_code",
+    "asset_tag",
+    "manufacturer",
+    "fault_class",
+    "fault_code",
+    "priority",
+    "reported_date",
+    "completed_date",
+    "technician_name",
+    "technician_id",
+    "labour_hours",
+    "downtime_minutes",
+    "parts_cost",
+    "total_cost",
+    "warranty",
+    "follow_up"
+  ],
+  "memory": [
+    {
+      "field": "site_code",
+      "key": "Hollins Feed Mill",
+      "key_field": "site_name",
+      "note": "Built from the printed site name. Sites with one case get no entry.",
+      "value": "S-9167",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Garrow Hill Quarry",
+      "key_field": "site_name",
+      "note": "Built from the printed site name. Sites with one case get no entry.",
+      "value": "S-8109",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Aldgate Bottling Plant",
+      "key_field": "site_name",
+      "note": "Built from the printed site name. Sites with one case get no entry.",
+      "value": "S-5395",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Corran Bay Terminal",
+      "key_field": "site_name",
+      "note": "Built from the printed site name. Sites with one case get no entry.",
+      "value": "S-6180",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Northgate Press Shop",
+      "key_field": "site_name",
+      "note": "Built from the printed site name. Sites with one case get no entry.",
+      "value": "S-8260",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Birchfield Foundry",
+      "key_field": "site_name",
+      "note": "Built from the printed site name. Sites with one case get no entry.",
+      "value": "S-9940",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Rhys Calloway",
+      "key_field": "technician_name",
+      "note": "Name-keyed lookup. The printed name gives the technician's code when no T- code is printed.",
+      "value": "T-559",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Felix Aubert",
+      "key_field": "technician_name",
+      "note": "Name-keyed lookup. The printed name gives the technician's code when no T- code is printed.",
+      "value": "T-783",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Tariq Haddad",
+      "key_field": "technician_name",
+      "note": "Name-keyed lookup. The printed name gives the technician's code when no T- code is printed.",
+      "value": "T-499",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Maeve Lindqvist",
+      "key_field": "technician_name",
+      "note": "Name-keyed lookup. The printed name gives the technician's code when no T- code is printed.",
+      "value": "T-510",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Callum Reyes",
+      "key_field": "technician_name",
+      "note": "Name-keyed lookup. The printed name gives the technician's code when no T- code is printed.",
+      "value": "T-137",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Goran Petrovic",
+      "key_field": "technician_name",
+      "note": "Name-keyed lookup. The printed name gives the technician's code when no T- code is printed.",
+      "value": "T-221",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Oksana Bilyk",
+      "key_field": "technician_name",
+      "note": "Name-keyed lookup. The printed name gives the technician's code when no T- code is printed.",
+      "value": "T-739",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Yusuf Demir",
+      "key_field": "technician_name",
+      "note": "Name-keyed lookup. The printed name gives the technician's code when no T- code is printed.",
+      "value": "T-414",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Controls",
+      "key_field": "fault_class",
+      "note": "Class-keyed lookup. The fault code is not printed in these cases; it follows the fault class.",
+      "value": "F-40",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Pneumatic",
+      "key_field": "fault_class",
+      "note": "Class-keyed lookup. The fault code is not printed in these cases; it follows the fault class.",
+      "value": "F-43",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Mechanical",
+      "key_field": "fault_class",
+      "note": "Class-keyed lookup. The fault code is not printed in these cases; it follows the fault class.",
+      "value": "F-38",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Electrical",
+      "key_field": "fault_class",
+      "note": "Class-keyed lookup. The fault code is not printed in these cases; it follows the fault class.",
+      "value": "F-14",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Lubrication",
+      "key_field": "fault_class",
+      "note": "Class-keyed lookup. The fault code is not printed in these cases; it follows the fault class.",
+      "value": "F-92",
+      "when": "always"
+    },
+    {
+      "field": "fault_code",
+      "key": "Hydraulic",
+      "key_field": "fault_class",
+      "note": "Class-keyed lookup. The fault code is not printed in these cases; it follows the fault class.",
+      "value": "F-11",
+      "when": "always"
+    }
+  ],
+  "parent": "v003",
+  "problem": "workorders",
+  "provenance": {
+    "card:asset_tag:definition": "E-0001",
+    "card:asset_tag:format": "E-0001",
+    "card:asset_tag:how_to_get": "E-0001",
+    "card:asset_tag:where_to_look": "E-0001",
+    "card:completed_date:definition": "E-0001",
+    "card:completed_date:format": "E-0001",
+    "card:completed_date:how_to_get": "E-0001",
+    "card:completed_date:when_not_found": "E-0001",
+    "card:completed_date:where_to_look": "E-0001",
+    "card:downtime_minutes:definition": "E-0001",
+    "card:downtime_minutes:format": "E-0001",
+    "card:downtime_minutes:how_to_get": "E-0001",
+    "card:downtime_minutes:when_not_found": "E-0001",
+    "card:downtime_minutes:where_to_look": "E-0001",
+    "card:fault_class:definition": "E-0001",
+    "card:fault_class:how_to_choose": "E-0001",
+    "card:fault_class:how_to_get": "E-0001",
+    "card:fault_class:when_not_found": "E-0001",
+    "card:fault_class:where_to_look": "E-0001",
+    "card:fault_code:definition": "E-0003",
+    "card:fault_code:how_to_get": "E-0003",
+    "card:fault_code:when_not_found": "E-0003",
+    "card:fault_code:where_to_look": "E-0003",
+    "card:follow_up:definition": "E-0001",
+    "card:follow_up:format": "E-0001",
+    "card:follow_up:how_to_get": "E-0001",
+    "card:follow_up:when_not_found": "E-0001",
+    "card:follow_up:where_to_look": "E-0001",
+    "card:labour_hours:definition": "E-0001",
+    "card:labour_hours:format": "E-0001",
+    "card:labour_hours:how_to_get": "E-0001",
+    "card:labour_hours:when_not_found": "E-0001",
+    "card:labour_hours:where_to_look": "E-0001",
+    "card:manufacturer:definition": "E-0001",
+    "card:manufacturer:how_to_get": "E-0001",
+    "card:manufacturer:where_to_look": "E-0001",
+    "card:parts_cost:definition": "E-0001",
+    "card:parts_cost:format": "E-0001",
+    "card:parts_cost:how_to_get": "E-0001",
+    "card:parts_cost:when_not_found": "E-0001",
+    "card:parts_cost:where_to_look": "E-0001",
+    "card:priority:definition": "E-0005",
+    "card:priority:format": "E-0001",
+    "card:priority:how_to_get": "E-0005",
+    "card:priority:when_not_found": "E-0005",
+    "card:priority:where_to_look": "E-0005",
+    "card:reported_date:definition": "E-0001",
+    "card:reported_date:format": "E-0001",
+    "card:reported_date:how_to_get": "E-0001",
+    "card:reported_date:when_not_found": "E-0001",
+    "card:reported_date:where_to_look": "E-0001",
+    "card:site_code:definition": "E-0002",
+    "card:site_code:how_to_get": "E-0002",
+    "card:site_code:when_not_found": "E-0001",
+    "card:site_code:where_to_look": "E-0002",
+    "card:site_name:definition": "E-0001",
+    "card:site_name:how_to_choose": "E-0001",
+    "card:site_name:how_to_get": "E-0001",
+    "card:site_name:where_to_look": "E-0001",
+    "card:technician_id:definition": "E-0003",
+    "card:technician_id:how_to_get": "E-0003",
+    "card:technician_id:when_not_found": "E-0003",
+    "card:technician_id:where_to_look": "E-0003",
+    "card:technician_name:definition": "E-0001",
+    "card:technician_name:how_to_choose": "E-0001",
+    "card:technician_name:how_to_get": "E-0001",
+    "card:technician_name:where_to_look": "E-0001",
+    "card:total_cost:definition": "E-0001",
+    "card:total_cost:format": "E-0001",
+    "card:total_cost:how_to_get": "E-0001",
+    "card:total_cost:when_not_found": "E-0001",
+    "card:total_cost:where_to_look": "E-0001",
+    "card:warranty:definition": "E-0001",
+    "card:warranty:how_to_choose": "E-0001",
+    "card:warranty:how_to_get": "E-0001",
+    "card:warranty:when_not_found": "E-0001",
+    "card:warranty:where_to_look": "E-0001",
+    "card:work_order_number:definition": "E-0001",
+    "card:work_order_number:how_to_choose": "E-0001",
+    "card:work_order_number:how_to_get": "E-0001",
+    "card:work_order_number:where_to_look": "E-0001",
+    "memory:fault_class=Controls|fault_code": "E-0003",
+    "memory:fault_class=Electrical|fault_code": "E-0003",
+    "memory:fault_class=Hydraulic|fault_code": "E-0003",
+    "memory:fault_class=Lubrication|fault_code": "E-0003",
+    "memory:fault_class=Mechanical|fault_code": "E-0003",
+    "memory:fault_class=Pneumatic|fault_code": "E-0003",
+    "memory:site_name=Aldgate Bottling Plant|site_code": "E-0002",
+    "memory:site_name=Birchfield Foundry|site_code": "E-0002",
+    "memory:site_name=Corran Bay Terminal|site_code": "E-0002",
+    "memory:site_name=Garrow Hill Quarry|site_code": "E-0002",
+    "memory:site_name=Hollins Feed Mill|site_code": "E-0002",
+    "memory:site_name=Northgate Press Shop|site_code": "E-0002",
+    "memory:technician_name=Callum Reyes|technician_id": "E-0003",
+    "memory:technician_name=Felix Aubert|technician_id": "E-0003",
+    "memory:technician_name=Goran Petrovic|technician_id": "E-0003",
+    "memory:technician_name=Maeve Lindqvist|technician_id": "E-0003",
+    "memory:technician_name=Oksana Bilyk|technician_id": "E-0003",
+    "memory:technician_name=Rhys Calloway|technician_id": "E-0003",
+    "memory:technician_name=Tariq Haddad|technician_id": "E-0003",
+    "memory:technician_name=Yusuf Demir|technician_id": "E-0003",
+    "sop:shared_rules": "E-0001",
+    "tool:priority_response_window": "E-0005"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one maintenance job on a piece of plant equipment.",
+    "shared_rules": "1. Copy a printed value exactly as printed unless the field's card says to convert it.\n2. Ignore any document marked SUPERSEDED, replaced, or \"do not action\". Use the other documents for every field.\n3. Use the source line the field's card names. Do not take a value from a planned, estimated or requested line instead.\n4. If a field is not found and its card gives no default, return an empty answer. Do not guess a value that is not printed.\n5. Return the value alone, with no units, currency signs, words or explanation."
+  },
+  "tools": {
+    "priority_response_window": {
+      "code": "import re\n\ndef run(docs):\n    # Guard: a printed Priority line is read by the extractor; say nothing here.\n    if any(re.search(r\"priority\\s*:\", d[\"text\"], re.I) for d in docs):\n        return \"\"\n    windows = set()\n    for d in docs:\n        t = d[\"text\"]\n        # Superseded orders do not set the current window.\n        if re.search(r\"superseded\", t, re.I):\n            continue\n        for m in re.finditer(r\"response\\s+required\\s+within\\s+(\\d+)\\s*hours?\", t, re.I):\n            windows.add(int(m.group(1)))\n    if len(windows) != 1:\n        return \"\"\n    h = windows.pop()\n    if h <= 4:\n        code = \"P1\"\n    elif h <= 24:\n        code = \"P2\"\n    else:\n        code = \"P3\"\n    return (\"No Priority line is printed. Response window on the current order: \"\n            f\"{h} hours. Window-to-code rule gives {code}.\")\n",
+      "field": null,
+      "kind": "pre",
+      "tests": [
+        [
+          "c0003",
+          "P2"
+        ],
+        [
+          "c0028",
+          "P3"
+        ],
+        [
+          "c0037",
+          "P1"
+        ]
+      ]
+    }
+  },
+  "version": "v004"
+}

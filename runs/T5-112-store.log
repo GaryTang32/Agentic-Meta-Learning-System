@@ -1,0 +1,33 @@
+round 0: baseline train raw 50.5% · val raw 49.3% · 4 training cells flipped between identical runs · 60.7% of training labels have a known path from the documents
+   move  step 1: survey  (trainer) · With 18 fields still showing stable errors and most hints reading `label_not_in_docs`, I need to see which err
+   move  step 2: fix site_code (trainer) · site_code is the largest stable error: 40 of 40 clean training cells are wrong, and every label is absent from
+   asked the senior C-0001 while surveying every field's errors (round 1): 'reported_date: leave alone or find a rule' · 2 round(s) · closed by the trainer's step ending · $0.33
+   asked the senior C-0002 while fixing site_code (round 1): 'site_code coverage of the mapping' · 1 round(s) · closed by the trainer's step ending · $0.18
+round 1: 2 experiments · working v002 · train raw 77.6% clean 82.9% · val raw 76.3% · coverage 93.7%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +246.0 (threshold 2.8) 
+          first try gained +232.5 but damaged parts_cost; repair: accepted after repair
+   E-0002 fix       site_code                          accepted    gain +47.0 (threshold 2.0)  [12 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix technician_id,fault_code (trainer) · Both fields are wrong on every stable cell, both have label_not_in_docs as the only hint, and both follow a vi
+   move  step 1: fix asset_tag (trainer) · Fourteen of fifteen short-form asset tags sit at two visible sites, and about ten of the thirteen asset_tag er
+   asked the senior C-0003 while fixing technician_id, fault_code (round 2): 'fault_code label not in documents' · 1 round(s) · closed by the trainer's step ending · $0.45
+   asked the senior C-0004 while fixing asset_tag (round 2): 'asset_tag leading-zero drop' · 1 round(s) · closed by the trainer's step ending · $0.40
+   suspect labels: the trainer named 8, the senior's blind check agreed on 3
+round 2: 2 experiments · working v003 · train raw 87.7% clean 93.4% · val raw 87.0% · coverage 93.6%
+   E-0003 fix       technician_id,fault_code           accepted    gain +106.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0004 fix       asset_tag                          no_change    · the trainer proposed no edits [12 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (trainer) · The printed-word mapping failed the check, and the 19 open errors are all empty answers where the label is not
+   move  step 1: fix site_code (trainer) · Site_code has the most remaining errors that a visible key can reach (4 of 10 are Inverloch cells with a visib
+   asked the senior C-0005 while fixing priority (round 3): 'priority: six absent-line cells' · 2 round(s) · closed by the trainer's step ending · $0.43
+   asked the senior C-0006 while fixing site_code (round 3): 'site_code: Inverloch cells and label exceptions' · 2 round(s) · closed by the trainer's step ending · $0.48
+   suspect labels: the trainer named 8, the senior's blind check agreed on 0
+round 3: 2 experiments · working v004 · train raw 90.5% clean 96.4% · val raw 89.3% · coverage 94.0%
+   E-0005 fix       priority                           accepted    gain +28.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0006 fix       site_code                          no_change    · the trainer proposed no edits [10 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Only one-off errors remain: fault_class, parts_cost, warranty and follow_up have one stable error each. The la
+round 4: 0 experiments · working v004 · train raw 90.5% clean 96.4% · val raw 89.3% · coverage 94.0%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v004 raw 89.3% · empty bundle 49.6%
+spent $6.08

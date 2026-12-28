@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "If your diagnosis supports an edit with a non-zero prediction, submit it or state the result that ruled it out; E-0004 predicted 9 fixes and submitted nothing.",
+    "Predict fixes over every listed error and held-back case the rule reaches, not just the cases you noted; E-0005 predicted 10 from its notes and measured 28.",
+    "When you rule out a rival, list which values you searched and which you did not, and finish the short remaining list before closing the field."
+  ],
+  "round": 3
+}

@@ -1,0 +1,1 @@
+- E-0003 (round 2, accepted): The two name and class keys each give a majority code of 73 to 100 per cent. The fix fails if the card still tells the extractor to leave the field empty, so check that line first. The two F-11 Mechanical cases (c0020, c0027) are the place to look if the mapping is wrong on the held-back cases.
