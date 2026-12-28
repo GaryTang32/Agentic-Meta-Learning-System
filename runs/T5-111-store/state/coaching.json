@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before removing any tool or memory entry, search all cards for references to it and update the dependants in the same edit.",
+    "Run every new tool on a few cases before submitting, and use plain loops instead of next(); a lint failure uses up a step and measures nothing.",
+    "Check that your closing note agrees with your own diagnosis: in the last step the note said there were no kept cases at the chosen keys, while the diagnosis listed one."
+  ],
+  "round": 5
+}

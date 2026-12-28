@@ -1,0 +1,520 @@
+{
+  "cards": {
+    "asset_tag": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "completed_date": {
+      "definition": "The date the work was completed. Copy it from the \"Work completed on:\" line. Output it in YYYY-MM-DD form.",
+      "format": "YYYY-MM-DD, for example 2026-07-25. Nothing else.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the \"Work completed on:\" line.\n2. Copy its date as printed, for example \"25 July 2026\", \"14.08.2026\" or \"04/23/2026\".\n3. Write it as YYYY-MM-DD with a two-digit day and month: \"25 July 2026\" becomes 2026-07-25, \"14.08.2026\" (day first) becomes 2026-08-14, and \"04/23/2026\" (month first, because 23 cannot be a month) becomes 2026-04-23.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line \"Work completed on:\" in the work order. Do not use the \"Raised:\", \"Reported on:\" or \"Date raised:\" date, or a planned or scheduled completion date."
+    },
+    "downtime_minutes": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "fault_class": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "fault_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "follow_up": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "labour_hours": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "manufacturer": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "parts_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "priority": {
+      "definition": "The priority code of the job, written as P1, P2 or P3.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Ignore any document marked SUPERSEDED. Its figures are out of date.\n2. If a live document prints a line starting \"Priority:\", use it: Urgent → P1, High → P2, Normal → P3. The printed word wins over any response window.\n3. If there is no such line, look at \"Tool notes\" for a priority note. If it gives a band, write that code, for example \"P2\".\n4. If neither gives a value, leave the answer empty.\nWrite only the code.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line starting \"Priority:\" in a live job card or work request. If no such line is printed, the \"Tool notes\" entry for priority, which gives the band of a \"Response required within N hours\" line."
+    },
+    "reported_date": {
+      "definition": "The date the fault was reported. Copy it from the work order's \"Raised:\" or \"Reported on:\" line. Output it in YYYY-MM-DD form.",
+      "format": "YYYY-MM-DD, for example 2026-03-03. Nothing else.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the \"Raised:\", \"Reported on:\" or \"Date raised:\" line.\n2. Copy its date as printed, for example \"3 March 2026\", \"14.08.2026\" or \"04/18/2026\".\n3. Write it as YYYY-MM-DD with a two-digit day and month: \"3 March 2026\" becomes 2026-03-03, \"14.08.2026\" (day first) becomes 2026-08-14, and \"04/18/2026\" (month first, because 18 cannot be a month) becomes 2026-04-18.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The work order header. Use the line starting \"Raised:\", \"Reported on:\" or \"Date raised:\". Do not use \"Work completed on:\", a planned or scheduled date, or any other date."
+    },
+    "site_code": {
+      "definition": "The site code, an S-number such as S-1234. It is usually not printed in the documents.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Search every document for a code of the form S- followed by digits. If one is printed next to the site, copy it exactly.\n2. If none is printed, look for a memory entry for the printed site name. If one gives a site_code, copy that value.\n3. If neither gives a code, return empty. Do not build a code from the site name.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "site_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "technician_id": {
+      "definition": "The technician ID, a T-number such as T-777. It is usually not printed in the documents.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Search every document for a code of the form T- followed by digits. If one is printed next to the technician, copy it exactly.\n2. If none is printed, look for a memory entry for the printed technician name. If one gives a technician_id, copy that value.\n3. If neither gives an ID, return empty. Do not build an ID from the name.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "technician_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "total_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "warranty": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "work_order_number": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "14816d709ec14f4b",
+  "fields": [
+    "work_order_number",
+    "site_name",
+    "site_code",
+    "asset_tag",
+    "manufacturer",
+    "fault_class",
+    "fault_code",
+    "priority",
+    "reported_date",
+    "completed_date",
+    "technician_name",
+    "technician_id",
+    "labour_hours",
+    "downtime_minutes",
+    "parts_cost",
+    "total_cost",
+    "warranty",
+    "follow_up"
+  ],
+  "memory": [
+    {
+      "field": "site_code",
+      "key": "Corran Bay Terminal",
+      "key_field": "site_name",
+      "note": "Each site name maps to its majority code across training cases.",
+      "value": "S-9943",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Eskdale Pumping Station",
+      "key_field": "site_name",
+      "note": "Each site name maps to its majority code across training cases.",
+      "value": "S-2607",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Lowther Glassworks",
+      "key_field": "site_name",
+      "note": "Each site name maps to its majority code across training cases.",
+      "value": "S-1955",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Hollins Feed Mill",
+      "key_field": "site_name",
+      "note": "Each site name maps to its majority code across training cases.",
+      "value": "S-9468",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Juniper Lane Bakery",
+      "key_field": "site_name",
+      "note": "Each site name maps to its majority code across training cases.",
+      "value": "S-3352",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Marlow Creek Dairy",
+      "key_field": "site_name",
+      "note": "Each site name maps to its majority code across training cases.",
+      "value": "S-5985",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Dunmore Paper Mill",
+      "key_field": "site_name",
+      "note": "Each site name maps to its majority code across training cases.",
+      "value": "S-1172",
+      "when": "always"
+    },
+    {
+      "field": "site_code",
+      "key": "Fenwick Cold Store",
+      "key_field": "site_name",
+      "note": "Each site name maps to its majority code across training cases.",
+      "value": "S-7730",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Oksana Bilyk",
+      "key_field": "technician_name",
+      "note": "Each technician name maps to its majority ID across training cases.",
+      "value": "T-777",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Yusuf Demir",
+      "key_field": "technician_name",
+      "note": "Each technician name maps to its majority ID across training cases.",
+      "value": "T-461",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Nadia Okafor",
+      "key_field": "technician_name",
+      "note": "Each technician name maps to its majority ID across training cases.",
+      "value": "T-831",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Goran Petrovic",
+      "key_field": "technician_name",
+      "note": "Each technician name maps to its majority ID across training cases.",
+      "value": "T-890",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Felix Aubert",
+      "key_field": "technician_name",
+      "note": "Each technician name maps to its majority ID across training cases.",
+      "value": "T-185",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Joanna Meszaros",
+      "key_field": "technician_name",
+      "note": "Each technician name maps to its majority ID across training cases.",
+      "value": "T-946",
+      "when": "always"
+    },
+    {
+      "field": "technician_id",
+      "key": "Rhys Calloway",
+      "key_field": "technician_name",
+      "note": "Each technician name maps to its majority ID across training cases.",
+      "value": "T-615",
+      "when": "always"
+    }
+  ],
+  "parent": "v004",
+  "problem": "workorders",
+  "provenance": {
+    "card:completed_date:definition": "E-0002",
+    "card:completed_date:format": "E-0002",
+    "card:completed_date:how_to_get": "E-0002",
+    "card:completed_date:where_to_look": "E-0002",
+    "card:priority:definition": "E-0006",
+    "card:priority:how_to_get": "E-0006",
+    "card:priority:where_to_look": "E-0006",
+    "card:reported_date:definition": "E-0002",
+    "card:reported_date:format": "E-0002",
+    "card:reported_date:how_to_get": "E-0002",
+    "card:reported_date:where_to_look": "E-0002",
+    "card:site_code:definition": "E-0004",
+    "card:site_code:how_to_get": "E-0004",
+    "card:technician_id:definition": "E-0004",
+    "card:technician_id:how_to_get": "E-0004",
+    "memory:site_name=Corran Bay Terminal|site_code": "E-0004",
+    "memory:site_name=Dunmore Paper Mill|site_code": "E-0004",
+    "memory:site_name=Eskdale Pumping Station|site_code": "E-0004",
+    "memory:site_name=Fenwick Cold Store|site_code": "E-0004",
+    "memory:site_name=Hollins Feed Mill|site_code": "E-0004",
+    "memory:site_name=Juniper Lane Bakery|site_code": "E-0004",
+    "memory:site_name=Lowther Glassworks|site_code": "E-0004",
+    "memory:site_name=Marlow Creek Dairy|site_code": "E-0004",
+    "memory:technician_name=Felix Aubert|technician_id": "E-0004",
+    "memory:technician_name=Goran Petrovic|technician_id": "E-0004",
+    "memory:technician_name=Joanna Meszaros|technician_id": "E-0004",
+    "memory:technician_name=Nadia Okafor|technician_id": "E-0004",
+    "memory:technician_name=Oksana Bilyk|technician_id": "E-0004",
+    "memory:technician_name=Rhys Calloway|technician_id": "E-0004",
+    "memory:technician_name=Yusuf Demir|technician_id": "E-0004",
+    "tool:iso_date_completed": "E-0002",
+    "tool:iso_date_reported": "E-0002",
+    "tool:pad_hours_two_decimals": "E-0007",
+    "tool:response_window_band": "E-0006"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one maintenance job on a piece of plant equipment.",
+    "shared_rules": ""
+  },
+  "tools": {
+    "iso_date_completed": {
+      "code": "import re\nimport datetime\n\nMONTHS = {\n    \"jan\": 1, \"feb\": 2, \"mar\": 3, \"apr\": 4, \"may\": 5, \"jun\": 6,\n    \"jul\": 7, \"aug\": 8, \"sep\": 9, \"sept\": 9, \"oct\": 10, \"nov\": 11, \"dec\": 12,\n    \"january\": 1, \"february\": 2, \"march\": 3, \"april\": 4, \"june\": 6,\n    \"july\": 7, \"august\": 8, \"september\": 9, \"october\": 10,\n    \"november\": 11, \"december\": 12,\n}\n\ndef _iso(d, m, y):\n    try:\n        return datetime.date(y, m, d).isoformat()\n    except ValueError:\n        return None\n\ndef run(value):\n    s = value.strip()\n    m = re.fullmatch(r\"(\\d{1,2})\\s+([A-Za-z]+)\\.?\\s+(\\d{4})\", s)\n    if m and m.group(2).lower() in MONTHS:\n        out = _iso(int(m.group(1)), MONTHS[m.group(2).lower()], int(m.group(3)))\n        return out if out else value\n    m = re.fullmatch(r\"(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})\", s)\n    if m:\n        out = _iso(int(m.group(1)), int(m.group(2)), int(m.group(3)))\n        return out if out else value\n    m = re.fullmatch(r\"(\\d{1,2})/(\\d{1,2})/(\\d{4})\", s)\n    if m:\n        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))\n        if a > 12 and b <= 12:\n            out = _iso(a, b, y)\n            return out if out else value\n        if b > 12 and a <= 12:\n            out = _iso(b, a, y)\n            return out if out else value\n        return value\n    return value\n",
+      "field": "completed_date",
+      "kind": "post",
+      "tests": [
+        [
+          "25 July 2026",
+          "2026-07-25"
+        ],
+        [
+          "7 March 2026",
+          "2026-03-07"
+        ],
+        [
+          "14.08.2026",
+          "2026-08-14"
+        ],
+        [
+          "11 August 2026",
+          "2026-08-11"
+        ],
+        [
+          "04/23/2026",
+          "2026-04-23"
+        ],
+        [
+          "05/03/2026",
+          "05/03/2026"
+        ],
+        [
+          "2026-05-03",
+          "2026-05-03"
+        ],
+        [
+          "Work completed on: 3 May 2026",
+          "Work completed on: 3 May 2026"
+        ],
+        [
+          "30 February 2026",
+          "30 February 2026"
+        ]
+      ]
+    },
+    "iso_date_reported": {
+      "code": "import re\nimport datetime\n\nMONTHS = {\n    \"jan\": 1, \"feb\": 2, \"mar\": 3, \"apr\": 4, \"may\": 5, \"jun\": 6,\n    \"jul\": 7, \"aug\": 8, \"sep\": 9, \"sept\": 9, \"oct\": 10, \"nov\": 11, \"dec\": 12,\n    \"january\": 1, \"february\": 2, \"march\": 3, \"april\": 4, \"june\": 6,\n    \"july\": 7, \"august\": 8, \"september\": 9, \"october\": 10,\n    \"november\": 11, \"december\": 12,\n}\n\ndef _iso(d, m, y):\n    try:\n        return datetime.date(y, m, d).isoformat()\n    except ValueError:\n        return None\n\ndef run(value):\n    s = value.strip()\n    m = re.fullmatch(r\"(\\d{1,2})\\s+([A-Za-z]+)\\.?\\s+(\\d{4})\", s)\n    if m and m.group(2).lower() in MONTHS:\n        out = _iso(int(m.group(1)), MONTHS[m.group(2).lower()], int(m.group(3)))\n        return out if out else value\n    m = re.fullmatch(r\"(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})\", s)\n    if m:\n        out = _iso(int(m.group(1)), int(m.group(2)), int(m.group(3)))\n        return out if out else value\n    m = re.fullmatch(r\"(\\d{1,2})/(\\d{1,2})/(\\d{4})\", s)\n    if m:\n        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))\n        if a > 12 and b <= 12:\n            out = _iso(a, b, y)\n            return out if out else value\n        if b > 12 and a <= 12:\n            out = _iso(b, a, y)\n            return out if out else value\n        return value\n    return value\n",
+      "field": "reported_date",
+      "kind": "post",
+      "tests": [
+        [
+          "28 April 2026",
+          "2026-04-28"
+        ],
+        [
+          "3 March 2026",
+          "2026-03-03"
+        ],
+        [
+          "14.08.2026",
+          "2026-08-14"
+        ],
+        [
+          "6 May 2026",
+          "2026-05-06"
+        ],
+        [
+          "04/18/2026",
+          "2026-04-18"
+        ],
+        [
+          "05/03/2026",
+          "05/03/2026"
+        ],
+        [
+          "2026-04-28",
+          "2026-04-28"
+        ],
+        [
+          "Raised: 28 April 2026",
+          "Raised: 28 April 2026"
+        ],
+        [
+          "31 February 2026",
+          "31 February 2026"
+        ]
+      ]
+    },
+    "pad_hours_two_decimals": {
+      "code": "from decimal import Decimal, ROUND_HALF_UP\nimport re\n\ndef run(value):\n    v = value.strip()\n    if not re.fullmatch(r\"\\d{1,3}(\\.\\d{1,2})?\", v):\n        return value\n    return str(Decimal(v).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP))\n",
+      "field": "labour_hours",
+      "kind": "post",
+      "tests": [
+        [
+          "8",
+          "8.00"
+        ],
+        [
+          "0.5",
+          "0.50"
+        ],
+        [
+          "4.0",
+          "4.00"
+        ],
+        [
+          "2.50",
+          "2.50"
+        ],
+        [
+          " 3 ",
+          "3.00"
+        ],
+        [
+          "1 h 30 min",
+          "1 h 30 min"
+        ],
+        [
+          "n/a",
+          "n/a"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    "response_window_band": {
+      "code": "import re\n\ndef run(docs):\n    live = [d for d in docs if \"SUPERSEDED\" not in d[\"text\"].upper()]\n    for d in live:\n        if re.search(r\"^\\s*Priority:\", d[\"text\"], re.M):\n            return \"\"\n    for d in live:\n        m = re.search(r\"Response required within\\s+(\\d+(?:\\.\\d+)?)\\s*hours?\", d[\"text\"], re.I)\n        if m:\n            h = float(m.group(1))\n            band = \"P1\" if h <= 4 else (\"P2\" if h <= 24 else \"P3\")\n            return \"No Priority line. Response window \" + m.group(1) + \" hours: use \" + band + \" (band edges between observed windows are inferred).\"\n    return \"\"\n",
+      "field": null,
+      "kind": "pre",
+      "tests": [
+        [
+          "c0015",
+          "use P1"
+        ],
+        [
+          "c0005",
+          "use P3"
+        ],
+        [
+          "c0018",
+          "use P2"
+        ],
+        [
+          "c0031",
+          "use P2"
+        ]
+      ]
+    }
+  },
+  "version": "v005"
+}

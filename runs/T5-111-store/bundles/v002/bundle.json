@@ -1,0 +1,316 @@
+{
+  "cards": {
+    "asset_tag": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "completed_date": {
+      "definition": "The date the work was completed. Copy it from the \"Work completed on:\" line. Output it in YYYY-MM-DD form.",
+      "format": "YYYY-MM-DD, for example 2026-07-25. Nothing else.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the \"Work completed on:\" line.\n2. Copy its date as printed, for example \"25 July 2026\", \"14.08.2026\" or \"04/23/2026\".\n3. Write it as YYYY-MM-DD with a two-digit day and month: \"25 July 2026\" becomes 2026-07-25, \"14.08.2026\" (day first) becomes 2026-08-14, and \"04/23/2026\" (month first, because 23 cannot be a month) becomes 2026-04-23.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line \"Work completed on:\" in the work order. Do not use the \"Raised:\", \"Reported on:\" or \"Date raised:\" date, or a planned or scheduled completion date."
+    },
+    "downtime_minutes": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "fault_class": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "fault_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "follow_up": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "labour_hours": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "manufacturer": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "parts_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "priority": {
+      "definition": "The priority code of the job, written as P1, P2 or P3.",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the line starting \"Priority:\" in the documents.\n2. Map its word to the code: Urgent → P1, High → P2, Normal → P3.\n3. Write only the code, for example \"P2\".\n4. If there is no \"Priority:\" line, leave the answer empty.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The line \"Priority:\" in the job card or work order."
+    },
+    "reported_date": {
+      "definition": "The date the fault was reported. Copy it from the work order's \"Raised:\" or \"Reported on:\" line. Output it in YYYY-MM-DD form.",
+      "format": "YYYY-MM-DD, for example 2026-03-03. Nothing else.",
+      "how_to_choose": "",
+      "how_to_get": "1. Find the \"Raised:\", \"Reported on:\" or \"Date raised:\" line.\n2. Copy its date as printed, for example \"3 March 2026\", \"14.08.2026\" or \"04/18/2026\".\n3. Write it as YYYY-MM-DD with a two-digit day and month: \"3 March 2026\" becomes 2026-03-03, \"14.08.2026\" (day first) becomes 2026-08-14, and \"04/18/2026\" (month first, because 18 cannot be a month) becomes 2026-04-18.",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": "The work order header. Use the line starting \"Raised:\", \"Reported on:\" or \"Date raised:\". Do not use \"Work completed on:\", a planned or scheduled date, or any other date."
+    },
+    "site_code": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "site_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "technician_id": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "technician_name": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "total_cost": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "warranty": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    },
+    "work_order_number": {
+      "definition": "",
+      "format": "",
+      "how_to_choose": "",
+      "how_to_get": "",
+      "known_cases": "",
+      "limits": "",
+      "when_not_found": "",
+      "where_to_look": ""
+    }
+  },
+  "content_hash": "187d082ddf6a2d5b",
+  "fields": [
+    "work_order_number",
+    "site_name",
+    "site_code",
+    "asset_tag",
+    "manufacturer",
+    "fault_class",
+    "fault_code",
+    "priority",
+    "reported_date",
+    "completed_date",
+    "technician_name",
+    "technician_id",
+    "labour_hours",
+    "downtime_minutes",
+    "parts_cost",
+    "total_cost",
+    "warranty",
+    "follow_up"
+  ],
+  "memory": [],
+  "parent": "v001",
+  "problem": "workorders",
+  "provenance": {
+    "card:completed_date:definition": "E-0002",
+    "card:completed_date:format": "E-0002",
+    "card:completed_date:how_to_get": "E-0002",
+    "card:completed_date:where_to_look": "E-0002",
+    "card:priority:definition": "E-0001",
+    "card:priority:how_to_get": "E-0001",
+    "card:priority:where_to_look": "E-0001",
+    "card:reported_date:definition": "E-0002",
+    "card:reported_date:format": "E-0002",
+    "card:reported_date:how_to_get": "E-0002",
+    "card:reported_date:where_to_look": "E-0002",
+    "tool:iso_date_completed": "E-0002",
+    "tool:iso_date_reported": "E-0002"
+  },
+  "sop": {
+    "goal": "Each case is the paperwork for one maintenance job on a piece of plant equipment.",
+    "shared_rules": ""
+  },
+  "tools": {
+    "iso_date_completed": {
+      "code": "import re\nimport datetime\n\nMONTHS = {\n    \"jan\": 1, \"feb\": 2, \"mar\": 3, \"apr\": 4, \"may\": 5, \"jun\": 6,\n    \"jul\": 7, \"aug\": 8, \"sep\": 9, \"sept\": 9, \"oct\": 10, \"nov\": 11, \"dec\": 12,\n    \"january\": 1, \"february\": 2, \"march\": 3, \"april\": 4, \"june\": 6,\n    \"july\": 7, \"august\": 8, \"september\": 9, \"october\": 10,\n    \"november\": 11, \"december\": 12,\n}\n\ndef _iso(d, m, y):\n    try:\n        return datetime.date(y, m, d).isoformat()\n    except ValueError:\n        return None\n\ndef run(value):\n    s = value.strip()\n    m = re.fullmatch(r\"(\\d{1,2})\\s+([A-Za-z]+)\\.?\\s+(\\d{4})\", s)\n    if m and m.group(2).lower() in MONTHS:\n        out = _iso(int(m.group(1)), MONTHS[m.group(2).lower()], int(m.group(3)))\n        return out if out else value\n    m = re.fullmatch(r\"(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})\", s)\n    if m:\n        out = _iso(int(m.group(1)), int(m.group(2)), int(m.group(3)))\n        return out if out else value\n    m = re.fullmatch(r\"(\\d{1,2})/(\\d{1,2})/(\\d{4})\", s)\n    if m:\n        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))\n        if a > 12 and b <= 12:\n            out = _iso(a, b, y)\n            return out if out else value\n        if b > 12 and a <= 12:\n            out = _iso(b, a, y)\n            return out if out else value\n        return value\n    return value\n",
+      "field": "completed_date",
+      "kind": "post",
+      "tests": [
+        [
+          "25 July 2026",
+          "2026-07-25"
+        ],
+        [
+          "7 March 2026",
+          "2026-03-07"
+        ],
+        [
+          "14.08.2026",
+          "2026-08-14"
+        ],
+        [
+          "11 August 2026",
+          "2026-08-11"
+        ],
+        [
+          "04/23/2026",
+          "2026-04-23"
+        ],
+        [
+          "05/03/2026",
+          "05/03/2026"
+        ],
+        [
+          "2026-05-03",
+          "2026-05-03"
+        ],
+        [
+          "Work completed on: 3 May 2026",
+          "Work completed on: 3 May 2026"
+        ],
+        [
+          "30 February 2026",
+          "30 February 2026"
+        ]
+      ]
+    },
+    "iso_date_reported": {
+      "code": "import re\nimport datetime\n\nMONTHS = {\n    \"jan\": 1, \"feb\": 2, \"mar\": 3, \"apr\": 4, \"may\": 5, \"jun\": 6,\n    \"jul\": 7, \"aug\": 8, \"sep\": 9, \"sept\": 9, \"oct\": 10, \"nov\": 11, \"dec\": 12,\n    \"january\": 1, \"february\": 2, \"march\": 3, \"april\": 4, \"june\": 6,\n    \"july\": 7, \"august\": 8, \"september\": 9, \"october\": 10,\n    \"november\": 11, \"december\": 12,\n}\n\ndef _iso(d, m, y):\n    try:\n        return datetime.date(y, m, d).isoformat()\n    except ValueError:\n        return None\n\ndef run(value):\n    s = value.strip()\n    m = re.fullmatch(r\"(\\d{1,2})\\s+([A-Za-z]+)\\.?\\s+(\\d{4})\", s)\n    if m and m.group(2).lower() in MONTHS:\n        out = _iso(int(m.group(1)), MONTHS[m.group(2).lower()], int(m.group(3)))\n        return out if out else value\n    m = re.fullmatch(r\"(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})\", s)\n    if m:\n        out = _iso(int(m.group(1)), int(m.group(2)), int(m.group(3)))\n        return out if out else value\n    m = re.fullmatch(r\"(\\d{1,2})/(\\d{1,2})/(\\d{4})\", s)\n    if m:\n        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))\n        if a > 12 and b <= 12:\n            out = _iso(a, b, y)\n            return out if out else value\n        if b > 12 and a <= 12:\n            out = _iso(b, a, y)\n            return out if out else value\n        return value\n    return value\n",
+      "field": "reported_date",
+      "kind": "post",
+      "tests": [
+        [
+          "28 April 2026",
+          "2026-04-28"
+        ],
+        [
+          "3 March 2026",
+          "2026-03-03"
+        ],
+        [
+          "14.08.2026",
+          "2026-08-14"
+        ],
+        [
+          "6 May 2026",
+          "2026-05-06"
+        ],
+        [
+          "04/18/2026",
+          "2026-04-18"
+        ],
+        [
+          "05/03/2026",
+          "05/03/2026"
+        ],
+        [
+          "2026-04-28",
+          "2026-04-28"
+        ],
+        [
+          "Raised: 28 April 2026",
+          "Raised: 28 April 2026"
+        ],
+        [
+          "31 February 2026",
+          "31 February 2026"
+        ]
+      ]
+    }
+  },
+  "version": "v002"
+}

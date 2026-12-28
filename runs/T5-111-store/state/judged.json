@@ -1,0 +1,13 @@
+{
+  "asset_tag": "C-0014",
+  "completed_date": "C-0002",
+  "fault_code": "C-0013",
+  "follow_up": "C-0010",
+  "labour_hours": "C-0003",
+  "parts_cost": "C-0003",
+  "priority": "C-0006",
+  "reported_date": "C-0002",
+  "site_code": "C-0004",
+  "technician_id": "C-0004",
+  "warranty": "C-0011"
+}

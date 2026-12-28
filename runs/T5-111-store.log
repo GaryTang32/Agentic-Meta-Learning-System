@@ -1,0 +1,54 @@
+round 0: baseline train raw 49.4% · val raw 51.5% · 10 training cells flipped between identical runs · 58.8% of training labels have a known path from the documents
+   move  step 1: fix reported_date,completed_date (trainer) · The shared cause is one label format: ISO dates in the labels, with the extractor writing dotted, slashed or s
+   asked the senior C-0001 while writing the first bundle (round 1): 'first bundle: warranty, priority, asset_tag' · 1 round(s) · closed by the trainer's step ending · $0.18
+   asked the senior C-0002 while fixing reported_date, completed_date (round 1): 'ISO labels on both date fields' · 1 round(s) · closed by the trainer's step ending · $0.19
+round 1: 2 experiments · working v002 · train raw 61.1% clean 63.3% · val raw 63.3% · coverage 95.8%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +23.0 (threshold 4.9) 
+   E-0002 fix       reported_date,completed_date       accepted    gain +104.0 (threshold 2.8)  [24 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix labour_hours,parts_cost (trainer) · Both fields fail the same way: the label keeps two decimals and the extractor drops them. One post tool that p
+   move  step 1: fix site_code,technician_id (trainer) · Both fields fail on every clean training cell because the label is a code that is not printed, while the name 
+   asked the senior C-0003 while fixing labour_hours, parts_cost (round 2): 'held-back cells share the shape?' · 1 round(s) · closed by the trainer's step ending · $0.23
+   asked the senior C-0004 while fixing site_code, technician_id (round 2): 'technician_id labels: learn or leave' · 1 round(s) · closed by the trainer's step ending · $0.13
+   suspect labels: the trainer named 5, the senior's blind check agreed on 3
+round 2: 2 experiments · working v003 · train raw 71.8% clean 74.9% · val raw 73.3% · coverage 95.2%
+   E-0003 fix       labour_hours,parts_cost            rejected    gain +50.5 (threshold 2.4) · another field total_cost lost 6.5 cells (allowed 4.1, noise ±1.7) [24 notes · 1 test run(s)]
+          first try gained +50.5 but damaged total_cost; repair: lint failed: tool compute_total_cost: test failed on case c0116: output '' does not contain '1025.30'
+   E-0004 fix       site_code,technician_id            accepted    gain +108.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+resuming from the records (1048 model calls so far; code 821a025)
+round 0: baseline train raw 49.4% · val raw 51.5% · 10 training cells flipped between identical runs · 58.8% of training labels have a known path from the documents
+resuming from the records (1186 model calls so far; code e48b5ec)
+round 0: baseline train raw 49.4% · val raw 51.5% · 10 training cells flipped between identical runs · 58.8% of training labels have a known path from the documents
+   move  step 0: fix labour_hours (trainer) · I will propose a labour_hours fix alone, not with parts_cost, because the rejected E-0003 combined the two and
+   move  step 0: fix priority (trainer) · Priority has 20 stable errors, and in each the documents have no "Priority:" line but do carry a "Response req
+   move  step 1: fix labour_hours (trainer) · Labour_hours has the largest fixable block: 24 of its 30 stable errors are the same trailing-zero format, all 
+   asked the senior C-0005 while fixing labour_hours (round 3): 'labour_hours alone: does a hours tool move derived total_cos' · 1 round(s) · closed by the trainer's step ending · $0.28
+   asked the senior C-0006 while fixing priority (round 3): 'band edge 4 to 24 h for priority' · 1 round(s) · closed by the trainer's step ending · $0.45
+   asked the senior C-0008 while choosing the next move (round 3): 'labour_hours format after a rejected proposal' · 1 round(s) · closed by the trainer's step ending · $0.14
+   suspect labels: the trainer named 6, the senior's blind check agreed on 5
+round 3: 1 experiments · working v005 · train raw 78.7% clean 82.2% · val raw 79.8% · coverage 94.9%
+   E-0007 fix       labour_hours                       accepted    gain +37.5 (threshold 2.0)  [6 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix follow_up (trainer) · The follow_up errors are mainly a form fault (sentences or blanks where the label is YES or NO) and can be fix
+   move  step 1: fix warranty (trainer) · Warranty has the most errors that a card can reach: 8 empty outputs where a label exists, plus one wrong-candi
+   asked the senior C-0009 while choosing the next move (round 4): 'parts_cost after failed E-0003' · 1 round(s) · closed by the trainer's step ending · $0.32
+   asked the senior C-0010 while fixing follow_up (round 4): 'follow_up: silent default vs closed-job YES' · 1 round(s) · closed by the trainer's step ending · $0.23
+   asked the senior C-0011 while fixing warranty (round 4): 'band tool removal bundled with warranty card rule' · 1 round(s) · closed by the trainer's step ending · $0.41
+   suspect labels: the trainer named 2, the senior's blind check agreed on 1
+round 4: 2 experiments · working v007 · train raw 83.7% clean 89.3% · val raw 83.1% · coverage 93.3%
+   E-0008 fix       follow_up                          accepted    gain +30.5 (threshold 2.6)  [12 notes · 1 test run(s)]
+   E-0009 fix       warranty                           accepted    gain +21.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix fault_code (trainer) · The fault code is never printed in any training document, and the fault class is printed and extracted correct
+   move  step 1: fix asset_tag (trainer) · The field has the most errors on the board. Its errors mostly trace to label convention, so the move is a copy
+   asked the senior C-0012 while choosing the next move (round 5): 'fault_code default by fault_class' · 2 round(s) · closed by the trainer's step ending · $0.19
+   asked the senior C-0013 while fixing fault_code (round 5): 'fault phrase key for fault_code' · 1 round(s) · closed by the trainer's step ending · $0.39
+   asked the senior C-0014 while fixing asset_tag (round 5): 'asset_tag: three underivable labels' · 1 round(s) · closed by the trainer's step ending · $0.35
+   suspect labels: the trainer named 4, the senior's blind check agreed on 3
+round 5: 2 experiments · working v008 · train raw 88.0% clean 93.9% · val raw 87.6% · coverage 93.3%
+   E-0010 fix       fault_code                         accepted    gain +47.0 (threshold 2.0)  [12 notes]
+          first try gained +47.0 but damaged priority; repair: accepted after repair
+   E-0011 fix       asset_tag                          lint_failed  · tool site_asset_tag_convention: test on 'c0035' raised NameError: name 'next' is not defin [12 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+STOPPED: the spending cap of this workspace was reached (spent $10.00 of the $10.00 budget). Nothing is lost: run the same command again to resume.

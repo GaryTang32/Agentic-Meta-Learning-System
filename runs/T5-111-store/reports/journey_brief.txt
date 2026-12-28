@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 5 · working bundle v008 · shipped bundle v008
+
+Accuracy by sealed bundle (training clean / validation raw): v000 50% / 52% → v002 63% / 63% → v003 75% / 73% → v005 82% / 80% → v007 89% / 83% → v008 94% / 88%
+Stable errors per field now (of clean training cells): asset_tag 22/60 · completed_date 8/59 · downtime_minutes 0/56 · fault_class 0/58 · fault_code 13/60 · follow_up 3/52 · labour_hours 2/55 · manufacturer 0/58 · parts_cost 0/51 · priority 0/57 · reported_date 0/56 · site_code 1/54 · site_name 0/56 · technician_id 0/55 · technician_name 0/58 · total_cost 1/50 · warranty 10/60 · work_order_number 0/56
+Noise: 3 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0008 follow_up: predicted 30 fixed, measured 33 fixed / 2 broken, gain +30.5 → accepted
+  E-0009 warranty: predicted 12 fixed, measured 21 fixed / 1 broken, gain +21.0 → accepted
+  E-0010 fault_code: predicted 45 fixed, measured 47 fixed / 0 broken, gain +47.0 → accepted
+  E-0011 asset_tag: lint_failed (tool site_asset_tag_convention: test on 'c0035' raised NameError: name 'next' is not defined)
+Your prediction record: predicted minus measured fixes averages -12.4 cells over 8 experiments; 8 of 9 proposals passed the gate.
+Bundle: 54 card lines · 4 tools · 23 memory entries · 7479 characters
+Knowledge base: 40 items (0 proven, 21 transferred and unverified here)
+Coaching from the senior after round 5: Before removing any tool or memory entry, search all cards for references to it and update the dependants in the same edit. · Run every new tool on a few cases before submitting, and use plain loops instead of next(); a lint failure uses up a step and measures nothing. · Check that your closing note agrees with your own diagnosis: in the last step the note said there were no kept cases at the chosen keys, while the diagnosis listed one.
+Budget: $9.35 of $10.00 spent
