@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): The three empty-answer fields share one mechanism: a printed key fixes an unprinted code. The remaining question is whether the mapped values hold on held-back cases, which the gate will test. If they fail, check whether the key is printed in the same form in those cases before writing any new rule.

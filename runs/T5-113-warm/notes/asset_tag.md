@@ -1,0 +1,1 @@
+- E-0003 (round 2, no_change): On this field the zero-drop follows the site, not the printed form. Check per-site visible cases with a crosstab, and count how many of each site's labels are full-form before writing a site rule. Hollins needs a third case with a reliable site label before a rule can be written. Check whether the held-out Aldgate cases confirm the rule.

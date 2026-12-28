@@ -1,0 +1,56 @@
+round 0: baseline train raw 49.0% · val raw 51.2% · 11 training cells flipped between identical runs · 65.5% of training labels have a known path from the documents
+   move  step 1: survey  (trainer) · Twelve of eighteen fields still have stable errors, and several show the same pattern (label_not_in_docs acros
+   move  step 2: fix site_code,technician_id,fault_code (trainer) · The three key-to-code fields share one cause: the label is a code that never appears in the documents, and the
+   asked the senior C-0001 while choosing the next move (round 1): 'warranty has no separating key' · 1 round(s) · closed by the trainer's step ending · $0.11
+   asked the senior C-0002 while fixing site_code, technician_id, fault_code (round 1): 'technician_id: name-to-code mapping or none' · 1 round(s) · closed by the trainer's step ending · $0.25
+round 1: 2 experiments · working v002 · train raw 90.0% clean 95.6% · val raw 90.0% · coverage 93.3%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +268.5 (threshold 5.1) 
+   E-0002 fix       site_code,technician_id,fault_code accepted    gain +168.0 (threshold 2.0)  [36 notes · 1 test run(s)]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: fix asset_tag (trainer) · A keyed recording rule for site_name = Aldgate Bottling Plant (crosstab 11 of 13 labels in the 4-digit form) f
+   move  step 1: fix labour_hours (trainer) · labour_hours has the most open errors among fields without a closed status (5 of 60 in the brief), and its hin
+   asked the senior C-0003 while fixing asset_tag (round 2): 'asset_tag leading-zero drop: keyed rule or label noise' · 2 round(s) · closed by the trainer's step ending · $0.26
+   suspect labels: the trainer named 8, the senior's blind check agreed on 1
+round 2: 2 experiments · working v002 · train raw 90.0% clean 95.6% · val raw 90.0% · coverage 93.3%
+   E-0003 fix       asset_tag                          no_change    · the trainer proposed no edits [9 notes]
+   E-0004 fix       labour_hours                       no_change    · code ended the step after the notes: the open notes of labour_hours name 0 cell(s) a fix c [1 notes]
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · I have not yet checked the word→code mapping across all 22 cases that show a priority word, and the only contr
+round 3: 0 experiments · working v002 · train raw 90.0% clean 95.6% · val raw 90.0% · coverage 93.3%
+   the trainer chose to stop; no proposal was made this round
+resuming from the records (769 model calls so far; code 821a025)
+round 0: baseline train raw 49.0% · val raw 51.2% · 11 training cells flipped between identical runs · 65.5% of training labels have a known path from the documents
+the rounds of this run had ended before it was cut short; taking only the locked test
+{
+  "version": "v002",
+  "use": 1,
+  "test_raw": 0.8833,
+  "test_totals": [
+    477,
+    477,
+    477
+  ],
+  "cells": 540,
+  "coverage": 0.9833,
+  "fields": {
+    "work_order_number": 0.9333,
+    "site_name": 0.8667,
+    "site_code": 0.9,
+    "asset_tag": 0.6,
+    "manufacturer": 1.0,
+    "fault_class": 0.9667,
+    "fault_code": 0.9333,
+    "priority": 0.8,
+    "reported_date": 0.9333,
+    "completed_date": 0.7333,
+    "technician_name": 0.8333,
+    "technician_id": 0.9667,
+    "labour_hours": 0.9667,
+    "downtime_minutes": 0.9,
+    "parts_cost": 0.9667,
+    "total_cost": 0.9333,
+    "warranty": 0.7333,
+    "follow_up": 0.9333
+  },
+  "test_raw_v000": 0.4926
+}

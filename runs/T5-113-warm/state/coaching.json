@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before submitting, tag every note whose cell your fix would turn right with that fix kind. Notes marked \"fix none\" are not counted, and both steps this round ended without a run for that reason.",
+    "When a crosstab outlier breaks a per-key pattern, read the transcript to compare the printed key with the key's label before treating it as an exception.",
+    "If you hold a direction and a numeric prediction, submit the edit: a gate rejection is a measurement, and a withheld edit teaches nothing."
+  ],
+  "round": 2
+}

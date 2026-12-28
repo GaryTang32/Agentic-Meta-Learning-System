@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 3 · working bundle v002 · shipped bundle v002
+
+Accuracy by sealed bundle (training clean / validation raw): v000 49% / 51% → v002 96% / 90% → v002 96% / 90% → v002 96% / 90%
+Stable errors per field now (of clean training cells): asset_tag 17/60 · completed_date 1/53 · downtime_minutes 1/54 · fault_class 0/58 · fault_code 0/58 · follow_up 6/60 · labour_hours 5/60 · manufacturer 0/57 · parts_cost 0/55 · priority 10/60 · reported_date 0/58 · site_code 0/56 · site_name 0/54 · technician_id 0/54 · technician_name 0/56 · total_cost 2/52 · warranty 1/46 · work_order_number 0/60
+Noise: 3 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0001 work_order_number,site_name,site_code,as: predicted 125 fixed, measured 261 fixed / 0 broken, gain +268.5 → accepted
+  E-0002 site_code,technician_id,fault_code: predicted 130 fixed, measured 168 fixed / 0 broken, gain +168.0 → accepted
+  E-0003 asset_tag: no_change (the trainer proposed no edits)
+  E-0004 labour_hours: no_change (code ended the step after the notes: the open notes of labour_hours name 0 cell(s) a fix could turn right (1 open note(s)
+Your prediction record: predicted minus measured fixes averages -87.0 cells over 2 experiments; 2 of 2 proposals passed the gate.
+Bundle: 100 card lines · 0 tools · 22 memory entries · 9104 characters
+Knowledge base: 12 items (0 proven, 5 transferred and unverified here)
+Coaching from the senior after round 2: Before submitting, tag every note whose cell your fix would turn right with that fix kind. Notes marked "fix none" are not counted, and both steps this round ended without a run for that reason. · When a crosstab outlier breaks a per-key pattern, read the transcript to compare the printed key with the key's label before treating it as an exception. · If you hold a direction and a numeric prediction, submit the edit: a gate rejection is a measurement, and a withheld edit teaches nothing.
+Budget: $2.44 of $10.00 spent
