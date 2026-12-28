@@ -1,0 +1,15 @@
+resuming from the records (1900 model calls so far; code 4b33524)
+round 0: baseline train raw 50.2% · val raw 49.6% · 11 training cells flipped between identical runs · 60.7% of training labels have a known path from the documents
+   move  step 0: fix priority (code, overruling the trainer: the reply named no move) · 
+   move  step 1: stop  (code, overruling the trainer: `stop` is not open now (open: fix, survey)) · No field with a stable error can be reopened: site_code and priority are closed on the senior's rulings, the o
+   asked the senior C-0010 while choosing the next move (round 6): 'priority: close or fallback' · 2 round(s) · closed by the trainer's step ending · $0.38
+   asked the senior C-0011 while fixing priority (round 6): 'priority 4h silent cells: no edit or underivable' · 1 round(s) · closed by the trainer's step ending · $0.40
+round 6: 1 experiments · working v006 · train raw 91.2% clean 97.6% · val raw 90.5% · coverage 93.2%
+   E-0009 fix       priority                           no_change    · the trainer proposed no edits
+   senior: 2 knowledge operations applied, 0 rejected by code
+   move  step 0: survey  (trainer) · Remaining stable errors are site_code (10, closed after C-0007), priority (4, closed after C-0002), and one on
+   move  step 1: stop  (code, overruling the trainer: parts_cost has fewer than 3 stable errors) · I take parts_cost because its hint is wrong_candidate, which a card line naming the winning candidate could ad
+round 7: 0 experiments · working v006 · train raw 91.2% clean 97.6% · val raw 90.5% · coverage 93.2%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 2): shipped bundle v006 raw 90.5% · empty bundle 49.4%
+spent $9.08

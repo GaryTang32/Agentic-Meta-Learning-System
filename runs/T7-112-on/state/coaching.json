@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before running crosstabs on leftover errors, count the cells the best single answer could fix; if that is below the gate threshold, record it and move on.",
+    "Before you list a check as unfinished, open the accepted experiment that shipped the current rule and see whether it already answered that check.",
+    "Name your chosen move explicitly in every reply, and pick only from the moves listed as open; both of this round's move choices were overruled."
+  ],
+  "round": 6
+}
