@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before ending a step, list every current stable error of the field and write a note, or a reason for skipping it, for each one.",
+    "For each empty answer, search the documents for a differently worded line that states the value, and record the wording found or that none exists.",
+    "End every reply that chooses a move with one explicit move and its target; this round code overruled a reply that named none."
+  ],
+  "round": 3
+}

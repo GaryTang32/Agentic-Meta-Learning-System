@@ -1,0 +1,1 @@
+- E-0004 (round 2, accepted): Zero-stripping is a real pattern, not noise: 8 of 9 notes show it. Site explains only part of it (Aldgate is consistent, Hollins and Sumida are not). Next, run crosstab with shapes="true" on site_name for asset_tag to test the Aldgate share, and look for a visible cause for the Sumida and unknown-site cases.
