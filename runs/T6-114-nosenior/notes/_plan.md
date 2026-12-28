@@ -1,0 +1,12 @@
+(survey of round 2)
+1. priority · 40 of 40 clean cells empty · The field is never filled, though a label exists in every case and no document carries it, so it is probably derived or defaulted. Kind: learn_mapping with when="if_silent" on the key that separates the labels best. First run label_profile and crosstab against fault_class, downtime and site_name. If no key gives two agreeing cases, write a card rule stating the derivation instead. Order: 1, the largest clean block and independent of the others.
+
+2. asset_tag · 14 stable on board (23 in header) · The extractor writes the padded form AT-0NNNN, and the label is AT-NNNN. Kind: post tool, guarded to match only AT-0 followed by four digits, with a test for an unseen value and a test for a value that must pass unchanged. Before writing it, run doc_search on "AT-4264" and "AT-04264" to see which form the documents print. Order: 2, independent.
+
+3. site_code · 0 stable on board, 6 listed · Four empty answers and two conflicts, all unsupported. The code may be a lookup from site_name. Kind: crosstab site_code by site_name. If each site maps to one code across at least two cases, use learn_mapping keyed on site_name with when="if_silent". Leave site_name alone, since its stuck value is a suspect-label pattern. Order: 3, conditional on the crosstab.
+
+4. warranty · 15 stable on board · Eight empty answers where YES/NO is printed (direct support), plus seven unsupported labels. Kind: card rewrite. where_to_look names the warranty or coverage line, how_to_get says to write YES or NO, and an empty answer is not allowed when that line states the value. Before writing anything, check whether the unsupported cases follow a date rule against reported_date. Order: 4.
+
+5. total_cost, parts_cost, labour_hours · 5, 0 and 1 stable · Three direct-support cells (c0048, c0078, c0018) show the extractor taking a line other than the grand total. The rest are unsupported labels or a one-cent difference (c0043). Kind: none for now. Keep these three fields as one group, since they read the same invoice block. Write a rule naming the grand total line only if the notes pool to at least three cases of that cause. Order: 5, held until then.
+
+6. technician_name, technician_id · 0 and 0 stable · The names are swapped between c0018 and c0045, and c0119 has an unsupported id. Kind: none. Run doc_search on each name. If the documents name the …[truncated]

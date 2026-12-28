@@ -1,0 +1,48 @@
+round 0: baseline train raw 49.2% · val raw 49.6% · 24 training cells flipped between identical runs · 58.1% of training labels have a known path from the documents
+   move  step 1: fix site_code (trainer) · The documents never state the code, but `site_name` is visible in most cases and maps to the label for 52 of 6
+round 1: 2 experiments · working v002 · train raw 73.6% clean 77.5% · val raw 74.4% · coverage 95.3%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +212.0 (threshold 7.2) 
+   E-0002 fix       site_code                          accepted    gain +54.0 (threshold 2.0)  [12 notes · 1 test run(s) · 2 groups]
+resuming from the records (825 model calls so far; code 821a025)
+round 0: baseline train raw 49.2% · val raw 49.6% · 24 training cells flipped between identical runs · 58.1% of training labels have a known path from the documents
+resuming from the records (1076 model calls so far; code e48b5ec)
+round 0: baseline train raw 49.2% · val raw 49.6% · 24 training cells flipped between identical runs · 58.1% of training labels have a known path from the documents
+   move  step 0: fix fault_code,technician_id (trainer) · Both fields fail because their labels are code values that follow an approved key (fault_class, technician_nam
+   move  step 0: fix fault_code,technician_id (trainer) · Both codes are absent from the documents, but each is a stable function of an approved key that is printed on 
+   move  step 1: survey  (trainer) · Four fields still fail (priority, warranty, asset_tag, total_cost), more than the three a fix can cover. Prior
+   move  step 2: fix priority (trainer) · Priority is empty in all 40 clean training cells, and the label is never in the documents, so it is probably d
+round 2: 1 experiments · working v004 · train raw 86.2% clean 90.8% · val raw 86.8% · coverage 95.1%
+   E-0005 fix       priority                           accepted    gain +26.0 (threshold 2.0)  [12 notes · 1 test run(s) · 2 groups]
+   move  step 0: fix priority (trainer) · The survey's premise failed: no key separates priority, and the superseded-document explanation does not cover
+   move  step 1: fix asset_tag (trainer) · The padded AT-0NNNN output against the AT-NNNN label is one mechanism with 14 stable errors, independent of th
+round 3: 2 experiments · working v004 · train raw 86.2% clean 90.8% · val raw 86.8% · coverage 95.1%
+   E-0006 fix       priority                           no_change    · the trainer proposed no edits [12 notes · 2 groups]
+   E-0007 fix       asset_tag                          no_change    · the trainer proposed no edits [12 notes · 2 groups]
+   move  step 0: fix asset_tag (trainer) · The asset_tag cause is a single mechanism covering twelve of fourteen errors, and the tool tests whether the g
+   move  step 1: fix warranty (trainer) · Eight empty answers where the documents print YES/NO are a direct card gap, so a rewrite of the warranty card 
+round 4: 2 experiments · working v004 · train raw 86.2% clean 90.8% · val raw 86.8% · coverage 95.1%
+   E-0008 fix       asset_tag                          no_change    · code ended the step after the notes: the open notes of asset_tag name 0 cell(s) a fix coul [2 notes · 2 groups]
+   E-0009 fix       warranty                           no_change    · the trainer proposed no edits [12 notes · 2 groups]
+   move  step 0: fix priority (trainer) · The 20 empty priority answers all come from the card's ban on using response times, and the window line is pri
+   move  step 1: fix warranty (trainer) · One field, one reason: the silence default. This replaces the stale empty fallback in when_not_found and adds 
+round 5: 2 experiments · working v006 · train raw 90.3% clean 95.0% · val raw 90.0% · coverage 94.8%
+   E-0010 fix       priority                           accepted    gain +26.0 (threshold 2.0)  [5 notes · 1 test run(s) · 2 groups]
+   E-0011 fix       warranty                           accepted    gain +16.0 (threshold 2.0)  [3 notes · 1 test run(s) · 2 groups]
+   move  step 0: fix warranty (trainer) · Total_cost's two reading errors share a pattern (label equals parts only) that no visible marker separates fro
+   move  step 1: fix warranty (trainer) · Warranty has five stable errors, four of them reading errors where YES or NO is printed. A card rewrite can re
+round 6: 2 experiments · working v006 · train raw 90.3% clean 95.0% · val raw 90.0% · coverage 94.8%
+   E-0012 fix       warranty                           no_change    · the trainer proposed no edits [2 notes · 2 groups]
+   E-0013 fix       warranty                           rejected    gain +0.0 (threshold 2.0) · target gain +0.0 cells is below the threshold 2.0 (noise ±0.0 cells) [1 test run(s) · 2 groups]
+   move  step 0: fix total_cost (trainer) · total_cost has 6 stable errors on 40 clean cells, no proposal yet, and its hints split between label_not_in_do
+   move  step 1: stop  (trainer) · The remaining total_cost errors are unsupported labels or a two-case layout lead that I cannot yet measure, an
+round 7: 1 experiments · working v006 · train raw 90.3% clean 95.0% · val raw 90.0% · coverage 94.8%
+   E-0014 fix       total_cost                         no_change    · the trainer proposed no edits [6 notes · 2 groups]
+   move  step 0: fix total_cost (trainer) · Six stable errors remain, mostly labels not found in the documents, with two reading errors. The last proposal
+   move  step 1: stop  (trainer) · Priority has at most 2 recoverable cells, which only just meets the 2.0-cell gate, and I have not seen their c
+round 8: 1 experiments · working v006 · train raw 90.3% clean 95.0% · val raw 90.0% · coverage 94.8%
+   E-0015 fix       total_cost                         no_change    · the trainer proposed no edits [2 groups]
+   move  step 0: stop  (trainer) · Priority's two errors are one-offs in opposite directions with no shared key, and the most any priority fix co
+round 9: 0 experiments · working v006 · train raw 90.3% clean 95.0% · val raw 90.0% · coverage 94.8%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v006 raw 88.5% · empty bundle 49.4%
+spent $2.95

@@ -1,0 +1,14 @@
+JOURNEY BRIEF · problem workorders · round 9 · working bundle v006 · shipped bundle v006
+
+Accuracy by sealed bundle (training clean / validation raw): v004 91% / 87% → v006 95% / 90% → v006 95% / 90% → v006 95% / 90% → v006 95% / 90% → v006 95% / 90%
+Stable errors per field now (of clean training cells): asset_tag 23/60 · completed_date 0/58 · downtime_minutes 0/57 · fault_class 0/58 · fault_code 0/54 · follow_up 1/57 · labour_hours 1/58 · manufacturer 0/58 · parts_cost 0/53 · priority 8/60 · reported_date 0/57 · site_code 0/54 · site_name 0/54 · technician_id 0/55 · technician_name 0/55 · total_cost 8/60 · warranty 10/60 · work_order_number 0/55
+Noise: 0 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0012 warranty: no_change (the trainer proposed no edits)
+  E-0013 warranty: predicted 2 fixed, measured 0 fixed / 2 broken, gain +0.0 → rejected (target gain +0.0 cells is below the threshold 2.0 (noise ±0.0 cells))
+  E-0014 total_cost: no_change (the trainer proposed no edits)
+  E-0015 total_cost: no_change (the trainer proposed no edits)
+Your prediction record: predicted minus measured fixes averages -9.7 cells over 7 experiments; 6 of 7 proposals passed the gate.
+Bundle: 91 card lines · 0 tools · 23 memory entries · 10500 characters
+Knowledge base: 5 items (0 proven, 0 transferred and unverified here)
+Budget: $2.71 of $10.00 spent
