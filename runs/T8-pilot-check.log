@@ -1,0 +1,16 @@
+resuming from the records (1773 model calls so far; code 26c6fc6)
+round 0: baseline train raw 50.1% · val raw 48.5% · 9 training cells flipped between identical runs · 59.4% of training labels have a known path from the documents
+   move  step 0: fix asset_tag (trainer) · I am closing asset_tag with no edits. The 12 errors are suspect labels with no visible key, and the crosstabs 
+   move  step 1: fix asset_tag (the senior, after reviewing the trainer's stop) · Ten of 12 open errors share one cause, dropped leading zeros, and the four of these I opened (c0012, c0034, c0
+   stop review R-0001 at step 1: the senior asked for one more step on asset_tag · $0.28
+   suspect labels: the trainer named 8, the senior's blind check agreed on 2
+round 7: 2 experiments · working v007 · train raw 90.8% clean 96.1% · val raw 87.4% · coverage 93.2%
+   E-0009 fix       asset_tag                          no_change    · the trainer proposed no edits [12 notes · 1 test run(s)]
+   E-0010 fix       asset_tag                          accepted    gain +18.0 (threshold 2.0) 
+   senior: 5 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Only fault_class shows a strong signal, and its numbers come from the whole field rather than the unexplained 
+   stop review R-0002 at step 0: the senior agreed with the stop · $0.16
+round 8: 0 experiments · working v007 · train raw 90.8% clean 96.1% · val raw 87.4% · coverage 93.2%
+   the trainer chose to stop and the senior agreed; no proposal was made this round
+locked test (use 2): shipped bundle v007 raw 87.8% · empty bundle 49.7%
+spent $3.67

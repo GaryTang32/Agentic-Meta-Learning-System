@@ -1,0 +1,1 @@
+- E-0007 (round 4, accepted): follow_up: the errors split into closing wording that is not coded as NO (9 cases, the main fix) and a monitoring remark or blank box labelled YES (3 cases, left alone). Check next whether the held-back cases include closing remarks labelled YES, and whether the monitoring pattern grows to three cases, which would justify a rule.

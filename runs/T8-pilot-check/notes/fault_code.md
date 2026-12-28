@@ -1,0 +1,1 @@
+- E-0005 (round 3, accepted): The three fields share one mechanism: a code that is a fixed lookup from a printed name or class, with the code itself absent from the documents. Single-case keys stay unmapped, so the gain is capped by the number of keys with two agreeing cases. Check next whether lubrication fault codes depend on the fault text.

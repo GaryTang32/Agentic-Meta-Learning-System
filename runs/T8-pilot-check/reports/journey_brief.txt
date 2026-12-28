@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 8 · working bundle v007 · shipped bundle v007
+
+Accuracy by sealed bundle (training clean / validation raw): v005 90% / 82% → v006 94% / 85% → v006 94% / 85% → v006 94% / 85% → v007 96% / 87% → v007 96% / 87%
+Stable errors per field now (of clean training cells): asset_tag 0/57 · completed_date 1/58 · downtime_minutes 0/56 · fault_class 1/56 · fault_code 7/60 · follow_up 1/56 · labour_hours 2/58 · manufacturer 0/59 · parts_cost 0/55 · priority 24/60 · reported_date 0/56 · site_code 0/53 · site_name 0/57 · technician_id 0/57 · technician_name 0/57 · total_cost 0/56 · warranty 1/48 · work_order_number 0/58
+Noise: 6 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0007 follow_up: predicted 9 fixed, measured 34 fixed / 1 broken, gain +35.5 → accepted
+  E-0008 priority: no_change (code ended the step after the notes: the open notes of priority name 1 cell(s) a fix could turn right (14 open note(s) i)
+  E-0009 asset_tag: no_change (the trainer proposed no edits)
+  E-0010 asset_tag: predicted 10 fixed, measured 18 fixed / 0 broken, gain +18.0 → accepted
+Your prediction record: predicted minus measured fixes averages -47.2 cells over 8 experiments; 7 of 8 proposals passed the gate.
+Bundle: 62 card lines · 7 tools · 22 memory entries · 7744 characters
+Knowledge base: 10 items (0 proven, 0 transferred and unverified here)
+Coaching from the senior after round 7: Before closing a field with no edits, run the check you named in your own "doubt" or "would_disprove" line; "no key found" counts only after you have tested the keys. · Before proposing any format conversion, profile the labels of the whole field, including the cases that are already correct, not just the error notes. · Give your prediction as two numbers: cited cells you expect to turn right, and unseen cells you expect the same rule to reach.
+Budget: $3.55 of $8.00 spent

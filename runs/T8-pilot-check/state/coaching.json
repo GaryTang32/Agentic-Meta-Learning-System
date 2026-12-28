@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before closing a field with no edits, run the check you named in your own \"doubt\" or \"would_disprove\" line; \"no key found\" counts only after you have tested the keys.",
+    "Before proposing any format conversion, profile the labels of the whole field, including the cases that are already correct, not just the error notes.",
+    "Give your prediction as two numbers: cited cells you expect to turn right, and unseen cells you expect the same rule to reach."
+  ],
+  "round": 7
+}
