@@ -41,6 +41,16 @@ No other run was restarted after its rounds had ended: I checked every `run_resu
 From 28 Dec 08:11 (the lane of `T5-113-warm`) and 08:15 (the other two lanes) the driver checks for an ended run before it restarts one and then takes only the locked test.
 `scripts/` is frozen, so the check is in the driver outside the repository, not in `run_one.sh`.
 
+## A run that reached its spending cap
+
+`runs/T5-111-store` reached its cap of $10 on 28 Dec 09:13, inside round 6 (senior $6.76, extractor $2.74, trainer
+$0.50; 2,296 model calls). Rounds 1 to 5 are sealed. The registration says "A run that reaches its budget cap is
+analysed as it stands", so the run ends there. It has no locked test, because the test is paid from the same cap.
+`amls verify` passes 16 of 16. The cap was not raised.
+
+The driver waited for a locked test and so held the lane of the store runs from 09:13 to 10:01. From then it takes
+a run stopped by its cap as finished, commits it as it stands and goes on.
+
 ## What was seen before the analysis
 
 While checking progress I saw the last lines of the run logs: round lines with the training and validation scores
