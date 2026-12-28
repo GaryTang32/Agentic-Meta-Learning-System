@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before proposing no edit, call the errors tool for the field and assign every listed case to a cause; do not rely on the cases that already have notes.",
+    "When the brief's error count and the errors tool disagree, look at the label status marks on the listed cases and settle the difference in the same step.",
+    "When you call a cause too small to act on, state its case count from the current error list and name what you checked to separate it from the cases that are right."
+  ],
+  "round": 3
+}

@@ -1,0 +1,2057 @@
+{
+  "nodes": {
+    "Approach": [
+      {
+        "asked_senior": false,
+        "id": "workorders/A:E-0001",
+        "problem": "workorders",
+        "rethought": false,
+        "skills": "",
+        "text": "Compared the extractor outputs and labels in the four shown cases; the values were right and only the form differed.",
+        "tools": ""
+      },
+      {
+        "asked_senior": false,
+        "id": "workorders/A:E-0002",
+        "problem": "workorders",
+        "rethought": false,
+        "skills": "",
+        "text": "I read the notes of all three fields and found the same empty answer in each. I ran crosstab for each key-to-code pair, which showed consistency of 57–100%. I chose learn_mapping. When the code's check flagged a total_cost break, I judged it noise and withdrew the card rewrites.",
+        "tools": "crosstab×3"
+      },
+      {
+        "asked_senior": true,
+        "id": "workorders/A:E-0003",
+        "problem": "workorders",
+        "rethought": false,
+        "skills": "",
+        "text": "Read the notes for each absent-line case and asked the senior. Ran doc_search \"arrant\" to see the wording variants: only \"Warranty: Yes/No\" appears. Reran the crosstabs on site_name, fault_class and technician_name for the unexplained cases: all YES because of how support is defined, so no key separates the labels.",
+        "tools": "ask_senior > doc_search > crosstab×3"
+      },
+      {
+        "asked_senior": false,
+        "id": "workorders/A:E-0004",
+        "problem": "workorders",
+        "rethought": false,
+        "skills": "",
+        "text": "Read the notes of the 11 cases and found the same window line in each. Checked that the window-to-label mapping is consistent in all 11. Compared with K-0003, whose key crosstab missed the window line. After the code's sample run, shortened the card, made 48 h = P3 explicit and removed the document-type list that may have disturbed the cost fields.",
+        "tools": ""
+      },
+      {
+        "asked_senior": true,
+        "id": "workorders/A:E-0005",
+        "problem": "workorders",
+        "rethought": false,
+        "skills": "",
+        "text": "I ran label_profile (46 padded, 14 stripped), then shape crosstabs by site_name, fault_class and technician_name. Only site_name separated the shapes. The senior told me to compare Corran Bay cases; I opened a case of that problem and a case of that problem and found no visible difference, so I keyed the rule on Juniper Lane Bakery only. The lint refused example values in the rule text, so I removed them.",
+        "tools": "label_profile > crosstab×4 > case×3 > ask_senior > errors > doc_search×2"
+      },
+      {
+        "asked_senior": true,
+        "id": "workorders/A:E-0006",
+        "problem": "workorders",
+        "rethought": false,
+        "skills": "",
+        "text": "Read the notes, ran doc_search on both window texts, and confirmed that all three empty cases print a window line and no Priority: line. Extended the lookup and relaxed step 3.",
+        "tools": "crosstab > doc_search×3 > ask_senior"
+      },
+      {
+        "asked_senior": true,
+        "id": "workorders/A:E-0007",
+        "problem": "workorders",
+        "rethought": false,
+        "skills": "",
+        "text": "Read the crosstab of site_name to site_code and found Corran at 4 of 7. Opened a case of that problem and a case of that problem, found the extractor empty in both, and saw no printed field that separates the codes. Asked the senior, who directed a single-entry test. The lint refused that entry, so I withdrew it.",
+        "tools": "ask_senior > doc_search > crosstab > case×2"
+      }
+    ],
+    "Cause": [
+      {
+        "cases": 13,
+        "id": "workorders/cause:site-code-not-printed-needs-name-to-code-mapping",
+        "name": "site code not printed, needs name-to-code mapping",
+        "notes": 13,
+        "problem": "workorders",
+        "suggested": "mapping",
+        "text": "The Corran Bay Terminal code is not printed and has no memory entry, so the extractor leaves site_code empty, but the labels agree in only 4 of 7 cases."
+      },
+      {
+        "cases": 3,
+        "id": "workorders/cause:same-site-name-conflicting-site-code-label",
+        "name": "same site name, conflicting site code label",
+        "notes": 3,
+        "problem": "workorders",
+        "suggested": "none",
+        "text": "Minority labels at Lowther, Kirkstead and Corran are another site's code, with nothing printed to explain them."
+      },
+      {
+        "cases": 12,
+        "id": "workorders/cause:class-to-code-mapping-not-applied",
+        "name": "class-to-code mapping not applied",
+        "notes": 12,
+        "problem": "workorders",
+        "suggested": "mapping",
+        "text": "The fault code is not printed, and the extractor had no memory to look it up in, so it left the field empty."
+      },
+      {
+        "cases": 6,
+        "id": "workorders/cause:id-not-printed-set-by-technician-name",
+        "name": "id not printed, set by technician name",
+        "notes": 6,
+        "problem": "workorders",
+        "suggested": "mapping",
+        "text": "The technician id is not printed, but the technician name determines it."
+      },
+      {
+        "cases": 6,
+        "id": "workorders/cause:set-by-technician-name",
+        "name": "set by technician name",
+        "notes": 6,
+        "problem": "workorders",
+        "suggested": "mapping",
+        "text": "The same mechanism as the previous technician cause, worded differently."
+      },
+      {
+        "cases": 6,
+        "id": "workorders/cause:warranty-line-absent-label-no",
+        "name": "warranty line absent, label no",
+        "notes": 6,
+        "problem": "workorders",
+        "suggested": "rule",
+        "text": "No warranty mention anywhere, the extractor returns empty, and the label is NO."
+      },
+      {
+        "cases": 2,
+        "id": "workorders/cause:warranty-line-absent",
+        "name": "warranty line absent",
+        "notes": 2,
+        "problem": "workorders",
+        "suggested": "rule",
+        "text": ""
+      },
+      {
+        "cases": 4,
+        "id": "workorders/cause:warranty-line-absent-label-yes",
+        "name": "warranty line absent, label yes",
+        "notes": 4,
+        "problem": "workorders",
+        "suggested": "none",
+        "text": "The line is absent, the label is YES, and nothing printed explains it."
+      },
+      {
+        "cases": 11,
+        "id": "workorders/cause:priority-derived-from-response-window",
+        "name": "priority derived from response window",
+        "notes": 11,
+        "problem": "workorders",
+        "suggested": "rule",
+        "text": "When the Priority line is absent, the printed response window (2/8/24/48 hours) determines the priority code, but the extractor left it empty or guessed."
+      },
+      {
+        "cases": 1,
+        "id": "workorders/cause:urgent-labelled-p2",
+        "name": "urgent labelled p2",
+        "notes": 1,
+        "problem": "workorders",
+        "suggested": "none",
+        "text": "One case labels \"Priority: Urgent\" as P2 with no visible reason."
+      },
+      {
+        "cases": 8,
+        "id": "workorders/cause:leading-zeros-stripped-in-label",
+        "name": "leading zeros stripped in label",
+        "notes": 8,
+        "problem": "workorders",
+        "suggested": "tool",
+        "text": "At some sites the label drops the zeros after AT- while the documents print the padded tag."
+      },
+      {
+        "cases": 3,
+        "id": "workorders/cause:label-tag-not-in-documents",
+        "name": "label tag not in documents",
+        "notes": 3,
+        "problem": "workorders",
+        "suggested": "none",
+        "text": "Several asset_tag labels appear nowhere in the documents and share no pattern."
+      },
+      {
+        "cases": 3,
+        "id": "workorders/cause:response-window-missing-from-lookup-table",
+        "name": "response window missing from lookup table",
+        "notes": 3,
+        "problem": "workorders",
+        "suggested": "rule",
+        "text": "The priority lookup lacked the 4 h and 72 h windows, and step 3 blocked P1 for 4 h."
+      },
+      {
+        "cases": 0,
+        "id": "workorders/cause:date-and-number-format",
+        "name": "date and number format",
+        "notes": 0,
+        "problem": "workorders",
+        "text": "Extractor copies the printed form of dates, hours and costs, while labels use ISO dates and two-decimal numbers."
+      },
+      {
+        "cases": 0,
+        "id": "workorders/cause:priority-and-follow-up-coding",
+        "name": "priority and follow_up coding",
+        "notes": 0,
+        "problem": "workorders",
+        "text": "Priority words map to P1/P2/P3 and follow_up is a YES/NO from a checkbox with a default of NO."
+      }
+    ],
+    "ErrorType": [
+      {
+        "id": "format",
+        "meaning": "output equals the label after normalising: a format or scoring issue"
+      },
+      {
+        "id": "wrong_candidate",
+        "meaning": "label and output both appear in the documents: the wrong candidate was chosen"
+      },
+      {
+        "id": "reading",
+        "meaning": "the label appears in the documents but the output does not: a reading error"
+      },
+      {
+        "id": "empty_output",
+        "meaning": "the output is empty: the value was not located"
+      },
+      {
+        "id": "should_be_empty",
+        "meaning": "the label is empty but the extractor returned a value"
+      },
+      {
+        "id": "label_not_in_docs",
+        "meaning": "the label appears nowhere in the documents: mapped, derived, default or unsupported"
+      }
+    ],
+    "Experiment": [
+      {
+        "broken": 2,
+        "chosen_by": "code",
+        "claim": "Format cards for dates, hours, costs, priority and the YES/NO fields will fix most of the format errors, and every field gets a card so none is disturbed.",
+        "escalated": false,
+        "fixed": 200,
+        "gain": 204.5,
+        "id": "workorders/E-0001",
+        "kind": "bootstrap",
+        "predicted": 150,
+        "problem": "workorders",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 6.16,
+        "unseen_gain": 64.5,
+        "verdict": "accepted",
+        "why": "the bundle is empty"
+      },
+      {
+        "broken": 0,
+        "chosen_by": "trainer",
+        "claim": "Each of the three codes is a mapping from a printed key (site name, fault class, technician name), and loading the learned memory entries fixes the empty answers.",
+        "escalated": false,
+        "fixed": 163,
+        "gain": 163.0,
+        "id": "workorders/E-0002",
+        "kind": "fix",
+        "predicted": 90,
+        "problem": "workorders",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 1,
+        "threshold": 2.0,
+        "unseen_gain": 54.0,
+        "verdict": "accepted",
+        "why": "All three are wrong on every clean training cell (40/40) with the hint label_not_in_docs. That points to one shared cause, probably a label format or code mapping the extractor does not apply. I will check this with crosstab and label_profile when I write the notes."
+      },
+      {
+        "broken": 0,
+        "chosen_by": "trainer",
+        "claim": "Writing NO when the documents mention warranty nowhere turns the empty NO-labelled cases right without touching printed cases.",
+        "escalated": false,
+        "fixed": 13,
+        "gain": 13.5,
+        "id": "workorders/E-0003",
+        "kind": "fix",
+        "predicted": 9,
+        "problem": "workorders",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 2,
+        "threshold": 2.0,
+        "unseen_gain": 5.0,
+        "verdict": "accepted",
+        "why": "Warranty has 8 stable empty-output errors, a single pattern that a when_not_found default can address. The other 9 warranty errors have labels not in the documents, so I leave them alone for now. Priority and asset_tag are recorded as not derivable."
+      },
+      {
+        "broken": 0,
+        "chosen_by": "trainer",
+        "claim": "When no Priority: line is printed, the \"Response required within N hours\" line maps to the priority code (2 h = P1, 8 h = P2, 24 h = P2, 48 h = P3).",
+        "escalated": false,
+        "fixed": 20,
+        "gain": 22.0,
+        "id": "workorders/E-0004",
+        "kind": "fix",
+        "predicted": 14,
+        "problem": "workorders",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 2,
+        "threshold": 2.0,
+        "unseen_gain": 6.5,
+        "verdict": "accepted",
+        "why": "Priority has the most stable errors, 20 of 40 clean cells, all marked label_not_in_docs. I will crosstab it against the visible keys (asset, site, fault class) first. If none predicts it above about 70%, I will record it as not derivable and not write a lookup."
+      },
+      {
+        "broken": 0,
+        "chosen_by": "trainer",
+        "claim": "At Juniper Lane Bakery the asset tag label is the printed tag with the zeros after \"AT-\" removed; other sites copy it as printed.",
+        "escalated": false,
+        "fixed": 9,
+        "gain": 9.0,
+        "id": "workorders/E-0005",
+        "kind": "fix",
+        "predicted": 8,
+        "problem": "workorders",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 3,
+        "threshold": 2.0,
+        "unseen_gain": 4.0,
+        "verdict": "accepted",
+        "why": "asset_tag has the most stable errors (11 of 40 clean cells, all hinted label_not_in_docs) and no proposal yet. Before recording it as underivable, I will read the documents of several empty cases for a differently worded line that carries the tag, as the senior advised, and I will siz …[truncated]"
+      },
+      {
+        "broken": 0,
+        "chosen_by": "trainer",
+        "claim": "Extending the priority lookup with 4 h and 72 h windows, and relaxing the P1 guard, turns right the cells whose window line is printed but missing from the table.",
+        "escalated": false,
+        "fixed": 7,
+        "gain": 7.5,
+        "id": "workorders/E-0006",
+        "kind": "fix",
+        "predicted": 5,
+        "problem": "workorders",
+        "reason": "",
+        "repair": "",
+        "rethought": false,
+        "round": 3,
+        "threshold": 2.0,
+        "unseen_gain": 4.0,
+        "verdict": "accepted",
+        "why": "These three fields hold the most stable errors (6, 5 and 4), all hinted label_not_in_docs. Per the senior's coaching, I will first read the documents of those empty cases for differently worded lines that carry the value, and I will size predictions by counting every case that meets the condition."
+      },
+      {
+        "chosen_by": "trainer",
+        "claim": "No bundle edit can reliably fix the remaining site_code errors, because the Corran code is unstable and the other conflicts have no printed explanation.",
+        "escalated": false,
+        "id": "workorders/E-0007",
+        "kind": "fix",
+        "predicted": 0,
+        "problem": "workorders",
+        "reason": "the trainer proposed no edits",
+        "repair": "",
+        "rethought": false,
+        "round": 4,
+        "verdict": "no_change",
+        "why": "Three of the five site_code errors are empty answers where the code is not printed in the documents. A site_name-to-site_code mapping applied only when the documents are silent should fill them. The other two errors look like suspect labels and get no rule."
+      }
+    ],
+    "Field": [
+      {
+        "id": "workorders/work_order_number",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/site_name",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/site_code",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/asset_tag",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/manufacturer",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/fault_class",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/fault_code",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/priority",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/reported_date",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/completed_date",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/technician_name",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/technician_id",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/labour_hours",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/downtime_minutes",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/parts_cost",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/total_cost",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/warranty",
+        "problem": "workorders"
+      },
+      {
+        "id": "workorders/follow_up",
+        "problem": "workorders"
+      }
+    ],
+    "FixKind": [
+      {
+        "id": "rule"
+      },
+      {
+        "id": "tool"
+      },
+      {
+        "id": "memory"
+      },
+      {
+        "id": "keyed rule"
+      },
+      {
+        "id": "mapping"
+      },
+      {
+        "id": "group"
+      },
+      {
+        "id": "none"
+      },
+      {
+        "id": "other"
+      }
+    ],
+    "Pattern": [
+      {
+        "id": "letter_for_digit",
+        "meaning": "a letter stands where the label has a digit"
+      },
+      {
+        "id": "digit_for_letter",
+        "meaning": "a digit stands where the label has a letter"
+      },
+      {
+        "id": "characters_differ",
+        "meaning": "the same length, with one or two other characters"
+      },
+      {
+        "id": "case_or_spacing",
+        "meaning": "differs only in upper and lower case, spaces or punctuation"
+      },
+      {
+        "id": "extra_at_start",
+        "meaning": "the answer is the label with something in front of it"
+      },
+      {
+        "id": "missing_at_start",
+        "meaning": "the answer is the label without its beginning"
+      },
+      {
+        "id": "extra_at_end",
+        "meaning": "the answer is the label with something after it"
+      },
+      {
+        "id": "missing_at_end",
+        "meaning": "the answer is the label without its end"
+      },
+      {
+        "id": "day_month_exchanged",
+        "meaning": "both are dates, with day and month exchanged"
+      },
+      {
+        "id": "date_differs",
+        "meaning": "both are dates, and they differ"
+      },
+      {
+        "id": "number_differs",
+        "meaning": "both are numbers, and they differ"
+      },
+      {
+        "id": "parts_reordered",
+        "meaning": "the same parts in another order"
+      },
+      {
+        "id": "empty_answer",
+        "meaning": "the answer is empty"
+      },
+      {
+        "id": "answer_not_expected",
+        "meaning": "the label is empty and the answer is not"
+      },
+      {
+        "id": "another_value",
+        "meaning": "a different value altogether"
+      }
+    ],
+    "Problem": [
+      {
+        "id": "workorders/workorders"
+      }
+    ],
+    "Rival": [
+      {
+        "id": "workorders/R:E-0003:1",
+        "problem": "workorders",
+        "ruled_out": "The unprinted-only crosstab reads 100% YES only because NO cases count as supported, so a YES default would lose 9 of 17 cells.",
+        "text": "A YES default for absent lines."
+      },
+      {
+        "id": "workorders/R:E-0004:1",
+        "problem": "workorders",
+        "ruled_out": "The window value agrees with the label in 11 of 11 cases, while site and fault-class keys reach only 33–57%.",
+        "text": "The priority depends on the site or the fault class."
+      },
+      {
+        "id": "workorders/R:E-0005:1",
+        "problem": "workorders",
+        "ruled_out": "Corran Bay Terminal holds both forms with no visible document difference, so no other key explained it.",
+        "text": "The stripping depends on technician or fault class."
+      },
+      {
+        "id": "workorders/R:E-0007:1",
+        "problem": "workorders",
+        "ruled_out": "a case of that problem and a case of that problem show no printed field tracking the code; a case of that problem and the S-5391 case were not opened",
+        "text": "The Corran codes follow a hidden convention."
+      }
+    ],
+    "Skill": [],
+    "Solution": [
+      {
+        "expect": 120,
+        "id": "workorders/S:E-0001:1",
+        "kind": "rule",
+        "outcome": "accepted",
+        "problem": "workorders",
+        "text": "Format rules on the date, labour_hours and parts_cost cards."
+      },
+      {
+        "expect": 40,
+        "id": "workorders/S:E-0001:2",
+        "kind": "rule",
+        "outcome": "accepted",
+        "problem": "workorders",
+        "text": "Mapping and checkbox rules on the priority and follow_up cards."
+      },
+      {
+        "expect": 10,
+        "id": "workorders/S:E-0002:1",
+        "kind": "mapping",
+        "outcome": "accepted",
+        "problem": "workorders",
+        "text": "Map fault_class to fault_code."
+      },
+      {
+        "expect": 10,
+        "id": "workorders/S:E-0002:2",
+        "kind": "mapping",
+        "outcome": "accepted",
+        "problem": "workorders",
+        "text": "Map site_name to site_code."
+      },
+      {
+        "expect": 10,
+        "id": "workorders/S:E-0002:3",
+        "kind": "mapping",
+        "outcome": "accepted",
+        "problem": "workorders",
+        "text": "Map technician_name to technician_id."
+      },
+      {
+        "expect": 5,
+        "id": "workorders/S:E-0002:4",
+        "kind": "mapping",
+        "outcome": "accepted",
+        "problem": "workorders",
+        "text": "The technician_name mapping covers these cells too."
+      },
+      {
+        "id": "workorders/S:E-0002:5",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "workorders",
+        "text": "Left alone: one case, no visible difference, probably a wrong label."
+      },
+      {
+        "expect": 9,
+        "id": "workorders/S:E-0003:1",
+        "kind": "rule",
+        "named": 6,
+        "outcome": "accepted",
+        "problem": "workorders",
+        "text": "A when_not_found rule: write NO when \"warranty\" is mentioned nowhere. It also covers absent-line cases beyond those seen.",
+        "turned": 6
+      },
+      {
+        "id": "workorders/S:E-0003:2",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "workorders",
+        "text": "Not derivable: the absent-line labels split 9 NO and 8 YES and no key separates them. The senior agreed."
+      },
+      {
+        "expect": 14,
+        "id": "workorders/S:E-0004:1",
+        "kind": "rule",
+        "named": 11,
+        "outcome": "accepted",
+        "problem": "workorders",
+        "text": "Card procedure: Priority line first, then the lookup 2=P1, 8=P2, 24=P2, 48=P3 from the response window.",
+        "turned": 11
+      },
+      {
+        "id": "workorders/S:E-0004:2",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "workorders",
+        "text": "A single case (a case of that problem) with nothing in the documents to explain it. Probably a wrong label, so no rule."
+      },
+      {
+        "expect": 8,
+        "id": "workorders/S:E-0005:1",
+        "kind": "keyed rule",
+        "named": 5,
+        "outcome": "accepted",
+        "problem": "workorders",
+        "text": "Memory rule on site_name = Juniper Lane Bakery: remove the zeros after AT- from the printed tag.",
+        "turned": 5
+      },
+      {
+        "id": "workorders/S:E-0005:2",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "workorders",
+        "text": "Left alone: three cases show labels borrowed from neighbouring cases, and the senior agreed."
+      },
+      {
+        "expect": 5,
+        "id": "workorders/S:E-0006:1",
+        "kind": "rule",
+        "named": 3,
+        "outcome": "accepted",
+        "problem": "workorders",
+        "text": "Add 4=P1 and 72=P3 to the lookup and allow P1 for N of 2 or 4. It covers any unseen case with those windows.",
+        "turned": 3
+      },
+      {
+        "id": "workorders/S:E-0006:2",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "workorders",
+        "text": "Withdrawn after the lint: 4 of 7 agreement is below the memory bar, so the site has no stable code."
+      },
+      {
+        "id": "workorders/S:E-0006:3",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "workorders",
+        "text": "Left alone as suspect labels. No rule can derive them."
+      },
+      {
+        "id": "workorders/S:E-0006:4",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "workorders",
+        "text": "Left alone as suspect labels, as the senior agreed for a case of that problem and a case of that problem."
+      },
+      {
+        "id": "workorders/S:E-0007:1",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "workorders",
+        "text": "No edit. The entry is below the memory agreement bar, and a rule would have to contain the answer."
+      },
+      {
+        "id": "workorders/S:E-0007:2",
+        "kind": "none",
+        "outcome": "left alone",
+        "problem": "workorders",
+        "text": "The labels look copied from neighbouring records (K-0010). A rule for them would fit noise, so none is written."
+      }
+    ]
+  },
+  "rels": {
+    "ADDRESSED": [
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Cause",
+        "workorders/cause:date-and-number-format",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Cause",
+        "workorders/cause:priority-and-follow-up-coding",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Cause",
+        "workorders/cause:class-to-code-mapping-not-applied",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Cause",
+        "workorders/cause:site-code-not-printed-needs-name-to-code-mapping",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Cause",
+        "workorders/cause:id-not-printed-set-by-technician-name",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Cause",
+        "workorders/cause:set-by-technician-name",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Cause",
+        "workorders/cause:same-site-name-conflicting-site-code-label",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0003",
+        "Cause",
+        "workorders/cause:warranty-line-absent-label-no",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0003",
+        "Cause",
+        "workorders/cause:warranty-line-absent",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0003",
+        "Cause",
+        "workorders/cause:warranty-line-absent-label-yes",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0004",
+        "Cause",
+        "workorders/cause:priority-derived-from-response-window",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0004",
+        "Cause",
+        "workorders/cause:urgent-labelled-p2",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0005",
+        "Cause",
+        "workorders/cause:leading-zeros-stripped-in-label",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0005",
+        "Cause",
+        "workorders/cause:label-tag-not-in-documents",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Cause",
+        "workorders/cause:response-window-missing-from-lookup-table",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Cause",
+        "workorders/cause:site-code-not-printed-needs-name-to-code-mapping",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Cause",
+        "workorders/cause:label-tag-not-in-documents",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Cause",
+        "workorders/cause:same-site-name-conflicting-site-code-label",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0007",
+        "Cause",
+        "workorders/cause:site-code-not-printed-needs-name-to-code-mapping",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0007",
+        "Cause",
+        "workorders/cause:same-site-name-conflicting-site-code-label",
+        {}
+      ]
+    ],
+    "AIMED_AT": [
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 120
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0003",
+        "ErrorType",
+        "empty_output",
+        {
+          "cells": 8
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0003",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 9
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0004",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 20
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0005",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 11
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 15
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0007",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "cells": 5
+        }
+      ]
+    ],
+    "ANSWERS": [
+      [
+        "Solution",
+        "workorders/S:E-0001:1",
+        "Cause",
+        "workorders/cause:date-and-number-format",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0001:2",
+        "Cause",
+        "workorders/cause:priority-and-follow-up-coding",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0002:1",
+        "Cause",
+        "workorders/cause:class-to-code-mapping-not-applied",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0002:2",
+        "Cause",
+        "workorders/cause:site-code-not-printed-needs-name-to-code-mapping",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0002:3",
+        "Cause",
+        "workorders/cause:id-not-printed-set-by-technician-name",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0002:4",
+        "Cause",
+        "workorders/cause:set-by-technician-name",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0002:5",
+        "Cause",
+        "workorders/cause:same-site-name-conflicting-site-code-label",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0003:1",
+        "Cause",
+        "workorders/cause:warranty-line-absent-label-no",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0003:2",
+        "Cause",
+        "workorders/cause:warranty-line-absent-label-yes",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0004:1",
+        "Cause",
+        "workorders/cause:priority-derived-from-response-window",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0004:2",
+        "Cause",
+        "workorders/cause:urgent-labelled-p2",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0005:1",
+        "Cause",
+        "workorders/cause:leading-zeros-stripped-in-label",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0005:2",
+        "Cause",
+        "workorders/cause:label-tag-not-in-documents",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0006:1",
+        "Cause",
+        "workorders/cause:response-window-missing-from-lookup-table",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0006:2",
+        "Cause",
+        "workorders/cause:site-code-not-printed-needs-name-to-code-mapping",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0006:3",
+        "Cause",
+        "workorders/cause:label-tag-not-in-documents",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0006:4",
+        "Cause",
+        "workorders/cause:same-site-name-conflicting-site-code-label",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0007:1",
+        "Cause",
+        "workorders/cause:site-code-not-printed-needs-name-to-code-mapping",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0007:2",
+        "Cause",
+        "workorders/cause:same-site-name-conflicting-site-code-label",
+        {}
+      ]
+    ],
+    "APPROACHED_BY": [
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Approach",
+        "workorders/A:E-0001",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Approach",
+        "workorders/A:E-0002",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0003",
+        "Approach",
+        "workorders/A:E-0003",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0004",
+        "Approach",
+        "workorders/A:E-0004",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0005",
+        "Approach",
+        "workorders/A:E-0005",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Approach",
+        "workorders/A:E-0006",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0007",
+        "Approach",
+        "workorders/A:E-0007",
+        {}
+      ]
+    ],
+    "CONSIDERED": [
+      [
+        "Experiment",
+        "workorders/E-0003",
+        "Rival",
+        "workorders/R:E-0003:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0004",
+        "Rival",
+        "workorders/R:E-0004:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0005",
+        "Rival",
+        "workorders/R:E-0005:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0007",
+        "Rival",
+        "workorders/R:E-0007:1",
+        {}
+      ]
+    ],
+    "HAS_PATTERN": [
+      [
+        "Cause",
+        "workorders/cause:site-code-not-printed-needs-name-to-code-mapping",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 13
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:same-site-name-conflicting-site-code-label",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 2
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:same-site-name-conflicting-site-code-label",
+        "Pattern",
+        "another_value",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:class-to-code-mapping-not-applied",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 12
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:id-not-printed-set-by-technician-name",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 6
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:set-by-technician-name",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 6
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:warranty-line-absent-label-no",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 6
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:warranty-line-absent",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 2
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:warranty-line-absent-label-yes",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 4
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:priority-derived-from-response-window",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 10
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:priority-derived-from-response-window",
+        "Pattern",
+        "characters_differ",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:urgent-labelled-p2",
+        "Pattern",
+        "characters_differ",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:leading-zeros-stripped-in-label",
+        "Pattern",
+        "another_value",
+        {
+          "n": 8
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:label-tag-not-in-documents",
+        "Pattern",
+        "another_value",
+        {
+          "n": 3
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:response-window-missing-from-lookup-table",
+        "Pattern",
+        "empty_answer",
+        {
+          "n": 3
+        }
+      ]
+    ],
+    "OF_KIND": [
+      [
+        "Solution",
+        "workorders/S:E-0001:1",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0001:2",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0002:1",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0002:2",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0002:3",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0002:4",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0002:5",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0003:1",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0003:2",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0004:1",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0004:2",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0005:1",
+        "FixKind",
+        "keyed rule",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0005:2",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0006:1",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0006:2",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0006:3",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0006:4",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0007:1",
+        "FixKind",
+        "none",
+        {}
+      ],
+      [
+        "Solution",
+        "workorders/S:E-0007:2",
+        "FixKind",
+        "none",
+        {}
+      ]
+    ],
+    "OF_TYPE": [
+      [
+        "Cause",
+        "workorders/cause:site-code-not-printed-needs-name-to-code-mapping",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 13
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:same-site-name-conflicting-site-code-label",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 3
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:class-to-code-mapping-not-applied",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 12
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:id-not-printed-set-by-technician-name",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 6
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:set-by-technician-name",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 6
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:warranty-line-absent-label-no",
+        "ErrorType",
+        "empty_output",
+        {
+          "n": 6
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:warranty-line-absent",
+        "ErrorType",
+        "empty_output",
+        {
+          "n": 2
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:warranty-line-absent-label-yes",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 4
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:priority-derived-from-response-window",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 11
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:urgent-labelled-p2",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 1
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:leading-zeros-stripped-in-label",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 8
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:label-tag-not-in-documents",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 3
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:response-window-missing-from-lookup-table",
+        "ErrorType",
+        "label_not_in_docs",
+        {
+          "n": 3
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:date-and-number-format",
+        "ErrorType",
+        "format",
+        {
+          "n": 0
+        }
+      ],
+      [
+        "Cause",
+        "workorders/cause:priority-and-follow-up-coding",
+        "ErrorType",
+        "format",
+        {
+          "n": 0
+        }
+      ]
+    ],
+    "PROPOSED": [
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Solution",
+        "workorders/S:E-0001:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Solution",
+        "workorders/S:E-0001:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Solution",
+        "workorders/S:E-0002:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Solution",
+        "workorders/S:E-0002:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Solution",
+        "workorders/S:E-0002:3",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Solution",
+        "workorders/S:E-0002:4",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Solution",
+        "workorders/S:E-0002:5",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0003",
+        "Solution",
+        "workorders/S:E-0003:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0003",
+        "Solution",
+        "workorders/S:E-0003:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0004",
+        "Solution",
+        "workorders/S:E-0004:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0004",
+        "Solution",
+        "workorders/S:E-0004:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0005",
+        "Solution",
+        "workorders/S:E-0005:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0005",
+        "Solution",
+        "workorders/S:E-0005:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Solution",
+        "workorders/S:E-0006:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Solution",
+        "workorders/S:E-0006:2",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Solution",
+        "workorders/S:E-0006:3",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Solution",
+        "workorders/S:E-0006:4",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0007",
+        "Solution",
+        "workorders/S:E-0007:1",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0007",
+        "Solution",
+        "workorders/S:E-0007:2",
+        {}
+      ]
+    ],
+    "RELATED": [],
+    "RIVAL_OF": [
+      [
+        "Rival",
+        "workorders/R:E-0003:1",
+        "Cause",
+        "workorders/cause:warranty-line-absent-label-yes",
+        {}
+      ],
+      [
+        "Rival",
+        "workorders/R:E-0004:1",
+        "Cause",
+        "workorders/cause:priority-derived-from-response-window",
+        {}
+      ],
+      [
+        "Rival",
+        "workorders/R:E-0005:1",
+        "Cause",
+        "workorders/cause:leading-zeros-stripped-in-label",
+        {}
+      ],
+      [
+        "Rival",
+        "workorders/R:E-0007:1",
+        "Cause",
+        "workorders/cause:site-code-not-printed-needs-name-to-code-mapping",
+        {}
+      ]
+    ],
+    "TARGETS": [
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/work_order_number",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/site_name",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/site_code",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/asset_tag",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/manufacturer",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/fault_class",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/fault_code",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/priority",
+        {
+          "broken": 0,
+          "fixed": 26
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/reported_date",
+        {
+          "broken": 0,
+          "fixed": 48
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/completed_date",
+        {
+          "broken": 0,
+          "fixed": 49
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/technician_name",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/technician_id",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/labour_hours",
+        {
+          "broken": 0,
+          "fixed": 41
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/downtime_minutes",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/parts_cost",
+        {
+          "broken": 1,
+          "fixed": 9
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/total_cost",
+        {
+          "broken": 1,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/warranty",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "Field",
+        "workorders/follow_up",
+        {
+          "broken": 0,
+          "fixed": 27
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Field",
+        "workorders/site_code",
+        {
+          "broken": 0,
+          "fixed": 51
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Field",
+        "workorders/fault_code",
+        {
+          "broken": 0,
+          "fixed": 56
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "Field",
+        "workorders/technician_id",
+        {
+          "broken": 0,
+          "fixed": 56
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0003",
+        "Field",
+        "workorders/warranty",
+        {
+          "broken": 0,
+          "fixed": 13
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0004",
+        "Field",
+        "workorders/priority",
+        {
+          "broken": 0,
+          "fixed": 20
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0005",
+        "Field",
+        "workorders/asset_tag",
+        {
+          "broken": 0,
+          "fixed": 9
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Field",
+        "workorders/asset_tag",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Field",
+        "workorders/site_code",
+        {
+          "broken": 0,
+          "fixed": 0
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "Field",
+        "workorders/priority",
+        {
+          "broken": 0,
+          "fixed": 7
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0007",
+        "Field",
+        "workorders/site_code",
+        {}
+      ]
+    ],
+    "USED_FIX": [
+      [
+        "Experiment",
+        "workorders/E-0001",
+        "FixKind",
+        "rule",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0002",
+        "FixKind",
+        "mapping",
+        {}
+      ],
+      [
+        "Experiment",
+        "workorders/E-0003",
+        "FixKind",
+        "rule",
+        {
+          "named": 8,
+          "turned": 7
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0004",
+        "FixKind",
+        "rule",
+        {
+          "named": 11,
+          "turned": 11
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0005",
+        "FixKind",
+        "keyed rule",
+        {
+          "named": 5,
+          "turned": 5
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0006",
+        "FixKind",
+        "rule",
+        {
+          "named": 3,
+          "turned": 3
+        }
+      ],
+      [
+        "Experiment",
+        "workorders/E-0007",
+        "FixKind",
+        "none",
+        {}
+      ]
+    ],
+    "USED_SKILL": []
+  }
+}
