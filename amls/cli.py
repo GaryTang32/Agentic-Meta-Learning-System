@@ -103,17 +103,29 @@ def cmd_run(a) -> None:
     print(f"round 0: baseline train raw {r0['baseline']['train_raw']:.1%} · val raw {r0['baseline']['val_raw']:.1%} · "
           f"{r0['baseline']['train_flips']} training cells flipped between identical runs · "
           f"{r0['ceiling']['explained_share']:.1%} of training labels have a known path from the documents")
-    for _ in range(a.rounds):
+    # A run that was cut off between its last round and its locked test had ended its rounds. Run again, it takes
+    # the test it owes and no new round: the rounds loop had stopped, and another round would be a different run.
+    owed = ctx.ws.state("pending_test", {})
+    if owed:
+        ctx.ws.event("rounds_not_resumed", round=owed["round"], why=owed["why"])
+        print(f"the rounds of this run had ended ({owed['why']}, after round {owed['round']}) and it was cut off before its "
+              "locked test; taking that test now, with no new round")
+    why = "every round asked for was made"
+    for _ in range(0 if owed else a.rounds):
         r = loop.run_round(ctx)
         _round_line(r)
         if not r["experiments"]:
             stop = next((m for m in reversed(r.get("moves") or []) if m["move"] == "stop"), None)
             if stop and stop.get("chosen_by") == "trainer":
+                why = "the trainer chose to stop"
                 print("   the trainer chose to stop; no proposal was made this round")
             else:
+                why = "code found nothing a proposal could be judged on"
                 print("   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping")
             break
-    if a.test:
+    if a.test or owed:
+        if not owed:
+            ctx.ws.save_state("pending_test", {"round": ctx.ws.state("round")["n"], "why": why})
         t = loop.final_test(ctx)
         print(f"locked test (use {t['use']}): shipped bundle {t['version']} raw {t['test_raw']:.1%} · empty bundle {t['test_raw_v000']:.1%}")
     print(f"spent ${ctx.llm.spent:.2f}")

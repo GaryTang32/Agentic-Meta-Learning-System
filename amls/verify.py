@@ -9,7 +9,7 @@ import re
 from collections import Counter
 
 from . import audit, gate
-from .bundle import Bundle, lint
+from .bundle import ANY_IDENTIFIER, Bundle, lint
 from .util import norm
 
 
@@ -86,9 +86,8 @@ def run(ctx) -> list[tuple[str, bool, str]]:
         f"{n_ts} prompts scanned for {len(secrets)} markers unique to validation and test cases" + (": " + "; ".join(leaks[:3]) if leaks else ""))
 
     # 4. The extractor never saw a case identifier, the experiment log or the knowledge base.
-    marks = re.compile(r"\bc\d{4}\b|\bE-\d{4}\b|\bK-\d{4}\b")
     bad = [c["id"] for c in calls if c["role"] == "extractor"
-           and marks.search(blobs.get(c["system"], "") + blobs.get(c["prompt"], ""))]
+           and ANY_IDENTIFIER.search(blobs.get(c["system"], "") + blobs.get(c["prompt"], ""))]
     add("No extractor prompt contains a case, experiment or knowledge-base identifier", not bad,
         f"{sum(1 for c in calls if c['role'] == 'extractor')} extractor prompts scanned, {len(bad)} with a marker")
 

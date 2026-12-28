@@ -25,6 +25,24 @@ def test_lint_rejects_a_case_identifier(fresh):
     assert any("case identifier" in v for v in _lint(fresh, b))
 
 
+@pytest.mark.parametrize("text, what", [("Carried over unchanged from E-0003.", "an experiment identifier"),
+                                        ("As lesson K-0012 says, copy the total as printed.", "a knowledge-base identifier")])
+def test_lint_rejects_an_identifier_of_the_record(fresh, text, what):
+    """An experiment number in a card note reached 73 extractor prompts in one real run: the lint looked for case
+    identifiers only, while verify looks for all three."""
+    b, _, _ = _cand(fresh, [{"op": "set_card", "field": "total_amount", "sections": {"limits": text}}])
+    found = _lint(fresh, b)
+    assert any(what in v and "card total_amount" in v for v in found)
+    assert not any("case identifier" in v for v in found)
+
+
+def test_lint_and_verify_look_for_the_same_identifiers():
+    from amls.bundle import ANY_IDENTIFIER, IDENTIFIERS
+    for sample in ("c0042", "E-0003", "K-0012"):
+        assert ANY_IDENTIFIER.search(f"see {sample} here") and sum(bool(rx.search(sample)) for _, rx, _ in IDENTIFIERS) == 1
+    assert not ANY_IDENTIFIER.search("order E-12, part K-5 and code c12 are ordinary text")
+
+
 def test_lint_rejects_a_list_of_answers(fresh):
     answers = [fresh.train.labels(c)["quote_number"] for c in fresh.train.case_ids[:6]]
     b, _, _ = _cand(fresh, [{"op": "set_card", "field": "quote_number", "sections": {"known_cases": "One of: " + ", ".join(answers)}}])
@@ -460,6 +478,39 @@ def test_the_command_line_stops_cleanly_when_usage_runs_out(problem, tmp_path, c
     assert stop.value.code == 3 and "STOPPED" in capsys.readouterr().out
     from amls.context import Context
     assert Context.open(ws).ws.read("events")[-1]["type"] == "run_stopped"
+
+
+def test_a_run_cut_off_before_its_locked_test_takes_the_test_and_no_new_round(problem, tmp_path, capsys, monkeypatch):
+    """One real run had ended its rounds and was cut off during its locked test. Started again, it began a new round:
+    only the round counter was read. The run now remembers that it owes a test."""
+    from amls import cli
+    from amls.context import Context
+    ws = str(tmp_path / "w")
+    loop.init(str(problem), ws, backend="sim", flow="classic", steps_per_round=4)
+    real = loop.final_test
+
+    def cut(ctx):
+        raise RuntimeError("the machine stopped")
+    monkeypatch.setattr(loop, "final_test", cut)
+    with pytest.raises(RuntimeError):
+        cli.main(["run", "--workspace", ws, "--rounds", "10", "--test"])
+    before = Context.open(ws)
+    made = before.ws.state("round")["n"]
+    owed = before.ws.state("pending_test")
+    assert 0 < made < 10 and owed["round"] == made and not before.ws.read("tests")
+
+    monkeypatch.setattr(loop, "final_test", real)
+    capsys.readouterr()
+    cli.main(["run", "--workspace", ws, "--rounds", str(10 - made), "--test"])     # what a restart script would ask for
+    out = capsys.readouterr().out
+    after = Context.open(ws)
+    assert "no new round" in out and "locked test (use 1)" in out
+    assert after.ws.state("round")["n"] == made and len(after.ws.read("tests")) == 1
+    assert sum(1 for e in after.ws.read("events") if e["type"] == "round_started") == made
+    assert any(e["type"] == "rounds_not_resumed" for e in after.ws.read("events")) and after.ws.state("pending_test") == {}
+
+    cli.main(["run", "--workspace", ws, "--rounds", "1"])       # asked for after the test, a further round is a choice
+    assert Context.open(ws).ws.state("round")["n"] == made + 1
 
 
 def test_the_third_problem_generates_and_runs_end_to_end(tmp_path):

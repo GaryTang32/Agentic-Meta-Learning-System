@@ -818,6 +818,7 @@ def final_test(ctx) -> dict:
     rec["test_raw_v000"] = round(sum(gate.mean(v) for v in base.values()) / len(base), 4)
     ws.append("tests", rec)
     ws.save_state("test_uses", {"n": uses["n"]})
+    ws.save_state("pending_test", {})          # the test `amls run` owed, if it was cut off before this one, is taken
     ws.event("locked_test_used", **{k: rec[k] for k in ("version", "use", "test_raw", "test_raw_v000")})
     return rec
 

@@ -264,7 +264,15 @@ def _learn_mapping(b: Bundle, e: dict, exp_id: str, train_view, ledger: dict) ->
 
 # ---- lint: the hard rules, checked by code -----------------------------------
 
-_CASE_ID = re.compile(r"\bc\d{4}\b")
+# Identifiers of the record. None of them may be in a text the extractor reads: a case identifier would point at one
+# case, and an experiment or knowledge-base identifier is a piece of the trainer's own bookkeeping. verify.py scans
+# every extractor prompt for the same three, so a bundle that passes here cannot fail that check.
+IDENTIFIERS = (("a case identifier", re.compile(r"\bc\d{4}\b"), "the bundle must never refer to a specific case"),
+               ("an experiment identifier", re.compile(r"\bE-\d{4}\b"),
+                "the extractor never sees the experiment log; say what the rule is, not where it came from"),
+               ("a knowledge-base identifier", re.compile(r"\bK-\d{4}\b"),
+                "the extractor never sees the knowledge base; say what the rule is, not where it came from"))
+ANY_IDENTIFIER = re.compile("|".join(rx.pattern for _, rx, _ in IDENTIFIERS))
 
 
 def unique_label_values(train_view) -> set[str]:
@@ -298,8 +306,9 @@ def lint(bundle: Bundle, train_view, ledger: dict, approved_keys: list[str], run
             texts[f"keyed rule {_mem_id(m)}"] = m["rule"]
 
     for where, text in texts.items():
-        if _CASE_ID.search(text):
-            v.append(f"{where}: contains a case identifier; the bundle must never refer to a specific case")
+        for what, rx, why in IDENTIFIERS:
+            if rx.search(text):
+                v.append(f"{where}: contains {what}; {why}")
         low = norm(text)
         hits = [u for u in uniq if u in low]
         limit = 1 if where.startswith("tool") else 0 if where.startswith("keyed rule") else LIMITS["examples_per_card"]
