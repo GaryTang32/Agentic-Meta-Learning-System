@@ -53,8 +53,14 @@ analysed as it stands", so the run ends there. It has no locked test, because th
 The driver waited for a locked test and so held the lane of the store runs from 09:13 to 09:58. From then it takes
 a run stopped by its cap as finished, commits it as it stands and goes on.
 
+## The order of the store runs
+
+The store runs were to be made one after another in one lane. When the lane of the runs without the senior had
+finished, on 28 Dec 10:53, I used it to start `T5-115-store` while `T5-112-store` was still running, so the store
+runs are not made in the order of their seeds. The runs do not read each other.
+
 ## What was seen before the analysis
 
 While checking progress I saw the last lines of the run logs: round lines with the training and validation scores
 against the labels, the version of the shipped bundle, and for `T5-113-warm` the locked test score. I did not run any
-analysis script on these runs and did not compare arms.
+analysis script on a test before all of its runs were in.
