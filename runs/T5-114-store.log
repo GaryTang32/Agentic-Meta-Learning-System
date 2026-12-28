@@ -1,0 +1,40 @@
+resuming from the records (138 model calls so far; code 919a3dc)
+round 0: baseline train raw 48.8% · val raw 49.2% · 7 training cells flipped between identical runs · 58.1% of training labels have a known path from the documents
+   move  step 1: fix site_code (trainer) · The crosstab shows site_name predicts site_code in 52 of 60 training cases, with several keys at 100% consiste
+   asked the senior C-0001 while fixing site_code (round 1): 'site_code prediction and held-out cells' · 2 round(s) · closed by the trainer's step ending · $0.25
+round 1: 2 experiments · working v002 · train raw 73.9% clean 80.2% · val raw 75.4% · coverage 92.7%
+   E-0001 bootstrap work_order_number,site_name,site_c accepted    gain +218.0 (threshold 4.5) 
+          first try gained +196.5 but damaged total_cost; repair: accepted after repair
+   E-0002 fix       site_code                          accepted    gain +54.0 (threshold 2.0)  [12 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix fault_code,technician_id (trainer) · Both fields are empty for one reason, a dangling card instruction, and both labels follow an approved key with
+   move  step 1: fix priority (trainer) · The priority errors are a missing printed-word-to-code mapping, and the card gives no mapping. I will write it
+   asked the senior C-0002 while fixing fault_code, technician_id (round 2): 'superseded copies vs live fault class' · 1 round(s) · closed by the trainer's step ending · $0.29
+   asked the senior C-0003 while fixing priority (round 2): 'priority mapping and silent cases' · 1 round(s) · closed by the trainer's step ending · $0.35
+   suspect labels: the trainer named 2, the senior's blind check agreed on 0
+round 2: 2 experiments · working v004 · train raw 86.2% clean 93.5% · val raw 87.3% · coverage 92.5%
+   E-0003 fix       fault_code,technician_id           accepted    gain +109.0 (threshold 2.0)  [24 notes · 1 test run(s)]
+   E-0004 fix       priority                           accepted    gain +21.5 (threshold 2.0)  [12 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix priority (code, overruling the trainer: the reply named no move) · 
+   move  step 1: fix asset_tag (trainer) · Asset_tag holds 14 stable errors, most of them one mechanism: a site-specific zero-padding convention where th
+   asked the senior C-0004 while choosing the next move (round 3): 'priority blanks' · 1 round(s) · closed by the trainer's step ending · $0.32
+   asked the senior C-0005 while fixing priority (round 3): 'priority: response window and silent labels' · 1 round(s) · closed by the trainer's step ending · $0.35
+   asked the senior C-0006 while fixing asset_tag (round 3): 'zero-drop keyed to two sites' · 1 round(s) · closed by the trainer's step ending · $0.37
+   suspect labels: the trainer named 6, the senior's blind check agreed on 1
+round 3: 2 experiments · working v006 · train raw 88.8% clean 97.5% · val raw 88.8% · coverage 91.4%
+   E-0005 fix       priority                           accepted    gain +17.0 (threshold 2.0)  [12 notes · 1 test run(s)]
+   E-0006 fix       asset_tag                          accepted    gain +11.0 (threshold 2.0)  [12 notes]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: fix total_cost (trainer) · Total_cost has 5 stable errors and no proposal yet, and 2 of its hints are reading errors that a card can addr
+   move  step 1: fix priority (trainer) · The priority errors are the only open field with a clear mechanism: three of the five are blank answers on P1 
+   suspect labels: the trainer named 6, the senior's blind check agreed on 1
+round 4: 2 experiments · working v007 · train raw 89.3% clean 98.0% · val raw 89.8% · coverage 91.5%
+   E-0007 fix       total_cost                         no_change    · code ended the step after the notes: the open notes of total_cost name 0 cell(s) a fix cou [5 notes]
+   E-0008 fix       priority                           accepted    gain +7.0 (threshold 2.0)  [3 notes · 1 test run(s)]
+   senior: 6 knowledge operations applied, 0 rejected by code
+   move  step 0: stop  (trainer) · Priority and follow_up still have errors, but the errors I checked do not share a cause that a card or tool co
+round 5: 0 experiments · working v007 · train raw 89.3% clean 98.0% · val raw 89.8% · coverage 91.5%
+   the trainer chose to stop; no proposal was made this round
+locked test (use 1): shipped bundle v007 raw 88.0% · empty bundle 49.3%
+spent $6.96

@@ -1,0 +1,1 @@
+- E-0006 (round 3, accepted): The label looked like noise until I tabulated it against site_name: a convention that holds for two sites is a keyed rule, not suspect labels. Check the confound (date style) before relying on the key. Next step: tabulate slash-dated cases at other sites, and check whether any Hollins or Kirkstead case keeps five digits.

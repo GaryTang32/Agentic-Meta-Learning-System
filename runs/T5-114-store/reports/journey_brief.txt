@@ -1,0 +1,15 @@
+JOURNEY BRIEF · problem workorders · round 5 · working bundle v007 · shipped bundle v007
+
+Accuracy by sealed bundle (training clean / validation raw): v000 49% / 49% → v002 80% / 75% → v004 93% / 87% → v006 98% / 89% → v007 98% / 90% → v007 98% / 90%
+Stable errors per field now (of clean training cells): asset_tag 0/48 · completed_date 0/51 · downtime_minutes 0/57 · fault_class 0/58 · fault_code 0/54 · follow_up 1/53 · labour_hours 1/59 · manufacturer 0/58 · parts_cost 0/54 · priority 8/60 · reported_date 0/51 · site_code 0/54 · site_name 0/54 · technician_id 0/55 · technician_name 0/55 · total_cost 7/60 · warranty 0/46 · work_order_number 0/55
+Noise: 6 training cells flipped between two runs of the same bundle.
+Last experiments:
+  E-0005 priority: predicted 13 fixed, measured 19 fixed / 1 broken, gain +17.0 → accepted
+  E-0006 asset_tag: predicted 11 fixed, measured 11 fixed / 2 broken, gain +11.0 → accepted
+  E-0007 total_cost: no_change (code ended the step after the notes: the open notes of total_cost name 0 cell(s) a fix could turn right (5 open note(s) )
+  E-0008 priority: predicted 3 fixed, measured 7 fixed / 1 broken, gain +7.0 → accepted
+Your prediction record: predicted minus measured fixes averages -34.4 cells over 7 experiments; 7 of 7 proposals passed the gate.
+Bundle: 72 card lines · 0 tools · 21 memory entries · 7989 characters
+Knowledge base: 34 items (0 proven, 23 transferred and unverified here)
+Coaching from the senior after round 4: Before submitting a card edit, check every step of the card for unlisted values, not only the step you are repairing. · Before choosing a field, recompute two or three of its errors by hand and confirm at least two could be turned right; do not choose from the hint labels alone. · When you write that your prediction may be low, raise the number to include unseen matching cases and show the calculation.
+Budget: $6.75 of $10.00 spent

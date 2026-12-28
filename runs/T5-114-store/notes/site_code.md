@@ -1,0 +1,1 @@
+- E-0002 (round 1, accepted): site_code is not printed. It follows the printed site name, and the site_code label is more reliable than the site_name label where the two disagree (c0001, c0031, c0043). Check the Eskdale S-8390 case before the next move. The single-case claim in my earlier notes was wrong; five sites have 3 to 11 cases each.
