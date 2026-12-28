@@ -1,0 +1,2611 @@
+{
+ "arms": {
+  "warm": {
+   "arm": "warm",
+   "transfer": {
+    "pairs": 5,
+    "differences": [
+     -0.0801,
+     0.0009,
+     0.0167,
+     0.1023,
+     0.0715
+    ],
+    "mean_difference": 0.0223,
+    "positive": 4,
+    "p_one_sided_sign_flip": 0.2188,
+    "smallest_p_possible": 0.0312,
+    "verdict": "not shown at this sample size"
+   },
+   "pairs": [
+    {
+     "data_seed": "111",
+     "primary": {
+      "cold": 0.92,
+      "warm": 0.8399,
+      "difference": -0.0801
+     },
+     "first_round": {
+      "cold": 0.8395,
+      "warm": 0.7358,
+      "difference": -0.1037
+     },
+     "final": {
+      "cold": 0.9401,
+      "warm": 0.9389,
+      "difference": -0.0012
+     },
+     "test_truth": {
+      "cold": 0.9401,
+      "warm": 0.942,
+      "difference": 0.0019
+     },
+     "rounds_run": {
+      "cold": 6,
+      "warm": 8
+     },
+     "ended": {
+      "cold": "code found nothing left to fix",
+      "warm": "the trainer chose to stop"
+     },
+     "proposals": {
+      "cold": [
+       9,
+       3
+      ],
+      "warm": [
+       12,
+       7
+      ]
+     },
+     "consultations": {
+      "cold": 9,
+      "warm": 14
+     },
+     "suspects": {
+      "cold": [
+       15,
+       15
+      ],
+      "warm": [
+       12,
+       12
+      ]
+     },
+     "wrong_labels_reproduced": {
+      "cold": 0,
+      "warm": 0
+     },
+     "cost": {
+      "cold": 6.35,
+      "warm": 9.09
+     },
+     "cost_by_agent_warm": {
+      "extractor": 2.74,
+      "senior": 5.81,
+      "trainer": 0.54
+     },
+     "model_calls": {
+      "cold": 1793,
+      "warm": 2292
+     },
+     "checks": {
+      "cold": [
+       16,
+       16
+      ],
+      "warm": [
+       16,
+       16
+      ]
+     },
+     "carried": {
+      "carried": 9,
+      "with_check": 7,
+      "check_held": 7,
+      "cited": 4,
+      "cited_under_accepted": 4,
+      "cited_check_failed": 0,
+      "status_at_end": {
+       "candidate": 4,
+       "disputed": 1,
+       "unverified": 3,
+       "retired": 1
+      },
+      "contradicted_at_end": 2,
+      "lessons": [
+       {
+        "id": "K-0001",
+        "from": "K-0001",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 2
+       },
+       {
+        "id": "K-0002",
+        "from": "K-0002",
+        "status": "disputed",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0003",
+        "from": "K-0003",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0004",
+        "from": "K-0004",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0005",
+        "from": "K-0005",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0006",
+        "from": "K-0006",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0007",
+        "from": "K-0007",
+        "status": "candidate",
+        "check": null,
+        "cited_by": 2
+       },
+       {
+        "id": "K-0008",
+        "from": "K-0008",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0009",
+        "from": "K-0010",
+        "status": "retired",
+        "check": true,
+        "cited_by": 0
+       }
+      ]
+     }
+    },
+    {
+     "data_seed": "112",
+     "primary": {
+      "cold": 0.9333,
+      "warm": 0.9342,
+      "difference": 0.0009
+     },
+     "first_round": {
+      "cold": 0.9056,
+      "warm": 0.9228,
+      "difference": 0.0172
+     },
+     "final": {
+      "cold": 0.9488,
+      "warm": 0.937,
+      "difference": -0.0118
+     },
+     "test_truth": {
+      "cold": 0.958,
+      "warm": 0.9451,
+      "difference": -0.013
+     },
+     "rounds_run": {
+      "cold": 5,
+      "warm": 4
+     },
+     "ended": {
+      "cold": "the trainer chose to stop",
+      "warm": "code found nothing left to fix"
+     },
+     "proposals": {
+      "cold": [
+       8,
+       6
+      ],
+      "warm": [
+       5,
+       3
+      ]
+     },
+     "consultations": {
+      "cold": 9,
+      "warm": 7
+     },
+     "suspects": {
+      "cold": [
+       4,
+       4
+      ],
+      "warm": [
+       3,
+       3
+      ]
+     },
+     "wrong_labels_reproduced": {
+      "cold": 1,
+      "warm": 1
+     },
+     "cost": {
+      "cold": 8.01,
+      "warm": 5.4
+     },
+     "cost_by_agent_warm": {
+      "extractor": 1.17,
+      "senior": 3.93,
+      "trainer": 0.3
+     },
+     "model_calls": {
+      "cold": 1900,
+      "warm": 1046
+     },
+     "checks": {
+      "cold": [
+       16,
+       16
+      ],
+      "warm": [
+       16,
+       16
+      ]
+     },
+     "carried": {
+      "carried": 9,
+      "with_check": 8,
+      "check_held": 6,
+      "cited": 6,
+      "cited_under_accepted": 4,
+      "cited_check_failed": 2,
+      "status_at_end": {
+       "candidate": 4,
+       "unverified": 2,
+       "retired": 2,
+       "disputed": 1
+      },
+      "contradicted_at_end": 4,
+      "lessons": [
+       {
+        "id": "K-0001",
+        "from": "K-0001",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 2
+       },
+       {
+        "id": "K-0002",
+        "from": "K-0002",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0003",
+        "from": "K-0003",
+        "status": "retired",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0004",
+        "from": "K-0004",
+        "status": "retired",
+        "check": false,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0005",
+        "from": "K-0005",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0006",
+        "from": "K-0006",
+        "status": "candidate",
+        "check": false,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0007",
+        "from": "K-0007",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0008",
+        "from": "K-0008",
+        "status": "candidate",
+        "check": null,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0009",
+        "from": "K-0010",
+        "status": "disputed",
+        "check": true,
+        "cited_by": 0
+       }
+      ]
+     }
+    },
+    {
+     "data_seed": "113",
+     "primary": {
+      "cold": 0.9352,
+      "warm": 0.9519,
+      "difference": 0.0167
+     },
+     "first_round": {
+      "cold": 0.9352,
+      "warm": 0.9519,
+      "difference": 0.0167
+     },
+     "final": {
+      "cold": 0.9352,
+      "warm": 0.9519,
+      "difference": 0.0167
+     },
+     "test_truth": {
+      "cold": 0.9148,
+      "warm": 0.9315,
+      "difference": 0.0167
+     },
+     "rounds_run": {
+      "cold": 2,
+      "warm": 3
+     },
+     "ended": {
+      "cold": "the trainer chose to stop",
+      "warm": "the trainer chose to stop"
+     },
+     "proposals": {
+      "cold": [
+       3,
+       2
+      ],
+      "warm": [
+       4,
+       2
+      ]
+     },
+     "consultations": {
+      "cold": 4,
+      "warm": 3
+     },
+     "suspects": {
+      "cold": [
+       0,
+       0
+      ],
+      "warm": [
+       1,
+       1
+      ]
+     },
+     "wrong_labels_reproduced": {
+      "cold": 0,
+      "warm": 2
+     },
+     "cost": {
+      "cold": 2.21,
+      "warm": 2.71
+     },
+     "cost_by_agent_warm": {
+      "extractor": 0.92,
+      "senior": 1.62,
+      "trainer": 0.17
+     },
+     "model_calls": {
+      "cold": 907,
+      "warm": 792
+     },
+     "checks": {
+      "cold": [
+       16,
+       16
+      ],
+      "warm": [
+       16,
+       16
+      ]
+     },
+     "carried": {
+      "carried": 9,
+      "with_check": 7,
+      "check_held": 5,
+      "cited": 2,
+      "cited_under_accepted": 1,
+      "cited_check_failed": 0,
+      "status_at_end": {
+       "disputed": 2,
+       "unverified": 5,
+       "candidate": 1,
+       "retired": 1
+      },
+      "contradicted_at_end": 3,
+      "lessons": [
+       {
+        "id": "K-0001",
+        "from": "K-0001",
+        "status": "disputed",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0002",
+        "from": "K-0002",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0003",
+        "from": "K-0003",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0004",
+        "from": "K-0004",
+        "status": "disputed",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0005",
+        "from": "K-0005",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0006",
+        "from": "K-0006",
+        "status": "unverified",
+        "check": false,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0007",
+        "from": "K-0007",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0008",
+        "from": "K-0008",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0009",
+        "from": "K-0010",
+        "status": "retired",
+        "check": false,
+        "cited_by": 0
+       }
+      ]
+     }
+    },
+    {
+     "data_seed": "114",
+     "primary": {
+      "cold": 0.8681,
+      "warm": 0.9704,
+      "difference": 0.1023
+     },
+     "first_round": {
+      "cold": 0.8247,
+      "warm": 0.942,
+      "difference": 0.1173
+     },
+     "final": {
+      "cold": 0.879,
+      "warm": 0.9778,
+      "difference": 0.0988
+     },
+     "test_truth": {
+      "cold": 0.8747,
+      "warm": 0.9741,
+      "difference": 0.0994
+     },
+     "rounds_run": {
+      "cold": 3,
+      "warm": 4
+     },
+     "ended": {
+      "cold": "the trainer chose to stop",
+      "warm": "the trainer chose to stop"
+     },
+     "proposals": {
+      "cold": [
+       3,
+       3
+      ],
+      "warm": [
+       6,
+       5
+      ]
+     },
+     "consultations": {
+      "cold": 2,
+      "warm": 7
+     },
+     "suspects": {
+      "cold": [
+       0,
+       0
+      ],
+      "warm": [
+       3,
+       3
+      ]
+     },
+     "wrong_labels_reproduced": {
+      "cold": 0,
+      "warm": 0
+     },
+     "cost": {
+      "cold": 2.72,
+      "warm": 6.67
+     },
+     "cost_by_agent_warm": {
+      "extractor": 2.03,
+      "senior": 4.37,
+      "trainer": 0.27
+     },
+     "model_calls": {
+      "cold": 986,
+      "warm": 1732
+     },
+     "checks": {
+      "cold": [
+       16,
+       16
+      ],
+      "warm": [
+       15,
+       16
+      ]
+     },
+     "carried": {
+      "carried": 9,
+      "with_check": 7,
+      "check_held": 7,
+      "cited": 5,
+      "cited_under_accepted": 5,
+      "cited_check_failed": 0,
+      "status_at_end": {
+       "candidate": 5,
+       "disputed": 1,
+       "unverified": 3
+      },
+      "contradicted_at_end": 1,
+      "lessons": [
+       {
+        "id": "K-0001",
+        "from": "K-0001",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0002",
+        "from": "K-0002",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0003",
+        "from": "K-0003",
+        "status": "disputed",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0004",
+        "from": "K-0004",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0005",
+        "from": "K-0005",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0006",
+        "from": "K-0006",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0007",
+        "from": "K-0007",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0008",
+        "from": "K-0008",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0009",
+        "from": "K-0010",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       }
+      ]
+     }
+    },
+    {
+     "data_seed": "115",
+     "primary": {
+      "cold": 0.8762,
+      "warm": 0.9477,
+      "difference": 0.0715
+     },
+     "first_round": {
+      "cold": 0.734,
+      "warm": 0.9414,
+      "difference": 0.2074
+     },
+     "final": {
+      "cold": 0.9173,
+      "warm": 0.9519,
+      "difference": 0.0346
+     },
+     "test_truth": {
+      "cold": 0.9432,
+      "warm": 0.9722,
+      "difference": 0.029
+     },
+     "rounds_run": {
+      "cold": 6,
+      "warm": 3
+     },
+     "ended": {
+      "cold": "the trainer chose to stop",
+      "warm": "the trainer chose to stop"
+     },
+     "proposals": {
+      "cold": [
+       10,
+       5
+      ],
+      "warm": [
+       5,
+       3
+      ]
+     },
+     "consultations": {
+      "cold": 10,
+      "warm": 7
+     },
+     "suspects": {
+      "cold": [
+       3,
+       3
+      ],
+      "warm": [
+       1,
+       1
+      ]
+     },
+     "wrong_labels_reproduced": {
+      "cold": 0,
+      "warm": 0
+     },
+     "cost": {
+      "cold": 7.16,
+      "warm": 6.09
+     },
+     "cost_by_agent_warm": {
+      "extractor": 1.26,
+      "senior": 4.58,
+      "trainer": 0.25
+     },
+     "model_calls": {
+      "cold": 1654,
+      "warm": 1159
+     },
+     "checks": {
+      "cold": [
+       16,
+       16
+      ],
+      "warm": [
+       16,
+       16
+      ]
+     },
+     "carried": {
+      "carried": 9,
+      "with_check": 7,
+      "check_held": 7,
+      "cited": 6,
+      "cited_under_accepted": 4,
+      "cited_check_failed": 0,
+      "status_at_end": {
+       "candidate": 4,
+       "disputed": 1,
+       "unverified": 3,
+       "retired": 1
+      },
+      "contradicted_at_end": 2,
+      "lessons": [
+       {
+        "id": "K-0001",
+        "from": "K-0001",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0002",
+        "from": "K-0002",
+        "status": "disputed",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0003",
+        "from": "K-0003",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0004",
+        "from": "K-0004",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 2
+       },
+       {
+        "id": "K-0005",
+        "from": "K-0005",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0006",
+        "from": "K-0006",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0007",
+        "from": "K-0007",
+        "status": "candidate",
+        "check": null,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0008",
+        "from": "K-0008",
+        "status": "candidate",
+        "check": null,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0009",
+        "from": "K-0010",
+        "status": "retired",
+        "check": true,
+        "cited_by": 0
+       }
+      ]
+     }
+    }
+   ],
+   "means": {
+    "primary": {
+     "mean": 0.0223,
+     "positive": 4,
+     "pairs": 5
+    },
+    "first_round": {
+     "mean": 0.051,
+     "positive": 4,
+     "pairs": 5
+    },
+    "final": {
+     "mean": 0.0274,
+     "positive": 3,
+     "pairs": 5
+    },
+    "test_truth": {
+     "mean": 0.0268,
+     "positive": 4,
+     "pairs": 5
+    }
+   },
+   "cost": {
+    "cold": 26.45,
+    "warm": 29.96
+   },
+   "cost_by_agent_warm": {
+    "extractor": 8.12,
+    "trainer": 1.53,
+    "senior": 20.31
+   },
+   "model_calls_warm": 7021,
+   "rounds_run": {
+    "cold": [
+     6,
+     5,
+     2,
+     3,
+     6
+    ],
+    "warm": [
+     8,
+     4,
+     3,
+     4,
+     3
+    ]
+   },
+   "proposals": {
+    "cold": [
+     33,
+     19
+    ],
+    "warm": [
+     32,
+     20
+    ]
+   },
+   "consultations": {
+    "cold": 34,
+    "warm": 38
+   },
+   "suspects": {
+    "cold": [
+     22,
+     22
+    ],
+    "warm": [
+     20,
+     20
+    ]
+   },
+   "checks_failed": [
+    "114 warm"
+   ],
+   "carried_totals": {
+    "carried": 45,
+    "with_check": 36,
+    "check_held": 32,
+    "cited": 23,
+    "cited_under_accepted": 18,
+    "cited_check_failed": 2,
+    "contradicted_at_end": 12
+   },
+   "carried_status_at_end": {
+    "candidate": 18,
+    "disputed": 6,
+    "unverified": 16,
+    "retired": 5
+   }
+  },
+  "store": {
+   "arm": "store",
+   "transfer": {
+    "pairs": 5,
+    "differences": [
+     -0.0869,
+     -0.0271,
+     0.0242,
+     0.0417,
+     0.0413
+    ],
+    "mean_difference": -0.0014,
+    "positive": 3,
+    "p_one_sided_sign_flip": 0.5625,
+    "smallest_p_possible": 0.0312,
+    "verdict": "not shown at this sample size"
+   },
+   "pairs": [
+    {
+     "data_seed": "111",
+     "primary": {
+      "cold": 0.92,
+      "warm": 0.8331,
+      "difference": -0.0869
+     },
+     "first_round": {
+      "cold": 0.8395,
+      "warm": 0.684,
+      "difference": -0.1555
+     },
+     "final": {
+      "cold": 0.9401,
+      "warm": 0.9407,
+      "difference": 0.0006
+     },
+     "test_truth": {
+      "cold": 0.9401,
+      "warm": null,
+      "difference": null
+     },
+     "rounds_run": {
+      "cold": 6,
+      "warm": 5
+     },
+     "ended": {
+      "cold": "code found nothing left to fix",
+      "warm": "reached its spending cap"
+     },
+     "proposals": {
+      "cold": [
+       9,
+       3
+      ],
+      "warm": [
+       11,
+       9
+      ]
+     },
+     "consultations": {
+      "cold": 9,
+      "warm": 14
+     },
+     "suspects": {
+      "cold": [
+       15,
+       15
+      ],
+      "warm": [
+       12,
+       9
+      ]
+     },
+     "wrong_labels_reproduced": {
+      "cold": 0,
+      "warm": 0
+     },
+     "cost": {
+      "cold": 6.35,
+      "warm": 10.01
+     },
+     "cost_by_agent_warm": {
+      "extractor": 2.74,
+      "senior": 6.76,
+      "trainer": 0.5
+     },
+     "model_calls": {
+      "cold": 1793,
+      "warm": 2296
+     },
+     "checks": {
+      "cold": [
+       16,
+       16
+      ],
+      "warm": [
+       16,
+       16
+      ]
+     },
+     "carried": {
+      "carried": 29,
+      "with_check": 16,
+      "check_held": 16,
+      "cited": 9,
+      "cited_under_accepted": 7,
+      "cited_check_failed": 0,
+      "status_at_end": {
+       "retired": 2,
+       "unverified": 21,
+       "candidate": 6
+      },
+      "contradicted_at_end": 2,
+      "lessons": [
+       {
+        "id": "K-0001",
+        "from": "K-0001",
+        "status": "retired",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0002",
+        "from": "K-0002",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0003",
+        "from": "K-0003",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0004",
+        "from": "K-0004",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0005",
+        "from": "K-0005",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0006",
+        "from": "K-0006",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0007",
+        "from": "K-0007",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0008",
+        "from": "K-0009",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0009",
+        "from": "K-0010",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0010",
+        "from": "K-0011",
+        "status": "candidate",
+        "check": null,
+        "cited_by": 2
+       },
+       {
+        "id": "K-0011",
+        "from": "K-0012",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0012",
+        "from": "K-0013",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0013",
+        "from": "K-0014",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0014",
+        "from": "K-0015",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0015",
+        "from": "K-0016",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0016",
+        "from": "K-0017",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0017",
+        "from": "K-0018",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0018",
+        "from": "K-0019",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0019",
+        "from": "K-0020",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0020",
+        "from": "K-0021",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0021",
+        "from": "K-0023",
+        "status": "retired",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0022",
+        "from": "K-0024",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0023",
+        "from": "K-0025",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0024",
+        "from": "K-0026",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0025",
+        "from": "K-0027",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0026",
+        "from": "K-0028",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0027",
+        "from": "K-0029",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0028",
+        "from": "K-0030",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0029",
+        "from": "K-0031",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       }
+      ]
+     }
+    },
+    {
+     "data_seed": "112",
+     "primary": {
+      "cold": 0.9333,
+      "warm": 0.9062,
+      "difference": -0.0271
+     },
+     "first_round": {
+      "cold": 0.9056,
+      "warm": 0.8037,
+      "difference": -0.1019
+     },
+     "final": {
+      "cold": 0.9488,
+      "warm": 0.9377,
+      "difference": -0.0111
+     },
+     "test_truth": {
+      "cold": 0.958,
+      "warm": 0.9488,
+      "difference": -0.0093
+     },
+     "rounds_run": {
+      "cold": 5,
+      "warm": 4
+     },
+     "ended": {
+      "cold": "the trainer chose to stop",
+      "warm": "the trainer chose to stop"
+     },
+     "proposals": {
+      "cold": [
+       8,
+       6
+      ],
+      "warm": [
+       6,
+       4
+      ]
+     },
+     "consultations": {
+      "cold": 9,
+      "warm": 6
+     },
+     "suspects": {
+      "cold": [
+       4,
+       4
+      ],
+      "warm": [
+       3,
+       3
+      ]
+     },
+     "wrong_labels_reproduced": {
+      "cold": 1,
+      "warm": 1
+     },
+     "cost": {
+      "cold": 8.01,
+      "warm": 6.08
+     },
+     "cost_by_agent_warm": {
+      "extractor": 1.63,
+      "senior": 4.11,
+      "trainer": 0.34
+     },
+     "model_calls": {
+      "cold": 1900,
+      "warm": 1377
+     },
+     "checks": {
+      "cold": [
+       16,
+       16
+      ],
+      "warm": [
+       16,
+       16
+      ]
+     },
+     "carried": {
+      "carried": 29,
+      "with_check": 15,
+      "check_held": 13,
+      "cited": 3,
+      "cited_under_accepted": 3,
+      "cited_check_failed": 0,
+      "status_at_end": {
+       "retired": 3,
+       "disputed": 1,
+       "unverified": 22,
+       "candidate": 3
+      },
+      "contradicted_at_end": 3,
+      "lessons": [
+       {
+        "id": "K-0001",
+        "from": "K-0001",
+        "status": "retired",
+        "check": false,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0002",
+        "from": "K-0002",
+        "status": "disputed",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0003",
+        "from": "K-0003",
+        "status": "retired",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0004",
+        "from": "K-0004",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0005",
+        "from": "K-0005",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0006",
+        "from": "K-0006",
+        "status": "unverified",
+        "check": false,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0007",
+        "from": "K-0007",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0008",
+        "from": "K-0009",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0009",
+        "from": "K-0010",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0010",
+        "from": "K-0011",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0011",
+        "from": "K-0012",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0012",
+        "from": "K-0013",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0013",
+        "from": "K-0014",
+        "status": "candidate",
+        "check": null,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0014",
+        "from": "K-0015",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0015",
+        "from": "K-0016",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0016",
+        "from": "K-0017",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0017",
+        "from": "K-0018",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0018",
+        "from": "K-0019",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0019",
+        "from": "K-0020",
+        "status": "retired",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0020",
+        "from": "K-0021",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0021",
+        "from": "K-0023",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0022",
+        "from": "K-0024",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0023",
+        "from": "K-0025",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 2
+       },
+       {
+        "id": "K-0024",
+        "from": "K-0026",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0025",
+        "from": "K-0027",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0026",
+        "from": "K-0028",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0027",
+        "from": "K-0029",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0028",
+        "from": "K-0030",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0029",
+        "from": "K-0031",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       }
+      ]
+     }
+    },
+    {
+     "data_seed": "113",
+     "primary": {
+      "cold": 0.9352,
+      "warm": 0.9594,
+      "difference": 0.0242
+     },
+     "first_round": {
+      "cold": 0.9352,
+      "warm": 0.9352,
+      "difference": 0.0
+     },
+     "final": {
+      "cold": 0.9352,
+      "warm": 0.9654,
+      "difference": 0.0302
+     },
+     "test_truth": {
+      "cold": 0.9148,
+      "warm": 0.9543,
+      "difference": 0.0395
+     },
+     "rounds_run": {
+      "cold": 2,
+      "warm": 4
+     },
+     "ended": {
+      "cold": "the trainer chose to stop",
+      "warm": "code found nothing left to fix"
+     },
+     "proposals": {
+      "cold": [
+       3,
+       2
+      ],
+      "warm": [
+       5,
+       4
+      ]
+     },
+     "consultations": {
+      "cold": 4,
+      "warm": 5
+     },
+     "suspects": {
+      "cold": [
+       0,
+       0
+      ],
+      "warm": [
+       1,
+       1
+      ]
+     },
+     "wrong_labels_reproduced": {
+      "cold": 0,
+      "warm": 2
+     },
+     "cost": {
+      "cold": 2.21,
+      "warm": 5.37
+     },
+     "cost_by_agent_warm": {
+      "extractor": 1.27,
+      "senior": 3.91,
+      "trainer": 0.19
+     },
+     "model_calls": {
+      "cold": 907,
+      "warm": 1130
+     },
+     "checks": {
+      "cold": [
+       16,
+       16
+      ],
+      "warm": [
+       16,
+       16
+      ]
+     },
+     "carried": {
+      "carried": 29,
+      "with_check": 16,
+      "check_held": 11,
+      "cited": 3,
+      "cited_under_accepted": 3,
+      "cited_check_failed": 1,
+      "status_at_end": {
+       "unverified": 24,
+       "retired": 1,
+       "candidate": 3,
+       "disputed": 1
+      },
+      "contradicted_at_end": 2,
+      "lessons": [
+       {
+        "id": "K-0001",
+        "from": "K-0001",
+        "status": "unverified",
+        "check": false,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0002",
+        "from": "K-0002",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0003",
+        "from": "K-0003",
+        "status": "retired",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0004",
+        "from": "K-0004",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0005",
+        "from": "K-0005",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0006",
+        "from": "K-0006",
+        "status": "unverified",
+        "check": false,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0007",
+        "from": "K-0007",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0008",
+        "from": "K-0009",
+        "status": "unverified",
+        "check": false,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0009",
+        "from": "K-0010",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0010",
+        "from": "K-0011",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0011",
+        "from": "K-0012",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0012",
+        "from": "K-0013",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0013",
+        "from": "K-0014",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0014",
+        "from": "K-0015",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0015",
+        "from": "K-0016",
+        "status": "candidate",
+        "check": false,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0016",
+        "from": "K-0017",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0017",
+        "from": "K-0018",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0018",
+        "from": "K-0019",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0019",
+        "from": "K-0020",
+        "status": "unverified",
+        "check": false,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0020",
+        "from": "K-0021",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0021",
+        "from": "K-0023",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0022",
+        "from": "K-0024",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0023",
+        "from": "K-0025",
+        "status": "disputed",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0024",
+        "from": "K-0026",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0025",
+        "from": "K-0027",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0026",
+        "from": "K-0028",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0027",
+        "from": "K-0029",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0028",
+        "from": "K-0030",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0029",
+        "from": "K-0031",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       }
+      ]
+     }
+    },
+    {
+     "data_seed": "114",
+     "primary": {
+      "cold": 0.8681,
+      "warm": 0.9098,
+      "difference": 0.0417
+     },
+     "first_round": {
+      "cold": 0.8247,
+      "warm": 0.7932,
+      "difference": -0.0315
+     },
+     "final": {
+      "cold": 0.879,
+      "warm": 0.9481,
+      "difference": 0.0691
+     },
+     "test_truth": {
+      "cold": 0.8747,
+      "warm": 0.9469,
+      "difference": 0.0722
+     },
+     "rounds_run": {
+      "cold": 3,
+      "warm": 5
+     },
+     "ended": {
+      "cold": "the trainer chose to stop",
+      "warm": "the trainer chose to stop"
+     },
+     "proposals": {
+      "cold": [
+       3,
+       3
+      ],
+      "warm": [
+       8,
+       7
+      ]
+     },
+     "consultations": {
+      "cold": 2,
+      "warm": 6
+     },
+     "suspects": {
+      "cold": [
+       0,
+       0
+      ],
+      "warm": [
+       2,
+       2
+      ]
+     },
+     "wrong_labels_reproduced": {
+      "cold": 0,
+      "warm": 0
+     },
+     "cost": {
+      "cold": 2.72,
+      "warm": 6.96
+     },
+     "cost_by_agent_warm": {
+      "extractor": 2.38,
+      "senior": 4.23,
+      "trainer": 0.35
+     },
+     "model_calls": {
+      "cold": 986,
+      "warm": 2081
+     },
+     "checks": {
+      "cold": [
+       16,
+       16
+      ],
+      "warm": [
+       16,
+       16
+      ]
+     },
+     "carried": {
+      "carried": 29,
+      "with_check": 17,
+      "check_held": 15,
+      "cited": 3,
+      "cited_under_accepted": 3,
+      "cited_check_failed": 0,
+      "status_at_end": {
+       "retired": 3,
+       "unverified": 23,
+       "candidate": 3
+      },
+      "contradicted_at_end": 3,
+      "lessons": [
+       {
+        "id": "K-0001",
+        "from": "K-0001",
+        "status": "retired",
+        "check": false,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0002",
+        "from": "K-0002",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0003",
+        "from": "K-0003",
+        "status": "retired",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0004",
+        "from": "K-0004",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0005",
+        "from": "K-0005",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0006",
+        "from": "K-0006",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0007",
+        "from": "K-0007",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0008",
+        "from": "K-0009",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0009",
+        "from": "K-0010",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0010",
+        "from": "K-0011",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0011",
+        "from": "K-0012",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0012",
+        "from": "K-0013",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0013",
+        "from": "K-0014",
+        "status": "candidate",
+        "check": null,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0014",
+        "from": "K-0015",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0015",
+        "from": "K-0016",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0016",
+        "from": "K-0017",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0017",
+        "from": "K-0018",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0018",
+        "from": "K-0019",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0019",
+        "from": "K-0020",
+        "status": "retired",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0020",
+        "from": "K-0021",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0021",
+        "from": "K-0023",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0022",
+        "from": "K-0024",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0023",
+        "from": "K-0025",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0024",
+        "from": "K-0026",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0025",
+        "from": "K-0027",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0026",
+        "from": "K-0028",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0027",
+        "from": "K-0029",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0028",
+        "from": "K-0030",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0029",
+        "from": "K-0031",
+        "status": "unverified",
+        "check": false,
+        "cited_by": 0
+       }
+      ]
+     }
+    },
+    {
+     "data_seed": "115",
+     "primary": {
+      "cold": 0.8762,
+      "warm": 0.9175,
+      "difference": 0.0413
+     },
+     "first_round": {
+      "cold": 0.734,
+      "warm": 0.8704,
+      "difference": 0.1364
+     },
+     "final": {
+      "cold": 0.9173,
+      "warm": 0.9438,
+      "difference": 0.0265
+     },
+     "test_truth": {
+      "cold": 0.9432,
+      "warm": 0.9568,
+      "difference": 0.0136
+     },
+     "rounds_run": {
+      "cold": 6,
+      "warm": 7
+     },
+     "ended": {
+      "cold": "the trainer chose to stop",
+      "warm": "the trainer chose to stop"
+     },
+     "proposals": {
+      "cold": [
+       10,
+       5
+      ],
+      "warm": [
+       12,
+       7
+      ]
+     },
+     "consultations": {
+      "cold": 10,
+      "warm": 10
+     },
+     "suspects": {
+      "cold": [
+       3,
+       3
+      ],
+      "warm": [
+       5,
+       5
+      ]
+     },
+     "wrong_labels_reproduced": {
+      "cold": 0,
+      "warm": 0
+     },
+     "cost": {
+      "cold": 7.16,
+      "warm": 9.91
+     },
+     "cost_by_agent_warm": {
+      "extractor": 2.49,
+      "senior": 6.93,
+      "trainer": 0.49
+     },
+     "model_calls": {
+      "cold": 1654,
+      "warm": 2237
+     },
+     "checks": {
+      "cold": [
+       16,
+       16
+      ],
+      "warm": [
+       16,
+       16
+      ]
+     },
+     "carried": {
+      "carried": 29,
+      "with_check": 16,
+      "check_held": 13,
+      "cited": 7,
+      "cited_under_accepted": 7,
+      "cited_check_failed": 1,
+      "status_at_end": {
+       "candidate": 7,
+       "retired": 1,
+       "disputed": 2,
+       "unverified": 19
+      },
+      "contradicted_at_end": 3,
+      "lessons": [
+       {
+        "id": "K-0001",
+        "from": "K-0001",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0002",
+        "from": "K-0002",
+        "status": "retired",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0003",
+        "from": "K-0003",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0004",
+        "from": "K-0004",
+        "status": "disputed",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0005",
+        "from": "K-0005",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0006",
+        "from": "K-0006",
+        "status": "unverified",
+        "check": false,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0007",
+        "from": "K-0007",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0008",
+        "from": "K-0009",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0009",
+        "from": "K-0010",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0010",
+        "from": "K-0011",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0011",
+        "from": "K-0012",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0012",
+        "from": "K-0013",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0013",
+        "from": "K-0014",
+        "status": "candidate",
+        "check": null,
+        "cited_by": 2
+       },
+       {
+        "id": "K-0014",
+        "from": "K-0015",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0015",
+        "from": "K-0016",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0016",
+        "from": "K-0017",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0017",
+        "from": "K-0018",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0018",
+        "from": "K-0019",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0019",
+        "from": "K-0020",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0020",
+        "from": "K-0021",
+        "status": "candidate",
+        "check": false,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0021",
+        "from": "K-0023",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0022",
+        "from": "K-0024",
+        "status": "disputed",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0023",
+        "from": "K-0025",
+        "status": "candidate",
+        "check": true,
+        "cited_by": 1
+       },
+       {
+        "id": "K-0024",
+        "from": "K-0026",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0025",
+        "from": "K-0027",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0026",
+        "from": "K-0028",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0027",
+        "from": "K-0029",
+        "status": "unverified",
+        "check": true,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0028",
+        "from": "K-0030",
+        "status": "unverified",
+        "check": null,
+        "cited_by": 0
+       },
+       {
+        "id": "K-0029",
+        "from": "K-0031",
+        "status": "unverified",
+        "check": false,
+        "cited_by": 0
+       }
+      ]
+     }
+    }
+   ],
+   "means": {
+    "primary": {
+     "mean": -0.0014,
+     "positive": 3,
+     "pairs": 5
+    },
+    "first_round": {
+     "mean": -0.0305,
+     "positive": 1,
+     "pairs": 5
+    },
+    "final": {
+     "mean": 0.0231,
+     "positive": 4,
+     "pairs": 5
+    },
+    "test_truth": {
+     "mean": 0.029,
+     "positive": 3,
+     "pairs": 4
+    }
+   },
+   "cost": {
+    "cold": 26.45,
+    "warm": 38.33
+   },
+   "cost_by_agent_warm": {
+    "extractor": 10.51,
+    "trainer": 1.87,
+    "senior": 25.94
+   },
+   "model_calls_warm": 9121,
+   "rounds_run": {
+    "cold": [
+     6,
+     5,
+     2,
+     3,
+     6
+    ],
+    "warm": [
+     5,
+     4,
+     4,
+     5,
+     7
+    ]
+   },
+   "proposals": {
+    "cold": [
+     33,
+     19
+    ],
+    "warm": [
+     42,
+     31
+    ]
+   },
+   "consultations": {
+    "cold": 34,
+    "warm": 41
+   },
+   "suspects": {
+    "cold": [
+     22,
+     22
+    ],
+    "warm": [
+     23,
+     20
+    ]
+   },
+   "checks_failed": [],
+   "carried_totals": {
+    "carried": 145,
+    "with_check": 80,
+    "check_held": 68,
+    "cited": 25,
+    "cited_under_accepted": 23,
+    "cited_check_failed": 2,
+    "contradicted_at_end": 13
+   },
+   "carried_status_at_end": {
+    "retired": 10,
+    "unverified": 109,
+    "candidate": 22,
+    "disputed": 4
+   }
+  }
+ },
+ "chain": [
+  {
+   "workspace": "runs/T-106-cold",
+   "carried_in": 0,
+   "carried_named": 0,
+   "holds_at_end": 10,
+   "rounds": 5,
+   "proposals": [
+    7,
+    6
+   ],
+   "test_labels": 0.8617,
+   "cost": 7.16,
+   "model_calls": 1480
+  },
+  {
+   "workspace": "runs/T5-link-107",
+   "carried_in": 9,
+   "carried_named": 3,
+   "holds_at_end": 16,
+   "rounds": 4,
+   "proposals": [
+    5,
+    4
+   ],
+   "test_labels": 0.9093,
+   "cost": 5.04,
+   "model_calls": 1116
+  },
+  {
+   "workspace": "runs/T5-link-108",
+   "carried_in": 16,
+   "carried_named": 3,
+   "holds_at_end": 20,
+   "rounds": 3,
+   "proposals": [
+    5,
+    4
+   ],
+   "test_labels": 0.9012,
+   "cost": 4.2,
+   "model_calls": 1105
+  },
+  {
+   "workspace": "runs/T5-link-109",
+   "carried_in": 19,
+   "carried_named": 5,
+   "holds_at_end": 22,
+   "rounds": 3,
+   "proposals": [
+    4,
+    2
+   ],
+   "test_labels": 0.9019,
+   "cost": 3.07,
+   "model_calls": 754
+  },
+  {
+   "workspace": "runs/T5-link-110",
+   "carried_in": 21,
+   "carried_named": 7,
+   "holds_at_end": 31,
+   "rounds": 4,
+   "proposals": [
+    6,
+    4
+   ],
+   "test_labels": 0.8951,
+   "cost": 5.63,
+   "model_calls": 1920
+  }
+ ]
+}
