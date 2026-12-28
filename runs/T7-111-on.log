@@ -1,0 +1,7 @@
+resuming from the records (1793 model calls so far; code d696322)
+round 0: baseline train raw 48.8% · val raw 50.9% · 13 training cells flipped between identical runs · 58.8% of training labels have a known path from the documents
+   move  step 0: stop  (code, overruling the trainer: warranty is closed: its open errors are diagnosed and fewer than two could carry a fix) · Warranty has the largest reading-type error pattern (8 cells, one direction), so it is the strongest lead. It 
+round 7: 0 experiments · working v003 · train raw 87.3% clean 93.0% · val raw 87.5% · coverage 93.8%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 2): shipped bundle v003 raw 88.5% · empty bundle 49.8%
+spent $6.35

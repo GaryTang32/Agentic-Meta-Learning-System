@@ -1,0 +1,8 @@
+{
+  "lines": [
+    "Before choosing a field, count its errors with reading or wrong_candidate hints and pick the field with the most. Fields whose errors are all label_not_in_docs have produced 0 edits in five of five tries.",
+    "Every reply must name a move. A reply with no move was overruled by code in round 5, which wasted the step.",
+    "On the chosen field, write a numeric prediction and propose the cheapest edit in the same step, then let the gate decide. Do not end on an open question."
+  ],
+  "round": 5
+}

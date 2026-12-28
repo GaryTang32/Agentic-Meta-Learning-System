@@ -1,0 +1,1 @@
+- E-0008 (round 4, no_change): code ended the step after the notes: the open notes of follow_up name 1 cell(s) a fix could turn right (3 open note(s) in all), and a fix needs 2
