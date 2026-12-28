@@ -1,0 +1,8 @@
+resuming from the records (1654 model calls so far; code 51788bb)
+round 0: baseline train raw 49.7% · val raw 47.6% · 10 training cells flipped between identical runs · 67.1% of training labels have a known path from the documents
+   move  step 0: stop  (code, overruling the trainer: `stop` is not open now (open: fix, survey)) · Every open field's ceiling is below the gate threshold, the senior agreed to park them, and the one pooled lea
+   asked the senior C-0011 while choosing the next move (round 7): 'open fields with one error each' · 1 round(s) · closed by the trainer's step ending · $0.23
+round 7: 0 experiments · working v005 · train raw 91.0% clean 95.7% · val raw 85.9% · coverage 93.2%
+   plateau: no field has enough stable errors left on clean cells, or every such field is closed; stopping
+locked test (use 2): shipped bundle v005 raw 89.1% · empty bundle 50.2%
+spent $7.41
